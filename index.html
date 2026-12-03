@@ -2910,8 +2910,8 @@ if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='fi
 (function(){const bar=$('instBar'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev=null;
  const hidden=()=>{try{return localStorage.getItem('wasl_inst_x')==='1'}catch(e){return false}};
  const showBar=()=>{if(!standalone&&!hidden())bar.classList.remove('hidden')};
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('instTxt').textContent=origTxt;$('instGo').classList.remove('hidden');showBar()});
  const origTxt=$('instTxt').textContent;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('instTxt').textContent=origTxt;$('instGo').classList.remove('hidden');showBar()});
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
  if(ios&&!standalone){$('instTxt').textContent=tr('ثبّت بَدالَك: دوس زرار المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»');$('instGo').classList.add('hidden');showBar()}
  /* Android browsers that never fire the install event (Samsung, Firefox…): after 5 s show the manual steps, like iPhone. */
