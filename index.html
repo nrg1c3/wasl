@@ -464,7 +464,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <h3 id="wTitle">أهلاً بيك في بَدالَك</h3>
 <ul data-i18n="wList">
 <li>بَدالَك <b>مجاني</b>.</li>
-<li>كلامك <b>مش بيتسجل</b>. بيعدّي بس على الخدمات اللي بتشغّل بدالك. <a href="privacy.html">اقرا الخصوصية</a></li>
+<li>كلامك <b>مش بيتحفظ</b> لو المهمة نجحت. لو حصل خطأ، بيتمسح بعد 7 أيام. <a href="privacy.html">اقرا الخصوصية</a></li>
 <li>الطوارئ في بدالك <b>مساعدة</b>، مش بديل عن الإسعاف والشرطة.</li>
 <li>لو سنك <b>أقل من 18</b>، لازم أهلك يوافقوا.</li>
 </ul>
@@ -1344,7 +1344,7 @@ const EN={
 };
 /* Mixed text and bold words: the whole block in English. */
 const EN_HTML={
-wList:'<li>Badalak is <b>free</b>.</li><li>Your words are <b>not recorded</b>. They only pass through the services that run Badalak. <a href="privacy.html#en">Read the privacy page</a></li><li>SOS in Badalak is <b>help</b>, not a replacement for the ambulance or police.</li><li>If you are <b>under 18</b>, your parents must agree.</li>'
+wList:'<li>Badalak is <b>free</b>.</li><li>Your words are <b>not kept</b> when the task works. If something goes wrong, they are deleted after 7 days. <a href="privacy.html#en">Read the privacy page</a></li><li>SOS in Badalak is <b>help</b>, not a replacement for the ambulance or police.</li><li>If you are <b>under 18</b>, your parents must agree.</li>'
 };
 /* Gulf screen (خليجي): when the app is Arabic and the user is Gulf (GULF, set in <head>), each Egyptian sentence on the
    screen is shown in simple Gulf. Same keys as EN; a sentence that is the same in both dialects is not listed.
@@ -1799,7 +1799,7 @@ const GU={
 "بدالك لسه ما اتعلمش إشارات. علّمه من تحت، أو اختار بالصور": "بدالك للحين ما تعلّم إشارات. علّمه من تحت، أو اختار من الصور",
 "ولا واحدة": "ولا وحدة"
 };
-const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينسجل</b>. يمر بس على الخدمات اللي يشتغل عليها بدالك. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
+const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
 
 /* ================= APP LANGUAGE (UI) =================
