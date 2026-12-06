@@ -567,23 +567,25 @@ async function pastWelcome(page) {
     const sm = await page.evaluate(() => ({ sum: !document.getElementById('cSum').classList.contains('hidden'), txt: document.getElementById('cSumT').textContent, btn: document.getElementById('cHome').textContent }));
     sm.sum && /الطلب جاهز/.test(sm.txt) && /تمام/.test(sm.btn) ? pass('receive', `${tag}: summary + «تمام»`) : fail('receive', `${tag} summary: ` + JSON.stringify(sm));
     await page.click('#cHome'); await page.waitForTimeout(300);
-    const back = await page.evaluate(() => ({ waiting: document.getElementById('rcv').classList.contains('on') && !document.getElementById('rOn').classList.contains('hidden'), log: document.getElementById('cLog').children.length }));
+    const back = await page.evaluate(() => ({ waiting: document.getElementById('rcv').classList.contains('on') && !document.getElementById('rOn').classList.contains('hidden'), log: document.getElementById('cLog').children.length, tasks: (JSON.parse(localStorage.getItem('wasl_tasks') || '[]') || []).length }));
+    back.tasks === 0 ? pass('receive', `${tag}: nothing from the incoming call kept in «مهامي» (wasl_tasks)`) : fail('receive', `${tag} kept ${back.tasks} task(s) from an incoming call`);
     await page.click('#rStop'); await page.waitForTimeout(300);
     back.waiting && !back.log && sent.listen.some(x => x.op === 'off') ? pass('receive', `${tag}: «تمام» wipes the text, back to waiting; «إيقاف» → op:off`) : fail('receive', `${tag} after: ` + JSON.stringify({ back, ops: sent.listen.map(x => x.op) }));
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
-  {
+  for (const [st, why, re] of [[200, 'busy', /مكالمة شغالة/], [503, 'nonumber', /مفيش رقم متاح/]]) {
     const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage();
     await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' };
       if (u.startsWith(base)) return r.continue();
-      if (/wasl-listen/.test(u)) return r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify({ error: 'blocked', why: 'busy' }) });
+      if (/wasl-listen/.test(u)) return r.fulfill({ status: st, headers: H, contentType: 'application/json', body: JSON.stringify({ error: 'blocked', why }) });
       if (/api\.nrg-egypt\.com/.test(u)) return r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(MOCK) });
       return r.abort(); });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(500);
     const e = await page.evaluate(() => ({ err: document.getElementById('rErr').textContent, go: !document.getElementById('rGo').disabled }));
-    /مكالمة شغالة/.test(e.err) && e.go ? pass('receive', 'blocked (why:busy): one sentence + «ابدأ الاستقبال» again') : fail('receive', 'blocked: ' + JSON.stringify(e));
+    re.test(e.err) && e.go ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «ابدأ الاستقبال» again`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
+    if (why !== 'busy') { await ctx.close(); continue; }
     await page.evaluate(() => callOpen()); await page.waitForTimeout(200);
     const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)) && /تجريبي/.test(document.getElementById('cTitle').textContent));
     us ? pass('call', 'outgoing: «مكالمة (تجريبي)» and «بيتصل من رقم أمريكي»') : fail('call', 'outgoing US number note missing');

@@ -3181,6 +3181,7 @@ function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.time
  callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
  const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+l.t)].filter(Boolean).join('\n').slice(0,1200);
+ if(CL.incoming)return; // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
  const t=store.get('wasl_tasks',[]);t.push({id:Date.now(),local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30))}
 /* ================= «استقبل مكالمات (تجريبي)»: calls TO the Deaf user =================
    Badalak gives the user a (US, until a phone company joins) number for 30 minutes. Whoever dials it is answered by the
@@ -3191,7 +3192,7 @@ function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.time
    Nothing is recorded; the call text is wiped from the phone when the user taps «تمام» after the summary. */
 const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=20000,RX_POLL=3000,RX_MIN=30;
 let RX=null; // {mode, number, until, on, pingT, pollT, clockT, ringT, cid, busy}
-const RX_WHY={quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
+const RX_WHY={quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
 function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقبل مكالمات (تجريبي)'));
  const row=(ic,t)=>`<li><span class="rxi" aria-hidden="true">${ic}</span><span>${esc(tr(t))}</span></li>`;
  s.innerHTML=`<div class="top"><button class="back" id="rBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('استقبل مكالمات (تجريبي)')}</b><span style="width:70px"></span></div>
