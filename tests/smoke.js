@@ -502,6 +502,94 @@ async function pastWelcome(page) {
     await cam.close();
   }
 
+  // «استقبل مكالمات (تجريبي)»: number → incoming call → the call screen («مكالمة جاية») → summary → «تمام» wipes the text.
+  // wasl-listen / wasl-inbox / wasl-call are mocked with the contracts in the PR; no sound, so each step is checked to vibrate.
+  console.log('\n== receive calls (trial)');
+  for (const vp of PHONES) for (const mode of ['ask', 'auto']) {
+    const tag = `${vp.width}x${vp.height} ${mode}`;
+    const ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' });
+    const page = await ctx.newPage(); const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const sent = { listen: [], inbox: 0, call: [] }; let inboxN = 0, stage = 0;
+    await page.route('**/*', r => {
+      const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = o => r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-listen/.test(u)) { sent.listen.push(b); return J(b.op === 'on' ? { ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 } : { ok: true }); }
+      if (/wasl-inbox/.test(u)) { sent.inbox++; return J(++inboxN < 2 ? { cid: '' } : { cid: 'c123', state: 'ringing' }); }
+      if (/wasl-call\b/.test(u) && !/start/.test(u)) { sent.call.push(b);
+        const L = [{ r: 'callee', t: 'ألو، أنا من الصيدلية. الطلب جاهز.' }];
+        if (b.op === 'reply') { stage++; return J({ state: 'active', lines: L.concat([{ r: 'wasl', t: b.text }]) }); }
+        if (b.op === 'end' || (stage >= 2 && b.op === 'state')) return J({ state: 'ended', summary: 'الصيدلية قالت الطلب جاهز.', lines: [] });
+        return J({ state: 'active', lines: L, pending: mode === 'ask' && !stage ? { q: 'تيجي تاخده النهارده؟', o: ['أيوه', 'لأ'] } : null }); }
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort();
+    });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); } catch (e) {} window.__vib = []; try { navigator.vibrate = p => { window.__vib.push(p); return true; }; } catch (e) {} });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(700);
+    const card = await page.evaluate(() => { const b = [...document.querySelectorAll('#toolGrid button')].find(x => /استقبل مكالمات/.test(x.textContent)); if (!b) return null; const h = b.getBoundingClientRect().height; b.click(); return { h, tag: /تجريبي/.test(b.textContent) }; });
+    card && card.h >= 48 && card.tag ? pass('receive', `${tag}: home card «استقبل مكالمات · تجريبي»`) : fail('receive', `${tag} card: ` + JSON.stringify(card));
+    await page.waitForTimeout(250);
+    const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
+    cons === 5 ? pass('receive', `${tag}: first time: 5 consent pictures`) : fail('receive', `${tag} consent rows: ${cons}`);
+    await page.click('#rAgree'); await page.click(mode === 'ask' ? '#rAsk' : '#rAuto'); await page.click('#rGo'); await page.waitForTimeout(600);
+    const on = sent.listen.find(x => x.op === 'on');
+    const num = await page.evaluate(() => { const e = document.getElementById('rNum'); return { t: e.textContent, ltr: e.tagName === 'BDI' && e.getAttribute('dir') === 'ltr', clock: document.getElementById('rClock').textContent,
+      small: [...document.querySelectorAll('#rcv button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 48).length, hs: document.documentElement.scrollWidth - innerWidth }; });
+    on && on.mode === mode && 'name' in on && 'sex' in on && on.lang && on.ui && on.k && num.t === '+15550100123' && num.ltr && /29:5|30:0/.test(num.clock)
+      ? pass('receive', `${tag}: wasl-listen op:on → number in <bdi dir=ltr>, 30-min clock`) : fail('receive', `${tag} listen: ` + JSON.stringify({ on, num }));
+    !num.small && num.hs <= 0 ? pass('receive', `${tag}: buttons 48px+, no sideways scroll`) : fail('receive', `${tag} layout: ` + JSON.stringify(num));
+    await page.waitForTimeout(6800);
+    const ring = await page.evaluate(() => ({ on: !document.getElementById('rRing').classList.contains('hidden'), vib: window.__vib.some(p => Array.isArray(p) && p.length >= 5) }));
+    sent.inbox >= 2 && ring.on && ring.vib ? pass('receive', `${tag}: wasl-inbox every 3 s; a cid → ringing picture + vibration`) : fail('receive', `${tag} ring: ` + JSON.stringify({ inbox: sent.inbox, ring }));
+    await page.click('#rSee'); await page.waitForTimeout(2200);
+    const c = await page.evaluate(() => ({ title: document.getElementById('cTitle').textContent, auto: !document.getElementById('cAuto').classList.contains('hidden'),
+      quick: document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length, opts: [...document.querySelectorAll('#cOpts button')].map(b => b.textContent),
+      bubbles: document.querySelectorAll('#cLog .msg').length, open: document.getElementById('cLogBox').open, end: document.getElementById('cEnd').getBoundingClientRect().height, hs: document.documentElement.scrollWidth - innerWidth }));
+    /مكالمة جاية/.test(c.title) && /تجريبي/.test(c.title) && c.bubbles >= 1 && c.open && c.end >= 56 && c.hs <= 0
+      ? pass('receive', `${tag}: «مكالمة جاية (تجريبي)»: live bubbles, big «إنهاء», no sideways scroll`) : fail('receive', `${tag} call: ` + JSON.stringify(c));
+    if (mode === 'ask') {
+      c.opts.some(o => /هكتب بنفسي/.test(o)) && !c.quick ? pass('receive', `${tag}: question + options + «هكتب بنفسي»`) : fail('receive', `${tag} options: ` + JSON.stringify(c));
+      await page.evaluate(() => [...document.querySelectorAll('#cOpts button')].find(b => /أيوه/.test(b.textContent)).click()); await page.waitForTimeout(1800);
+      const q = await page.evaluate(() => document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length);
+      q === 5 ? pass('receive', `${tag}: 5 ready-answer cards after the question`) : fail('receive', `${tag} ready cards: ${q}`);
+    } else {
+      c.auto && !c.quick ? pass('receive', `${tag}: «المساعد بيرد لوحده» bar`) : fail('receive', `${tag} auto: ` + JSON.stringify(c));
+      await page.click('#cTake'); await page.waitForTimeout(200);
+      const t = await page.evaluate(() => ({ quick: !document.getElementById('cQuick').classList.contains('hidden'), auto: !document.getElementById('cAuto').classList.contains('hidden') }));
+      t.quick && !t.auto ? pass('receive', `${tag}: «أنا أكمل» → ready cards + typing`) : fail('receive', `${tag} take over: ` + JSON.stringify(t));
+    }
+    await page.evaluate(() => [...document.querySelectorAll('#cQuick button')].find(b => /استنى لحظة/.test(b.textContent)).click()); await page.waitForTimeout(400);
+    const rep = sent.call.filter(x => x.op === 'reply').pop();
+    rep && rep.kind === 'typed' && rep.text === 'استنى لحظة من فضلك' && rep.cid === 'c123' ? pass('receive', `${tag}: card «استنى لحظة» → wasl-call reply kind:'typed'`) : fail('receive', `${tag} reply: ` + JSON.stringify(rep));
+    if (mode === 'auto') { await page.evaluate(() => [...document.querySelectorAll('#cQuick button')].find(b => /أيوه/.test(b.textContent)).click()); }
+    await page.waitForTimeout(3500);
+    const sm = await page.evaluate(() => ({ sum: !document.getElementById('cSum').classList.contains('hidden'), txt: document.getElementById('cSumT').textContent, btn: document.getElementById('cHome').textContent }));
+    sm.sum && /الطلب جاهز/.test(sm.txt) && /تمام/.test(sm.btn) ? pass('receive', `${tag}: summary + «تمام»`) : fail('receive', `${tag} summary: ` + JSON.stringify(sm));
+    await page.click('#cHome'); await page.waitForTimeout(300);
+    const back = await page.evaluate(() => ({ waiting: document.getElementById('rcv').classList.contains('on') && !document.getElementById('rOn').classList.contains('hidden'), log: document.getElementById('cLog').children.length }));
+    await page.click('#rStop'); await page.waitForTimeout(300);
+    back.waiting && !back.log && sent.listen.some(x => x.op === 'off') ? pass('receive', `${tag}: «تمام» wipes the text, back to waiting; «إيقاف» → op:off`) : fail('receive', `${tag} after: ` + JSON.stringify({ back, ops: sent.listen.map(x => x.op) }));
+    if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage();
+    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' };
+      if (u.startsWith(base)) return r.continue();
+      if (/wasl-listen/.test(u)) return r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify({ error: 'blocked', why: 'busy' }) });
+      if (/api\.nrg-egypt\.com/.test(u)) return r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(MOCK) });
+      return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(500);
+    const e = await page.evaluate(() => ({ err: document.getElementById('rErr').textContent, go: !document.getElementById('rGo').disabled }));
+    /مكالمة شغالة/.test(e.err) && e.go ? pass('receive', 'blocked (why:busy): one sentence + «ابدأ الاستقبال» again') : fail('receive', 'blocked: ' + JSON.stringify(e));
+    await page.evaluate(() => callOpen()); await page.waitForTimeout(200);
+    const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)) && /تجريبي/.test(document.getElementById('cTitle').textContent));
+    us ? pass('call', 'outgoing: «مكالمة (تجريبي)» and «بيتصل من رقم أمريكي»') : fail('call', 'outgoing US number note missing');
+    await ctx.close();
+  }
+
   // the smart service (Claude on the server) is down, e.g. its key expired: say so plainly, not «النت ضعيف» / «الصورة مش واضحة»
   console.log('\n== smart service down');
   {

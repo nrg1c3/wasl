@@ -255,3 +255,9 @@ service,استلام,RECEIVE,both,P2
 service,سوبر ماركت,SUPERMARKET,both,P2
 service,كاشير,CASHIER,both,P1
 service,رقم موبايل,PHONE-NUMBER,both,P1
+telecom,استقبل مكالمات,RECEIVE-CALLS,both,P2
+telecom,مكالمة جاية,INCOMING-CALL,both,P2
+telecom,ابعت رسالة,SEND-MESSAGE,both,P2
+telecom,اتصل بعدين,CALL-LATER,both,P2
+telecom,أنا أرد بنفسي,ANSWER-MYSELF,both,P2
+telecom,المساعد يرد,ASSISTANT-ANSWERS,both,P2
