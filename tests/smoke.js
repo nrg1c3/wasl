@@ -531,7 +531,7 @@ async function pastWelcome(page) {
     card && card.h >= 48 && card.tag ? pass('receive', `${tag}: home card «استقبل مكالمات · تجريبي»`) : fail('receive', `${tag} card: ` + JSON.stringify(card));
     await page.waitForTimeout(250);
     const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
-    cons === 5 ? pass('receive', `${tag}: first time: 5 consent pictures`) : fail('receive', `${tag} consent rows: ${cons}`);
+    cons === 6 ? pass('receive', `${tag}: first time: 6 consent pictures (trial + US number first)`) : fail('receive', `${tag} consent rows: ${cons}`);
     await page.click('#rAgree'); await page.click(mode === 'ask' ? '#rAsk' : '#rAuto'); await page.click('#rGo'); await page.waitForTimeout(600);
     const on = sent.listen.find(x => x.op === 'on');
     const num = await page.evaluate(() => { const e = document.getElementById('rNum'); return { t: e.textContent, ltr: e.tagName === 'BDI' && e.getAttribute('dir') === 'ltr', clock: document.getElementById('rClock').textContent,
@@ -574,7 +574,7 @@ async function pastWelcome(page) {
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
-  for (const [st, why, re] of [[200, 'busy', /مكالمة شغالة/], [503, 'nonumber', /مفيش رقم متاح/]]) {
+  for (const [st, why, re] of [[200, 'busy', /مكالمة شغالة/], [409, 'busy', /مكالمة شغالة/], [503, 'nonumber', /مفيش رقم متاح/], [429, 'rate', /مقفول/]]) {
     const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage();
     await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' };
       if (u.startsWith(base)) return r.continue();
@@ -583,12 +583,37 @@ async function pastWelcome(page) {
       return r.abort(); });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(500);
-    const e = await page.evaluate(() => ({ err: document.getElementById('rErr').textContent, go: !document.getElementById('rGo').disabled }));
-    re.test(e.err) && e.go ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «ابدأ الاستقبال» again`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
-    if (why !== 'busy') { await ctx.close(); continue; }
+    const e = await page.evaluate(() => ({ err: document.getElementById('rErr').textContent, go: !document.getElementById('rGo').disabled, retry: !document.getElementById('rRetry').classList.contains('hidden') && document.getElementById('rRetry').getBoundingClientRect().height >= 48 }));
+    re.test(e.err) && e.go && e.retry ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «حاول تاني»`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
+    if (st !== 200) { await ctx.close(); continue; }
     await page.evaluate(() => callOpen()); await page.waitForTimeout(200);
     const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)) && /تجريبي/.test(document.getElementById('cTitle').textContent));
     us ? pass('call', 'outgoing: «مكالمة (تجريبي)» and «بيتصل من رقم أمريكي»') : fail('call', 'outgoing US number note missing');
+    await ctx.close();
+  }
+
+  {
+    const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage();
+    let pingSt = 200, inboxOff = false; const ops = [];
+    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = (o, st) => r.fulfill({ status: st || 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-listen/.test(u)) { ops.push(b.op); return b.op === 'ping' && pingSt !== 200 ? J({ ok: false }, pingSt) : J({ ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 }); }
+      if (/wasl-inbox/.test(u)) return J(inboxOff ? { cid: '', state: 'off' } : { cid: '', state: 'waiting' });
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
+    const tagNum = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent) && /اسأل الأول/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
+    await page.click('#rGo'); await page.waitForTimeout(500);
+    const tag2 = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent));
+    tagNum && tag2 ? pass('receive', '«اسأل الأول» is the default; the number shows «تجريبي» next to it') : fail('receive', 'default/tag: ' + JSON.stringify({ tagNum, tag2 }));
+    pingSt = 404; await page.evaluate(() => rcvPing()); await page.waitForTimeout(400);
+    const p404 = await page.evaluate(() => ({ setup: !document.getElementById('rSetup').classList.contains('hidden'), err: document.getElementById('rErr').textContent, retry: !document.getElementById('rRetry').classList.contains('hidden') }));
+    p404.setup && /خلص/.test(p404.err) && p404.retry ? pass('receive', 'ping 404 (session over): «الاستقبال خلص.» + «حاول تاني»') : fail('receive', 'ping 404: ' + JSON.stringify(p404));
+    pingSt = 200; await page.click('#rRetry'); await page.waitForTimeout(500); inboxOff = true; await page.waitForTimeout(3600);
+    const off = await page.evaluate(() => ({ setup: !document.getElementById('rSetup').classList.contains('hidden'), err: document.getElementById('rErr').textContent }));
+    off.setup && /خلص/.test(off.err) && ops.filter(x => x === 'on').length === 2 ? pass('receive', '«حاول تاني» starts again; wasl-inbox state:off stops with «الاستقبال خلص.»') : fail('receive', 'inbox off: ' + JSON.stringify({ off, ops }));
     await ctx.close();
   }
 

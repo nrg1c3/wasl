@@ -344,6 +344,8 @@ html.en:not(.tr) body{visibility:hidden}
 .rxmode{min-height:132px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:16px;line-height:1.35;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
 .rxmode.on{border-color:var(--or);background:var(--orl)}.rxbig{font-size:44px;line-height:1}
 .rxnum{font-size:clamp(28px,9vw,40px);font-weight:900;text-align:center;letter-spacing:.5px;background:#000;color:#fff;border-radius:16px;padding:14px 8px;overflow-wrap:anywhere}
+.rxtag{display:inline-block;vertical-align:middle;font-size:13px;font-weight:800;background:#FFF1C2;color:#5C4300;border-radius:999px;padding:2px 10px;letter-spacing:0}
+#rRetry.hidden{display:none}
 .rxclock{margin:0;text-align:center;font-size:18px;font-weight:800;color:var(--mute)}
 .rxstop{min-height:60px;font-size:18px;color:#A33B1A;background:var(--card);border:2px solid #A33B1A}
 .rxring{align-items:center;text-align:center;padding-top:24px}.rxring>.startbig{width:100%}.rxring b{font-size:26px}
@@ -1315,7 +1317,8 @@ const EN={
 'مثلاً: عايز أحجز كشف عند دكتور العظام بكرة':'For example: I want to book a visit with the orthopedic doctor tomorrow',
 'محدش رد على المكالمة.':'Nobody answered the call.',
 'مقدرتش أبعت. جرّب تاني.':'Couldn\'t send. Try again.',
-'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'Calls come from a US number until we partner with a phone company.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'Calls come in on a US number until we partner with a phone company.','رقم أمريكي':'US number','هكتب بنفسي':'I will type it','مكالمة جاية (تجريبي)':'Incoming call (trial)','المساعد بيرد لوحده':'The assistant is answering','أنا أكمل':'I take over','ردود جاهزة':'Ready answers','استنى لحظة':'Wait a moment','ابعت رسالة':'Send a message','اتصل بعدين':'Call later','استنى لحظة من فضلك':'Please wait a moment','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'Could you send me a written message on this number?','ممكن تتصل بعدين؟':'Could you call later?','استقبل مكالمات':'Receive calls','استقبل مكالمات (تجريبي)':'Receive calls (trial)','قبل أول مرة:':'Before the first time:','التطبيق بيرد بالنيابة عنك.':'The app answers for you.','المتصل بيتقاله إنه مساعد آلي.':'The caller is told it is an automatic assistant.','كلامه بيظهر لك مكتوب.':'You see their words in writing.','من غير تسجيل صوت.':'No voice recording.','النص بيتمسح لما المكالمة تخلص.':'The text is deleted when the call ends.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'If something goes wrong, we keep it 7 days to fix it.','مين يرد؟':'Who answers?','أنا أرد بنفسي':'I answer myself','المساعد يرد في الحاجات البسيطة':'The assistant answers simple things','ابدأ الاستقبال':'Start receiving','اللي عايز يكلمك يتصل بالرقم ده:':'People who want to call you dial this number:','نسخ':'Copy','مشاركة':'Share','مستني مكالمة...':'Waiting for a call...','فاضل {t}':'{t} left','إيقاف':'Stop','الاستقبال وقف. دوس «ابدأ» تاني.':'Receiving stopped. Tap «Start» again.','حد بيتصل بيك!':'Someone is calling you!','شوف':'See','بيرد على المكالمة...':'Answering the call...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'No number is free right now. Try again later.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'Receiving is not available right now. Try again later.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'A call is going on now. Wait until it ends.',
+'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'Calls come from a US number until we partner with a phone company.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'Calls come in on a US number until we partner with a phone company.','رقم أمريكي':'US number','هكتب بنفسي':'I will type it','مكالمة جاية (تجريبي)':'Incoming call (trial)','المساعد بيرد لوحده':'The assistant is answering','أنا أكمل':'I take over','ردود جاهزة':'Ready answers','استنى لحظة':'Wait a moment','ابعت رسالة':'Send a message','اتصل بعدين':'Call later','استنى لحظة من فضلك':'Please wait a moment','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'Could you send me a written message on this number?','ممكن تتصل بعدين؟':'Could you call later?','استقبل مكالمات':'Receive calls','استقبل مكالمات (تجريبي)':'Receive calls (trial)','قبل أول مرة:':'Before the first time:','التطبيق بيرد بالنيابة عنك.':'The app answers for you.','المتصل بيتقاله إنه مساعد آلي.':'The caller is told it is an automatic assistant.','كلامه بيظهر لك مكتوب.':'You see their words in writing.','من غير تسجيل صوت.':'No voice recording.','النص بيتمسح لما المكالمة تخلص.':'The text is deleted when the call ends.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'If something goes wrong, we keep it 7 days to fix it.','مين يرد؟':'Who answers?','ابدأ الاستقبال':'Start receiving','اللي عايز يكلمك يتصل بالرقم ده:':'People who want to call you dial this number:','نسخ':'Copy','مشاركة':'Share','مستني مكالمة...':'Waiting for a call...','فاضل {t}':'{t} left','إيقاف':'Stop','الاستقبال وقف. دوس «ابدأ» تاني.':'Receiving stopped. Tap «Start» again.','حد بيتصل بيك!':'Someone is calling you!','شوف':'See','بيرد على المكالمة...':'Answering the call...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'No number is free right now. Try again later.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'Receiving is not available right now. Try again later.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'A call is going on now. Wait until it ends.',
+'اسأل الأول':'Ask me first','رد لوحدك':'Answer on your own','مكالمة (تجريبي) برقم أمريكي.':'Call (trial) on a US number.','حاول تاني':'Try again','الاستقبال مقفول دلوقتي. جرّب بعدين.':'Receiving is closed right now. Try later.','الاستقبال خلص.':'Receiving ended.',
 'مكالمة':'Call','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','الملخص ده على موبايلك بس.':'This summary stays on your phone only.',
 'بدالك على الكاونتر':'Badalak at the counter',
 'مكالمة: {g}':'Call: {g}',
@@ -1380,6 +1383,7 @@ const GU={
 'عندك 10 أدوية. امسح واحد الأول.':'عندك 10 أدوية. امسح واحد أول.','اسم الدوا':'اسم الدواء','اتأكد من الاسم، القراية ممكن تغلط.':'تأكد من الاسم، القراءة ممكن تغلط.',
 'بقرا الاسم...':'أقرا الاسم...','ما قدرتش أقرا الاسم. اكتبه بإيدك.':'ما قدرت أقرا الاسم. اكتبه بيدك.','النت ضعيف. جرّب تاني، أو اكتب الاسم.':'النت ضعيف. جرّب مرة ثانية، أو اكتب الاسم.',
 'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يتصل من رقم أمريكي لين الاتفاق مع شركة اتصالات.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يستقبل على رقم أمريكي لين الاتفاق مع شركة اتصالات.','هكتب بنفسي':'بكتب بنفسي','مكالمة جاية (تجريبي)':'مكالمة واردة (تجريبي)','المساعد بيرد لوحده':'المساعد يرد بروحه','استنى لحظة':'انتظر لحظة','ابعت رسالة':'أرسل رسالة','استنى لحظة من فضلك':'انتظر لحظة لو سمحت','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'ممكن ترسل لي رسالة مكتوبة على هالرقم؟','ممكن تتصل بعدين؟':'ممكن تتصل بعدين؟','التطبيق بيرد بالنيابة عنك.':'التطبيق يرد بالنيابة عنك.','المتصل بيتقاله إنه مساعد آلي.':'المتصل ينقال له إنه مساعد آلي.','كلامه بيظهر لك مكتوب.':'كلامه يطلع لك مكتوب.','النص بيتمسح لما المكالمة تخلص.':'النص ينمسح لما تخلص المكالمة.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'لو صار خطأ، نحتفظ فيه 7 أيام عشان نصلّحه.','اللي عايز يكلمك يتصل بالرقم ده:':'اللي يبي يكلمك يتصل على هالرقم:','اتنسخ ✓':'انتسخ ✓','مستني مكالمة...':'ننتظر مكالمة...','فاضل {t}':'باقي {t}','الاستقبال وقف. دوس «ابدأ» تاني.':'الاستقبال وقف. اضغط «ابدأ» مرة ثانية.','حد بيتصل بيك!':'أحد يتصل فيك!','بيرد على المكالمة...':'يرد على المكالمة...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'ما في رقم متاح الحين. جرّب بعد شوي.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'الاستقبال مو متاح الحين. جرّب بعد شوي.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'فيه مكالمة شغالة الحين. انتظر لين تخلص.',
+'رد لوحدك':'رد بروحك','حاول تاني':'حاول مرة ثانية','الاستقبال مقفول دلوقتي. جرّب بعدين.':'الاستقبال مقفول الحين. جرّب بعدين.','الاستقبال خلص.':'الاستقبال خلص.',
 'المكالمات لسه تجريبية.':'المكالمات للحين تجريبية.',
 'عايز سبّاك أو كهربائي ييجي البيت':'أبي سبّاك أو كهربائي يجي البيت',
 'السجل المدني':'الأحوال المدنية','بطاقة':'الهوية','شهادة ميلاد':'شهادة ميلاد','عايز أطلع شهادة ميلاد':'أبي أطلّع شهادة ميلاد','بدل فاقد':'بدل فاقد','البطاقة ضاعت، عايز بدل فاقد':'الهوية ضاعت، أبي بدل فاقد',
@@ -3190,23 +3194,24 @@ function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.time
    wasl-listen {op:'on'|'off'|'ping', mode, name, sex, lang, ui} -> {ok, number, until} | {error:'blocked', why}
    wasl-inbox  {} -> {cid:''|'c…', state:'ringing'|'active'|'ended'}; the cid then goes on wasl-call like an outgoing call.
    Nothing is recorded; the call text is wiped from the phone when the user taps «تمام» after the summary. */
-const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=20000,RX_POLL=3000,RX_MIN=30;
+const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=120000,RX_POLL=3000,RX_MIN=30;
 let RX=null; // {mode, number, until, on, pingT, pollT, clockT, ringT, cid, busy}
 const RX_WHY={quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
 function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقبل مكالمات (تجريبي)'));
  const row=(ic,t)=>`<li><span class="rxi" aria-hidden="true">${ic}</span><span>${esc(tr(t))}</span></li>`;
  s.innerHTML=`<div class="top"><button class="back" id="rBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('استقبل مكالمات (تجريبي)')}</b><span style="width:70px"></span></div>
 <div class="cbody" id="rBody">
-<div id="rConsent" class="hidden rxcol"><p class="lead">${tr('قبل أول مرة:')}</p><ul class="rxlist">${row('📞','التطبيق بيرد بالنيابة عنك.')}${row('🤖','المتصل بيتقاله إنه مساعد آلي.')}${row('💬','كلامه بيظهر لك مكتوب.')}${row('🎙️','من غير تسجيل صوت.')}${row('🧹','النص بيتمسح لما المكالمة تخلص.')}</ul>
+<div id="rConsent" class="hidden rxcol"><p class="lead">${tr('قبل أول مرة:')}</p><ul class="rxlist">${row('🧪','مكالمة (تجريبي) برقم أمريكي.')}${row('📞','التطبيق بيرد بالنيابة عنك.')}${row('🤖','المتصل بيتقاله إنه مساعد آلي.')}${row('💬','كلامه بيظهر لك مكتوب.')}${row('🎙️','من غير تسجيل صوت.')}${row('🧹','النص بيتمسح لما المكالمة تخلص.')}</ul>
 <p class="cnote">${tr('لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.')}</p>
 <div class="rxtwo"><button class="btn or" id="rAgree"><span aria-hidden="true">✅</span> ${tr('موافق')}</button><button class="btn" id="rNo"><span aria-hidden="true">↩</span> ${tr('لأ')}</button></div></div>
 <div id="rSetup" class="hidden rxcol"><p class="cnote">🧪 ${tr('المكالمات لسه تجريبية.')} 🇺🇸 ${tr('بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.')}</p>
 <p class="lead">${tr('مين يرد؟')}</p>
-<div class="rxmodes"><button class="rxmode" id="rAsk" data-m="ask"><span class="rxbig" aria-hidden="true">🙋</span>${tr('أنا أرد بنفسي')}</button><button class="rxmode" id="rAuto" data-m="auto"><span class="rxbig" aria-hidden="true">🤖</span>${tr('المساعد يرد في الحاجات البسيطة')}</button></div>
+<div class="rxmodes"><button class="rxmode" id="rAsk" data-m="ask"><span class="rxbig" aria-hidden="true">🙋</span>${tr('اسأل الأول')}</button><button class="rxmode" id="rAuto" data-m="auto"><span class="rxbig" aria-hidden="true">🤖</span>${tr('رد لوحدك')}</button></div>
 <p class="cerr hidden" id="rErr" role="alert"></p>
+<button class="btn hidden" id="rRetry"><span aria-hidden="true">↻</span> ${tr('حاول تاني')}</button>
 <button class="btn or startbig" id="rGo">▶ ${tr('ابدأ الاستقبال')}</button></div>
 <div id="rOn" class="hidden rxcol"><p class="lead">${tr('اللي عايز يكلمك يتصل بالرقم ده:')}</p>
-<div class="rxnum"><bdi dir="ltr" id="rNum"></bdi></div>
+<div class="rxnum"><bdi dir="ltr" id="rNum"></bdi> <small class="rxtag">${tr('تجريبي')}</small></div>
 <div class="rxtwo"><button class="btn" id="rCopy"><span aria-hidden="true">📋</span> ${tr('نسخ')}</button><button class="btn" id="rShare"><span aria-hidden="true">📤</span> ${tr('مشاركة')}</button></div>
 <div class="state"><span class="dot ok"></span><span id="rState">${tr('مستني مكالمة...')}</span></div>
 <p class="rxclock" id="rClock"></p>
@@ -3222,14 +3227,17 @@ function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقب�
  $('rGo').onclick=rcvStart;$('rStop').onclick=()=>{buzz([30]);rcvStop(true);rcvPane('rSetup')};
  $('rCopy').onclick=async()=>{buzz([30]);try{await navigator.clipboard.writeText(RX&&RX.number||'');$('rCopy').lastChild.textContent=' '+tr('اتنسخ ✓')}catch(e){}};
  $('rShare').onclick=async()=>{buzz([30]);const n=RX&&RX.number||'';try{if(navigator.share){await navigator.share({text:n});return}}catch(e){return}try{await navigator.clipboard.writeText(n);$('rCopy').lastChild.textContent=' '+tr('اتنسخ ✓')}catch(e){}};
- $('rSee').onclick=rcvSee}
+ $('rSee').onclick=rcvSee;$('rRetry').onclick=()=>{buzz([30]);rcvStart()}}
 function rcvPane(id){['rConsent','rSetup','rOn','rRing'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
- if(id==='rSetup'){const m=store.get('wasl_rx_mode','ask');$('rcv').querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x.dataset.m===m));callErr('rErr','');$('rGo').disabled=false}}
+ if(id==='rSetup'){const m=store.get('wasl_rx_mode','ask');$('rcv').querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x.dataset.m===m));rcvFail('');$('rGo').disabled=false}}
 function rcvOpen(){if(!$('rSetup'))rcvBuild();show('rcv');
  if(RX&&RX.on){rcvPane(RX.cid?'rRing':'rOn');return}
  rcvPane(store.get('wasl_consent_rx1',false)?'rSetup':'rConsent');quotaGet()}
-function rcvErrText(e){const w=(e&&(e.why||(e.data&&e.data.why)))||'';return tr(RX_WHY[w]||'النت ضعيف. جرّب تاني.')}
-async function rcvStart(){const mode=store.get('wasl_rx_mode','ask')==='auto'?'auto':'ask';$('rGo').disabled=true;callErr('rErr','');
+function rcvErrText(e){const w=(e&&(e.why||(e.data&&e.data.why)))||'';if(RX_WHY[w])return tr(RX_WHY[w]);
+ if(e&&e.status===429)return tr('الاستقبال مقفول دلوقتي. جرّب بعدين.');if(e&&e.status===404)return tr('الاستقبال خلص.');return tr('النت ضعيف. جرّب تاني.')}
+/* an error in the start pane: one short sentence + «حاول تاني» */
+function rcvFail(msg){callErr('rErr',msg);$('rRetry').classList.toggle('hidden',!msg)}
+async function rcvStart(){const mode=store.get('wasl_rx_mode','ask')==='auto'?'auto':'ask';$('rGo').disabled=true;rcvFail('');
  try{const d=await postJSON(LISTEN_URL,{op:'on',mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},15000);
   if(d&&d.error){const e=new Error('blocked');e.why=d.why;throw e}
   if(!d||!d.number)throw new Error('no number');
@@ -3238,18 +3246,19 @@ async function rcvStart(){const mode=store.get('wasl_rx_mode','ask')==='auto'?'a
   $('rNum').textContent=RX.number;$('rCopy').lastChild.textContent=' '+tr('نسخ');callErr('rOnErr','');$('rState').textContent=tr('مستني مكالمة...');
   rcvPane('rOn');buzz([60]);rcvClock();RX.pingT=setInterval(rcvPing,RX_PING);RX.pollT=setTimeout(rcvPoll,RX_POLL)}
  catch(e){if(e&&(e.why==='quota'||(e.data&&e.data.why==='quota'))){quotaShow(e.data);$('rGo').disabled=false;return}
-  buzz([200]);callErr('rErr',rcvErrText(e));$('rGo').disabled=false}}
+  buzz([200]);rcvFail(rcvErrText(e));$('rGo').disabled=false}}
 function rcvClock(){if(!RX||!RX.on)return;clearTimeout(RX.clockT);const left=Math.max(0,RX.until-Date.now());
- if(!left){rcvStop(true);rcvPane('rSetup');callErr('rErr',tr('الاستقبال وقف. دوس «ابدأ» تاني.'));buzz([300]);return}
+ if(!left){rcvStop(true);rcvPane('rSetup');rcvFail(tr('الاستقبال وقف. دوس «ابدأ» تاني.'));buzz([300]);return}
  const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);$('rClock').innerHTML=tr('فاضل {t}',{t:`<bdi dir="ltr">${m}:${String(s).padStart(2,'0')}</bdi>`});
  RX.clockT=setTimeout(rcvClock,1000)}
 async function rcvPing(){if(!RX||!RX.on)return;
  try{const d=await postJSON(LISTEN_URL,{op:'ping',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},10000);
   if(d&&d.error){const e=new Error('blocked');e.why=d.why;throw e}if(d&&d.until){const u=typeof d.until==='number'?(d.until<1e12?d.until*1000:d.until):Date.parse(d.until);if(u&&!isNaN(u))RX.until=u}}
- catch(e){if(!RX||!RX.on)return;if(e&&(e.why||(e.data&&e.data.why))){const msg=rcvErrText(e);rcvStop(false);rcvPane('rSetup');callErr('rErr',msg);buzz([300])}}}
+ catch(e){if(!RX||!RX.on)return;if(e&&(e.why||(e.data&&e.data.why)||e.status===404||e.status===429)){const msg=rcvErrText(e);rcvStop(false);rcvPane('rSetup');rcvFail(msg);buzz([300])}}}
 async function rcvPoll(){if(!RX||!RX.on)return;if(RX.cid){RX.pollT=setTimeout(rcvPoll,RX_POLL);return}
  try{const d=await postJSON(INBOX_URL,{},10000);if(!RX||!RX.on)return;callErr('rOnErr','');
-  if(d&&d.cid&&d.state!=='ended'){RX.cid=String(d.cid);rcvRing();return}}
+  if(d&&d.cid&&d.state!=='ended'){RX.cid=String(d.cid);rcvRing();return}
+  if(d&&!d.cid&&d.state==='off'){rcvStop(false);rcvPane('rSetup');rcvFail(tr('الاستقبال خلص.'));buzz([300]);return}}
  catch(e){if(RX&&RX.on)callErr('rOnErr',tr('النت ضعيف، بحاول تاني...'))}
  if(RX&&RX.on)RX.pollT=setTimeout(rcvPoll,RX_POLL)}
 /* someone is calling: a big ringing phone, a repeated buzz until «شوف» (no sound: the user is Deaf) */
