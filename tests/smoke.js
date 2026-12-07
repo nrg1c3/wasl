@@ -531,7 +531,7 @@ async function pastWelcome(page) {
     card && card.h >= 48 && card.tag ? pass('receive', `${tag}: home card «استقبل مكالمات · تجريبي»`) : fail('receive', `${tag} card: ` + JSON.stringify(card));
     await page.waitForTimeout(250);
     const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
-    cons === 6 ? pass('receive', `${tag}: first time: 6 consent pictures (trial + US number first)`) : fail('receive', `${tag} consent rows: ${cons}`);
+    cons === 7 ? pass('receive', `${tag}: first time: 7 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
     await page.click('#rAgree'); await page.click(mode === 'ask' ? '#rAsk' : '#rAuto'); await page.click('#rGo'); await page.waitForTimeout(600);
     const on = sent.listen.find(x => x.op === 'on');
     const num = await page.evaluate(() => { const e = document.getElementById('rNum'); return { t: e.textContent, ltr: e.tagName === 'BDI' && e.getAttribute('dir') === 'ltr', clock: document.getElementById('rClock').textContent,
@@ -614,6 +614,38 @@ async function pastWelcome(page) {
     pingSt = 200; await page.click('#rRetry'); await page.waitForTimeout(500); inboxOff = true; await page.waitForTimeout(3600);
     const off = await page.evaluate(() => ({ setup: !document.getElementById('rSetup').classList.contains('hidden'), err: document.getElementById('rErr').textContent }));
     off.setup && /خلص/.test(off.err) && ops.filter(x => x === 'on').length === 2 ? pass('receive', '«حاول تاني» starts again; wasl-inbox state:off stops with «الاستقبال خلص.»') : fail('receive', 'inbox off: ' + JSON.stringify({ off, ops }));
+    await ctx.close();
+  }
+
+  // leaving the app (answering on the same phone, another app, reload) stops receiving: the user is told once, with «ابدأ تاني»
+  for (const vp of PHONES) {
+    const tag = `${vp.width}x${vp.height}`;
+    const ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = []; const ops = [];
+    page.on('pageerror', e => errs.push(e.message));
+    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = o => r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-listen/.test(u)) { ops.push(b.op); return J({ ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 }); }
+      if (/wasl-inbox/.test(u)) return J({ cid: '', state: 'waiting' });
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
+    await page.click('#rGo'); await page.waitForTimeout(500);
+    const keep = await page.evaluate(() => { const k = document.querySelector('#rOn .rxkeep'); return { t: k ? k.textContent : '', n: document.querySelectorAll('#rOn .rxkeep').length, hs: document.documentElement.scrollWidth - innerWidth }; });
+    /سيب التطبيق مفتوح/.test(keep.t) && /الاستقبال بيقف/.test(keep.t) && keep.n === 1 && keep.hs <= 0 ? pass('receive', `${tag}: waiting screen: «📱 سيب التطبيق مفتوح والشاشة صاحية.» once`) : fail('receive', `${tag} keep-open: ` + JSON.stringify(keep));
+    await page.evaluate(() => dispatchEvent(new Event('pagehide'))); await page.waitForTimeout(300);
+    const left = await page.evaluate(() => localStorage.getItem('wasl_rx_left'));
+    await page.reload(); await page.waitForTimeout(700); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(250);
+    const n = await page.evaluate(() => { const b = document.getElementById('rAgain'); return { shown: !document.getElementById('rLeft').classList.contains('hidden'), setup: !document.getElementById('rSetup').classList.contains('hidden'), t: document.getElementById('rLeft').textContent, h: b.getBoundingClientRect().height, hs: document.documentElement.scrollWidth - innerWidth }; });
+    ops.includes('off') && left === 'true' && n.shown && n.setup && /خرجت من التطبيق/.test(n.t) && n.h >= 48 && n.hs <= 0
+      ? pass('receive', `${tag}: left the app (pagehide → op:off, then reload): «الاستقبال وقف لما خرجت من التطبيق.» + «↻ ابدأ تاني»`) : fail('receive', `${tag} left notice: ` + JSON.stringify({ ops, left, n }));
+    await page.click('#rAgain'); await page.waitForTimeout(500);
+    const again = await page.evaluate(() => ({ on: !document.getElementById('rOn').classList.contains('hidden'), note: !document.getElementById('rLeft').classList.contains('hidden'), flag: localStorage.getItem('wasl_rx_left') }));
+    await page.click('#rStop'); await page.waitForTimeout(200); await page.click('#rBack'); await page.waitForTimeout(200); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
+    const once = await page.evaluate(() => !document.getElementById('rLeft').classList.contains('hidden'));
+    again.on && !again.note && again.flag !== 'true' && !once && ops.filter(x => x === 'on').length === 2 ? pass('receive', `${tag}: «ابدأ تاني» starts again; the notice shows only once`) : fail('receive', `${tag} again: ` + JSON.stringify({ again, once, ops }));
+    if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
 
