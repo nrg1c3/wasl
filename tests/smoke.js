@@ -638,13 +638,16 @@ async function pastWelcome(page) {
     const left = await page.evaluate(() => localStorage.getItem('wasl_rx_left'));
     await page.reload(); await page.waitForTimeout(700); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(250);
     const n = await page.evaluate(() => { const b = document.getElementById('rAgain'); return { shown: !document.getElementById('rLeft').classList.contains('hidden'), setup: !document.getElementById('rSetup').classList.contains('hidden'), t: document.getElementById('rLeft').textContent, h: b.getBoundingClientRect().height, hs: document.documentElement.scrollWidth - innerWidth }; });
-    ops.includes('off') && left === 'true' && n.shown && n.setup && /خرجت من التطبيق/.test(n.t) && n.h >= 48 && n.hs <= 0
+    ops.includes('off') && Number(left) > Date.now() - 60000 && n.shown && n.setup && /خرجت من التطبيق/.test(n.t) && n.h >= 48 && n.hs <= 0
       ? pass('receive', `${tag}: left the app (pagehide → op:off, then reload): «الاستقبال وقف لما خرجت من التطبيق.» + «↻ ابدأ تاني»`) : fail('receive', `${tag} left notice: ` + JSON.stringify({ ops, left, n }));
     await page.click('#rAgain'); await page.waitForTimeout(500);
     const again = await page.evaluate(() => ({ on: !document.getElementById('rOn').classList.contains('hidden'), note: !document.getElementById('rLeft').classList.contains('hidden'), flag: localStorage.getItem('wasl_rx_left') }));
     await page.click('#rStop'); await page.waitForTimeout(200); await page.click('#rBack'); await page.waitForTimeout(200); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
     const once = await page.evaluate(() => !document.getElementById('rLeft').classList.contains('hidden'));
-    again.on && !again.note && again.flag !== 'true' && !once && ops.filter(x => x === 'on').length === 2 ? pass('receive', `${tag}: «ابدأ تاني» starts again; the notice shows only once`) : fail('receive', `${tag} again: ` + JSON.stringify({ again, once, ops }));
+    again.on && !again.note && !Number(again.flag) && !once && ops.filter(x => x === 'on').length === 2 ? pass('receive', `${tag}: «ابدأ تاني» starts again; the notice shows only once`) : fail('receive', `${tag} again: ` + JSON.stringify({ again, once, ops }));
+    await page.click('#rBack'); await page.waitForTimeout(200);
+    const stale = await page.evaluate(() => { localStorage.setItem('wasl_rx_left', JSON.stringify(Date.now() - 2 * 36e5)); rcvOpen(); return !document.getElementById('rLeft').classList.contains('hidden'); });
+    !stale ? pass('receive', `${tag}: a stop from 2 hours ago shows no notice (only within an hour)`) : fail('receive', `${tag}: stale notice shown`);
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }

@@ -3241,7 +3241,8 @@ function rcvOpen(){if(!$('rSetup'))rcvBuild();show('rcv');
  if(RX&&RX.on){rcvPane(RX.cid?'rRing':'rOn');return}
  rcvPane(store.get('wasl_consent_rx1',false)?'rSetup':'rConsent');$('rLeft').classList.add('hidden');rcvLeftNotice();quotaGet()}
 /* receiving stopped by itself when the user left the app (pagehide / reload): say so once, with «ابدأ تاني» */
-function rcvLeftNotice(){if(!store.get('wasl_rx_left',false))return;store.set('wasl_rx_left',false);
+function rcvLeftNotice(){const at=store.get('wasl_rx_left',0);if(!at)return;store.set('wasl_rx_left',0);
+ if(typeof at!=='number'||Date.now()-at>36e5)return; // only a recent stop (within an hour) is worth telling (review #86)
  if(!store.get('wasl_consent_rx1',false))return;rcvPane('rSetup');$('rLeft').classList.remove('hidden');buzz([200])}
 function rcvErrText(e){const w=(e&&(e.why||(e.data&&e.data.why)))||'';if(RX_WHY[w])return tr(RX_WHY[w]);
  if(e&&e.status===429)return tr('الاستقبال مقفول دلوقتي. جرّب بعدين.');if(e&&e.status===404)return tr('الاستقبال خلص.');return tr('النت ضعيف. جرّب تاني.')}
@@ -3281,7 +3282,7 @@ function rcvStop(tell){if(!RX)return;const was=RX.on;RX.on=false;clearInterval(R
  RX.cid=''}
 /* leaving for any screen but a call stops receiving (and tells the server) */
 function rcvLeave(id){if(RX&&RX.on&&id!=='rcv'&&id!=='call')rcvStop(true)}
-addEventListener('pagehide',()=>{if(RX&&RX.on){store.set('wasl_rx_left',true);rcvStop(true)}});
+addEventListener('pagehide',()=>{if(RX&&RX.on){store.set('wasl_rx_left',Date.now());rcvStop(true)}});
 /* back from the background (page kept in memory): the receiving screen shows the notice instead of a stale number */
 addEventListener('pageshow',()=>{if($('rSetup')&&$('rcv').classList.contains('on')&&!(RX&&RX.on))rcvLeftNotice()});
 /* the incoming call itself: the outgoing call screen, titled «مكالمة جاية», with ready answers and, in auto mode, a bar */
