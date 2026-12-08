@@ -536,8 +536,8 @@ async function pastWelcome(page) {
     const on = sent.listen.find(x => x.op === 'on');
     const num = await page.evaluate(() => { const e = document.getElementById('rNum'); return { t: e.textContent, ltr: e.tagName === 'BDI' && e.getAttribute('dir') === 'ltr', clock: document.getElementById('rClock').textContent,
       small: [...document.querySelectorAll('#rcv button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 48).length, hs: document.documentElement.scrollWidth - innerWidth }; });
-    on && on.mode === mode && 'name' in on && 'sex' in on && on.lang && on.ui && on.k && num.t === '+15550100123' && num.ltr && /29:5|30:0/.test(num.clock)
-      ? pass('receive', `${tag}: wasl-listen op:on → number in <bdi dir=ltr>, 30-min clock`) : fail('receive', `${tag} listen: ` + JSON.stringify({ on, num }));
+    on && on.mode === mode && 'name' in on && 'sex' in on && on.lang && on.ui && on.k && num.t === '+15550100123' && num.ltr && /شغّال/.test(num.clock) && !/\d:\d\d/.test(num.clock)
+      ? pass('receive', `${tag}: wasl-listen op:on → number in <bdi dir=ltr>, «شغّال» (no countdown)`) : fail('receive', `${tag} listen: ` + JSON.stringify({ on, num }));
     !num.small && num.hs <= 0 ? pass('receive', `${tag}: buttons 48px+, no sideways scroll`) : fail('receive', `${tag} layout: ` + JSON.stringify(num));
     await page.waitForTimeout(6800);
     const ring = await page.evaluate(() => ({ on: !document.getElementById('rRing').classList.contains('hidden'), vib: window.__vib.some(p => Array.isArray(p) && p.length >= 5) }));
@@ -649,6 +649,60 @@ async function pastWelcome(page) {
     const stale = await page.evaluate(() => { localStorage.setItem('wasl_rx_left', JSON.stringify(Date.now() - 2 * 36e5)); rcvOpen(); return !document.getElementById('rLeft').classList.contains('hidden'); });
     !stale ? pass('receive', `${tag}: a stop from 2 hours ago shows no notice (only within an hour)`) : fail('receive', `${tag}: stale notice shown`);
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
+
+  // ending a call: «إنهاء» waits for the server's final state (12 s at most); the caller hanging up closes the screen by itself
+  console.log('\n== call end');
+  {
+    const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const S = { endAt: 0, never: false, inbox: 'c1', ops: [] };
+    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = o => r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-listen/.test(u)) return J({ ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 });
+      if (/wasl-inbox/.test(u)) return J(S.inbox ? { cid: S.inbox, state: 'active' } : { cid: '', state: 'waiting' });
+      if (/wasl-call\b/.test(u) && !/start/.test(u)) { S.ops.push(b.op);
+        const L = [{ r: 'callee', t: 'ألو، أنا من الصيدلية.' }, { r: 'wasl', t: 'أهلاً، أنا مساعد آلي.' }];
+        if (b.op === 'end') { if (!S.never) S.endAt = Date.now() + 2500; return J({ state: 'ending', lines: L }); }
+        if (S.endAt && Date.now() > S.endAt) return J({ state: 'ended', lines: [] });
+        return J({ state: 'active', lines: L }); }
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent,
+      endOff: document.getElementById('cEnd').disabled, foot: !document.getElementById('cFoot').classList.contains('hidden') }));
+    // A: «إنهاء» → «بنقفل المكالمة...», stays open until the server's final state
+    await page.evaluate(() => callIncoming('c7', 'ask')); await page.waitForTimeout(900);
+    await page.click('#cEnd'); await page.waitForTimeout(400);
+    const a1 = await view();
+    await page.waitForTimeout(4000);
+    const a2 = await view();
+    S.ops.includes('end') && /بنقفل المكالمة/.test(a1.st) && !a1.sum && a1.endOff && a2.sum && /المكالمة خلصت/.test(a2.title) && !a2.foot
+      ? pass('call end', '«إنهاء» → op:end, «بنقفل المكالمة...», closes only on the final state with «المكالمة خلصت»') : fail('call end', 'end flow: ' + JSON.stringify({ a1, a2, ops: S.ops }));
+    // B: no final state within 12 s → closes here with «المكالمة اتقفلت»
+    await page.click('#cHome'); await page.waitForTimeout(200); S.endAt = 0; S.never = true;
+    await page.evaluate(() => callIncoming('c8', 'ask')); await page.waitForTimeout(800); await page.click('#cEnd');
+    await page.waitForTimeout(6000); const b1 = await view();
+    await page.waitForTimeout(7000); const b2 = await view();
+    !b1.sum && /بنقفل/.test(b1.st) && b2.sum && /المكالمة اتقفلت/.test(b2.title) && !/اتقطع/.test(await page.evaluate(() => document.getElementById('cSumT').textContent))
+      ? pass('call end', 'no final state in 12 s → closes here with «المكالمة اتقفلت»') : fail('call end', 'timeout: ' + JSON.stringify({ b1, b2 }));
+    // C: an incoming call the caller ends: wasl-inbox gives an empty cid → the call screen closes by itself
+    await page.click('#cHome'); await page.waitForTimeout(200); S.never = false; S.inbox = 'c1';
+    await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600);
+    const rang = await page.evaluate(() => !document.getElementById('rRing').classList.contains('hidden'));
+    await page.click('#rSee'); await page.waitForTimeout(1200); S.inbox = '';
+    await page.waitForTimeout(3800); const c1 = await view();
+    rang && c1.sum && /المكالمة خلصت/.test(c1.title) && !c1.foot ? pass('call end', 'caller hangs up: wasl-inbox empty cid → «المكالمة خلصت» by itself') : fail('call end', 'inbox end: ' + JSON.stringify({ rang, c1 }));
+    // D: the caller hangs up while it is still ringing → back to waiting, «المكالمة خلصت.»
+    await page.click('#cHome'); await page.waitForTimeout(300); S.inbox = 'c2'; await page.waitForTimeout(3500);
+    const d0 = await page.evaluate(() => !document.getElementById('rRing').classList.contains('hidden')); S.inbox = ''; await page.waitForTimeout(3500);
+    const d1 = await page.evaluate(() => ({ on: !document.getElementById('rOn').classList.contains('hidden'), st: document.getElementById('rState').textContent }));
+    d0 && d1.on && /المكالمة خلصت/.test(d1.st) ? pass('call end', 'caller hangs up while ringing → back to waiting with «المكالمة خلصت.»') : fail('call end', 'ring end: ' + JSON.stringify({ d0, d1 }));
+    await page.click('#rStop');
+    if (errs.length) fail('call end', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
 
