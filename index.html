@@ -349,6 +349,8 @@ html.en:not(.tr) body{visibility:hidden}
 .rxsm{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:2px}
 .rxkeep{margin:0;text-align:center;font-size:16px;font-weight:800;line-height:1.5;background:var(--orl);border-radius:12px;padding:10px 12px}.rxkeep small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
 .rxleft{display:flex;flex-direction:column;gap:10px;background:#FFF1C2;border:1px solid #D9B84A;border-radius:14px;padding:12px}.rxleft.hidden{display:none}.rxleft p{margin:0;font-size:17px;font-weight:800;line-height:1.5}.rxleft .btn{min-height:56px;font-size:17px}
+.rxlive{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ok);vertical-align:middle;animation:rxpulse 1.6s ease-in-out infinite}
+@keyframes rxpulse{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.rxlive{animation:none}}
 .rxclock{margin:0;text-align:center;font-size:18px;font-weight:800;color:var(--mute)}
 .rxstop{min-height:60px;font-size:18px;color:#A33B1A;background:var(--card);border:2px solid #A33B1A}
 .rxring{align-items:center;text-align:center;padding-top:24px}.rxring>.startbig{width:100%}.rxring b{font-size:26px}
@@ -1323,6 +1325,7 @@ const EN={
 'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'Calls come from a US number until we partner with a phone company.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'Calls come in on a US number until we partner with a phone company.','رقم أمريكي':'US number','هكتب بنفسي':'I will type it','مكالمة جاية (تجريبي)':'Incoming call (trial)','المساعد بيرد لوحده':'The assistant is answering','أنا أكمل':'I take over','ردود جاهزة':'Ready answers','استنى لحظة':'Wait a moment','ابعت رسالة':'Send a message','اتصل بعدين':'Call later','استنى لحظة من فضلك':'Please wait a moment','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'Could you send me a written message on this number?','ممكن تتصل بعدين؟':'Could you call later?','استقبل مكالمات':'Receive calls','استقبل مكالمات (تجريبي)':'Receive calls (trial)','قبل أول مرة:':'Before the first time:','التطبيق بيرد بالنيابة عنك.':'The app answers for you.','المتصل بيتقاله إنه مساعد آلي.':'The caller is told it is an automatic assistant.','كلامه بيظهر لك مكتوب.':'You see their words in writing.','من غير تسجيل صوت.':'No voice recording.','النص بيتمسح لما المكالمة تخلص.':'The text is deleted when the call ends.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'If something goes wrong, we keep it 7 days to fix it.','مين يرد؟':'Who answers?','ابدأ الاستقبال':'Start receiving','اللي عايز يكلمك يتصل بالرقم ده:':'People who want to call you dial this number:','نسخ':'Copy','مشاركة':'Share','مستني مكالمة...':'Waiting for a call...','فاضل {t}':'{t} left','إيقاف':'Stop','الاستقبال وقف. دوس «ابدأ» تاني.':'Receiving stopped. Tap «Start» again.','حد بيتصل بيك!':'Someone is calling you!','شوف':'See','بيرد على المكالمة...':'Answering the call...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'No number is free right now. Try again later.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'Receiving is not available right now. Try again later.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'A call is going on now. Wait until it ends.',
 'اسأل الأول':'Ask me first','رد لوحدك':'Answer on your own','مكالمة (تجريبي) برقم أمريكي.':'Call (trial) on a US number.','حاول تاني':'Try again','الاستقبال مقفول دلوقتي. جرّب بعدين.':'Receiving is closed right now. Try later.','الاستقبال خلص.':'Receiving ended.',
 'سيب التطبيق مفتوح والشاشة صاحية.':'Keep the app open and the screen on.','لو فتحت حاجة تانية، الاستقبال بيقف.':'If you open something else, receiving stops.','الاستقبال وقف لما خرجت من التطبيق.':'Receiving stopped when you left the app.','ابدأ تاني':'Start again',
+'بنقفل المكالمة...':'Ending the call...',
 'مكالمة':'Call','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','الملخص ده على موبايلك بس.':'This summary stays on your phone only.',
 'بدالك على الكاونتر':'Badalak at the counter',
 'مكالمة: {g}':'Call: {g}',
@@ -1389,6 +1392,7 @@ const GU={
 'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يتصل من رقم أمريكي لين الاتفاق مع شركة اتصالات.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يستقبل على رقم أمريكي لين الاتفاق مع شركة اتصالات.','هكتب بنفسي':'بكتب بنفسي','مكالمة جاية (تجريبي)':'مكالمة واردة (تجريبي)','المساعد بيرد لوحده':'المساعد يرد بروحه','استنى لحظة':'انتظر لحظة','ابعت رسالة':'أرسل رسالة','استنى لحظة من فضلك':'انتظر لحظة لو سمحت','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'ممكن ترسل لي رسالة مكتوبة على هالرقم؟','ممكن تتصل بعدين؟':'ممكن تتصل بعدين؟','التطبيق بيرد بالنيابة عنك.':'التطبيق يرد بالنيابة عنك.','المتصل بيتقاله إنه مساعد آلي.':'المتصل ينقال له إنه مساعد آلي.','كلامه بيظهر لك مكتوب.':'كلامه يطلع لك مكتوب.','النص بيتمسح لما المكالمة تخلص.':'النص ينمسح لما تخلص المكالمة.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'لو صار خطأ، نحتفظ فيه 7 أيام عشان نصلّحه.','اللي عايز يكلمك يتصل بالرقم ده:':'اللي يبي يكلمك يتصل على هالرقم:','اتنسخ ✓':'انتسخ ✓','مستني مكالمة...':'ننتظر مكالمة...','فاضل {t}':'باقي {t}','الاستقبال وقف. دوس «ابدأ» تاني.':'الاستقبال وقف. اضغط «ابدأ» مرة ثانية.','حد بيتصل بيك!':'أحد يتصل فيك!','بيرد على المكالمة...':'يرد على المكالمة...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'ما في رقم متاح الحين. جرّب بعد شوي.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'الاستقبال مو متاح الحين. جرّب بعد شوي.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'فيه مكالمة شغالة الحين. انتظر لين تخلص.',
 'رد لوحدك':'رد بروحك','حاول تاني':'حاول مرة ثانية','الاستقبال مقفول دلوقتي. جرّب بعدين.':'الاستقبال مقفول الحين. جرّب بعدين.','الاستقبال خلص.':'الاستقبال خلص.',
 'سيب التطبيق مفتوح والشاشة صاحية.':'خل التطبيق مفتوح والشاشة شغالة.','لو فتحت حاجة تانية، الاستقبال بيقف.':'لو فتحت شي ثاني، الاستقبال يوقف.','الاستقبال وقف لما خرجت من التطبيق.':'الاستقبال وقف لما طلعت من التطبيق.','ابدأ تاني':'ابدأ مرة ثانية',
+'بنقفل المكالمة...':'نسكّر المكالمة...',
 'المكالمات لسه تجريبية.':'المكالمات للحين تجريبية.',
 'عايز سبّاك أو كهربائي ييجي البيت':'أبي سبّاك أو كهربائي يجي البيت',
 'السجل المدني':'الأحوال المدنية','بطاقة':'الهوية','شهادة ميلاد':'شهادة ميلاد','عايز أطلع شهادة ميلاد':'أبي أطلّع شهادة ميلاد','بدل فاقد':'بدل فاقد','البطاقة ضاعت، عايز بدل فاقد':'الهوية ضاعت، أبي بدل فاقد',
@@ -3118,7 +3122,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
  try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(),agender:vg()},30000);
   if(!d||!d.cid)throw new Error('no call');
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
-  CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;
+  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
@@ -3146,7 +3150,7 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  if(lw){$('cSaidT').innerHTML=nums(lw.t);$('cSaid').classList.remove('hidden')}
  if(d.summary)CL.summary=d.summary;
  const p=d.pending,key=p?JSON.stringify(p):'';
- if(key!==CL.pendKey){CL.pendKey=key;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
+ if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
   if(p&&p.ok){$('cOkT').innerHTML=nums(p.say);$('cOk').classList.remove('hidden');buzz([200,100,200]);showBox('cOk')}
   else if(p&&p.type){$('cType').classList.remove('hidden');$('cIn').placeholder=p.q||tr('اكتب اللي عايز بدالك يقوله');$('cIn').focus();showBox('cType')}
   else if(p){$('cQ').textContent=p.q||tr('تختار إيه؟');const opts=(p.o&&p.o.length?p.o.slice():[tr('أيوه'),tr('لأ')]);
@@ -3157,15 +3161,16 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
     callReply('decision',c)});
    if(p.k&&p.k.length)drawCards('cCards',p.k);
    $('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide')}}
- $('call').classList.toggle('asking',!!p);
- if(CL.incoming&&!CL.auto)$('cQuick').classList.toggle('hidden',!!p); // a question on screen: its own answers; the ready cards come back after
+ $('call').classList.toggle('asking',!!p&&!CL.ending);
+ if(CL.incoming&&!CL.auto&&!CL.ending)$('cQuick').classList.toggle('hidden',!!p); // a question on screen: its own answers; the ready cards come back after
  const st=d.state||'';
  if(!CL.opened&&st&&st!=='ringing'&&!CALL_FINAL.includes(st)){CL.opened=true;buzz([150,80,150])}
  if(CALL_FINAL.includes(st)){callFinish(st);return}
+ if(CL.ending){callState('think',tr('بنقفل المكالمة...'));return}
  if(st==='done'&&CL.summary){$('cSumH').textContent=tr('✓ المكالمة خلصت');$('cSumT').innerHTML=nums(CL.summary);$('cSum').classList.remove('hidden')}
  const last=L[L.length-1];
  if(st==='ringing')callState('think',tr('بيرن... مستني حد يرد'));
- else if(st==='ending')callState('think',tr('بيقفل المكالمة...'));
+ else if(st==='ending')callState('think',tr('بنقفل المكالمة...'));
  else if(p)callState('talk',tr('بدالك محتاج قرارك · الطرف التاني مستني'));
  else if(st==='done')callState('ok',tr('المكالمة خلصت · بدالك بيقفل الخط'));
  else if(d.think||(last&&last.r!=='wasl'))callState('think',tr('بدالك بيفكر في الرد...'));
@@ -3173,17 +3178,23 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
 async function callReply(kind,text){if(!CL||CL.over)return;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');callState('think',tr('ببعت ردك...'));
  try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||''},15000);callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
+/* «إنهاء المكالمة»: the server asks the assistant to say goodbye and hang up, so the screen waits for the final state
+   (polling goes on) and closes by itself; after 12 s with no final state it closes here with «المكالمة اتقفلت». */
 async function callEnd(){if(!CL||CL.over){CL=null;show('home');return}
+ if(CL.ending)return;
  if(!CL.summary&&!confirm(tr('تنهي المكالمة؟')))return;
- callState('think',tr('بيقفل المكالمة...'));
- try{const d=await postJSON(CALL_URL,{op:'end',cid:CL.cid},15000);callDraw(d)}catch(e){callFinish('ended')}}
-function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.timer);
+ const my=CL;my.ending=true;$('cEnd').disabled=true;['cDecide','cOk','cType','cQuick','cAuto'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');
+ callState('think',tr('بنقفل المكالمة...'));buzz([60]);
+ my.endT=setTimeout(()=>{if(CL===my&&!my.over)callFinish('closed')},12000);
+ try{const d=await postJSON(CALL_URL,{op:'end',cid:my.cid},12000);if(CL===my)callDraw(d)}catch(e){}
+ if(CL===my&&!my.over){clearTimeout(my.timer);my.timer=setTimeout(callPoll,1000)}}
+function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.timer);clearTimeout(CL.endT);$('cEnd').disabled=false;
  const W={ended:'المكالمة خلصت.',cut:'الخط اتقطع.',empty:'المكالمة اتقفلت قبل أي كلام.',failed:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.',noanswer:'محدش رد على المكالمة.',busy:'الخط كان مشغول.',canceled:'المكالمة اتلغت.',timeout:'الخط اتقفل عشان الرد اتأخر، وبدالك قالهم إننا هنكلمهم تاني.'};
  const who=l=>tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت'),last=CL.lines.slice(-6),had=CL.lines.length>0;
  // «✓ done» only when the call really ended; a cut, a timeout or no answer says why, above the last words
  const ended=st==='ended'||(!st&&!!CL.summary),ok=ended&&(!!CL.summary||had);
  // the reason never contradicts the title: a lost call (no state) «اتقطع»; an ended call with no words «اتقفلت قبل أي كلام»
- const why=ended?(CL.summary||had?'':tr(W.empty)):tr(W[st]||W.cut),msg=[why,CL.summary||''].filter(Boolean).join('\n');
+ const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut),msg=[why,CL.summary||''].filter(Boolean).join('\n');
  $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):tr('المكالمة اتقفلت');
  $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr('الملخص ده على موبايلك بس.')}</small>`:'');
  ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
@@ -3258,17 +3269,23 @@ async function rcvStart(){const mode=store.get('wasl_rx_mode','ask')==='auto'?'a
   rcvPane('rOn');buzz([60]);rcvClock();RX.pingT=setInterval(rcvPing,RX_PING);RX.pollT=setTimeout(rcvPoll,RX_POLL)}
  catch(e){if(e&&(e.why==='quota'||(e.data&&e.data.why==='quota'))){quotaShow(e.data);$('rGo').disabled=false;return}
   buzz([200]);rcvFail(rcvErrText(e));$('rGo').disabled=false}}
-function rcvClock(){if(!RX||!RX.on)return;clearTimeout(RX.clockT);const left=Math.max(0,RX.until-Date.now());
- if(!left){rcvStop(true);rcvPane('rSetup');rcvFail(tr('الاستقبال وقف. دوس «ابدأ» تاني.'));buzz([300]);return}
- const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);$('rClock').innerHTML=tr('فاضل {t}',{t:`<bdi dir="ltr">${m}:${String(s).padStart(2,'0')}</bdi>`});
- RX.clockT=setTimeout(rcvClock,1000)}
+/* no countdown: «until» is renewed by the ping every 2 minutes while the app is open, so the screen just says «شغّال»;
+   the server ends it (ping 404 / inbox state:'off') */
+function rcvClock(){if(!RX||!RX.on)return;$('rClock').innerHTML=`<span class="rxlive" aria-hidden="true"></span> ${esc(tr('شغّال'))}`}
 async function rcvPing(){if(!RX||!RX.on)return;
  try{const d=await postJSON(LISTEN_URL,{op:'ping',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},10000);
   if(d&&d.error){const e=new Error('blocked');e.why=d.why;throw e}if(d&&d.until){const u=typeof d.until==='number'?(d.until<1e12?d.until*1000:d.until):Date.parse(d.until);if(u&&!isNaN(u))RX.until=u}}
  catch(e){if(!RX||!RX.on)return;if(e&&(e.why||(e.data&&e.data.why)||e.status===404||e.status===429)){const msg=rcvErrText(e);rcvStop(false);rcvPane('rSetup');rcvFail(msg);buzz([300])}}}
-async function rcvPoll(){if(!RX||!RX.on)return;if(RX.cid){RX.pollT=setTimeout(rcvPoll,RX_POLL);return}
+async function rcvPoll(){if(!RX||!RX.on)return;
  try{const d=await postJSON(INBOX_URL,{},10000);if(!RX||!RX.on)return;callErr('rOnErr','');
-  if(d&&d.cid&&d.state!=='ended'){RX.cid=String(d.cid);rcvRing();return}
+  /* a call is ringing or open: the inbox giving another (empty) cid, or state ended/off, means it ended on the other side */
+  if(RX.cid){const gone=!d||String(d.cid||'')!==RX.cid||d.state==='ended'||d.state==='off';
+   if(gone){const off=d&&!d.cid&&d.state==='off';
+    if(CL&&CL.incoming&&!CL.over&&CL.cid===RX.cid){callFinish('ended');if(off){RX.offMsg=true;rcvStop(false)}return}
+    clearInterval(RX.ringT);RX.cid='';if(off){rcvStop(false);rcvPane('rSetup');rcvFail(tr('الاستقبال خلص.'));buzz([300]);return}
+    rcvPane('rOn');$('rState').textContent=tr('المكالمة خلصت.');buzz([300]);setTimeout(()=>{if(RX&&RX.on&&!RX.cid)$('rState').textContent=tr('مستني مكالمة...')},6000)}
+   if(RX&&RX.on)RX.pollT=setTimeout(rcvPoll,RX_POLL);return}
+  if(d&&d.cid&&d.state!=='ended'){RX.cid=String(d.cid);rcvRing();if(RX.on)RX.pollT=setTimeout(rcvPoll,RX_POLL);return}
   if(d&&!d.cid&&d.state==='off'){rcvStop(false);rcvPane('rSetup');rcvFail(tr('الاستقبال خلص.'));buzz([300]);return}}
  catch(e){if(RX&&RX.on)callErr('rOnErr',tr('النت ضعيف، بحاول تاني...'))}
  if(RX&&RX.on)RX.pollT=setTimeout(rcvPoll,RX_POLL)}
@@ -3276,7 +3293,7 @@ async function rcvPoll(){if(!RX||!RX.on)return;if(RX.cid){RX.pollT=setTimeout(rc
 function rcvRing(){rcvPane('rRing');if(!$('rcv').classList.contains('on'))show('rcv');clearInterval(RX.ringT);const b=()=>buzz([400,150,400,150,400]);b();RX.ringT=setInterval(b,2500)}
 function rcvSee(){if(!RX||!RX.cid)return;clearInterval(RX.ringT);buzz([30]);callIncoming(RX.cid,RX.mode)}
 /* after an incoming call: back to waiting (the number is still on), or to the start when it stopped meanwhile */
-function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('rcv');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX)rcvPane('rSetup')}}
+function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('rcv');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX){rcvPane('rSetup');if(RX.offMsg){RX.offMsg=false;rcvFail(tr('الاستقبال خلص.'))}}}}
 function rcvStop(tell){if(!RX)return;const was=RX.on;RX.on=false;clearInterval(RX.pingT);clearTimeout(RX.pollT);clearTimeout(RX.clockT);clearInterval(RX.ringT);
  if(was&&tell)postJSON(LISTEN_URL,{op:'off',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},8000).catch(()=>{});
  RX.cid=''}
@@ -3287,7 +3304,7 @@ addEventListener('pagehide',()=>{if(RX&&RX.on){store.set('wasl_rx_left',Date.now
 addEventListener('pageshow',()=>{if($('rSetup')&&$('rcv').classList.contains('on')&&!(RX&&RX.on))rcvLeftNotice()});
 /* the incoming call itself: the outgoing call screen, titled «مكالمة جاية», with ready answers and, in auto mode, a bar */
 function callIncoming(cid,mode){if(!$('cSetup'))callBuild();
- CL={cid,mode:'live',goal:'',to:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,incoming:true,auto:mode==='auto',opened:false};
+ $('cEnd').disabled=false;CL={cid,mode:'live',goal:'',to:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,incoming:true,auto:mode==='auto',opened:false};
  $('cTitle').textContent=tr('مكالمة جاية (تجريبي)');$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));
  $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;
