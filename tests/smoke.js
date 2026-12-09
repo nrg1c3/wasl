@@ -211,7 +211,7 @@ async function pastWelcome(page) {
     await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
     const r = await page.evaluate(() => ({ on: document.getElementById('talk').classList.contains('on'), t: [...document.querySelectorAll('#pics button')].map(x => x.textContent),
       hs: document.documentElement.scrollWidth - innerWidth }));
-    r.on && r.t.length === 14 && r.t.some(x => /روشتة/.test(x)) && /دوا بتاعي/.test(r.t[13]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
+    r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && /دوا بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
     r.t.some(x => /دكتور|فلوس وفواتير/.test(x)) ? fail(tag + ' pharmacy', 'old sections shown') : pass(tag + ' pharmacy', 'no doctor / bills sections');
     r.hs > 0 ? fail(tag + ' pharmacy', `scrolls sideways by ${r.hs}px`) : pass(tag + ' pharmacy', 'no sideways scroll');
     // box / strip / bottle (#50): pictures after the card, «رجوع» back to the cards, the choice goes in the sentence
@@ -221,7 +221,7 @@ async function pastWelcome(page) {
     let q = await cards();
     q.length === 4 && /علبة/.test(q[1]) && /شريط/.test(q[2]) && /مش مهم/.test(q[3]) ? pass(tag + ' pharmacy', 'headache: box / strip / doesn\'t matter') : fail(tag + ' pharmacy', `qty: ${q.join(' | ')}`);
     await page.locator('#pics button.back').click(); await page.waitForTimeout(200);
-    (await cards()).length === 14 ? pass(tag + ' pharmacy', 'qty «رجوع» back to the cards') : fail(tag + ' pharmacy', 'qty «رجوع» lost the cards');
+    (await cards()).length === 15 ? pass(tag + ' pharmacy', 'qty «رجوع» back to the cards') : fail(tag + ' pharmacy', 'qty «رجوع» lost the cards');
     await page.locator('#pics button', { hasText: 'دوا للبرد' }).click(); await page.waitForTimeout(200);
     q = await cards();
     const qs = await page.evaluate(() => { const b = [...document.querySelectorAll('#pics button')]; return { hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48 || x.offsetWidth < 48).length }; });
@@ -649,6 +649,46 @@ async function pastWelcome(page) {
     const stale = await page.evaluate(() => { localStorage.setItem('wasl_rx_left', JSON.stringify(Date.now() - 2 * 36e5)); rcvOpen(); return !document.getElementById('rLeft').classList.contains('hidden'); });
     !stale ? pass('receive', `${tag}: a stop from 2 hours ago shows no notice (only within an hour)`) : fail('receive', `${tag}: stale notice shown`);
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
+
+  // «أقرب صيدلية»: a picture card in the pharmacy cards that opens a Google Maps search in a new tab; nothing about the user in the link
+  console.log('\n== nearest pharmacy');
+  for (const vp of PHONES) {
+    const ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [], hits = [];
+    page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/net::|ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    await page.route('**/*', r => { const u = r.request().url(); if (u.startsWith(base)) return r.continue(); hits.push(u);
+      if (/api\.nrg-egypt\.com/.test(u)) return r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(MOCK) }); return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); } catch (e) {} window.__open = []; window.open = (...a) => { window.__open.push(a); return null; };
+      const g = navigator.geolocation; if (g) g.getCurrentPosition = g.watchPosition = () => { window.__geo = 1; }; });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(400);
+    const c = await page.evaluate(() => { const b = document.querySelector('#pics .pic.pmap'); if (!b) return null; const r = b.getBoundingClientRect();
+      return { t: b.textContent.trim(), svg: !!b.querySelector('i svg'), w: r.width, h: r.height, top: r.top, bottom: r.bottom, vh: innerHeight, sw: document.documentElement.scrollWidth, cw: innerWidth }; });
+    c && c.t === 'أقرب صيدلية' && c.svg && c.w >= 48 && c.h >= 48 && c.bottom <= c.vh && c.top > c.vh / 3 && c.sw <= c.cw
+      ? pass('nearest pharmacy', `${vp.width}x${vp.height}: picture + word, ${Math.round(c.w)}x${Math.round(c.h)}, lower half on screen, no side scroll`) : fail('nearest pharmacy', `${vp.width}x${vp.height}: card ` + JSON.stringify(c));
+    const n0 = hits.length; await page.click('#pics .pic.pmap'); await page.waitForTimeout(300);
+    const o = await page.evaluate(() => ({ open: window.__open, geo: !!window.__geo, ls: Object.keys(localStorage).filter(k => /loc|geo|map/i.test(k)) }));
+    const want = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('صيدلية قريبة مني');
+    o.open.length === 1 && o.open[0][0] === want && o.open[0][1] === '_blank' && /noopener/.test(o.open[0][2] || '') && !o.geo && !o.ls.length && hits.length === n0
+      ? pass('nearest pharmacy', `${vp.width}x${vp.height}: opens Google Maps «صيدلية قريبة مني» in a new tab (noopener); no location, no server call, nothing saved`) : fail('nearest pharmacy', 'open: ' + JSON.stringify({ o, extra: hits.slice(n0) }));
+    // no internet: one sentence and a back button, no map
+    await ctx.setOffline(true); await page.click('#pics .pic.pmap'); await page.waitForTimeout(300);
+    const off = await page.evaluate(() => { const p = document.getElementById('medsPop'); const b = p && p.querySelector('.mmno'); return { shown: !!p && !p.classList.contains('hidden'), t: p ? p.querySelector('.mmn').textContent : '', back: b ? b.getBoundingClientRect().height : 0, opens: window.__open.length }; });
+    await page.click('#medsPop .mmno'); await page.waitForTimeout(200);
+    const closed = await page.evaluate(() => document.getElementById('medsPop').classList.contains('hidden'));
+    off.shown && /مفيش نت/.test(off.t) && off.back >= 48 && off.opens === 1 && closed ? pass('nearest pharmacy', `${vp.width}x${vp.height}: offline → «${off.t}» + «رجوع»`) : fail('nearest pharmacy', 'offline: ' + JSON.stringify({ off, closed }));
+    await ctx.setOffline(false);
+    if (errs.length) fail('nearest pharmacy', `${vp.width}x${vp.height}: console errors: ` + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'en-US', serviceWorkers: 'block' }); const page = await ctx.newPage();
+    await page.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_ui', '"en"'); } catch (e) {} window.__open = []; window.open = (...a) => { window.__open.push(a); return null; }; });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(300);
+    const t = await page.locator('#pics .pic.pmap').textContent(); await page.click('#pics .pic.pmap'); const u = await page.evaluate(() => window.__open[0] && window.__open[0][0]);
+    t.trim() === 'Nearest pharmacy' && /query=pharmacy%20near%20me$/.test(u || '') ? pass('nearest pharmacy', 'English: «Nearest pharmacy» → «pharmacy near me»') : fail('nearest pharmacy', 'English: ' + JSON.stringify({ t, u }));
     await ctx.close();
   }
 
