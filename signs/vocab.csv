@@ -50,6 +50,7 @@ pharmacy,بخّاخ,INHALER,both,P1
 pharmacy,لبوس / تحميلة,SUPPOSITORY,both,P1
 pharmacy,جرعة,DOSE,both,P1
 pharmacy,سعر,PRICE,both,P1
+pharmacy,أقرب صيدلية,NEAREST-PHARMACY,both,P1
 doctor,دكتور,DOCTOR,both,P1
 doctor,مستشفى,HOSPITAL,both,P1
 doctor,عيادة,CLINIC,both,P2
