@@ -604,10 +604,10 @@ async function pastWelcome(page) {
       return r.abort(); });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
-    const tagNum = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent) && /اسأل الأول/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
+    const tagNum = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent) && /اسألني قبل ما ترد/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
     await page.click('#rGo'); await page.waitForTimeout(500);
     const tag2 = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent));
-    tagNum && tag2 ? pass('receive', '«اسأل الأول» is the default; the number shows «تجريبي» next to it') : fail('receive', 'default/tag: ' + JSON.stringify({ tagNum, tag2 }));
+    tagNum && tag2 ? pass('receive', '«اسألني قبل ما ترد» is the default; the number shows «تجريبي» next to it') : fail('receive', 'default/tag: ' + JSON.stringify({ tagNum, tag2 }));
     pingSt = 404; await page.evaluate(() => rcvPing()); await page.waitForTimeout(400);
     const p404 = await page.evaluate(() => ({ setup: !document.getElementById('rSetup').classList.contains('hidden'), err: document.getElementById('rErr').textContent, retry: !document.getElementById('rRetry').classList.contains('hidden') }));
     p404.setup && /خلص/.test(p404.err) && p404.retry ? pass('receive', 'ping 404 (session over): «الاستقبال خلص.» + «حاول تاني»') : fail('receive', 'ping 404: ' + JSON.stringify(p404));
