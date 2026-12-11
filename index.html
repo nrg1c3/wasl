@@ -2942,6 +2942,7 @@ function sgUse(){const ids=SG.cards.slice();if(!ids.length)return;const m=SG.mod
  closeSigns();
  if(m==='task'&&T&&!T.over){const text='(من لغة الإشارة، الكلمات بالترتيب) '+ar.join('، ')+'. اعملها جملة واحدة واضحة وقولها.';
   T.history.push({role:'user',text});logMsg('user','🤟 '+shown.join(' · '));agent({type:'typed',text,via:'sign',signs:ids})}
+ else if(m==='call'&&CL&&!CL.over)callSignReply(ar,shown);
  else if(m==='free')fSpeak(LANG==='en-US'?ids.map(id=>SG.meta[id]&&SG.meta[id].mine?SG.meta[id].ar:sgEnWord(id)).join(' '):ar.join(' '))}
 $('openSignsMe').onclick=()=>openSigns('me');
 
@@ -3088,7 +3089,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <details class="typebox" id="cLogBox"><summary>${tr('كل كلام المكالمة')}</summary><div class="log" id="cLog"></div></details>
 </div>
 </div>
-<div class="tfoot hidden" id="cFoot"><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('x')}${tr('إنهاء المكالمة')}</button></div>`;
+<div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('x')}${tr('إنهاء المكالمة')}</button></div>`;
  const IDEAS=[['📅','أحجز كشف','عايز أحجز كشف عند الدكتور'],['💊','أسأل على دوا','عايز أسأل لو الدوا ده موجود: '],['📦','أسأل على طلب','عايز أسأل على طلب: '],['🕘','أسأل على المواعيد','عايز أعرف مواعيد الشغل']];
  $('cIdeas').innerHTML=IDEAS.map(x=>`<button class="qbtn"><span aria-hidden="true">${x[0]}</span> ${esc(tr(x[1]))}</button>`).join('');
  $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal');g.value=tr(IDEAS[i][2]);g.focus();g.setSelectionRange(g.value.length,g.value.length)});
@@ -3185,6 +3186,13 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  else if(st==='done')callState('ok',tr('المكالمة خلصت · بدالك بيقفل الخط'));
  else if(d.think||(last&&last.r!=='wasl'))callState('think',tr('بدالك بيفكر في الرد...'));
  else callState('ok',tr('المكالمة شغالة · بدالك بيسمع'))}
+/* «إشارة» in a call: the signs the camera read (on the phone) become one sentence by «ظبّطها» (wasl-refine) and wait in the
+   reply box. The user checks it and taps «ابعت»; nothing is said to the caller before that. Slow network: the words as they are. */
+async function callSignReply(ar,shown){if(!CL||CL.over)return;const my=CL,raw=ar.join(' ');
+ $('cType').classList.remove('hidden');$('cIn').value='';$('cIn').placeholder=tr('لحظة...');showBox('cType');
+ let out='';if(!DEMO&&navigator.onLine!==false){try{const heard=(my.lines||[]).filter(l=>l.r==='callee').slice(-4).map(l=>l.t);
+  const d=await postJSON(REFINE_URL,{text:raw.slice(0,300),heard,lang:LANG,ui:UI,sex:profile().sex==='f'?'f':'m',words:myWords()},8000);out=clean(d&&d.text,300)}catch(e){}}
+ if(my!==CL||CL.over)return;$('cIn').value=out||raw;$('cIn').placeholder=tr('اكتب اللي عايز بدالك يقوله');$('cIn').focus();showBox('cType');buzz([60])}
 async function callReply(kind,text){if(!CL||CL.over)return;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');callState('think',tr('ببعت ردك...'));
  try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||''},15000);callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
@@ -3480,6 +3488,7 @@ Object.assign(EN,{
 'إشارة':'Sign',
 'تاني':'Again','أبطأ':'Slower','عادي':'Normal','وقف':'Stop','كبّر':'Bigger','صغّر':'Smaller',
 'كلام اللي قدامك بالإشارة':'What they said, in sign language',
+'كلام الطرف التاني بالإشارة':'What the other side said, in sign language',
 'لحظة...':'One moment...',
 'اسم دوا (مكتوب بس)':'Medicine name (written only)',
 'رقم':'Number',
@@ -3606,12 +3615,12 @@ const SIGN_URL=API_BASE+'wasl-sign';
 // Hidden until the library has at least one recorded clip (no clips = nothing real to show yet).
 let vsReady=false;
 function signOn(){if(!vsReady)return false;const v=store.get('wasl_signview',null);return v==null?false:!!v}
-let vsSeq=0;const vsLast={task:'',free:''};
-function vsBox(where){return $(where==='task'?'tSg':'fSg')}
+let vsSeq=0;const vsLast={task:'',free:'',call:''};
+function vsBox(where){return $(where==='task'?'tSg':where==='call'?'cSg':'fSg')}
 function vsHome(id,where){const b=$(id);if(!b)return;const ws=vsBox(where).querySelector('.ws'),inPlayer=signOn()&&!!vsLast[where]&&ws;
  const home=where==='task'?$('tLive'):document.querySelector('#free .sgrow');const to=inPlayer?ws:home;if(b.parentNode!==to)to.insertBefore(b,to.firstChild)} // the switch sits in the player while it shows, so it costs no extra row
-function vsDraw(){const on=signOn();['tSgT','fSgT'].forEach(id=>{const b=$(id);if(b){b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('hidden',!vsReady)}});
- ['task','free'].forEach(w=>{const b=vsBox(w);if(!b)return;const show=on&&!!vsLast[w];b.classList.toggle('hidden',!show);if(!on)WaslSigns.stop(b)});
+function vsDraw(){const on=signOn();['tSgT','fSgT','cSgT'].forEach(id=>{const b=$(id);if(b){b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('hidden',!vsReady)}});
+ ['task','free','call'].forEach(w=>{const b=vsBox(w);if(!b)return;const show=on&&!!vsLast[w];b.classList.toggle('hidden',!show);if(!on)WaslSigns.stop(b)});
  const t=$('task');if(t)t.classList.toggle('sgon',on&&!!vsLast.task);const f=$('free');if(f)f.classList.toggle('sgon',on&&!!vsLast.free);vsHome('tSgT','task');vsHome('fSgT','free')}
 function vsToggle(where){if(!vsReady)return;store.set('wasl_signview',!signOn());vsDraw();if(signOn()&&vsLast[where])signShow(where,vsLast[where])}
 /* The AI turns the sentence into sign IDs from our library (ESL order). Slow or no network: the local word matcher. */
@@ -3637,6 +3646,15 @@ async function signShow(where,text){text=String(text||'').trim();if(!text)return
  const tl=$('tLive');if(tl){tl.insertAdjacentHTML('afterbegin',btn('tSgT'));$('tLiveText').insertAdjacentHTML('beforebegin','<div class="sgbox hidden" id="tSg" aria-label="'+esc(tr('كلام اللي قدامك بالإشارة'))+'"></div>')}
  const cap=$('cap');if(cap){cap.insertAdjacentHTML('beforebegin','<div class="sgrow">'+btn('fSgT')+'</div><div class="sgbox hidden" id="fSg" aria-label="'+esc(tr('كلام اللي قدامك بالإشارة'))+'"></div>')}
  $('tSgT').onclick=()=>vsToggle('task');$('fSgT').onclick=()=>vsToggle('free');
+ // the call screen is built when first opened: add its toggle and player then (#call-signs)
+ const cb=callBuild;callBuild=function(){const r=cb.apply(this,arguments);const h=document.querySelector('#call .cheard');
+  if(h&&!$('cSg')){h.insertAdjacentHTML('afterend','<div class="sgrow">'+btn('cSgT')+'</div><div class="sgbox hidden" id="cSg" aria-label="'+esc(tr('كلام الطرف التاني بالإشارة'))+'"></div>');$('cSgT').onclick=()=>vsToggle('call');vsDraw()}
+  $('cSign').onclick=()=>{if(!CL||CL.over)return;buzz([30]);if(CL.auto&&$('cTake'))$('cTake').click();openSigns('call')};return r};
+ // each new sentence from the other side of the call is also shown in signs (when «عرض بالإشارة» is on)
+ const cd=callDraw;callDraw=function(d){const my=CL,r=cd.apply(this,arguments);if(my&&my===CL&&!my.over){let lc=null;(my.lines||[]).forEach(l=>{if(l.r==='callee')lc=l});
+  if(lc&&lc.t!==my.sgT){my.sgT=lc.t;signShow('call',lc.t)}}return r};
+ const cs=callStart;callStart=function(){vsLast.call='';const b=$('cSg');if(b)WaslSigns.stop(b);vsDraw();return cs.apply(this,arguments)};
+ const ci=callIncoming;callIncoming=function(){vsLast.call='';const b=$('cSg');if(b)WaslSigns.stop(b);vsDraw();return ci.apply(this,arguments)};
  // the hearing person's finished sentence: task (flushHeard) and translation (onHeard)
  const fh=flushHeard;flushHeard=function(){const t=heardBuf.trim();if(T&&!T.over&&t)signShow('task',t);return fh.apply(this,arguments)};
  const fg=$('freeGo').onclick;$('freeGo').onclick=async function(){const r=await fg.apply(this,arguments);if(freeOn&&typeof onHeard==='function'&&!onHeard.__sg){const oh=onHeard;onHeard=function(t){signShow('free',t);return oh.apply(this,arguments)};onHeard.__sg=true}return r};
