@@ -260,5 +260,5 @@ telecom,استقبل مكالمات,RECEIVE-CALLS,both,P2
 telecom,مكالمة جاية,INCOMING-CALL,both,P2
 telecom,ابعت رسالة,SEND-MESSAGE,both,P2
 telecom,اتصل بعدين,CALL-LATER,both,P2
-telecom,اسأل الأول,ASK-FIRST,both,P2
-telecom,رد لوحدك,ANSWER-ALONE,both,P2
+telecom,اسألني قبل ما ترد / اسأل الأول,ASK-FIRST,both,P2
+telecom,رد بدالي على طول / رد لوحدك,ANSWER-ALONE,both,P2
