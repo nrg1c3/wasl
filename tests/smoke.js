@@ -211,7 +211,7 @@ async function pastWelcome(page) {
     await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
     const r = await page.evaluate(() => ({ on: document.getElementById('talk').classList.contains('on'), t: [...document.querySelectorAll('#pics button')].map(x => x.textContent),
       hs: document.documentElement.scrollWidth - innerWidth }));
-    r.on && r.t.length === 16 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && /دوّر على دوا/.test(r.t[4]) && /دوا بتاعي/.test(r.t[15]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
+    r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && !r.t.some(x => /دوّر على دوا/.test(x)) && /دوا بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
     r.t.some(x => /دكتور|فلوس وفواتير/.test(x)) ? fail(tag + ' pharmacy', 'old sections shown') : pass(tag + ' pharmacy', 'no doctor / bills sections');
     r.hs > 0 ? fail(tag + ' pharmacy', `scrolls sideways by ${r.hs}px`) : pass(tag + ' pharmacy', 'no sideways scroll');
     // box / strip / bottle (#50): pictures after the card, «رجوع» back to the cards, the choice goes in the sentence
@@ -221,7 +221,7 @@ async function pastWelcome(page) {
     let q = await cards();
     q.length === 4 && /علبة/.test(q[1]) && /شريط/.test(q[2]) && /مش مهم/.test(q[3]) ? pass(tag + ' pharmacy', 'headache: box / strip / doesn\'t matter') : fail(tag + ' pharmacy', `qty: ${q.join(' | ')}`);
     await page.locator('#pics button.back').click(); await page.waitForTimeout(200);
-    (await cards()).length === 16 ? pass(tag + ' pharmacy', 'qty «رجوع» back to the cards') : fail(tag + ' pharmacy', 'qty «رجوع» lost the cards');
+    (await cards()).length === 15 ? pass(tag + ' pharmacy', 'qty «رجوع» back to the cards') : fail(tag + ' pharmacy', 'qty «رجوع» lost the cards');
     await page.locator('#pics button', { hasText: 'دوا للبرد' }).click(); await page.waitForTimeout(200);
     q = await cards();
     const qs = await page.evaluate(() => { const b = [...document.querySelectorAll('#pics button')]; return { hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48 || x.offsetWidth < 48).length }; });
@@ -713,8 +713,11 @@ async function pastWelcome(page) {
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call3', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
-    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
-    await page.evaluate(() => huntOpen()); await page.waitForTimeout(300);
+    // testers only: ?hunt turns the card on (and keeps it on), so it is card 5 of the pharmacy cards
+    await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
+    const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
+    if (run === 'found') card.length === 16 && /دوّر على دوا/.test(card[4]) ? pass('hunt', '?hunt shows «دوّر على دوا» as pharmacy card 5') : fail('hunt', 'tester card: ' + card.join(' | '));
+    await page.locator('#pics button', { hasText: 'دوّر على دوا' }).click(); await page.waitForTimeout(300);
     const look = await page.evaluate(() => { const c = document.querySelector('#hunt .cbody'), cs = getComputedStyle(c), b = [...document.querySelectorAll('#hunt button')].filter(x => x.offsetParent);
       return { pad: parseFloat(cs.paddingLeft), hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48).length }; });
     await page.fill('#hWhat', 'بانادول إكسترا'); await page.fill('#hArea', 'المقطم'); await page.click('#hFind'); await page.waitForTimeout(800);

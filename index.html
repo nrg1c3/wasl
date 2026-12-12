@@ -2037,7 +2037,9 @@ function medEdit(){const m=medsGet();if(!m.length){medsClose();return medsRedraw
   q.querySelector('.mmdel').onclick=()=>{buzz([30]);medsSet(medsGet().filter(y=>y.id!==x.id));medsRedraw();medEdit()};q.querySelector('.mmno').onclick=medEdit});
  c.querySelector('.mmx').onclick=()=>{medsClose();medsRedraw()}}
 
-function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[bk,...cat.sub,...(cat.ph?medCards():[])]:gridFromHome?[bk,...PICS]:PICS;
+/* «دوّر على دوا» shows to testers only until it is released: open the app once with ?hunt to turn it on, ?hunt=0 to turn it off */
+function huntOn(){try{const m=location.search.match(/[?&]hunt(?:=([^&]*))?(?:&|$)/);if(m){m[1]==='0'?localStorage.removeItem('wasl_tester_hunt'):localStorage.setItem('wasl_tester_hunt','1')}return localStorage.getItem('wasl_tester_hunt')==='1'}catch(e){return false}}
+function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[bk,...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:gridFromHome?[bk,...PICS]:PICS;
  $('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
  /* a new list starts at the top: «رجوع» and the first card (the police station's «🚨 طوارئ») must be on screen, even when the place was low in the grid */
  const sb=$('pics').closest('.body');if(sb)sb.scrollTop=0;
