@@ -211,7 +211,7 @@ async function pastWelcome(page) {
     await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
     const r = await page.evaluate(() => ({ on: document.getElementById('talk').classList.contains('on'), t: [...document.querySelectorAll('#pics button')].map(x => x.textContent),
       hs: document.documentElement.scrollWidth - innerWidth }));
-    r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && /دوا بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
+    r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && !r.t.some(x => /دوّر على دوا/.test(x)) && /دوا بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
     r.t.some(x => /دكتور|فلوس وفواتير/.test(x)) ? fail(tag + ' pharmacy', 'old sections shown') : pass(tag + ' pharmacy', 'no doctor / bills sections');
     r.hs > 0 ? fail(tag + ' pharmacy', `scrolls sideways by ${r.hs}px`) : pass(tag + ' pharmacy', 'no sideways scroll');
     // box / strip / bottle (#50): pictures after the card, «رجوع» back to the cards, the choice goes in the sentence
@@ -689,6 +689,50 @@ async function pastWelcome(page) {
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(300);
     const t = await page.locator('#pics .pic.pmap').textContent(); await page.click('#pics .pic.pmap'); const u = await page.evaluate(() => window.__open[0] && window.__open[0][0]);
     t.trim() === 'Nearest pharmacy' && /query=pharmacy%20near%20me$/.test(u || '') ? pass('nearest pharmacy', 'English: «Nearest pharmacy» → «pharmacy near me»') : fail('nearest pharmacy', 'English: ' + JSON.stringify({ t, u }));
+    await ctx.close();
+  }
+
+  // «دوّر على دوا» with a fake server: 3 places; the 2nd has it, so the 3rd is never called. Then a monthly call limit on the
+  // 2nd call stops the whole run with its reason. Padding on the screen, 48px+ buttons, no sideways scroll.
+  console.log('\n== find a medicine (hunt), fake server');
+  for (const run of ['found', 'limit']) {
+    const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
+    page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.accept());
+    const S = { starts: [], judges: 0, polls: {} };
+    const L = [{ r: 'wasl', t: 'أهلاً، أنا مساعد آلي. عندكم بانادول إكسترا؟' }, { r: 'callee', t: 'لحظة أشوف لحضرتك.' }];
+    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = (o, st) => r.fulfill({ status: st || 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-near/.test(u)) { if (b.act === 'near') return J({ ok: true, task: { kind: 'find', what: 'بانادول إكسترا' }, places: [
+          { place: 'صيدلية الأولى', area: 'المقطم', phone: '+20225000001', open: 'yes' }, { place: 'صيدلية التانية', area: 'المقطم', phone: '+20225000002', open: 'unknown' },
+          { place: 'صيدلية التالتة', area: 'المقطم', phone: '+20225000003', open: 'unknown' }] });
+        S.judges++; return J(S.judges === 1 ? { ok: true, has: 'no', held: false, price: '', summary: 'مش عندهم.' } : { ok: true, has: 'yes', held: true, price: '45 جنيه', summary: 'عندهم وحجزوه.' }); }
+      if (/wasl-call-start/.test(u)) { S.starts.push(b.to); if (run === 'limit' && S.starts.length === 2) return J({ ok: false, why: 'calls' }, 403);
+        return J({ cid: 'h' + S.starts.length, mode: 'sim' }); }
+      if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدوا.' } : { state: 'live', lines: L }); }
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call3', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
+    // testers only: ?hunt turns the card on (and keeps it on), so it is card 5 of the pharmacy cards
+    await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
+    const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
+    if (run === 'found') card.length === 16 && /دوّر على دوا/.test(card[4]) ? pass('hunt', '?hunt shows «دوّر على دوا» as pharmacy card 5') : fail('hunt', 'tester card: ' + card.join(' | '));
+    await page.locator('#pics button', { hasText: 'دوّر على دوا' }).click(); await page.waitForTimeout(300);
+    const look = await page.evaluate(() => { const c = document.querySelector('#hunt .cbody'), cs = getComputedStyle(c), b = [...document.querySelectorAll('#hunt button')].filter(x => x.offsetParent);
+      return { pad: parseFloat(cs.paddingLeft), hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48).length }; });
+    await page.fill('#hWhat', 'بانادول إكسترا'); await page.fill('#hArea', 'المقطم'); await page.click('#hFind'); await page.waitForTimeout(800);
+    const n = await page.evaluate(() => document.querySelectorAll('#hPlaces .hplace').length);
+    await page.click('#hGo'); await page.waitForTimeout(run === 'found' ? 16000 : 9000);
+    const v = await page.evaluate(() => ({ sum: document.getElementById('hSumH').textContent, txt: document.getElementById('hSumT').textContent, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent), on: document.getElementById('hunt').classList.contains('on') }));
+    if (run === 'found') {
+      look.pad >= 12 && !look.hs && !look.small ? pass('hunt', 'screen has padding, 48px+ buttons, no sideways scroll') : fail('hunt', 'layout: ' + JSON.stringify(look));
+      n === 3 && S.starts.length === 2 && !S.starts.includes('+20225000003') && /لقيته عند صيدلية التانية/.test(v.sum) && /✅/.test(v.st[1]) && /⏭/.test(v.st[2])
+        ? pass('hunt', 'found at the 2nd place, stopped without calling the 3rd') : fail('hunt', 'found run: ' + JSON.stringify({ n, starts: S.starts, v }));
+    } else {
+      S.starts.length === 2 && /مكالماتك المجانية/.test(v.txt) && /⏭/.test(v.st[2])
+        ? pass('hunt', 'a monthly call limit stops the whole run with its reason') : fail('hunt', 'limit run: ' + JSON.stringify({ starts: S.starts, v }));
+    }
+    if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
 

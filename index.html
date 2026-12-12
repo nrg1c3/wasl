@@ -335,6 +335,7 @@ html.en:not(.tr) body{visibility:hidden}
 .calllink{border-color:#1F6F80;background:#E1EFF1;color:#1F6F80}.calllink small{color:#25525C}
 #call .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 #rcv .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+#hunt .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .rxcol{display:flex;flex-direction:column;gap:12px;flex:1}.rxcol.hidden{display:none}.rxcol>.startbig,.rxcol>.rxstop,#rConsent>.rxtwo{margin-top:auto}
 .rxlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rxlist li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:17px;font-weight:700;line-height:1.45}
@@ -371,6 +372,9 @@ html.en:not(.tr) body{visibility:hidden}
 .simbadge{font-size:13px;font-weight:800;background:#FFF1C2;color:#5C4300;border:1px solid #D9B84A;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .cerr{margin:0;color:#B3261E;font-weight:700;font-size:15px;line-height:1.5}
 .crecent{display:flex;flex-wrap:wrap;gap:8px}.crecent .chip{direction:ltr}
+.chunt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E1EFF1;color:#14505C;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15px}.chunt.hidden{display:none}.chunt button{min-height:48px;border-radius:12px;padding:0 12px;font-weight:800}
+.hplaces{display:flex;flex-direction:column;gap:8px}.hplace{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid #D6E4E7;border-radius:14px;padding:10px 12px}.hplace.now{border-color:#1F6F80;background:#F1F8F9}.hplace b{font-size:17px}.hplace small{font-size:14px;color:#3D4B4F}.hst{font-weight:800;font-size:16px;margin-top:4px}.hline{font-size:15px;line-height:1.6}
+.hhold{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;min-height:48px}.hhold input{width:26px;height:26px}
 .cheard{background:#000;color:#ffd7b0;border-radius:16px;padding:10px 14px;min-height:92px;flex-shrink:0}
 .cheard small{display:block;color:#bdb3a8;font-size:13px;font-weight:700}
 .cheard p{margin:4px 0 0;font-size:clamp(21px,6.2vw,27px);line-height:1.45;font-weight:700;max-height:34vh;overflow-y:auto}
@@ -718,6 +722,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <!-- ============ EMERGENCY ============ -->
 <!-- ============ CALL (built in the script, so every word goes through tr()) ============ -->
 <section id="call" class="screen" aria-label="مكالمة"></section>
+<section id="hunt" class="screen" aria-label="دوّر على دوا"></section>
 <section id="rcv" class="screen" aria-label="استقبل مكالمات"></section>
 
 <section id="sos" class="screen" aria-label="الطوارئ">
@@ -1936,7 +1941,7 @@ const PICS=[
     «أقرب صيدلية» comes right after the two photo cards, on screen without scrolling.
     The two photo cards open the phone's pictures too (pick: no capture), since people photograph the paper at home.
     Cards with q ask next, in pictures, how much: b box, s strip, z bottle (#50). n is the medicine kind in «عايز علبة <n>». */
- {i:'💊',l:'صيدلية',ph:1,sub:[{i:'📄',l:'أصرف روشتة',cam:'روشتة',pick:1},{i:'📦',l:'دوا معايا علبته',cam:'علبة دوا',pick:1},{i:PH_MAP_SVG,l:'أقرب صيدلية',map:1},
+ {i:'💊',l:'صيدلية',ph:1,sub:[{i:'📄',l:'أصرف روشتة',cam:'روشتة',pick:1},{i:'📦',l:'دوا معايا علبته',cam:'علبة دوا',pick:1},{i:PH_MAP_SVG,l:'أقرب صيدلية',map:1},{i:'🔎',l:'دوّر على دوا',hunt:1},
   {i:'🤕',l:'مسكن للصداع',g:'عايز مسكن للصداع',n:'مسكن للصداع',q:'bs'},{i:'🤧',l:'دوا للبرد',g:'عايز دوا للبرد والكحة',n:'دوا للبرد والكحة',q:'bsz'},
   {i:'🤒',l:'حاجة للسخونية',g:'عايز حاجة للسخونية',n:'دوا للسخونية',q:'bsz'},{i:'🤢',l:'حاجة للمعدة',g:'عايز حاجة لوجع المعدة',n:'دوا لوجع المعدة',q:'bsz'},
   {i:'🌼',l:'دوا للحساسية',g:'عايز دوا للحساسية',n:'دوا للحساسية',q:'bsz'},{i:'👁️',l:'قطرة للعين',g:'عايز قطرة للعين'},{i:'👃',l:'قطرة للمناخير',g:'عايز قطرة للمناخير'},
@@ -2032,13 +2037,15 @@ function medEdit(){const m=medsGet();if(!m.length){medsClose();return medsRedraw
   q.querySelector('.mmdel').onclick=()=>{buzz([30]);medsSet(medsGet().filter(y=>y.id!==x.id));medsRedraw();medEdit()};q.querySelector('.mmno').onclick=medEdit});
  c.querySelector('.mmx').onclick=()=>{medsClose();medsRedraw()}}
 
-function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[bk,...cat.sub,...(cat.ph?medCards():[])]:gridFromHome?[bk,...PICS]:PICS;
+/* «دوّر على دوا» shows to testers only until it is released: open the app once with ?hunt to turn it on, ?hunt=0 to turn it off */
+function huntOn(){try{const m=location.search.match(/[?&]hunt(?:=([^&]*))?(?:&|$)/);if(m){m[1]==='0'?localStorage.removeItem('wasl_tester_hunt'):localStorage.setItem('wasl_tester_hunt','1')}return localStorage.getItem('wasl_tester_hunt')==='1'}catch(e){return false}}
+function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[bk,...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:gridFromHome?[bk,...PICS]:PICS;
  $('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
  /* a new list starts at the top: «رجوع» and the first card (the police station's «🚨 طوارئ») must be on screen, even when the place was low in the grid */
  const sb=$('pics').closest('.body');if(sb)sb.scrollTop=0;
  $('pics').innerHTML=list.map(x=>`<button class="pic${x.back?' back':''}${x.map?' pmap':''}${x.cam?' pcam':''}${x.sos?' psos':''}${x.mine?' pmine':''}"><i aria-hidden="true">${x.i}</i>${esc(x.l)}</button>`).join('');
  $('pics').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const x=list[k];buzz([30]);
-  if(x.back){if(!cat||picsFromHome){drawPics(null);return show('home')}return drawPics(null,gridFromHome)}if(x.sub)return drawPics(x);if(x.cam){camHint=x.cam;$(x.pick?'picIn':'camIn').click();return}if(x.q)return drawQty(x,cat);if(x.call)return callOpen(x.cg);if(x.sos)return $('sosBtn').click();if(x.addMed)return medAdd();if(x.editMeds)return medEdit();if(x.map)return openNearPharm();
+  if(x.back){if(!cat||picsFromHome){drawPics(null);return show('home')}return drawPics(null,gridFromHome)}if(x.sub)return drawPics(x);if(x.cam){camHint=x.cam;$(x.pick?'picIn':'camIn').click();return}if(x.q)return drawQty(x,cat);if(x.call)return callOpen(x.cg);if(x.sos)return $('sosBtn').click();if(x.addMed)return medAdd();if(x.editMeds)return medEdit();if(x.map)return openNearPharm();if(x.hunt)return huntOpen();
   taskPhoto=null;$('goal').value=x.g;$('startTask').click()})}
 $('camBtn').onclick=()=>{camHint='روشتة أو حاجة عايز أطلبها';$('camIn').click()};
 function shrink(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const m=1024,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',0.72))};img.onerror=no;img.src=URL.createObjectURL(file)})}
@@ -3076,6 +3083,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <button class="btn or startbig" id="cGo">${tr('📞 اتصل')}</button>
 </div>
 <div id="cLive" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+<div class="chunt hidden" id="cHunt" role="status"><span id="cHuntT"></span><button id="cHuntStop">✋ ${tr('وقّف الدور')}</button></div>
 <div class="cauto hidden" id="cAuto" role="status"><span><span aria-hidden="true">🤖</span> ${tr('المساعد بيرد لوحده')}</span><button id="cTake"><span aria-hidden="true">✋</span> ${tr('أنا أكمل')}</button></div>
 <div class="state"><span class="dot think" id="cDot"></span><span id="cState">${tr('بيتصل...')}</span></div>
 <p class="cus">🧪 ${tr('تجريبي')} · 🇺🇸 ${tr('رقم أمريكي')}</p>
@@ -3095,8 +3103,8 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal');g.value=tr(IDEAS[i][2]);g.focus();g.setSelectionRange(g.value.length,g.value.length)});
  $('cGo').onclick=callStart;
  $('cNum').oninput=()=>$('cNumErr').classList.add('hidden');$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
- $('cBack').onclick=()=>{if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home')};
- $('cHome').onclick=()=>{const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
+ $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home')};
+ $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
  $('cWrite').onclick=()=>{$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
  $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';callReply('typed',full)};
@@ -3126,9 +3134,9 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
  if(goal.length<3){callErr('cGoalErr',tr('اكتب عايز بدالك يقول إيه في المكالمة.'));bad=true}
  if(bad){buzz([200]);return}
- const q=await quotaGet(4000);if(q&&q.left===0){quotaShow(q);return}
+ CALL_WHY='';const q=await quotaGet(4000);if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
  if(!store.get('wasl_consent_call3',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
- if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح أول ما المكالمة تخلص، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟')))return;store.set('wasl_consent_call3',true)}
+ if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح أول ما المكالمة تخلص، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call3',true)}
  $('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...');callErr('cErr','');
  try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(),agender:vg()},30000);
   if(!d||!d.cid)throw new Error('no call');
@@ -3137,7 +3145,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
- catch(e){const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
+ catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
   callErr('cErr',tr((e&&W[e.why])||(e&&e.data&&W[e.data.why])||'النت ضعيف. جرّب تاني.'))}
  finally{if(!CL){$('cGo').disabled=false;$('cGo').textContent=tr('📞 اتصل')}}}
@@ -3206,6 +3214,146 @@ async function callEnd(){if(!CL||CL.over){CL=null;show('home');return}
  my.endT=setTimeout(()=>{if(CL===my&&!my.over)callFinish('closed')},12000);
  try{const d=await postJSON(CALL_URL,{op:'end',cid:my.cid},12000);if(CL===my)callDraw(d)}catch(e){}
  if(CL===my&&!my.over){clearTimeout(my.timer);my.timer=setTimeout(callPoll,1000)}}
+/* ================= «دوّر على دوا» (#hunt, ported from Sayvo «دوّرلي في أقرب أماكن», PR sayvo-android #259) =================
+   The user writes what they need (and their area). The server (Wasl - Near, wasl-near act "near") looks up to 3 nearby places
+   with a phone number on the web. Nothing is called before the user presses «📞 بدالك يتصل بيهم بالترتيب». Then Badalak calls
+   them one after another with the normal «مكالمة» screen (same call rules, limits and consent), asks if they have it and its
+   price (and to hold it under the user's name if asked), and after each call the server (act "judge") reads the call's end and
+   says has yes / no / unknown. A «yes» stops the run; anything else goes to the next place. The user can stop at any time.
+   Nothing about the run is kept on the server; the list and the results stay on this phone. Every word goes through tr(). */
+const NEAR_URL=API_BASE+'wasl-near';
+let HU=null,CALL_WHY='';
+const HUNT_ST={wait:'⏸ لسه',calling:'📞 بدالك بيتصل دلوقتي…',yes:'✅ موجود',no:'❌ مش عندهم',unk:'❔ ما عرفناش أكيد',noans:'📵 ما ردّوش',skip:'⏭ ما اتصلناش'};
+Object.assign(EN,{
+'إنت فين؟ (المنطقة)':'Where are you? (area)',
+'اكتب اسم الدوا أو الحاجة اللي عايزها.':'Write the name of the medicine or thing you want.',
+'المكالمات لسه تجريبية. كل مكالمة بتتحسب مهمة ومكالمة من مكالماتك.':'Calls are still a trial. Each call counts as a task and as one of your calls.',
+'الميزة دي مش في العرض التجريبي.':'This feature is not in the demo.',
+'بدالك يدوّر على أقرب صيدليات، ويتصل بيهم واحدة ورا التانية لحد ما يلاقي الدوا.':'Badalak finds the nearest pharmacies and calls them one after another until it finds the medicine.',
+'بفكر في الرد...':'Reading the answer...',
+'بيدوّر...':'Searching...',
+'دوّر تاني':'Search again',
+'دوّر على دوا':'Find a medicine',
+'غالباً قافل':'Probably closed',
+'فاتح دلوقتي':'Open now',
+'كمّل':'Continue',
+'لقيت {n} أماكن لـ «{w}»:':'Found {n} places for «{w}»:',
+'لو موجود، يحجزهولي على اسمي':'If they have it, ask them to keep it under my name',
+'مالقيناهوش في الأماكن دي':'Not found at these places',
+'مثلاً: المقطم، القاهرة':'e.g. Mokattam, Cairo',
+'مثلاً: بانادول إكسترا':'e.g. Panadol Extra',
+'مفيش نت. جرّب تاني لما النت يرجع.':'No internet. Try again when it is back.',
+'مكان':'Place',
+'مكان {i} من {n}: {p}':'Place {i} of {n}: {p}',
+'ممكن تدوّر تاني بمنطقة تانية.':'You can search again in another area.',
+'وحجزوهولك.':'They are keeping it for you.',
+'وقّف الدور':'Stop the calls',
+'✅ لقيته عند {p}':'✅ Found at {p}',
+'📞 بدالك يتصل بيهم بالترتيب':'📞 Badalak calls them in order',
+'🔎 دوّر':'🔎 Search',
+'في «دوّر على دوا» آخر كلام المكالمة بيتبعت عشان نعرف الدوا موجود، ومش بيتحفظ.':'In «Find a medicine», the last words of the call are sent to tell whether the medicine is there, and they are not kept.',
+'الخدمة مشغولة النهارده. جرّب بكرة.':'The service is busy today. Try tomorrow.',
+'طلبات كتير ورا بعض. جرّب بعد شوية.':'Too many requests in a row. Try again in a bit.',
+'مالقيتش أماكن قريبة ليها رقم. جرّب تكتب المنطقة أوضح.':'I found no nearby places with a phone number. Try writing the area more clearly.',
+'مش واضح إنت عايز إيه. اكتب اسم الدوا بس.':'It is not clear what you want. Write just the medicine name.',
+'⏭ ما اتصلناش':'⏭ Not called',
+'⏸ لسه':'⏸ Not yet',
+'✅ موجود':'✅ They have it',
+'❌ مش عندهم':'❌ They don\'t have it',
+'❔ ما عرفناش أكيد':'❔ Not sure',
+'📞 بدالك بيتصل دلوقتي…':'📞 Badalak is calling now…',
+'📵 ما ردّوش':'📵 No answer',
+'خلصت مكالماتك المجانية الشهر ده.':'Your free calls for this month are used up.',
+'خدمة المكالمات مشغولة النهارده.':'The call service is busy today.',
+'خلصت مهامك المجانية الشهر ده.':'Your free tasks for this month are used up.',
+'قبل أول مرة:\n\nبدالك هيدوّر على النت على أقرب أماكن عندها اللي إنت عايزه. اللي كتبته والمنطقة بيتبعتوا لخدمة ذكاء اصطناعي (Claude من Anthropic) عشان تدوّر.\n\nمفيش مكالمة بتتعمل غير لما تدوس «اتصل». وبعد كل مكالمة، آخر كلامها بيتبعت للخدمة دي عشان تعرف لو الدوا موجود، ومش بيتحفظ.\n\nموافق؟':'Before the first time:\n\nBadalak searches the web for the nearest places that have what you want. What you wrote and your area are sent to an AI service (Claude by Anthropic) to search.\n\nNo call is made until you press «call». After each call, its last words are sent to that service to tell whether the medicine is there, and they are not kept.\n\nDo you agree?'});
+function huntBuild(){$('hunt').innerHTML=`<div class="top"><button class="back" id="hBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('دوّر على دوا')}</b><span style="width:70px"></span></div>
+<div class="cbody" id="hBody">
+<div id="hSetup" style="display:flex;flex-direction:column;gap:12px">
+<p class="lead">${tr('بدالك يدوّر على أقرب صيدليات، ويتصل بيهم واحدة ورا التانية لحد ما يلاقي الدوا.')}</p>
+<div class="field"><label for="hWhat">${tr('عايز إيه؟')}</label><textarea id="hWhat" class="goal" rows="2" placeholder="${esc(tr('مثلاً: بانادول إكسترا'))}"></textarea><p class="cerr hidden" id="hWhatErr" role="alert"></p></div>
+<div class="field"><label for="hArea">${tr('إنت فين؟ (المنطقة)')}</label><input id="hArea" placeholder="${esc(tr('مثلاً: المقطم، القاهرة'))}"></div>
+<p class="cerr hidden" id="hErr" role="alert"></p>
+<button class="btn or startbig" id="hFind">${tr('🔎 دوّر')}</button>
+</div>
+<div id="hList" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+<p class="lead" id="hHead"></p>
+<div id="hPlaces" class="hplaces"></div>
+<label class="hhold"><input type="checkbox" id="hHold" checked> ${tr('لو موجود، يحجزهولي على اسمي')}</label>
+<p class="cnote">🧪 ${tr('المكالمات لسه تجريبية. كل مكالمة بتتحسب مهمة ومكالمة من مكالماتك.')}</p>
+<p class="cerr hidden" id="hErr2" role="alert"></p>
+<button class="btn or startbig" id="hGo">${tr('📞 بدالك يتصل بيهم بالترتيب')}</button>
+<button class="btn hidden" id="hStop">✋ ${tr('وقّف الدور')}</button>
+<div class="summary hidden" id="hSum"><b id="hSumH"></b><p id="hSumT"></p><button class="btn" id="hAgain">🔎 ${tr('دوّر تاني')}</button><button class="btn" id="hHome">🏠 ${tr('رجوع للرئيسية')}</button></div>
+</div>
+</div>`;
+ $('hBack').onclick=()=>{if(HU&&HU.run){huntStop();return}HU=null;show('home')};
+ $('hFind').onclick=huntFind;$('hGo').onclick=huntRun;$('hStop').onclick=huntStop;
+ $('hAgain').onclick=()=>{HU=null;huntOpen()};$('hHome').onclick=()=>{HU=null;show('home')};
+ $('hWhat').oninput=()=>callErr('hWhatErr','')}
+function huntOpen(){if(!$('hSetup'))huntBuild();if(HU&&HU.run){show('hunt');return}HU=null;
+ $('hSetup').classList.remove('hidden');$('hList').classList.add('hidden');['hWhatErr','hErr'].forEach(id=>callErr(id,''));
+ $('hFind').disabled=false;$('hFind').textContent=tr('🔎 دوّر');
+ const a=$('hArea');if(!a.value){const p=profile();if(p.address)a.value=String(p.address).slice(0,80)}
+ show('hunt');quotaGet()}
+async function huntFind(){const what=$('hWhat').value.trim(),area=$('hArea').value.trim();
+ if(what.length<2){callErr('hWhatErr',tr('اكتب اسم الدوا أو الحاجة اللي عايزها.'));buzz([200]);return}
+ if(DEMO){callErr('hErr',tr('الميزة دي مش في العرض التجريبي.'));return}
+ if(navigator.onLine===false){callErr('hErr',tr('مفيش نت. جرّب تاني لما النت يرجع.'));return}
+ if(!store.get('wasl_consent_hunt1',false)){
+  if(!confirm(tr('قبل أول مرة:\n\nبدالك هيدوّر على النت على أقرب أماكن عندها اللي إنت عايزه. اللي كتبته والمنطقة بيتبعتوا لخدمة ذكاء اصطناعي (Claude من Anthropic) عشان تدوّر.\n\nمفيش مكالمة بتتعمل غير لما تدوس «اتصل». وبعد كل مكالمة، آخر كلامها بيتبعت للخدمة دي عشان تعرف لو الدوا موجود، ومش بيتحفظ.\n\nموافق؟')))return;
+  store.set('wasl_consent_hunt1',true)}
+ $('hFind').disabled=true;$('hFind').textContent=tr('بيدوّر...');callErr('hErr','');
+ try{const d=await postJSON(NEAR_URL,{act:'near',cmd:what,area,country:countryCode(),n:3,ui:UI},70000);
+  if(!d||!d.ok||!Array.isArray(d.places)||!d.places.length){const W={unclear:'مش واضح إنت عايز إيه. اكتب اسم الدوا بس.',none:'مالقيتش أماكن قريبة ليها رقم. جرّب تكتب المنطقة أوضح.'};callErr('hErr',tr(W[d&&d.why]||W.none));return}
+  HU={what:(d.task&&d.task.what)||what,places:d.places.map(p=>Object.assign({st:'wait',line:''},p)),i:0,run:false,stop:false,cid:''};huntDraw();
+  $('hSetup').classList.add('hidden');$('hList').classList.remove('hidden');$('hGo').classList.remove('hidden');$('hGo').disabled=false;$('hStop').classList.add('hidden');$('hSum').classList.add('hidden');callErr('hErr2','');buzz([80])}
+ catch(e){const W={rate:'طلبات كتير ورا بعض. جرّب بعد شوية.',daily:'الخدمة مشغولة النهارده. جرّب بكرة.'};
+  callErr('hErr',tr((e&&W[e.why])||(aiDown(e)?AI_DOWN:'النت ضعيف. جرّب تاني.')))}
+ finally{$('hFind').disabled=false;$('hFind').textContent=tr('🔎 دوّر')}}
+function huntDraw(){if(!HU)return;$('hHead').textContent=tr('لقيت {n} أماكن لـ «{w}»:',{n:HU.places.length,w:HU.what});
+ $('hPlaces').innerHTML=HU.places.map((p,i)=>`<div class="hplace${HU.run&&i===HU.i&&p.st==='calling'?' now':''}"><b>${i+1}. ${esc(p.place||tr('مكان'))}</b>${p.area?`<small>${esc(p.area)}</small>`:''}<small><bdi dir="ltr">${esc(p.phone)}</bdi>${p.open==='yes'?' · '+tr('فاتح دلوقتي'):p.open==='no'?' · '+tr('غالباً قافل'):''}</small><span class="hst">${tr(HUNT_ST[p.st]||HUNT_ST.wait)}</span>${p.line?`<span class="hline">${nums(p.line)}</span>`:''}</div>`).join('')}
+function huntRun(){if(!HU||HU.run)return;HU.hold=$('hHold').checked;HU.run=true;HU.stop=false;HU.i=0;
+ $('hGo').classList.add('hidden');$('hStop').classList.remove('hidden');$('hHold').disabled=true;huntNext()}
+function huntGoal(){const p=profile(),nm=String(p.name||'').slice(0,30);
+ if(UI==='en')return ('Ask whether they have '+HU.what+' now, and its price.'+(HU.hold?' If they have it, ask them to keep it aside under the name '+(nm||'the customer')+' and until when.':'')+' This is only a question: do not order or pay. If they do not have it, thank them and end the call.').slice(0,300);
+ return ('اسأل عندهم '+HU.what+' دلوقتي ولا لأ، وبكام.'+(HU.hold?' لو عندهم، اطلب يحجزوه على اسم '+(nm||'صاحب الطلب')+' واسأل لحد إمتى.':'')+' دي مكالمة سؤال بس: ما تطلبش ولا تدفع. لو مش عندهم اشكرهم واقفل.').slice(0,300)}
+async function huntNext(){if(!HU)return;
+ if(HU.stop){HU.places.forEach(p=>{if(p.st==='wait')p.st='skip'});return huntDone()}
+ const p=HU.places[HU.i];if(!p)return huntDone();
+ p.st='calling';huntDraw();
+ callOpen(huntGoal());$('cNum').value=p.phone;huntBanner();CALL_WHY='';
+ await callStart();
+ if(!HU)return;
+ if(CL&&!CL.over&&CL.to){HU.cid=CL.cid;huntBanner();return} // the call runs; callFinish -> huntAfter
+ // the call did not start: a limit stops the whole run, anything else skips this place
+ const W={calls:'خلصت مكالماتك المجانية الشهر ده.',daily:'خدمة المكالمات مشغولة النهارده.',quota:'خلصت مهامك المجانية الشهر ده.',consent:'',net:''};
+ if(CALL_WHY==='calls'||CALL_WHY==='daily'||CALL_WHY==='quota'||CALL_WHY==='consent'){p.st='wait';HU.stop=true;HU.why=W[CALL_WHY]?tr(W[CALL_WHY]):'';show('hunt');return huntNext()}
+ p.st='skip';p.line='';HU.i++;show('hunt');huntDraw();setTimeout(huntNext,800)}
+function huntBanner(){const b=$('cHunt');if(!b)return;const on=!!(HU&&HU.run);b.classList.toggle('hidden',!on);
+ if(on){$('cHuntT').textContent='🔎 '+tr('مكان {i} من {n}: {p}',{i:HU.i+1,n:HU.places.length,p:(HU.places[HU.i]||{}).place||''});$('cHuntStop').onclick=()=>{huntStop()}}}
+function huntStop(){if(!HU)return;HU.stop=true;clearTimeout(HU.waitT);buzz([60]);
+ if(CL&&!CL.over&&HU.cid&&CL.cid===HU.cid){callEnd();return} // its end goes through huntAfter, which stops
+ if(!HU.run){HU=null;show('home');return}
+ huntNext()}
+async function huntAfter(st,ok){const my=HU;if(!my)return;const p=my.places[my.i];if(!p)return;
+ const lines=(CL&&CL.lines||[]).slice(-40).map(l=>({r:l.r,t:l.t})),summary=(CL&&CL.summary)||'',heard=lines.some(l=>l.r==='callee');
+ $('cHome').textContent=tr('كمّل');
+ if(!heard&&st&&st!=='ended'){p.st='noans';p.line=''}
+ else{p.line=tr('بفكر في الرد...');try{const d=await postJSON(NEAR_URL,{act:'judge',what:my.what,hold:!!my.hold,state:st||'',summary,lines,ui:UI},25000);
+   p.st=d&&d.has==='yes'?'yes':d&&d.has==='no'?'no':'unk';p.line=[d&&d.summary||'',d&&d.price&&!(d.summary||'').includes(d.price)?d.price:''].filter(Boolean).join(' · ');p.held=!!(d&&d.held)}
+  catch(e){p.st='unk';p.line=summary.slice(0,160)}}
+ if(HU!==my)return;
+ if(p.st==='yes'){my.found=my.i;my.stop=true}
+ my.i++;my.cid='';huntDraw();
+ my.waitT=setTimeout(huntResume,p.st==='yes'?2500:3500)}
+function huntResume(){if(!HU)return;clearTimeout(HU.waitT);CL=null;const b=$('cHunt');if(b)b.classList.add('hidden');show('hunt');huntNext()}
+function huntDone(){if(!HU)return;HU.run=false;$('hStop').classList.add('hidden');$('hHold').disabled=false;const b=$('cHunt');if(b)b.classList.add('hidden');huntDraw();
+ const f=HU.found!=null?HU.places[HU.found]:null;
+ $('hSumH').textContent=f?tr('✅ لقيته عند {p}',{p:f.place||''}):tr('مالقيناهوش في الأماكن دي');
+ $('hSumT').innerHTML=f?nums([f.line,f.held?tr('وحجزوهولك.'):''].filter(Boolean).join(' ')):esc(HU.why||tr('ممكن تدوّر تاني بمنطقة تانية.'));
+ $('hSum').classList.remove('hidden');show('hunt');buzz(f?[200,100,200]:[300]);showBox('hSum')}
+
 function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.timer);clearTimeout(CL.endT);$('cEnd').disabled=false;
  const W={ended:'المكالمة خلصت.',cut:'الخط اتقطع.',empty:'المكالمة اتقفلت قبل أي كلام.',failed:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.',noanswer:'محدش رد على المكالمة.',busy:'الخط كان مشغول.',canceled:'المكالمة اتلغت.',timeout:'الخط اتقفل عشان الرد اتأخر، وبدالك قالهم إننا هنكلمهم تاني.'};
  const who=l=>tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت'),last=CL.lines.slice(-6),had=CL.lines.length>0;
@@ -3214,11 +3362,12 @@ function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.time
  // the reason never contradicts the title: a lost call (no state) «اتقطع»; an ended call with no words «اتقفلت قبل أي كلام»
  const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut),msg=[why,CL.summary||''].filter(Boolean).join('\n');
  $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):tr('المكالمة اتقفلت');
- $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr('الملخص ده على موبايلك بس.')}</small>`:'');
+ $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr(HU&&HU.run&&HU.cid&&HU.cid===CL.cid?'في «دوّر على دوا» آخر كلام المكالمة بيتبعت عشان نعرف الدوا موجود، ومش بيتحفظ.':'الملخص ده على موبايلك بس.')}</small>`:'');
  ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
  const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+l.t)].filter(Boolean).join('\n').slice(0,1200);
+ if(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)huntAfter(st,ok);
  if(CL.incoming)return; // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
  const t=store.get('wasl_tasks',[]);t.push({id:Date.now(),local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30))}
 /* ================= «استقبل مكالمات (تجريبي)»: calls TO the Deaf user =================

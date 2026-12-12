@@ -38,6 +38,7 @@ pharmacy,حقنة,INJECTION,both,P2
 pharmacy,مرة في اليوم,TIMES-PER-DAY,voice2sign,P1
 pharmacy,قبل الأكل,BEFORE-FOOD,voice2sign,P1
 pharmacy,بعد الأكل,AFTER-FOOD,voice2sign,P1
+pharmacy,دوّر على / بدوّر على,SEARCH-FOR,both,P1
 pharmacy,بديل / نوع تاني,ALTERNATIVE,both,P2
 pharmacy,مش موجود / خلصان,NOT-AVAILABLE,voice2sign,P1
 pharmacy,علبة,BOX,both,P2
