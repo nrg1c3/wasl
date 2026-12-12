@@ -335,6 +335,7 @@ html.en:not(.tr) body{visibility:hidden}
 .calllink{border-color:#1F6F80;background:#E1EFF1;color:#1F6F80}.calllink small{color:#25525C}
 #call .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 #rcv .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+#hunt .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .rxcol{display:flex;flex-direction:column;gap:12px;flex:1}.rxcol.hidden{display:none}.rxcol>.startbig,.rxcol>.rxstop,#rConsent>.rxtwo{margin-top:auto}
 .rxlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rxlist li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:17px;font-weight:700;line-height:1.45}
@@ -3248,6 +3249,7 @@ Object.assign(EN,{
 '✅ لقيته عند {p}':'✅ Found at {p}',
 '📞 بدالك يتصل بيهم بالترتيب':'📞 Badalak calls them in order',
 '🔎 دوّر':'🔎 Search',
+'في «دوّر على دوا» آخر كلام المكالمة بيتبعت عشان نعرف الدوا موجود، ومش بيتحفظ.':'In «Find a medicine», the last words of the call are sent to tell whether the medicine is there, and they are not kept.',
 'الخدمة مشغولة النهارده. جرّب بكرة.':'The service is busy today. Try tomorrow.',
 'طلبات كتير ورا بعض. جرّب بعد شوية.':'Too many requests in a row. Try again in a bit.',
 'مالقيتش أماكن قريبة ليها رقم. جرّب تكتب المنطقة أوضح.':'I found no nearby places with a phone number. Try writing the area more clearly.',
@@ -3358,7 +3360,7 @@ function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.time
  // the reason never contradicts the title: a lost call (no state) «اتقطع»; an ended call with no words «اتقفلت قبل أي كلام»
  const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut),msg=[why,CL.summary||''].filter(Boolean).join('\n');
  $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):tr('المكالمة اتقفلت');
- $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr('الملخص ده على موبايلك بس.')}</small>`:'');
+ $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr(HU&&HU.run&&HU.cid&&HU.cid===CL.cid?'في «دوّر على دوا» آخر كلام المكالمة بيتبعت عشان نعرف الدوا موجود، ومش بيتحفظ.':'الملخص ده على موبايلك بس.')}</small>`:'');
  ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
