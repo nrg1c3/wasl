@@ -123,5 +123,5 @@ Claude والصوت هما التكلفة الحقيقية. أي ميزة جدي
 
 ## التصميم والأدوات
 - قبل أي شغل في الشاشات أو الصور أو الفيديو اقرا `DESIGN.md` (الألوان والخطوط وقواعد العربي من اليمين للشمال).
-- إضافات Claude Code متفعّلة في `.claude/settings.json`: Superpowers (تخطيط واختبار ومراجعة)، frontend-design، Playwright (تجربة الصفحات في متصفح)، Remotion وffmpeg-skill (فيديوهات العرض والديمو)، last30days (بحث الترندات). فيديوهات بدالك للمسابقة تتعمل بـ Remotion أو ffmpeg-skill بنفس ألوان `DESIGN.md`.
+- إضافات Claude Code متفعّلة في `.claude/settings.json`: Superpowers (تخطيط واختبار ومراجعة)، frontend-design، Playwright (تجربة الصفحات في متصفح)، Remotion وffmpeg-skill (فيديوهات العرض والديمو)، last30days (بحث الترندات)، وhumanizer (يشيل علامات كتابة الـAI من النصوص الإنجليزي). فيديوهات بدالك للمسابقة تتعمل بـ Remotion أو ffmpeg-skill بنفس ألوان `DESIGN.md`.
 - طريقة شغل Superpowers ما بتلغيش قواعد الـbranch والـPR والمراجعة اللي فوق.

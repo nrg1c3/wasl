@@ -23,6 +23,12 @@
         "source": "github",
         "repo": "remotion-dev/claude-code-plugin"
       }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
     }
   },
   "enabledPlugins": {
@@ -31,6 +37,7 @@
     "playwright@claude-plugins-official": true,
     "remotion@remotion": true,
     "ffmpeg-skill@ffmpeg-skill": true,
-    "last30days@last30days-skill": true
+    "last30days@last30days-skill": true,
+    "humanizer@humanizer": true
   }
 }
