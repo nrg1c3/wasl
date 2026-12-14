@@ -29,6 +29,12 @@
         "source": "github",
         "repo": "blader/humanizer"
       }
+    },
+    "context-mode": {
+      "source": {
+        "source": "github",
+        "repo": "mksglu/context-mode"
+      }
     }
   },
   "enabledPlugins": {
@@ -38,6 +44,21 @@
     "remotion@remotion": true,
     "ffmpeg-skill@ffmpeg-skill": true,
     "last30days@last30days-skill": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "context-mode@context-mode": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/node24.sh\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
   }
 }
