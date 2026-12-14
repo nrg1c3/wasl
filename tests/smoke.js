@@ -294,8 +294,8 @@ async function pastWelcome(page) {
     // home repairs (#46 PR 3): 5 cards + the call card, which opens «مكالمة (تجريبي)»
     await page.locator('#pics button', { hasText: 'صيانة البيت' }).click(); await page.waitForTimeout(200);
     t = await cards();
-    t.length === 7 && t.some(x => /سبّاك/.test(x)) && t.some(x => /مكالمة \(تجريبي\)/.test(x)) ? pass(tag + ' places', 'home repairs: 5 cards + call + back') : fail(tag + ' places', `home repairs: ${t.join(' | ')}`);
-    await page.locator('#pics button', { hasText: 'مكالمة (تجريبي)' }).click(); await page.waitForTimeout(400);
+    t.length === 7 && t.some(x => /سبّاك/.test(x)) && t.some(x => /^📞\s*مكالمة$/.test(x.trim())) ? pass(tag + ' places', 'home repairs: 5 cards + call + back') : fail(tag + ' places', `home repairs: ${t.join(' | ')}`);
+    await page.locator('#pics button', { hasText: /^📞\s*مكالمة$/ }).click(); await page.waitForTimeout(400);
     (await page.evaluate(() => document.getElementById('call').classList.contains('on'))) ? pass(tag + ' places', 'call card opens the call screen') : fail(tag + ' places', 'call card did not open the call screen');
     const cg = await page.evaluate(() => document.getElementById('cGoal').value);
     cg === 'عايز سبّاك أو كهربائي ييجي البيت' ? pass(tag + ' places', 'call request box starts with the home-repair sentence') : fail(tag + ' places', 'call request box: ' + cg);
@@ -528,7 +528,7 @@ async function pastWelcome(page) {
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); } catch (e) {} window.__vib = []; try { navigator.vibrate = p => { window.__vib.push(p); return true; }; } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(700);
     const card = await page.evaluate(() => { const b = [...document.querySelectorAll('#toolGrid button')].find(x => /استقبل مكالمات/.test(x.textContent)); if (!b) return null; const h = b.getBoundingClientRect().height; b.click(); return { h, tag: /تجريبي/.test(b.textContent) }; });
-    card && card.h >= 48 && card.tag ? pass('receive', `${tag}: home card «استقبل مكالمات · تجريبي»`) : fail('receive', `${tag} card: ` + JSON.stringify(card));
+    card && card.h >= 48 && !card.tag ? pass('receive', `${tag}: home card «استقبل مكالمات», no «تجريبي» tag`) : fail('receive', `${tag} card: ` + JSON.stringify(card));
     await page.waitForTimeout(250);
     const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
     cons === 7 ? pass('receive', `${tag}: first time: 7 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
@@ -546,8 +546,8 @@ async function pastWelcome(page) {
     const c = await page.evaluate(() => ({ title: document.getElementById('cTitle').textContent, auto: !document.getElementById('cAuto').classList.contains('hidden'),
       quick: document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length, opts: [...document.querySelectorAll('#cOpts button')].map(b => b.textContent),
       bubbles: document.querySelectorAll('#cLog .msg').length, open: document.getElementById('cLogBox').open, end: document.getElementById('cEnd').getBoundingClientRect().height, hs: document.documentElement.scrollWidth - innerWidth }));
-    /مكالمة جاية/.test(c.title) && /تجريبي/.test(c.title) && c.bubbles >= 1 && c.open && c.end >= 56 && c.hs <= 0
-      ? pass('receive', `${tag}: «مكالمة جاية (تجريبي)»: live bubbles, big «إنهاء», no sideways scroll`) : fail('receive', `${tag} call: ` + JSON.stringify(c));
+    /مكالمة جاية/.test(c.title) && !/تجريبي/.test(c.title) && c.bubbles >= 1 && c.open && c.end >= 56 && c.hs <= 0
+      ? pass('receive', `${tag}: «مكالمة جاية»: live bubbles, big «إنهاء», no sideways scroll`) : fail('receive', `${tag} call: ` + JSON.stringify(c));
     if (mode === 'ask') {
       c.opts.some(o => /هكتب بنفسي/.test(o)) && !c.quick ? pass('receive', `${tag}: question + options + «هكتب بنفسي»`) : fail('receive', `${tag} options: ` + JSON.stringify(c));
       await page.evaluate(() => [...document.querySelectorAll('#cOpts button')].find(b => /أيوه/.test(b.textContent)).click()); await page.waitForTimeout(1800);
@@ -587,8 +587,8 @@ async function pastWelcome(page) {
     re.test(e.err) && e.go && e.retry ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «حاول تاني»`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
     if (st !== 200) { await ctx.close(); continue; }
     await page.evaluate(() => callOpen()); await page.waitForTimeout(200);
-    const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)) && /تجريبي/.test(document.getElementById('cTitle').textContent));
-    us ? pass('call', 'outgoing: «مكالمة (تجريبي)» and «بيتصل من رقم أمريكي»') : fail('call', 'outgoing US number note missing');
+    const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)) && !/تجريبي/.test(document.getElementById('cTitle').textContent));
+    us ? pass('call', 'outgoing: «مكالمة» (no «تجريبي») and «بيتصل من رقم أمريكي»') : fail('call', 'outgoing US number note missing');
     await ctx.close();
   }
 
@@ -604,10 +604,10 @@ async function pastWelcome(page) {
       return r.abort(); });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
-    const tagNum = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent) && /اسألني قبل ما ترد/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
+    const tagNum = await page.evaluate(() => !/تجريبي/.test(document.querySelector('#rOn .rxnum').textContent) && /اسألني قبل ما ترد/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
     await page.click('#rGo'); await page.waitForTimeout(500);
-    const tag2 = await page.evaluate(() => /تجريبي/.test(document.querySelector('#rOn .rxnum').textContent));
-    tagNum && tag2 ? pass('receive', '«اسألني قبل ما ترد» is the default; the number shows «تجريبي» next to it') : fail('receive', 'default/tag: ' + JSON.stringify({ tagNum, tag2 }));
+    const tag2 = await page.evaluate(() => !/تجريبي/.test(document.querySelector('#rOn .rxnum').textContent));
+    tagNum && tag2 ? pass('receive', '«اسألني قبل ما ترد» is the default; the number shows no «تجريبي» tag') : fail('receive', 'default/tag: ' + JSON.stringify({ tagNum, tag2 }));
     pingSt = 404; await page.evaluate(() => rcvPing()); await page.waitForTimeout(400);
     const p404 = await page.evaluate(() => ({ setup: !document.getElementById('rSetup').classList.contains('hidden'), err: document.getElementById('rErr').textContent, retry: !document.getElementById('rRetry').classList.contains('hidden') }));
     p404.setup && /خلص/.test(p404.err) && p404.retry ? pass('receive', 'ping 404 (session over): «الاستقبال خلص.» + «حاول تاني»') : fail('receive', 'ping 404: ' + JSON.stringify(p404));
