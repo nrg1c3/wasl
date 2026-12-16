@@ -476,6 +476,12 @@ html.hc .lead,html.hc .note,html.hc .state{color:#1C2328}
 html.hc .btn.ghost,html.hc .chip,html.hc .tfoot button,html.hc .field input,html.hc .field select,html.hc .field textarea{border:2px solid #000}
 html.hc .card{border:2px solid #000}
 html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
+/* Opening screen: same picture as the phone's own splash (icon on the canvas colour), plus the slogan under it. Taps pass through. */
+#intro{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .35s ease}
+#intro.out{opacity:0}#intro .ib{position:relative;width:min(66vw,300px)}
+#intro img{display:block;width:100%;aspect-ratio:1;border-radius:27%}
+#intro p{position:absolute;top:100%;inset-inline:-18vw;margin:28px 0 0;text-align:center;font-size:22px;font-weight:800;line-height:1.5;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#intro{transition:none}}
 </style>
 <script>/* one interface for everyone (#48): the old wasl_pic choice stays in storage but is not read */
 /* حجم الكلام and تباين عالي (بياناتي), before the first paint */
@@ -493,6 +499,11 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
  window.GULF=g;if(g)h.classList.add('gulf')})();</script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p>بدالك… بيتكلم بالنيابة عنك</p></div></div>
+<script>/* the opening screen shows once per launch for 1.6 s; never on a shortcut (?go=…, e.g. طوارئ) or a reload in the same session */
+(function(){var e=document.getElementById('intro'),seen=null;try{seen=sessionStorage.getItem('wasl_intro');sessionStorage.setItem('wasl_intro','1')}catch(x){}
+ if(seen||/[?&]go=/.test(location.search)){e.remove();return}
+ setTimeout(function(){e.classList.add('out');setTimeout(function(){e.remove()},400)},1600)})();</script>
 <div id="offBar" role="status" aria-live="polite"><p><b>مفيش نت.</b> شغّال: الطوارئ (اتصال ورسالة لأهلك)، و«اعرض للناس»، والكتابة.</p><p>مش شغّال: «اتكلم بدالي»، والردود الذكية، والسماع، والصوت المصري.</p></div>
 <div id="welcome" class="ovl hidden" role="dialog" aria-modal="true" aria-labelledby="wTitle"><div class="card">
 <div class="seg" id="wLang" role="group" aria-label="اللغة · Language"><button type="button" id="wAr" lang="ar" dir="rtl">ع العربية</button><button type="button" id="wEn" lang="en" dir="ltr">🌐 English</button></div>
@@ -804,7 +815,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <script src="meds.js"></script>
 <script>
 const EN={
-'أقرب صيدلية':'Nearest pharmacy','صيدلية قريبة مني':'pharmacy near me','مفيش نت. الخريطة محتاجة نت.':'No internet. The map needs internet.',
+'بدالك… بيتكلم بالنيابة عنك':'Badalak… speaks for you','أقرب صيدلية':'Nearest pharmacy','صيدلية قريبة مني':'pharmacy near me','مفيش نت. الخريطة محتاجة نت.':'No internet. The map needs internet.',
 'أدويتي':'My medicines','دوا بتاعي':'My medicine','عدّل أدويتي':'Edit my medicines','عايز {n}':'I want {n}','اسم دواك هيتحفظ على موبايلك بس. بيتقال بس لما إنت تطلبه.':'Your medicine name is saved on your phone only. It is said only when you ask for it.',
 'موافق':'I agree','عندك 10 أدوية. امسح واحد الأول.':'You have 10 medicines. Delete one first.','أكتب الاسم':'Write the name','صوّر العلبة':'Photo of the box','اسم الدوا':'Medicine name','اتأكد من الاسم، القراية ممكن تغلط.':'Check the name. The reading can be wrong.',
 'بقرا الاسم...':'Reading the name...','ما قدرتش أقرا الاسم. اكتبه بإيدك.':'I could not read the name. Write it yourself.','النت ضعيف. جرّب تاني، أو اكتب الاسم.':'Weak internet. Try again, or write the name.','تعديل':'Edit','تمسح {n}؟':'Delete {n}?',
@@ -1392,7 +1403,7 @@ wList:'<li>Badalak is <b>free</b>.</li><li>Your words are <b>not kept</b> when t
    screen is shown in simple Gulf. Same keys as EN; a sentence that is the same in both dialects is not listed.
    Spoken text follows its own language (LANG / the country's emergency dialect), not this map. */
 const GU={
-'مفيش نت. الخريطة محتاجة نت.':'ما فيه نت. الخريطة تبي نت.',
+'بدالك… بيتكلم بالنيابة عنك':'بدالك… يتكلم بالنيابة عنك','مفيش نت. الخريطة محتاجة نت.':'ما فيه نت. الخريطة تبي نت.',
 'أدويتي':'أدويتي','دوا بتاعي':'دوائي','عدّل أدويتي':'عدّل أدويتي','عايز {n}':'أبي {n}','اسم دواك هيتحفظ على موبايلك بس. بيتقال بس لما إنت تطلبه.':'اسم دوائك ينحفظ على جوالك بس. ينقال بس لما أنت تطلبه.',
 'عندك 10 أدوية. امسح واحد الأول.':'عندك 10 أدوية. امسح واحد أول.','اسم الدوا':'اسم الدواء','اتأكد من الاسم، القراية ممكن تغلط.':'تأكد من الاسم، القراءة ممكن تغلط.',
 'بقرا الاسم...':'أقرا الاسم...','ما قدرتش أقرا الاسم. اكتبه بإيدك.':'ما قدرت أقرا الاسم. اكتبه بيدك.','النت ضعيف. جرّب تاني، أو اكتب الاسم.':'النت ضعيف. جرّب مرة ثانية، أو اكتب الاسم.',
