@@ -1119,7 +1119,7 @@ const EN={
 'هتدفع إزاي؟':'How will you pay?',
 'بدالك هيقول طريقة الدفع للي قدامك':'Badalak will tell them how you pay',
 'إلغاء':'Cancel',
-'كاش':'Cash','فيزا':'Card','محفظة إلكترونية':'Mobile wallet','إنستا باي':'InstaPay',
+'كاش':'Cash','فيزا':'Card','بطاقة':'Card','أبل باي':'Apple Pay','محفظة إلكترونية':'Mobile wallet','إنستا باي':'InstaPay',
 'طريقة الدفع: {p}':'Payment: {p}',
 'هدفع {p}':'I\'ll pay by {p}',
 // ---- SOS
@@ -1905,7 +1905,7 @@ const PICS=[
   {i:'📄',l:'تحويل من طبيب',cam:'ورقة تحويل من دكتور',pick:1},{i:'🪪',l:'تأمين صحي',g:'عندي تأمين صحي، أعمل إيه؟'},{i:'📋',l:'نتيجة',g:'عايز أستلم نتيجة التحليل أو الأشعة'}]},
  {i:'🚕',l:'مواصلات',taxi:1,sub:[{i:'🏠',l:'إلى البيت',g:'عايز أروح البيت'},{i:'🗺️',l:'المكان على الخريطة',dest:1},{i:'📷',l:'صوّر ورقة العنوان',cam:'صورة عنوان مكتوب'},{i:'💵',l:'كم الأجرة؟',qs:'fare'},{i:'✋',l:'النزول هنا',qs:'drop'}]},
  {i:'🛒',l:'محل',sub:[{i:'📷',l:'شيء مثل هذا',cam:'حاجة عايز أشتريها'},{i:'🏷️',l:'كم السعر؟',qs:'item'},{i:'🔄',l:'تبديل أو إرجاع',g:'عايز أبدّل أو أرجّع حاجة اشتريتها'},{i:'❓',l:'أين مكانه؟',qs:'where'},{i:'🧾',l:'الدفع عند الكاشير',cash:1}]},
- {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'فواتير',pay:'bill'},{i:'👛',l:'محافظ إلكترونية',sub:[{i:'💵',l:'سحب',pay:'cashout'},{i:'💸',l:'إيداع',pay:'deposit'}]}]},
+ {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'فواتير',pay:'bill'},...(GULF?[]:[{i:'👛',l:'محافظ إلكترونية',sub:[{i:'💵',l:'سحب',pay:'cashout'},{i:'💸',l:'إيداع',pay:'deposit'}]}])]},
  /* telecom (#46): the errand only, no fees or steps invented; the bill card reads a photo like the other photo cards */
  {i:'📶',l:'اتصالات',sub:[{i:'🆕',l:'خط جديد',g:'عايز أطلع خط جديد'},{i:'🚫',l:'الخط توقف أو ضاع',g:'الخط بتاعي اتقفل أو ضاع، عايز أرجّعه'},{i:'🧾',l:'فاتورة',cam:'فاتورة موبايل',pick:1},
   {i:'🌐',l:'باقة',g:'عايز أغيّر الباقة'},{i:'⚠️',l:'الخط أو الإنترنت لا يعمل',g:'الخط أو النت مش شغّال كويس'},{i:'📢',l:'شكوى',g:'عايز أقدّم شكوى'}]},
@@ -2578,11 +2578,11 @@ $('flip').onclick=()=>{$('flip').style.display='none';$('flip').classList.remove
 $('fSign').onclick=()=>openSigns('free');
 
 /* ================= PAYMENT STAMPS ================= */
-const PAY=[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'فيزا'},{k:'wallet',i:'📱',l:'محفظة إلكترونية'},{k:'instapay',i:'⚡',l:'إنستا باي'}];PAY.forEach(p=>p.l=tr(p.l));
+const PAY=(GULF?[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'بطاقة'},{k:'apple',i:'📱',l:'أبل باي'}]:[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'فيزا'},{k:'wallet',i:'📱',l:'محفظة إلكترونية'},{k:'instapay',i:'⚡',l:'إنستا باي'}]);PAY.forEach(p=>p.l=tr(p.l));
 const PAY_SAY={eg:{cash:'الدفع هيكون كاش، لو سمحت.',card:'الدفع هيكون بالفيزا، لو سمحت.',wallet:'الدفع هيكون بمحفظة إلكترونية زي فودافون كاش، لو سمحت.',instapay:'الدفع هيكون بإنستا باي. ممكن رقم أو حساب إنستا باي بتاعكم؟'},
- gulf:{cash:'الدفع بيكون كاش، لو سمحت.',card:'الدفع بيكون بالبطاقة، لو سمحت.',wallet:'الدفع بيكون بمحفظة إلكترونية، لو سمحت.',instapay:'الدفع بيكون تحويل بنكي. ممكن رقم الحساب؟'},
+ gulf:{cash:'الدفع بيكون كاش، لو سمحت.',card:'الدفع بيكون بالبطاقة، لو سمحت.',apple:'الدفع بيكون بأبل باي، لو سمحت.',wallet:'الدفع بيكون بمحفظة إلكترونية، لو سمحت.',instapay:'الدفع بيكون تحويل بنكي. ممكن رقم الحساب؟'},
  lev:{cash:'رح يكون الدفع كاش، لو سمحت.',card:'رح يكون الدفع بالبطاقة، لو سمحت.',wallet:'رح يكون الدفع بمحفظة إلكترونية، لو سمحت.',instapay:'رح يكون الدفع تحويل. ممكن رقم الحساب؟'},
- en:{cash:'Payment will be in cash, please.',card:'Payment will be by card, please.',wallet:'Payment will be by mobile wallet, please.',instapay:'Payment will be by bank transfer. Could you share the account details?'}};
+ en:{apple:'I will pay with Apple Pay, please.',cash:'Payment will be in cash, please.',card:'Payment will be by card, please.',wallet:'Payment will be by mobile wallet, please.',instapay:'Payment will be by bank transfer. Could you share the account details?'}};
 function paySay(k){const d=LANG==='en-US'?'en':LANG==='ar-EG'?'eg':'gulf';return PAY_SAY[d][k]}
 let payFrom=null;
 function openPay(from){payFrom=from;$('payOpts').innerHTML=PAY.map(p=>`<button><i>${p.i}</i>${p.l}</button>`).join('');
