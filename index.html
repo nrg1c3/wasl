@@ -303,6 +303,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #homeMain .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:182px;border-radius:28px;padding:16px 18px 18px;
  background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
 #homeMain .hbig:first-child{grid-column:1/-1;min-height:196px;border-radius:30px}
+#homeMain .hbig{grid-column:1/-1}#homeMain .hbig:nth-child(2){min-height:170px}#homeMain .hbig:nth-child(2) b{font-size:32px}#homeMain .hbig:nth-child(2) small{font-size:17px}
 #homeMain .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}
 #homeMain .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
 #homeMain .hbig .hbg{position:absolute;inset-inline-end:-28px;bottom:-34px;width:150px;height:150px;opacity:.16;pointer-events:none}
@@ -331,7 +332,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #sitGrid button:nth-child(1){--g1:#2A9AAA;--g2:#1C6F7C}#sitGrid button:nth-child(2){--g1:#3BA776;--g2:#23835A}#sitGrid button:nth-child(3){--g1:#F2B23E;--g2:#C27A12}
 #sitGrid button:nth-child(4){--g1:#2E4D5E;--g2:#13262F}#sitGrid button:nth-child(5){--g1:#F07B3F;--g2:#D94F1C}#sitGrid button:nth-child(6){--g1:#8C7BD8;--g2:#6553B8}
 #callGrid button:nth-child(1){--g1:#2E4D5E;--g2:#13262F}#callGrid button:nth-child(2){--g1:#F07B3F;--g2:#D94F1C}#callGrid button:nth-child(3){--g1:#3BA776;--g2:#23835A}#callGrid button:nth-child(4){--g1:#5C7CFA;--g2:#3B5BDB}
-#toolGrid button{background:#F2F4F5!important;color:var(--ink)!important;box-shadow:none!important;border-radius:22px!important;min-height:96px!important;font-size:15px!important}
+#toolGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#toolGrid button{background:#F2F4F5!important;color:var(--ink)!important;box-shadow:none!important;border-radius:22px!important;min-height:96px!important;font-size:15px!important}
 #toolGrid .si{width:44px!important;height:44px!important;border-radius:50%!important;background:#13262F!important}#toolGrid .si svg{width:24px!important;height:24px!important;stroke:#fff!important}
 #home .ghead .hback{background:#F2F4F5;color:var(--ink)}#home .ghead b{font-size:24px}
 /* «مكالمات»: the number card on top (receiving calls lives here now, no separate home square) */
@@ -351,7 +352,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #camBtn{border:0;border-radius:999px;min-height:70px;background:linear-gradient(90deg,#D94F1C,#F07B3F);color:#fff;font-size:22px;justify-content:flex-start;gap:14px;padding:0 9px 0 20px;box-shadow:0 10px 20px -10px #D94F1C}
 #camBtn>span{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}#camBtn>span svg{width:28px;height:28px;stroke:#D94F1C}
 #talk .pic:not(.psos):not(.back){background:#fff;border:1px solid #EEF0F1;outline:0;box-shadow:0 8px 18px -12px rgba(30,40,50,.45);border-radius:24px;gap:8px;font-size:18px}
-#talk .pic i{width:64px;height:64px;border-radius:50%;background:var(--pt,#E3F1F3);display:flex;align-items:center;justify-content:center;font-size:34px}
+#talk .picgrid{grid-auto-rows:minmax(132px,auto)}#talk .picgrid:has(.qhead){grid-auto-rows:auto}#talk .pic{padding:12px 8px}#talk .pic i{flex-shrink:0;width:64px;height:64px;border-radius:50%;background:var(--pt,#E3F1F3);display:flex;align-items:center;justify-content:center;font-size:34px}
 #talk .pic i svg{width:36px;height:36px}
 #talk .pic:nth-child(4n+2){--pt:#FDEBDD}#talk .pic:nth-child(4n+3){--pt:#EEF0FB}#talk .pic:nth-child(4n){--pt:#FFF4DB}
 #talk .psos i{background:rgba(255,255,255,.2)}
