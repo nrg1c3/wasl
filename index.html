@@ -497,6 +497,39 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 #intro img{display:block;width:100%;aspect-ratio:1;border-radius:27%}
 #intro p{position:absolute;top:100%;inset-inline:-18vw;margin:28px 0 0;text-align:center;line-height:1.5;color:var(--ink)}#intro p b{display:block;font-size:24px;font-weight:800}#intro p small{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){#intro{transition:none}}
+/* «تنبيهات الأصوات» redesign (his call, Dec 17): a clear listening state, sounds as icon tiles, a strong full-screen alert */
+#alerts .alhero{background:radial-gradient(120% 90% at 50% 0%,#2A4A57 0%,#13262F 62%);border-radius:24px;padding:24px 16px 18px;gap:12px;align-items:center;text-align:center}
+#alerts .ring{position:relative;width:150px;height:150px;font-size:62px;background:#1E3843;border:2px solid rgba(255,255,255,.12);transition:background .3s}
+#alerts .ring::before,#alerts .ring::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid #E4602A;opacity:0;pointer-events:none}
+#alerts .ring.on{animation:none;background:#E4602A;border-color:#E4602A;box-shadow:0 0 44px rgba(228,96,42,.55)}
+#alerts .ring.on::before{animation:alwave 2.2s ease-out infinite}#alerts .ring.on::after{animation:alwave 2.2s ease-out 1.1s infinite}
+@keyframes alwave{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.75);opacity:0}}
+#alerts .albars{display:flex;gap:5px;align-items:flex-end;justify-content:center;height:28px;margin-top:6px}
+#alerts .albars i{display:block;width:6px;height:6px;border-radius:3px;background:#4E6670}
+#alerts .ring.on+.albars i{background:#F2B48C;animation:albar 1s ease-in-out infinite}
+#alerts .ring.on+.albars i:nth-child(2){animation-delay:.15s}#alerts .ring.on+.albars i:nth-child(3){animation-delay:.3s}#alerts .ring.on+.albars i:nth-child(4){animation-delay:.45s}
+#alerts .ring.on+.albars i:nth-child(5){animation-delay:.3s}#alerts .ring.on+.albars i:nth-child(6){animation-delay:.15s}
+@keyframes albar{0%,100%{height:6px}50%{height:26px}}
+#alerts #alStatus{font-size:24px;line-height:1.35}#alerts #alHeard{color:#BFD3D8!important;font-size:16px}
+#alerts #alToggle{min-height:60px;border-radius:16px;font-size:21px;margin-top:4px}
+#alGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#alGroups .algc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:108px;padding:12px 4px 10px;border:2px solid var(--line);border-radius:18px;background:#fff;font:700 14px/1.35 Cairo,Tahoma,sans-serif;color:var(--ink);text-align:center}
+#alGroups .algc .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;line-height:1;background:#EEF1F2;filter:grayscale(1);opacity:.7}
+#alGroups .algc.sel{border-color:var(--c);background:var(--c2)}
+#alGroups .algc.sel .ic{background:var(--c1);filter:none;opacity:1}
+#alGroups .algc.sel::after{content:"✓";position:absolute;top:6px;inset-inline-start:7px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;line-height:22px;font-weight:800}
+#bigAlert{padding:calc(30px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));overflow:hidden}
+#bigAlert::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.30),rgba(0,0,0,.28) 72%);pointer-events:none}
+#bigAlert.on{animation:alflash 1.2s infinite}@keyframes alflash{0%,100%{filter:none}50%{filter:brightness(1.3)}}
+#bigAlert>*{position:relative}
+#baIcon{width:184px;height:184px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:96px;box-shadow:0 0 0 14px rgba(255,255,255,.08)}
+#baIcon::before,#baIcon::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid rgba(255,255,255,.75);animation:alwave 1.6s ease-out infinite}
+#baIcon::after{animation-delay:.8s}
+#bigAlert.on #baIcon{animation:alshake 1.2s ease-in-out infinite}@keyframes alshake{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}}
+#baText{text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#baSub{background:rgba(0,0,0,.22);padding:6px 16px;border-radius:999px;font-size:16px}
+#baOk{box-shadow:0 10px 26px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:reduce){#alerts .ring.on::before,#alerts .ring.on::after,#alerts .ring.on+.albars i,#baIcon::before,#baIcon::after,#bigAlert.on #baIcon{animation:none}}
 </style>
 <script>/* one interface for everyone (#48): the old wasl_pic choice stays in storage but is not read */
 /* حجم الكلام and تباين عالي (بياناتي), before the first paint */
@@ -776,8 +809,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <section id="alerts" class="screen" aria-label="تنبيهات الأصوات">
 <div class="top"><button class="back" id="alBack">→ رجوع</button><b style="font-size:18px">تنبيهات الأصوات</b><span style="width:70px"></span></div>
 <div class="body">
-<div class="card dark" style="align-items:center;text-align:center">
-<div id="alRing" class="ring"><span id="alIcon">🔇</span></div>
+<div class="card dark alhero">
+<div id="alRing" class="ring"><span id="alIcon">🔇</span></div><div class="albars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <b id="alStatus" style="font-size:20px">متوقف</b>
 <span id="alHeard" class="note" style="color:var(--soft)">دوس "ابدأ" وسيب الموبايل في مكان واضح.</span>
 <button class="btn or" id="alToggle" style="width:100%">ابدأ</button>
@@ -2780,7 +2813,7 @@ const DEFAULT_ON=['door','baby','fire','alarm','phone','clock'];
 let alOn=false,alClassifier=null,alCtx=null,alStream=null,alNode=null,alWake=null,alStreak={},alLast={},alBuzzT=null;
 let alSel=store.get('wasl_alert_groups',DEFAULT_ON);
 const labelMap={};GROUPS.forEach(g=>g.labels.forEach(l=>labelMap[l.toLowerCase()]=g));
-function drawGroups(){$('alGroups').innerHTML=GROUPS.map(g=>`<button class="chip${alSel.includes(g.id)?' sel':''}" aria-pressed="${alSel.includes(g.id)}">${g.icon} ${esc(g.chip)}</button>`).join('');
+function drawGroups(){$('alGroups').innerHTML=GROUPS.map(g=>`<button class="algc${alSel.includes(g.id)?' sel':''}" aria-pressed="${alSel.includes(g.id)}" style="--c:${g.color};--c1:${g.color}26;--c2:${g.color}0F"><span class="ic" aria-hidden="true">${g.icon}</span>${esc(g.chip)}</button>`).join('');
  $('alGroups').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const id=GROUPS[i].id;alSel=alSel.includes(id)?alSel.filter(x=>x!==id):[...alSel,id];store.set('wasl_alert_groups',alSel);drawGroups()})}
 function drawAlLog(){const L=store.get('wasl_alert_log',[]);$('alLog').innerHTML=L.length?L.slice().reverse().slice(0,8).map(x=>{const g=GROUPS.find(y=>y.id===x.g);return`<div class="al-item"><span>${x.icon} ${esc(g?g.ar:x.ar)}</span><small>${esc(x.t)}</small></div>`}).join(''):'<div class="empty">'+tr('لسه مفيش تنبيهات.')+'</div>'}
 function setAl(state,heard){$('alStatus').textContent=tr(state);if(heard!==undefined)$('alHeard').textContent=tr(heard)}
@@ -2830,6 +2863,11 @@ function fireAlert(g,score){
  try{if(document.hidden&&'Notification'in window&&Notification.permission==='granted')new Notification(tr('بدالك: {x}',{x:g.ar}))}catch(e){}}
 $('baOk').onclick=()=>{$('bigAlert').classList.remove('on');clearInterval(alBuzzT);buzz(0)};
 $('openAlerts').onclick=()=>{show('alerts');drawGroups();drawAlLog();drawLearn()};
+/* ?go=alerts opens this screen; &play=<sound> (for filming, his call Dec 17) shows the listening look with no mic, then that alert after 4 s.
+   «وقف» ends the look; «ابدأ» after that starts real listening as usual. */
+function alertsShortcut(){$('openAlerts').click();const id=new URLSearchParams(location.search).get('play'),g=id&&GROUPS.find(x=>x.id===id);if(!g)return;
+ $('alRing').classList.add('on');$('alIcon').textContent='👂';$('alToggle').textContent=tr('وقف');setAl('بسمع البيت بدالك...','مفيش أصوات مهمة دلوقتي.');
+ const t=$('alToggle'),o=t.onclick;let tm=setTimeout(()=>fireAlert(g,0.92),4000);t.onclick=()=>{clearTimeout(tm);t.onclick=o;stopAlerts()}}
 function drawLearn(){$('lrnG').innerHTML=GROUPS.map(g=>`<option value="${g.id}">${g.icon} ${esc(g.chip)}</option>`).join('');
  $('lrnList').innerHTML=alSamples.map((sm,k)=>{const g=GROUPS.find(x=>x.id===sm.g)||{icon:'🔔',chip:sm.g};return`<div class="row" style="align-items:center"><span>${g.icon} ${esc(tr('{x} · صوت متعلّم',{x:g.chip}))}</span><button class="btn ghost" data-k="${k}" style="min-height:40px;flex:0 0 auto">${tr('امسح')}</button></div>`}).join('');
  $('lrnList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{alSamples.splice(+b.dataset.k,1);store.set('wasl_snd_samples',alSamples);drawLearn()})}
@@ -3015,7 +3053,7 @@ if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='fi
  $('instX').onclick=()=>{bar.classList.add('hidden');try{localStorage.setItem('wasl_inst_x','1')}catch(e){}};
  window.addEventListener('appinstalled',()=>bar.classList.add('hidden'));
  const go=new URLSearchParams(location.search).get('go');
- if(go==='sos')setTimeout(()=>$('sosBtn').click(),300);if(go==='free')setTimeout(()=>{if(!welcomed()){$('welcome').classList.remove('hidden');return}openFreeScreen()},300);
+ if(go==='sos')setTimeout(()=>$('sosBtn').click(),300);if(go==='alerts')setTimeout(alertsShortcut,300);if(go==='free')setTimeout(()=>{if(!welcomed()){$('welcome').classList.remove('hidden');return}openFreeScreen()},300);
  /* back from switching the app language: open بياناتي again with what was typed */
  if(go==='me'){history.replaceState(null,'',location.pathname);setTimeout(()=>{$('openMe').click();try{const d=JSON.parse(sessionStorage.getItem('wasl_me_draft')||'null');sessionStorage.removeItem('wasl_me_draft');if(d)for(const id in d)if($(id))$(id).value=d[id];if(sessionStorage.getItem('wasl_me_cty')){sessionStorage.removeItem('wasl_me_cty');$('savedNote').textContent=tr('تم الحفظ ✓ أرقام الطوارئ الآن حسب {c}.',{c:cName(country())})}}catch(e){}},50)}
 })();
@@ -3197,7 +3235,8 @@ function payWalletSteps(kind,opt){let c=$('paySteps');if(c)c.remove();const st=!
  c.style.cssText='border:3px solid #E4602A;gap:10px';let k=0;
  const draw=()=>{const x=st[k];c.innerHTML=`<small class="note" style="font-weight:800">${esc(tr('الخطوة {n} من {m}',{n:k+1,m:st.length}))}</small><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="font-size:44px;line-height:1">${x.i}</span><b style="font-size:21px;line-height:1.45">${esc(tr(x.t))}</b></div><p style="margin:0;font-size:17px;line-height:1.6">${esc(tr(x.n))}</p><button class="btn or">${esc(tr(x.b))}</button>`;
   c.querySelector('button').onclick=()=>{buzz([30]);k++;if(k<st.length)draw();else c.remove()}};
- draw();const ref=$('free').querySelector('.state');ref.parentNode.insertBefore(c,ref)}
+ draw();const ref=$('free').querySelector('.state');ref.parentNode.insertBefore(c,ref);
+ const pb=$('payBig'),hd=$('free').querySelector('.top');if(pb&&hd)c.style.marginTop=Math.max(0,pb.offsetHeight-hd.offsetHeight+8)+'px'}
 function openTaxi(){try{sessionStorage.setItem('wasl_open','taxi')}catch(e){}drawPics(PICS.find(c=>c.taxi),true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openBank(){try{sessionStorage.setItem('wasl_open','bank')}catch(e){}drawPics(BANK,true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openPharm(){try{sessionStorage.setItem('wasl_open','pharm')}catch(e){}drawPics(PICS[0],true);taskPhoto=null;$('goal').value=tr('أريد من الصيدلية: ');show('talk');quotaGet()}
