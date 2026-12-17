@@ -291,6 +291,33 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .ghead{display:flex;align-items:center;gap:10px}.ghead b{flex:1;font-size:21px;font-weight:800}
 #callGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}#callGrid button{min-height:128px!important;font-size:19px}#callGrid .si{width:60px!important;height:60px!important}#callGrid .si svg{width:36px!important;height:36px!important}
 @media (max-height:700px){.hbig{min-height:88px}.hbig .si{width:52px;height:52px}.hbig b{font-size:22px}}
+/* home look (Mohamed's pick 17 Dec 2026, «4-مزيج-3-و-2»): white page; the sound wave and the slogan under the header; a big orange
+   «وجهًا لوجه» tile, then two colour tiles; a red pill for Emergency. Only the home screen changes. */
+#home{background:#fff}
+#home .hhead select{background:#F2F4F5;border:0;font-weight:700}
+.hwave{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0 4px;flex-shrink:0}
+.hbars{display:flex;align-items:center;gap:8px;height:66px}
+.hbars i{display:block;width:6px;height:var(--h);border-radius:3px;background:linear-gradient(#F48C50,#D94F1C);opacity:var(--o)}
+.hwave p{margin:0;text-align:center}.hwave b{display:block;font-size:23px;font-weight:800;line-height:1.35;color:var(--ink)}.hwave small{display:block;font-size:15px;font-weight:600;color:#6B7780;line-height:1.4}
+#homeMain{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#homeMain .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:182px;border-radius:28px;padding:16px 18px 18px;
+ background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
+#homeMain .hbig:first-child{grid-column:1/-1;min-height:196px;border-radius:30px}
+#homeMain .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}
+#homeMain .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
+#homeMain .hbig .hbg{position:absolute;inset-inline-end:-28px;bottom:-34px;width:150px;height:150px;opacity:.16;pointer-events:none}
+#homeMain .hbig:first-child .hbg{width:190px;height:190px;inset-inline-end:-6px;bottom:-40px}
+#homeMain .hbig .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
+#homeMain .hbig .tx{position:relative}
+#homeMain .hbig b{font-size:24px;line-height:1.25}#homeMain .hbig:first-child b{font-size:34px}
+#homeMain .hbig small{font-size:15px;opacity:.92}#homeMain .hbig:first-child small{font-size:17px}
+#home #sosBtn{background:#E0332A!important;border-radius:999px;min-height:70px;box-shadow:0 -10px 0 #fff,0 10px 22px -8px rgba(224,51,42,.55)}
+#home #sosBtn .ic{background:#fff;border-radius:50%}#home #sosBtn .ic svg{stroke:#E0332A}
+#home #sosBtn b{font-size:28px}
+#home .hnav{background:#fff;border-top:1px solid #EDEFF0;padding-top:6px}
+#home .hnav button{background:none;font-size:15px;font-weight:800;min-height:62px}
+@media (max-height:780px){.hbars{height:46px;gap:7px}.hbars i{height:calc(var(--h)*.72)}.hwave b{font-size:20px}.hwave small{font-size:13.5px}#homeMain{gap:10px}#homeMain .hbig{min-height:150px}#homeMain .hbig:first-child{min-height:160px}#homeMain .hbig:first-child b{font-size:30px}#homeMain .hbig .si{width:46px;height:46px}#homeMain .hbig .si svg{width:26px;height:26px}}
+@media (max-height:700px){.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig:first-child{min-height:136px}#homeMain .hbig b{font-size:21px}#homeMain .hbig:first-child b{font-size:27px}#homeMain .hbig small{font-size:13.5px}}
 /* profile switch */
 .psw{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:start;color:var(--ink);min-height:56px}
 .psw .si{width:48px;height:48px;border-radius:14px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}.psw .si svg{width:28px;height:28px;stroke:var(--ord)}
@@ -575,6 +602,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <select id="lang"><option value="ar-EG">مصري</option><option value="ar-SA">خليجي</option><option value="en-US">English</option></select>
 </div>
 <div class="hbody">
+<div id="hWave" class="hwave"><div class="hbars" aria-hidden="true"><i style="--h:10px;--o:0.46"></i><i style="--h:22px;--o:0.59"></i><i style="--h:36px;--o:0.70"></i><i style="--h:52px;--o:0.80"></i><i style="--h:30px;--o:0.89"></i><i style="--h:58px;--o:0.95"></i><i style="--h:40px;--o:0.99"></i><i style="--h:24px;--o:1.00"></i><i style="--h:46px;--o:0.99"></i><i style="--h:62px;--o:0.95"></i><i style="--h:38px;--o:0.89"></i><i style="--h:20px;--o:0.80"></i><i style="--h:44px;--o:0.70"></i><i style="--h:28px;--o:0.59"></i><i style="--h:14px;--o:0.46"></i></div><p><b>بدالك… سمعك وصوتك</b><small>مساعد ذكي للصم وضعاف السمع</small></p></div>
 <div id="instBar" class="hidden" style="display:flex;align-items:center;gap:10px;background:#13262F;color:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span id="instTxt" style="flex:1;font-weight:700;font-size:15px;line-height:1.4">ثبّت بَدالَك على هاتفك، ويعمل بدون إنترنت</span><button id="instGo" style="background:#E4602A;color:#fff;border:0;border-radius:12px;padding:8px 14px;font:800 15px Cairo,sans-serif">ثبّت</button><button id="instX" aria-label="إخفاء" style="background:none;border:0;color:#BFD3D8;font-size:20px;padding:4px">✕</button></div>
 <button class="alchip" id="alChip"><span class="d"></span><span id="alChipT">تنبيهات الأصوات مقفولة · شغّلها</span></button>
 <div id="coBadge" class="cobadge hidden"></div>
@@ -3120,12 +3148,12 @@ if(UI==='en'||GULF){SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEa
 const welcomed=()=>store.get('wasl_welcome',false)===true;
 const gated=fn=>()=>{buzz([30]);if(!welcomed()){$('welcome').classList.remove('hidden');return}fn()};
 const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||'transparent'}"${x.tag?` aria-label="${esc(x.l+' ('+tr(x.tag)+')')}"`:''}><span class="si">${svgI(x.k)}</span>${esc(x.l)}${x.tag?`<small class="tag" aria-hidden="true">${esc(tr(x.tag))}</small>`:''}</button>`;
-const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c}"><span class="si">${svgI(k)}</span><span><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
-$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf','#13262F','وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone','#C4621F','اتصال','بدالك يتصل عنك')+hBig('in','phonein','#1F6F80','استقبال مكالمة','بدالك يرد عنك')+`</div>`+
+const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c[0]};--h1:${c[0]};--h2:${c[1]};--hs:${c[2]}"><span class="hbg" aria-hidden="true">${svgI(k)}</span><span class="si">${svgI(k)}</span><span class="tx"><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
+$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',['#1F3D4B','#13262F','rgba(19,38,47,.45)'],'اتصال','بدالك يتصل عنك')+hBig('in','phonein',['#2A9AAA','#1C6F7C','rgba(28,111,124,.45)'],'استقبال مكالمة','بدالك يرد عنك')+`</div>`+
  `<div class="hgrp hidden" id="grpCall"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('اتصال')}</b></div><div class="sit tools" id="callGrid" role="group" aria-label="${esc(tr('اتصال'))}">${CALLS.map(sitBtn).join('')}</div></div>`+
  `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('وجهًا لوجه')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div><div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('وجهًا لوجه'))}">${SIT.map(sitBtn).join('')}</div>`+
  `<div class="sit tools" id="toolGrid">${TOOLS.map(sitBtn).join('')}</div></div>`;
-function homeGroup(g){try{sessionStorage.setItem('wasl_grp',g||'')}catch(e){}$('homeMain').classList.toggle('hidden',!!g);$('grpCall').classList.toggle('hidden',g!=='call');$('grpFace').classList.toggle('hidden',g!=='face');const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
+function homeGroup(g){try{sessionStorage.setItem('wasl_grp',g||'')}catch(e){}$('homeMain').classList.toggle('hidden',!!g);$('grpCall').classList.toggle('hidden',g!=='call');$('grpFace').classList.toggle('hidden',g!=='face');$('hWave').classList.toggle('hidden',!!g);const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
 $('homeMain').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(g==='in'){rcvOpen();return}homeGroup(g)}));
 $('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);homeGroup('')});
 $('callGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>CALLS[+b.dataset.i].go()));
