@@ -278,7 +278,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 @media (max-height:700px){.sit button{padding-block:6px;gap:2px}.sit .si{width:36px;height:36px}.sit .si svg{width:22px;height:22px}.sit:not(.tools) button{min-height:72px}.sit.tools button{min-height:64px}}
 @media (min-height:780px){.sit button{min-height:112px}.sit .si{width:56px;height:56px}.sit .si svg{width:34px;height:34px}.sit.tools button{min-height:100px}}
 #refills:empty,#orderChip:empty{display:none}
-/* home: three big doors (Mohamed, 17 Dec 2026): «كلّم حد», «قدامي حد», «استقبل مكالمة». Each opens its own group; nothing was removed. */
+/* home: three big doors (Mohamed, 17 Dec 2026): «اتصال», «وجهًا لوجه», «استقبل مكالمة». Each opens its own group; nothing was removed. */
 .hgo{display:flex;flex-direction:column;gap:12px}
 .hbig{display:flex;align-items:center;gap:14px;min-height:104px;border:0;border-radius:22px;padding:12px 16px;font-family:inherit;text-align:start;color:#fff;background:var(--hb,#13262F);box-shadow:0 4px 14px rgba(19,38,47,.16)}
 .hbig:active{filter:brightness(.92)}
@@ -535,11 +535,11 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <button id="demoFab" class="hidden" style="position:fixed;top:72px;left:16px;min-height:48px;z-index:40;background:#E4602A;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:800 16px Cairo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)">▶ عرض تجريبي</button>
 <div class="hhead">
 <div class="hbrand"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#13262F"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b></div></div>
-<label class="sr" for="lang">لهجة اللي قدامك</label>
+<label class="sr" for="lang">لهجة الشخص أمامك</label>
 <select id="lang"><option value="ar-EG">مصري</option><option value="ar-SA">خليجي</option><option value="en-US">English</option></select>
 </div>
 <div class="hbody">
-<div id="instBar" class="hidden" style="display:flex;align-items:center;gap:10px;background:#13262F;color:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span id="instTxt" style="flex:1;font-weight:700;font-size:15px;line-height:1.4">ثبّت بَدالَك على موبايلك، ويشتغل من غير نت</span><button id="instGo" style="background:#E4602A;color:#fff;border:0;border-radius:12px;padding:8px 14px;font:800 15px Cairo,sans-serif">ثبّت</button><button id="instX" aria-label="إخفاء" style="background:none;border:0;color:#BFD3D8;font-size:20px;padding:4px">✕</button></div>
+<div id="instBar" class="hidden" style="display:flex;align-items:center;gap:10px;background:#13262F;color:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span id="instTxt" style="flex:1;font-weight:700;font-size:15px;line-height:1.4">ثبّت بَدالَك على هاتفك، ويعمل بدون إنترنت</span><button id="instGo" style="background:#E4602A;color:#fff;border:0;border-radius:12px;padding:8px 14px;font:800 15px Cairo,sans-serif">ثبّت</button><button id="instX" aria-label="إخفاء" style="background:none;border:0;color:#BFD3D8;font-size:20px;padding:4px">✕</button></div>
 <button class="alchip" id="alChip"><span class="d"></span><span id="alChipT">تنبيهات الأصوات مقفولة · شغّلها</span></button>
 <div id="coBadge" class="cobadge hidden"></div>
 <div class="stats hidden" id="stats"></div>
@@ -568,7 +568,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <textarea id="goal" class="goal" placeholder="مثلاً: عايز دوا الضغط اللي في الروشتة"></textarea>
 <div class="qgrid hidden" id="quick"></div>
 </details>
-<button class="ordlink hidden" id="openOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg><span><b>مش في الصيدلية؟ اطلب دوا للبيت</b><small>أكتب للصيدلية على واتساب، وأقرالك ردهم</small></span></button>
+<button class="ordlink hidden" id="openOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg><span><b>مش في الصيدلية؟ اطلب دواء للبيت</b><small>أكتب للصيدلية على واتساب، وأقرالك ردهم</small></span></button>
 <button class="ordlink calllink" id="openCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>مكالمة: بدالك يتصل عنك</b><small>اكتب الرقم واللي عايزه، وبدالك يكلمهم ويكتبلك ردهم</small></span></button>
 <button class="ordlink calllink" id="openCounter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>بدالك على الكاونتر: الموظف يكلمك</b><small>وريه كود على موبايلك، يعمل سكان ويتكلم، وإنت تقرا كلامه</small></span></button>
 <div style="flex:1"></div>
@@ -839,7 +839,7 @@ const EN={
 'تحويل':'Transfer','استلام طرد':'Pick up a parcel','عايز أستلم طرد أو جواب':'I want to pick up a parcel or a letter',
 'صيانة البيت':'Home repairs','سبّاك':'Plumber','عايز سبّاك ييجي البيت':'I need a plumber to come to my home','كهربائي':'Electrician','عايز كهربائي ييجي البيت':'I need an electrician to come to my home',
 'البوّاب':'Doorman','عايز أكلّم البوّاب':'I want to talk to the doorman','الإيجار':'Rent','عايز أتكلم عن الإيجار':'I want to talk about the rent','فاتورة كهربا أو غاز':'Electricity or gas bill',
-'أماكن تانية':'Other places','اتصالات':'Phone company','خط جديد':'New line','عايز أطلع خط جديد':'I want to get a new phone line',
+'أماكن أخرى':'Other places','اتصالات':'Phone company','خط جديد':'New line','عايز أطلع خط جديد':'I want to get a new phone line',
 'الخط اتقفل أو ضاع':'Line blocked or lost','الخط بتاعي اتقفل أو ضاع، عايز أرجّعه':'My phone line was blocked or lost, I want it back',
 'فاتورة':'Bill','باقة':'Package','عايز أغيّر الباقة':'I want to change my package','الخط أو النت مش شغّال':'Line or internet not working',
 'الخط أو النت مش شغّال كويس':'My line or internet is not working well','شكوى':'Complaint','عايز أقدّم شكوى':'I want to make a complaint',
@@ -865,10 +865,10 @@ const EN={
 '▶ عرض تجريبي':'▶ Demo',
 'عرض تجريبي':'Demo',
 'بَدالَك':'Badalak',
-'لهجة اللي قدامك':'Language Badalak speaks to the person in front of you',
+'لهجة الشخص أمامك':'Language Badalak speaks to the person in front of you',
 'مصري':'Arabic (Egypt)',
 'خليجي':'Arabic (Gulf)',
-'ثبّت بَدالَك على موبايلك، ويشتغل من غير نت':'Install Badalak on your phone. It works without internet too',
+'ثبّت بَدالَك على هاتفك، ويعمل بدون إنترنت':'Install Badalak on your phone. It works without internet too',
 'ثبّت':'Install',
 'إخفاء':'Hide',
 'تنبيهات الأصوات مقفولة · شغّلها':'Sound alerts are off · Turn on',
@@ -888,7 +888,7 @@ const EN={
 'أو اكتب طلبك':'Or type what you want',
 'اكتب طلبك':'Type what you want',
 'مثلاً: عايز دوا الضغط اللي في الروشتة':'Example: I want the blood pressure medicine on my prescription',
-'مش في الصيدلية؟ اطلب دوا للبيت':'Not at the pharmacy? Order medicine to your home',
+'مش في الصيدلية؟ اطلب دواء للبيت':'Not at the pharmacy? Order medicine to your home',
 'أكتب للصيدلية على واتساب، وأقرالك ردهم':'I write to the pharmacy on WhatsApp and read you their reply',
 '▶ ابدأ':'▶ Start',
 '🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ مش بتتحسب':'🎁 30 free tasks a month · 🆘 Emergency is not counted','🎁 فاضلك {n} من {l} مهمة الشهر ده · 🆘 الطوارئ مش بتتحسب':'🎁 {n} of {l} tasks left this month · 🆘 Emergency is not counted','ثبّت بَدالَك: دوس ⋮ فوق، وبعدين «تثبيت التطبيق»':'Install Badalak: tap ⋮ at the top, then "Install app"',
@@ -1235,10 +1235,10 @@ const EN={
 // ---- install
 'ثبّت بَدالَك: دوس زرار المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»':'Install Badalak: tap the Share button ⬆️ below, then «Add to Home Screen»',
 'كاشير':'Cashier','عايز أدفع حساب الحاجات دي عند الكاشير':'I want to pay for these things at the cashier',
-'حجز دكتور':'Doctor booking','عايز أحجز كشف عند الدكتور':'I want to book a visit with the doctor',
+'حجز طبيب':'Doctor booking','عايز أحجز كشف عند الدكتور':'I want to book a visit with the doctor',
 'عايز أركب مواصلة، وأعرف أنزل فين والأجرة كام':'I want to take a ride, and know where to get off and how much the fare is',
 'بنك':'Bank','فين المكان؟':'Where is…?','عايز أسأل عن مكان':'I want to ask where a place is',
-'دوا للبيت':'Medicine home','أنا أصم':'I am Deaf',
+'دواء للبيت':'Medicine home','أنا أصم':'I am Deaf',
 'اكتب بنفسي':'Type it myself',
 'صوّر الروشتة':'Photo of the prescription','صوّر علبة الدوا':'Photo of the medicine box','اكتب اسم الدوا':'Type the medicine name',
 'عايز من الصيدلية: ':'I want from the pharmacy: ',
@@ -1322,7 +1322,7 @@ const EN={
 'الخط كان مشغول.':'The line was busy.',
 'الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567':'This number is not complete. Write all of it, for example 01001234567 or +971501234567',
 'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.':'This number can\'t be called. Check it and try again.',
-'الطرف التاني بيقول':'They are saying','{x} بيقول':'{x} says','{x} بتقول':'{x} says','المتصل بيقول':'The caller says',
+'الطرف الآخر يقول':'They are saying','{x} يقول':'{x} says','{x} تقول':'{x} says','المتصل يقول':'The caller says',
 'المكالمة اتقفلت':'The call has ended',
 'المكالمة اتلغت.':'The call was cancelled.',
 'المكالمة خلصت · بدالك بيقفل الخط':'The call is done · Badalak is hanging up',
@@ -1352,7 +1352,7 @@ const EN={
 'اسألني قبل ما ترد':'Ask me before answering','رد بدالي على طول':'Answer for me right away','مكالمة (تجريبي) برقم أمريكي.':'Call (trial) on a US number.','حاول تاني':'Try again','الاستقبال مقفول دلوقتي. جرّب بعدين.':'Receiving is closed right now. Try later.','الاستقبال خلص.':'Receiving ended.',
 'سيب التطبيق مفتوح والشاشة صاحية.':'Keep the app open and the screen on.','لو فتحت حاجة تانية، الاستقبال بيقف.':'If you open something else, receiving stops.','الاستقبال وقف لما خرجت من التطبيق.':'Receiving stopped when you left the app.','ابدأ تاني':'Start again',
 'بنقفل المكالمة...':'Ending the call...',
-'مكالمة':'Call','مكالمة جاية':'Incoming call','المكالمة على رقم أمريكي.':'The call is on a US number.','▶ جرّب من غير صيدلية حقيقية':'▶ Try it without a real pharmacy','صيدلية الشفاء':'El Shefa Pharmacy','كلّم حد':'Call someone','قدامي حد':'Someone in front of me','استقبل مكالمة':'Receive a call','بدالك يتصل عنك':'Badalak calls for you','صيدلية، كاشير، دكتور، أي مكان':'Pharmacy, cashier, doctor, any place','بدالك يرد عنك':'Badalak answers for you','احجز دكتور':'Book a doctor','كلّم البنك':'Call the bank','عايز أسأل البنك عن حاجة':'I want to ask the bank something','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','الملخص ده على موبايلك بس.':'This summary stays on your phone only.',
+'مكالمة':'Call','مكالمة جاية':'Incoming call','المكالمة على رقم أمريكي.':'The call is on a US number.','▶ جرّب من غير صيدلية حقيقية':'▶ Try it without a real pharmacy','صيدلية الشفاء':'El Shefa Pharmacy','اتصال':'Call (Badalak calls)','وجهًا لوجه':'Face to face','استقبال مكالمة':'Receive a call','بدالك يتصل عنك':'Badalak calls for you','صيدلية، كاشير، طبيب، أي مكان':'Pharmacy, cashier, doctor, any place','بدالك يرد عنك':'Badalak answers for you','موعد طبيب':'Book a doctor','اتصال بالبنك':'Call the bank','عايز أسأل البنك عن حاجة':'I want to ask the bank something','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','الملخص ده على موبايلك بس.':'This summary stays on your phone only.',
 'بدالك على الكاونتر':'Badalak at the counter',
 'مكالمة: {g}':'Call: {g}',
 'بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.':'For now Badalak can only call numbers in Egypt, the UAE, Saudi Arabia, the UK and the US.',
@@ -1416,7 +1416,7 @@ const GU={
 'أدويتي':'أدويتي','دوا بتاعي':'دوائي','عدّل أدويتي':'عدّل أدويتي','عايز {n}':'أبي {n}','اسم دواك هيتحفظ على موبايلك بس. بيتقال بس لما إنت تطلبه.':'اسم دوائك ينحفظ على جوالك بس. ينقال بس لما أنت تطلبه.',
 'عندك 10 أدوية. امسح واحد الأول.':'عندك 10 أدوية. امسح واحد أول.','اسم الدوا':'اسم الدواء','اتأكد من الاسم، القراية ممكن تغلط.':'تأكد من الاسم، القراءة ممكن تغلط.',
 'بقرا الاسم...':'أقرا الاسم...','ما قدرتش أقرا الاسم. اكتبه بإيدك.':'ما قدرت أقرا الاسم. اكتبه بيدك.','النت ضعيف. جرّب تاني، أو اكتب الاسم.':'النت ضعيف. جرّب مرة ثانية، أو اكتب الاسم.',
-'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يتصل من رقم أمريكي لين الاتفاق مع شركة اتصالات.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يستقبل على رقم أمريكي لين الاتفاق مع شركة اتصالات.','هكتب بنفسي':'بكتب بنفسي','مكالمة جاية (تجريبي)':'مكالمة واردة (تجريبي)','مكالمة جاية':'مكالمة واردة','كلّم حد':'كلّم أحد','قدامي حد':'قدامي أحد','عايز أسأل البنك عن حاجة':'أبي أسأل البنك عن شي','المكالمة على رقم أمريكي.':'المكالمة على رقم أمريكي.','المساعد بيرد لوحده':'المساعد يرد بروحه','استنى لحظة':'انتظر لحظة','ابعت رسالة':'أرسل رسالة','استنى لحظة من فضلك':'انتظر لحظة لو سمحت','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'ممكن ترسل لي رسالة مكتوبة على هالرقم؟','ممكن تتصل بعدين؟':'ممكن تتصل بعدين؟','التطبيق بيرد بالنيابة عنك.':'التطبيق يرد بالنيابة عنك.','المتصل بيتقاله إنه مساعد آلي.':'المتصل ينقال له إنه مساعد آلي.','كلامه بيظهر لك مكتوب.':'كلامه يطلع لك مكتوب.','النص بيتمسح لما المكالمة تخلص.':'النص ينمسح لما تخلص المكالمة.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'لو صار خطأ، نحتفظ فيه 7 أيام عشان نصلّحه.','اللي عايز يكلمك يتصل بالرقم ده:':'اللي يبي يكلمك يتصل على هالرقم:','اتنسخ ✓':'انتسخ ✓','مستني مكالمة...':'ننتظر مكالمة...','فاضل {t}':'باقي {t}','الاستقبال وقف. دوس «ابدأ» تاني.':'الاستقبال وقف. اضغط «ابدأ» مرة ثانية.','حد بيتصل بيك!':'أحد يتصل فيك!','بيرد على المكالمة...':'يرد على المكالمة...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'ما في رقم متاح الحين. جرّب بعد شوي.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'الاستقبال مو متاح الحين. جرّب بعد شوي.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'فيه مكالمة شغالة الحين. انتظر لين تخلص.',
+'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يتصل من رقم أمريكي لين الاتفاق مع شركة اتصالات.','بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'يستقبل على رقم أمريكي لين الاتفاق مع شركة اتصالات.','هكتب بنفسي':'بكتب بنفسي','مكالمة جاية (تجريبي)':'مكالمة واردة (تجريبي)','مكالمة جاية':'مكالمة واردة','عايز أسأل البنك عن حاجة':'أبي أسأل البنك عن شي','المكالمة على رقم أمريكي.':'المكالمة على رقم أمريكي.','المساعد بيرد لوحده':'المساعد يرد بروحه','استنى لحظة':'انتظر لحظة','ابعت رسالة':'أرسل رسالة','استنى لحظة من فضلك':'انتظر لحظة لو سمحت','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'ممكن ترسل لي رسالة مكتوبة على هالرقم؟','ممكن تتصل بعدين؟':'ممكن تتصل بعدين؟','التطبيق بيرد بالنيابة عنك.':'التطبيق يرد بالنيابة عنك.','المتصل بيتقاله إنه مساعد آلي.':'المتصل ينقال له إنه مساعد آلي.','كلامه بيظهر لك مكتوب.':'كلامه يطلع لك مكتوب.','النص بيتمسح لما المكالمة تخلص.':'النص ينمسح لما تخلص المكالمة.','لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'لو صار خطأ، نحتفظ فيه 7 أيام عشان نصلّحه.','اللي عايز يكلمك يتصل بالرقم ده:':'اللي يبي يكلمك يتصل على هالرقم:','اتنسخ ✓':'انتسخ ✓','مستني مكالمة...':'ننتظر مكالمة...','فاضل {t}':'باقي {t}','الاستقبال وقف. دوس «ابدأ» تاني.':'الاستقبال وقف. اضغط «ابدأ» مرة ثانية.','حد بيتصل بيك!':'أحد يتصل فيك!','بيرد على المكالمة...':'يرد على المكالمة...','مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'ما في رقم متاح الحين. جرّب بعد شوي.','الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'الاستقبال مو متاح الحين. جرّب بعد شوي.','فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'فيه مكالمة شغالة الحين. انتظر لين تخلص.',
 'رد بدالي على طول':'رد عني على طول','حاول تاني':'حاول مرة ثانية','الاستقبال مقفول دلوقتي. جرّب بعدين.':'الاستقبال مقفول الحين. جرّب بعدين.','الاستقبال خلص.':'الاستقبال خلص.',
 'سيب التطبيق مفتوح والشاشة صاحية.':'خل التطبيق مفتوح والشاشة شغالة.','لو فتحت حاجة تانية، الاستقبال بيقف.':'لو فتحت شي ثاني، الاستقبال يوقف.','الاستقبال وقف لما خرجت من التطبيق.':'الاستقبال وقف لما طلعت من التطبيق.','ابدأ تاني':'ابدأ مرة ثانية',
 'بنقفل المكالمة...':'نسكّر المكالمة...',
@@ -1432,7 +1432,7 @@ const GU={
 'تحويل':'تحويل','أدفع فاتورة':'أدفع فاتورة','استلام طرد':'استلام طرد','عايز أستلم طرد أو جواب':'أبي أستلم طرد أو رسالة',
 'صيانة البيت':'صيانة البيت','سبّاك':'سبّاك','عايز سبّاك ييجي البيت':'أبي سبّاك يجي البيت','كهربائي':'كهربائي','عايز كهربائي ييجي البيت':'أبي كهربائي يجي البيت',
 'البوّاب':'الحارس','عايز أكلّم البوّاب':'أبي أكلّم حارس العمارة','الإيجار':'الإيجار','عايز أتكلم عن الإيجار':'أبي أتكلم عن الإيجار','فاتورة كهربا أو غاز':'فاتورة كهرباء أو غاز','مكالمة (تجريبي)':'مكالمة (تجريبي)',
-'أماكن تانية':'أماكن ثانية','اتصالات':'شركة الاتصالات','خط جديد':'خط جديد','عايز أطلع خط جديد':'أبي أطلّع خط جديد',
+'أماكن أخرى':'أماكن ثانية','اتصالات':'شركة الاتصالات','خط جديد':'خط جديد','عايز أطلع خط جديد':'أبي أطلّع خط جديد',
 'الخط اتقفل أو ضاع':'الخط انقفل أو ضاع','الخط بتاعي اتقفل أو ضاع، عايز أرجّعه':'خطي انقفل أو ضاع، أبي أرجّعه',
 'باقة':'باقة','عايز أغيّر الباقة':'أبي أغيّر الباقة','الخط أو النت مش شغّال':'الخط أو النت ما يشتغل',
 'الخط أو النت مش شغّال كويس':'الخط أو النت ما يشتغل زين','شكوى':'شكوى','عايز أقدّم شكوى':'أبي أقدّم شكوى',
@@ -1454,7 +1454,7 @@ const GU={
 "أهلاً بيك في بَدالَك": "هلا والله في بَدالَك",
 "✅ يلا نبدأ": "✅ يلا نبدأ",
 "🚨 عندي طوارئ دلوقتي": "🚨 عندي طوارئ الحين",
-"ثبّت بَدالَك على موبايلك، ويشتغل من غير نت": "ثبّت بَدالَك على جوالك، ويشتغل بدون نت",
+"ثبّت بَدالَك على هاتفك، ويعمل بدون إنترنت": "ثبّت بَدالَك على جوالك، ويشتغل بدون نت",
 "تنبيهات الأصوات مقفولة · شغّلها": "تنبيهات الأصوات مقفلة · شغّلها",
 "تنبيهات الأصوات شغالة": "تنبيهات الأصوات شغّالة",
 "اتكلم بدالي": "تكلّم عني",
@@ -1462,7 +1462,7 @@ const GU={
 "صوّر الروشتة أو الحاجة": "صوّر الوصفة أو الغرض",
 "اختار بالصور": "اختر بالصور",
 "مثلاً: عايز دوا الضغط اللي في الروشتة": "مثلاً: أبي دواء الضغط اللي في الوصفة",
-"مش في الصيدلية؟ اطلب دوا للبيت": "مو في الصيدلية؟ اطلب دواء للبيت",
+"مش في الصيدلية؟ اطلب دواء للبيت": "مو في الصيدلية؟ اطلب دواء للبيت",
 "أكتب للصيدلية على واتساب، وأقرالك ردهم": "أكتب للصيدلية على واتساب، وأقرا لك ردهم",
 "أصرف روشتة": "أصرف وصفة",
 "دوا معايا علبته": "دواء معي علبته",
@@ -1747,12 +1747,12 @@ const GU={
 "اتسجلت ✓ سجّلها مرتين كمان": "تسجّلت ✓ سجّلها مرتين بعد",
 "ثبّت بَدالَك: دوس زرار المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»": "ثبّت بَدالَك: اضغط زر المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»",
 "عايز أدفع حساب الحاجات دي عند الكاشير": "أبي أدفع حساب هذي الأغراض عند الكاشير",
-"حجز دكتور": "موعد دكتور",
+"حجز طبيب": "موعد دكتور",
 "عايز أحجز كشف عند الدكتور": "أبي أحجز موعد عند الدكتور",
 "عايز أركب مواصلة، وأعرف أنزل فين والأجرة كام": "أبي أركب مواصلة، وأعرف وين أنزل وكم الأجرة",
 "فين المكان؟": "وين المكان؟",
 "عايز أسأل عن مكان": "أبي أسأل عن مكان",
-"دوا للبيت": "دواء للبيت",
+"دواء للبيت": "دواء للبيت",
 "اكتب بنفسي": "بكتب بنفسي",
 "صوّر الروشتة": "صوّر الوصفة",
 "صوّر علبة الدوا": "صوّر علبة الدواء",
@@ -1810,7 +1810,7 @@ const GU={
 "عايز أعرف مواعيد الشغل": "أبي أعرف أوقات الدوام",
 "المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي": "المكالمة ما تتسجّل، وبدالك يقول للطرف الثاني إنه مساعد بالذكاء الاصطناعي",
 "بيتصل...": "يتصل...",
-"الطرف التاني بيقول": "الطرف الثاني يقول","{x} بيقول": "{x} يقول","{x} بتقول": "{x} تقول","المتصل بيقول": "المتصل يقول",
+"الطرف الآخر يقول": "الطرف الثاني يقول","{x} يقول": "{x} يقول","{x} تقول": "{x} تقول","المتصل يقول": "المتصل يقول",
 "الطرف التاني": "الطرف الثاني",
 "اكتب اللي عايز بدالك يقوله": "اكتب اللي تبي بدالك يقوله",
 "الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567": "الرقم مو كامل. اكتبه كامل، مثلاً 0501234567 أو +971501234567",
@@ -3056,21 +3056,21 @@ function optIc(t){return `<span class="ri">${svgI(riKey(t))}</span>`}
 const SIT=[
  {k:'pill',l:'صيدلية',c:'#1F6F80',t:'#E1EFF1',ph:1},
  {k:'basket',l:'كاشير',c:'#B8431A',t:'#FBE6D4',g:'عايز أدفع حساب الحاجات دي عند الكاشير'},
- {k:'steth',l:'حجز دكتور',c:'#2E7D5B',t:'#E3F1EA',g:'عايز أحجز كشف عند الدكتور'},
+ {k:'steth',l:'حجز طبيب',c:'#2E7D5B',t:'#E3F1EA',g:'عايز أحجز كشف عند الدكتور'},
  {k:'bus',l:'مواصلات',c:'#7A5A00',t:'#F5EDD3',g:'عايز أركب مواصلة، وأعرف أنزل فين والأجرة كام'},
  {k:'bank',l:'بنك',c:'#13262F',t:'#E4EAEC',g:'عايز أخلّص حاجة في البنك'},
- {k:'places',l:'أماكن تانية',c:'#8F4612',t:'#F6E6D8',more:1}];
-/* «قدامي حد»: the person is in front of you (the cards above + these). «كلّم حد»: Badalak phones for you. */
+ {k:'places',l:'أماكن أخرى',c:'#8F4612',t:'#F6E6D8',more:1}];
+/* «وجهًا لوجه»: the person is in front of you (the cards above + these). «اتصال»: Badalak phones for you. */
 const TOOLS=[{k:'chat',l:'ترجمة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
-const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دوا للبيت',go:()=>oOpen()},{k:'steth',l:'احجز دكتور',go:()=>callOpen(tr('عايز أحجز كشف عند الدكتور'))},{k:'bank',l:'كلّم البنك',go:()=>callOpen(tr('عايز أسأل البنك عن حاجة'))}];
+const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دواء للبيت',go:()=>oOpen()},{k:'steth',l:'موعد طبيب',go:()=>callOpen(tr('عايز أحجز كشف عند الدكتور'))},{k:'bank',l:'اتصال بالبنك',go:()=>callOpen(tr('عايز أسأل البنك عن حاجة'))}];
 if(UI==='en'||GULF){SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l));CALLS.forEach(x=>x.l=tr(x.l))}
 const welcomed=()=>store.get('wasl_welcome',false)===true;
 const gated=fn=>()=>{buzz([30]);if(!welcomed()){$('welcome').classList.remove('hidden');return}fn()};
 const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||'transparent'}"${x.tag?` aria-label="${esc(x.l+' ('+tr(x.tag)+')')}"`:''}><span class="si">${svgI(x.k)}</span>${esc(x.l)}${x.tag?`<small class="tag" aria-hidden="true">${esc(tr(x.tag))}</small>`:''}</button>`;
 const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c}"><span class="si">${svgI(k)}</span><span><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
-$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('call','phone','#C4621F','كلّم حد','بدالك يتصل عنك')+hBig('face','deaf','#13262F','قدامي حد','صيدلية، كاشير، دكتور، أي مكان')+hBig('in','phonein','#1F6F80','استقبل مكالمة','بدالك يرد عنك')+`</div>`+
- `<div class="hgrp hidden" id="grpCall"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('كلّم حد')}</b></div><div class="sit tools" id="callGrid" role="group" aria-label="${esc(tr('كلّم حد'))}">${CALLS.map(sitBtn).join('')}</div></div>`+
- `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('قدامي حد')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div><div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('قدامي حد'))}">${SIT.map(sitBtn).join('')}</div>`+
+$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf','#13262F','وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone','#C4621F','اتصال','بدالك يتصل عنك')+hBig('in','phonein','#1F6F80','استقبال مكالمة','بدالك يرد عنك')+`</div>`+
+ `<div class="hgrp hidden" id="grpCall"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('اتصال')}</b></div><div class="sit tools" id="callGrid" role="group" aria-label="${esc(tr('اتصال'))}">${CALLS.map(sitBtn).join('')}</div></div>`+
+ `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('وجهًا لوجه')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div><div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('وجهًا لوجه'))}">${SIT.map(sitBtn).join('')}</div>`+
  `<div class="sit tools" id="toolGrid">${TOOLS.map(sitBtn).join('')}</div></div>`;
 function homeGroup(g){$('homeMain').classList.toggle('hidden',!!g);$('grpCall').classList.toggle('hidden',g!=='call');$('grpFace').classList.toggle('hidden',g!=='face');const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
 $('homeMain').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(g==='in'){rcvOpen();return}homeGroup(g)}));
@@ -3118,7 +3118,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cauto hidden" id="cAuto" role="status"><span><span aria-hidden="true">🤖</span> ${tr('المساعد بيرد لوحده')}</span><button id="cTake"><span aria-hidden="true">✋</span> ${tr('أنا أكمل')}</button></div>
 <div class="state"><span class="dot think" id="cDot"></span><span id="cState">${tr('بيتصل...')}</span></div>
 <p class="cus">🇺🇸 ${tr('رقم أمريكي')}</p>
-<div class="cheard" aria-live="polite"><small id="cHeardLab">${tr('الطرف التاني بيقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
+<div class="cheard" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
 <div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
@@ -3163,10 +3163,10 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;const g=$('cGoal');
 /* who is talking on the call, by name: the place in «دوّر على دوا», else the number; «المتصل» on a call coming in (Mohamed, 17 Dec 2026) */
 function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(HU&&HU.run&&HU.places&&HU.places[HU.i])w=String(HU.places[HU.i].place||'').trim().slice(0,40);
- if(!w&&CL&&CL.incoming){L.textContent=tr('المتصل بيقول');return}
+ if(!w&&CL&&CL.incoming){L.textContent=tr('المتصل يقول');return}
  if(!w&&CL&&CL.to)w=CL.to;
- if(!w){L.textContent=tr('الطرف التاني بيقول');return}
- const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} بتقول':'{x} بيقول',{x:'@@'});
+ if(!w){L.textContent=tr('الطرف الآخر يقول');return}
+ const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
  L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(w)+'</bdi>':esc(w))}
 async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
