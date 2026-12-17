@@ -1808,7 +1808,7 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
-Object.assign(EN,{'هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
+Object.assign(EN,{'طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
 const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
 
@@ -2129,7 +2129,7 @@ function startListening(){if(DEMO)return;
  me.onstart=()=>{if(rec!==me)return;recLive=true;recStartAt=Date.now();onListenState&&onListenState('listening')};
  me.onresult=e=>{if(rec!==me)return;const fins=[];let int='';
   for(let i=0;i<e.results.length;i++){const r=e.results[i],t=(r[0]&&r[0].transcript||'').trim();if(!t)continue;
-   if(r.isFinal){const p=fins[fins.length-1];if(p&&t.startsWith(p))fins[fins.length-1]=t;else if(!(p&&p.startsWith(t)))fins.push(t)}else int=t}
+   if(r.isFinal){const cf=r[0]&&r[0].confidence;if(cf>0&&cf<0.45)window.heardUnsure=true;const p=fins[fins.length-1];if(p&&t.startsWith(p))fins[fins.length-1]=t;else if(!(p&&p.startsWith(t)))fins.push(t)}else int=t}
   const fin=fins.join(' ');let delta=fin.startsWith(sent)?fin.slice(sent.length).trim():(sent.includes(fin)?'':fin);
   if(fin.length>=sent.length)sent=fin;pend=int;me._pend=int;if(int||delta){if(Date.now()-lastVoiceAt>=4000&&typeof speechAlert==='function')speechAlert();lastVoiceAt=Date.now()}
   if(delta.length>1){recFails=0;const h=onHeard;h&&h(delta)}
@@ -2212,7 +2212,7 @@ function docAsk(text){try{if(!window.WaslDocs)return;const d=WaslDocs.find(text)
   else fSpeak(trH('آسف، مش فاهم أنهي ورقة محتاجها. ممكن توريهالي؟'))}})}catch(e){}}
 function logMsg(role,text){if(!text)return;const d=document.createElement('div');d.className='msg '+(role==='hearing'?'h':role==='wasl'?'w':'u');
  d.innerHTML='<b>'+tr(role==='hearing'?'اللي قدامك':role==='wasl'?'بدالك قال':'إنت قررت')+'</b>'+nums(text);
- if(role==='wasl'&&!DEMO){const fb=document.createElement('button');fb.className='sayfix';fb.type='button';fb.textContent=tr('كلمة اتنطقت غلط؟');fb.onclick=()=>sayFixOpen(text);d.appendChild(fb)}
+ /* no «كلمة اتنطقت غلط؟» button: a Deaf user can't hear a wrong word (his call, Dec 17) */
  const log=$('tLog');log.appendChild(d);while(log.children.length>4)log.removeChild(log.firstChild);$('tbody').scrollTop=$('tbody').scrollHeight}
 /* ---------- tasks: free with no monthly limit since 17 Dec 2026; the server still counts them for stats. ---------- */
 let QS=null;
@@ -2291,7 +2291,12 @@ function playFiller(){if(DEMO||!T||T.over||!fillWanted||player||fillP||Date.now(
   if(!T||T.over||!fillWanted||player)return;stopListening();setHear(trH('لحظة واحدة'),t,trH('بدالك بيجهّز الرد.'));
   const url=URL.createObjectURL(b);AUD.defaultPlaybackRate=vRate();AUD.src=url;AUD.playbackRate=vRate();await new Promise(res=>{AUD.onended=AUD.onerror=res;const pl=AUD.play();if(pl)pl.catch(res)});URL.revokeObjectURL(url);
   if(T&&!T.over&&fillWanted)startListening()}catch(e){}finally{fillP=null}})()}
-function flushHeard(){heardTimer=null;if(!T||T.over||!heardBuf.trim())return;const t=heardBuf.trim();heardBuf='';T.history.push({role:'hearing',text:t});logMsg('hearing',t);docAsk(t);
+function repeatAsk(){return LANG==='en-US'?'Sorry, could you say that again, please?':LANG==='ar-SA'?'لو سمحت، ممكن تعيد الكلام مرة ثانية؟':'معلش، ممكن حضرتك تعيد الكلام تاني؟'}
+function flushHeard(){heardTimer=null;if(!T||T.over||!heardBuf.trim())return;const t=heardBuf.trim();heardBuf='';
+ /* not sure what was heard: Badalak asks the person in front to repeat; the Deaf user only sees that it asked */
+ const unsure=window.heardUnsure||t.replace(/[^\p{L}\p{N}]/gu,'').length<2;window.heardUnsure=false;
+ if(unsure&&!DEMO&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')&&(T.rep||0)<2){T.rep=(T.rep||0)+1;const q=repeatAsk();haltListening();setHear(trH('بدالك بيقول'),q,'');setState('talk',tr('طلبت منه يعيد الجملة'));speak(q,listenForHearing);return}
+ T.rep=0;T.history.push({role:'hearing',text:t});logMsg('hearing',t);docAsk(t);
  /* they asked to repeat or go slower: Badalak slows down for the rest of this task and says its last sentence again, without asking the agent */
  if(T.lastSaid&&slowAsk(t)&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')){T.slow=true;haltListening();setHear(trH('بدالك بيقول'),T.lastSaid,'');setState('talk',tr('بدالك بيعيد أبطأ...'));speak(T.lastSaid,listenForHearing);return}
  if(!$('tDecide').classList.contains('hidden')||!$('tOk').classList.contains('hidden'))return;agent({type:'heard',text:t})}
