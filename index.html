@@ -37,7 +37,7 @@ button{cursor:pointer}
 .ochip{width:100%;display:flex;align-items:center;gap:10px;background:#E3F2EA;border:0;border-radius:16px;padding:10px 12px;margin-bottom:8px;font-family:inherit;text-align:start;color:var(--ink)}.ochip span{font-size:24px}.ochip b{flex:1;font-size:15px;line-height:1.4}.ochip small{background:#1F7A4D;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px}
 
 /* home */
-.top{background:var(--ink);color:var(--bg);padding:16px 18px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{background:var(--ink);color:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 18px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{font-size:26px;font-weight:800}.brand span{color:var(--or2)}
 select{min-height:48px;border:0;border-radius:999px;background:var(--ink2);color:var(--soft);padding:0 14px;font-size:15px}
 .body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
@@ -535,7 +535,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 
 <!-- ============ HOME ============ -->
 <section id="home" class="screen on" aria-label="الرئيسية">
-<button id="demoFab" class="hidden" style="position:fixed;top:72px;left:16px;min-height:48px;z-index:40;background:#E4602A;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:800 16px Cairo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)">▶ عرض تجريبي</button>
+<button id="demoFab" class="hidden" style="position:fixed;top:72px;left:16px;min-height:48px;z-index:40;background:#E4602A;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:800 16px Cairo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)">▶ تجربة</button>
 <div class="hhead">
 <div class="hbrand"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#13262F"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b></div></div>
 <label class="sr" for="lang">لهجة الشخص أمامك</label>
@@ -635,7 +635,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </section>
 
 <!-- ============ TASK ============ -->
-<div id="demoBadge" class="hidden" style="position:fixed;top:8px;left:8px;z-index:50;background:#E4602A;color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none">عرض تجريبي</div>
+<div id="demoBadge" class="hidden" style="position:fixed;top:8px;left:8px;z-index:50;background:#E4602A;color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none">تجربة</div>
 <section id="order" class="screen" aria-label="طلب من الصيدلية">
 <div class="top"><button class="back" id="oBack">→ رجوع</button><b style="font-size:18px">اطلب من الصيدلية</b><span style="width:70px"></span></div>
 <div class="body" id="oBody">
@@ -861,7 +861,7 @@ const EN={
 '🚨 عندي طوارئ دلوقتي':'🚨 I have an emergency now',
 // ---- home
 'الرئيسية':'Home',
-'▶ عرض تجريبي':'▶ Demo',
+'▶ عرض تجريبي':'▶ Demo','▶ تجربة':'▶ Demo','تجربة':'Demo',
 'عرض تجريبي':'Demo',
 'بَدالَك':'Badalak',
 'لهجة الشخص أمامك':'Language Badalak speaks to the person in front of you',
@@ -3142,6 +3142,7 @@ function openDoctor(){try{sessionStorage.setItem('wasl_open','doc')}catch(e){}dr
 /* «فلوس وفواتير» (his pick, Dec 17): like a payments counter (Basata). Pick the service, type the number and the amount,
    and Badalak says it to the cashier in one sentence, the number digit by digit. The number shows big for the cashier to check,
    and the cashier's answers show as text with ready replies. A photo of the bill is only a second choice. */
+Object.assign(EN,{'فودافون كاش':'Vodafone Cash','اتصالات كاش':'Etisalat Cash','أورانج كاش':'Orange Cash','إنستاباي':'InstaPay'});
 function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF?'درهم':'جنيه';
  const NETS=GULF?['اتصالات','دو']:['فودافون','أورانج','اتصالات','وي'];
  const WALS=GULF?['محفظة إلكترونية','أخرى']:['فودافون كاش','اتصالات كاش','أورانج كاش','إنستاباي','أخرى'];
@@ -3161,21 +3162,22 @@ function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF
  $('payNo').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
  if($('payCam'))$('payCam').onclick=()=>{d.remove();camHint='فاتورة';$('picIn').accept='image/*';$('camIn').click()};
  $('payGo').onclick=()=>{const num=$('payNum').value.replace(/[^\d٠-٩+]/g,''),amt=$('payAmt').value.replace(/[^\d٠-٩.,]/g,'');
-  if(opt==='نوع آخر'){const o=($('payOther')&&$('payOther').value.trim())||'';if(!o){$('payOther').focus();return}opt=o}if(num.length<4){$('payNum').focus();return}if(kind!=='bill'&&!amt){$('payAmt').focus();return}d.remove();paySay(kind,opt,num,amt,cur)}}
-function paySay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LANG==='en-US',sa=LANG==='ar-SA';
+  if(opt==='نوع آخر'){const o=($('payOther')&&$('payOther').value.trim())||'';if(!o){$('payOther').focus();return}opt=o}if(num.length<4){$('payNum').focus();return}if(kind!=='bill'&&!amt){$('payAmt').focus();return}d.remove();payFormSay(kind,opt,num,amt,cur)}}
+function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LANG==='en-US',sa=LANG==='ar-SA';
+ if(opt==='أخرى')opt='محفظة إلكترونية';const optE=EN[opt]||opt; /* «أخرى» alone is not a wallet name; the English sentence takes the English name */
  const digits=num.split('').join(' ');let first='';try{if(!sessionStorage.getItem('wasl_payIntro')){sessionStorage.setItem('wasl_payIntro','1');
   first=en?"Hello, I'm Badalak, an assistant speaking for a Deaf customer. ":sa?'السلام عليكم، أنا بدالك، مساعد ذكي وأتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. ':'السلام عليكم، أنا بدالك، مساعد ذكي وبتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. '}}catch(e){}
  const wants=en?'':sa?(uf?'تبي ':'يبي '):(uf?'عايزة ':'عايز '),v=(m,f)=>uf?f:m,money=amt?amt+' '+(en?(GULF?'dirhams':'pounds'):cur):'';
  let t;
- if(en)t={topup:`Please top up ${amt} on ${opt} number ${digits}.`,bill:`Please pay the ${opt} bill for number ${digits}${amt?', '+money:''}.`,cashout:`Please withdraw ${money} from ${opt}, number ${digits}.`,deposit:`Please deposit ${money} into ${opt}, number ${digits}.`}[kind];
+ if(en)t={topup:`Please top up ${amt} on ${optE} number ${digits}.`,bill:`Please pay the ${optE} bill for number ${digits}${amt?', '+money:''}.`,cashout:`Please withdraw ${money} from ${optE}, number ${digits}.`,deposit:`Please deposit ${money} into ${optE}, number ${digits}.`}[kind];
  else t={topup:`لو سمحت، ${wants}${v('يشحن','تشحن')} رصيد ${opt} بـ ${money} على الرقم ${digits}.`,
   bill:`لو سمحت، ${wants}${v('يدفع','تدفع')} فاتورة ${opt} على الرقم ${digits}${amt?'، والمبلغ '+money:''}.`,
   cashout:`لو سمحت، ${wants}${v('يسحب','تسحب')} ${money} من ${opt} على الرقم ${digits}.`,
   deposit:`لو سمحت، ${wants}${v('يودع','تودع')} ${money} في ${opt} على الرقم ${digits}.`}[kind];
  t=first+t;openFreeScreen();fSituation='دفع فواتير وشحن رصيد';
  drawReplies(en?['OK, go ahead','How much is the fee?','Yes, the number is right','No, the number is wrong']:sa?['تمام، كمّل','كم الرسوم؟','إيه، الرقم صحيح','لا، الرقم غلط']:['تمام، كمّل','الرسوم كام؟','أيوه، الرقم صح','لا، الرقم غلط'],false);
- let b=$('payBig');if(b)b.remove();b=document.createElement('div');b.id='payBig';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:50;background:#13262F;color:#fff;padding:12px 16px;text-align:center';
- b.innerHTML=`<button aria-label="${esc(tr('إغلاق'))}" style="position:absolute;top:8px;left:10px;background:none;border:0;color:#fff;font-size:22px">✕</button><small style="font-size:15px">${esc(tr(opt))}${money?' · '+esc(money):''}</small><b dir="ltr" style="display:block;font-size:40px;letter-spacing:3px">${esc(num)}</b>`;
+ let b=$('payBig');if(b)b.remove();b=document.createElement('div');b.id='payBig';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:50;background:#13262F;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center';
+ b.innerHTML=`<button aria-label="${esc(tr('إغلاق'))}" style="position:absolute;top:calc(2px + env(safe-area-inset-top));inset-inline-end:4px;min-width:48px;min-height:48px;background:none;border:0;color:#fff;font-size:22px">✕</button><small style="font-size:15px">${esc(tr(opt))}${money?' · '+esc(money):''}</small><b dir="ltr" style="display:block;font-size:40px;line-height:1.25;letter-spacing:3px;overflow-wrap:anywhere">${esc(num)}</b>`;
  document.body.appendChild(b);b.querySelector('button').onclick=()=>b.remove();
  $('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
 function openTaxi(){try{sessionStorage.setItem('wasl_open','taxi')}catch(e){}drawPics(PICS.find(c=>c.taxi),true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
