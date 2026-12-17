@@ -395,6 +395,7 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 .trok{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#3BAA6E,#23925A);color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(35,146,90,.28);animation:trIn .3s ease-out}
 .trok .si{width:50px;height:50px;border-radius:50%;background:#fff;color:#23925A;display:flex;align-items:center;justify-content:center;flex-shrink:0}.trok .si svg{width:28px;height:28px}
 .trok b{display:block;font-size:21px;font-weight:800}.trok small{display:block;font-size:14.5px;font-weight:600;color:#E3F5EA}
+#trial .trsg .ws-stage{--wsh:200px}#trial .trsg{margin-inline-start:52px;animation:trIn .3s ease-out}
 .trfoot{display:flex;gap:12px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom));flex-shrink:0}
 .trfoot button{min-height:54px;border:0;border-radius:999px;font:800 18px Cairo,sans-serif;padding:0 26px;flex:1;max-width:240px}
 .trfoot .trend{background:#E0362C;color:#fff;flex:0 1 220px}.trfoot .trdone{background:#13262F;color:#fff}.trfoot .tragain{background:#F2F4F5;color:var(--ink)}
@@ -4106,7 +4107,8 @@ const SIGN_URL=API_BASE+'wasl-sign';
 // Off until the user turns it on (#48: the library is still a trial and clips cost data); the user's choice is remembered.
 // Hidden until the library has at least one recorded clip (no clips = nothing real to show yet).
 let vsReady=false;
-function signOn(){if(!vsReady)return false;const v=store.get('wasl_signview',null);return v==null?false:!!v}
+// On by default for the judges' and owner's code links (Mohamed, 17 Dec 2026), so the sign view shows without looking for the switch; off for everyone else.
+function signOn(){if(!vsReady)return false;const v=store.get('wasl_signview',null);if(v!=null)return !!v;let jc='';try{jc=localStorage.getItem('wasl_jc')||''}catch(e){}return !!jc&&!window.TRIAL}
 let vsSeq=0;const vsLast={task:'',free:'',call:''};
 function vsBox(where){return $(where==='task'?'tSg':where==='call'?'cSg':'fSg')}
 function vsHome(id,where){const b=$(id);if(!b)return;const ws=vsBox(where).querySelector('.ws'),inPlayer=signOn()&&!!vsLast[where]&&ws;
@@ -4344,7 +4346,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
 (function(){
  if(!window.TRIAL)return;
  const T_=s=>tr(s);
- Object.assign(EN,{'وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد':'Trial mode · calls here are recorded, nobody is called','جرّب: افتح «مكالمات» وبعدين «دواء للبيت»':'Try it: open «Calls», then «Medicine home»','مكالمة تجربة · بنادول إكسترا':'Trial call · Panadol Extra','صيدلية النور':'Al Nour Pharmacy','صيدلية الشفاء':'Al Shifa Pharmacy','بدالك قال':'Badalak said','الصيدلية بتقول':'The pharmacy says','السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟':'Hello, I am Badalak, a smart assistant speaking for a Deaf customer. Do you have Panadol Extra?','للأسف يا فندم، بنادول إكسترا مش موجود عندنا.':'Sorry, we don\'t have Panadol Extra.','شكرًا يا فندم، مع السلامة.':'Thank you, goodbye.','بيتصل بصيدلية الشفاء...':'Calling Al Shifa Pharmacy...','بيرن...':'Ringing...','أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.':'Yes, we have it. We\'ll send it right away, and the delivery person will contact you about the address.','لقيناه في صيدلية الشفاء':'Found at Al Shifa Pharmacy','الدليفري هيكلمك عشان العنوان':'The delivery person will call you about the address','إنهاء المكالمة':'End call','تمام':'Done','جرّب تاني':'Try again','مكالمة تجربة':'Trial call'});
+ Object.assign(EN,{'وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد':'Trial mode · calls here are recorded, nobody is called','جرّب: افتح «مكالمات» وبعدين «دواء للبيت»':'Try it: open «Calls», then «Medicine home»','مكالمة تجربة · بنادول إكسترا':'Trial call · Panadol Extra','صيدلية النور':'Al Nour Pharmacy','صيدلية الشفاء':'Al Shifa Pharmacy','بدالك قال':'Badalak said','الصيدلية بتقول':'The pharmacy says','السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟':'Hello, I am Badalak, a smart assistant speaking for a Deaf customer. Do you have Panadol Extra?','للأسف يا فندم، بنادول إكسترا مش موجود عندنا.':'Sorry, we don\'t have Panadol Extra.','شكرًا يا فندم، مع السلامة.':'Thank you, goodbye.','بيتصل بصيدلية الشفاء...':'Calling Al Shifa Pharmacy...','بيرن...':'Ringing...','أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.':'Yes, we have it. We\'ll send it right away, and the delivery person will contact you about the address.','لقيناه في صيدلية الشفاء':'Found at Al Shifa Pharmacy','الدليفري هيكلمك عشان العنوان':'The delivery person will call you about the address','إنهاء المكالمة':'End call','تمام':'Done','جرّب تاني':'Try again','مكالمة تجربة':'Trial call','بنادول إكسترا':'Panadol Extra'});
  const FLASK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>';
  const LOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>';
  const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -4364,7 +4366,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
    AUD.onended=()=>{URL.revokeObjectURL(u);fin()};AUD.onerror=()=>{URL.revokeObjectURL(u);fin()};await AUD.play()}
    catch(e){if(r!==run)return fin();speak(T_(t),fin,{g:'f',vl:VL})}})();
   setTimeout(fin,20000)})}
- function stop(){run++;try{AUD.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+ function stop(){run++;try{AUD.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{WaslSigns.stop()}catch(e){}}
  const bars=()=>[10,18,26,34,22,38,28,16,32,40,24,14,30,20,12].map((h,i)=>`<i style="--h:${h}px;--o:${(.5+.5*Math.sin(Math.PI*i/14)).toFixed(2)};--d:${(i%5)*.12}s"></i>`).join('');
  function card(name){$('trCard').innerHTML=`<div class="trh"><span class="si">${svgI('phone')}</span><span><b>${esc(T_(name))}</b><small>${esc(T_('مكالمة تجربة · بنادول إكسترا'))}</small></span></div><div class="trbars" aria-hidden="true">${bars()}</div>`}
  function add(html){const b=$('trList');b.insertAdjacentHTML('beforeend',html);const s=$('trBody');s.scrollTop=s.scrollHeight}
@@ -4374,12 +4376,16 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('جرّب تاني'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
   if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
  function back(){stop();show('home');homeGroup('call')}
+ // the pharmacy's reply in sign language under its words (library clips, no server); the medicine name is written, never signed
+ async function signs(items,r){const box=document.createElement('div');box.className='sgbox trsg';box.setAttribute('aria-label',T_('كلام الطرف التاني بالإشارة'));$('trList').appendChild(box);
+  try{await WaslSigns.load()}catch(e){}live(r);const s=$('trBody');s.scrollTop=s.scrollHeight;
+  await Promise.race([WaslSigns.play(items,box,{}).catch(()=>{}),new Promise(ok=>setTimeout(ok,16000))]);live(r);s.scrollTop=s.scrollHeight}
  async function pharmacy(name,answer,r){
   card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));
   await wait(1600,r);dropNote();
   add(msg('me',L1));await say(L1,r);live(r);
   await wait(2600,r); // the pharmacist listens a few seconds before answering
-  add(msg('ph',answer));await wait(2200,r)}
+  add(msg('ph',answer));await signs(answer===NO?['SORRY','MEDICINE',{w:T_('بنادول إكسترا'),type:'med'},'NOT-AVAILABLE']:['YES','NOW','DELIVERY','ADDRESS'],r);await wait(1200,r)}
  async function play(){stop();const r=run;foot(false);
   try{
    await pharmacy('صيدلية النور',NO,r);
