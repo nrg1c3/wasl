@@ -584,30 +584,30 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <section id="me" class="screen" aria-label="بياناتي">
 <div class="top"><button class="back" id="meBack">→ رجوع</button><b style="font-size:18px">بياناتي</b><span style="width:70px"></span></div>
 <div class="body">
-<div class="card"><b id="uiT">لغة التطبيق</b><div class="seg" role="group" aria-labelledby="uiT"><button id="uiAr" lang="ar" dir="rtl">العربية</button><button id="uiEn" lang="en" dir="ltr">English</button></div><p class="lead" style="margin:0;font-size:14px">لغة الكلام مع اللي قدامك بتختارها من فوق في الرئيسية.</p></div>
-<div class="card"><div class="field"><label for="pCountry">البلد</label><select id="pCountry"></select></div><p class="lead" style="margin:0;font-size:14px">أرقام الطوارئ بتمشي على البلد ده.</p></div>
+<div class="card"><b id="uiT">لغة التطبيق</b><div class="seg" role="group" aria-labelledby="uiT"><button id="uiAr" lang="ar" dir="rtl">العربية</button><button id="uiEn" lang="en" dir="ltr">English</button></div><p class="lead" style="margin:0;font-size:14px">تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.</p></div>
+<div class="card"><div class="field"><label for="pCountry">البلد</label><select id="pCountry"></select></div><p class="lead" style="margin:0;font-size:14px">أرقام الطوارئ حسب هذا البلد.</p></div>
 <div id="meViewAt"></div>
-<p class="lead">بنستخدمها عشان نرد عنك من غير ما نسألك كل مرة. محفوظة على الموبايل ده بس، وأرقام الطوارئ مش بتخرج منه أبداً.</p>
+<p class="lead">نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.</p>
 <div class="card">
 <div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name"></div>
 <div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
-<div class="field"><label for="pVoice">بدالك يتكلم بصوت</label><select id="pVoice"><option value="auto">مثل صوتي (ذكر أو أنثى)</option><option value="f">أنثى</option><option value="m">ذكر</option></select></div>
-<div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادي</option><option value="1.15">عادي</option><option value="1.3">أسرع</option></select></div>
-<div class="field"><label for="pMem">بدالك يفتكر مهامك اللي فاتت</label><select id="pMem"><option value="on">أيوه، عشان يقولي «زي المرة اللي فاتت؟»</option><option value="off">لأ</option></select></div>
-<div class="field"><label for="pAll">حساسية من أدوية أو أكل</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
-<div class="field"><label for="pIns">التأمين الصحي</label><input id="pIns" placeholder="مثلاً: مفيش، أو اسم الشركة"></div>
+<div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">مثل صوتي (ذكر أو أنثى)</option><option value="f">أنثى</option><option value="m">ذكر</option></select></div>
+<div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادئ</option><option value="1.15">عادي</option><option value="1.3">أسرع</option></select></div>
+<div class="field"><label for="pMem">بدالك يتذكر مهامك السابقة</label><select id="pMem"><option value="on">نعم، لتطلب «مثل المرة السابقة»</option><option value="off">لا</option></select></div>
+<div class="field"><label for="pAll">حساسية من أدوية أو طعام</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
+<div class="field"><label for="pIns">التأمين الصحي</label><input id="pIns" placeholder="مثلًا: لا يوجد، أو اسم الشركة"></div>
 <div class="field"><label for="pAddr">العنوان</label><input id="pAddr"></div>
-<div class="field"><label for="pNotes">حاجات بدالك لازم يعرفها</label><textarea id="pNotes" rows="3"></textarea></div>
+<div class="field"><label for="pNotes">معلومات يحتاج بدالك أن يعرفها</label><textarea id="pNotes" rows="3"></textarea></div>
 <b style="margin-top:6px">بيانات الطوارئ</b>
 <div class="field"><label for="pBlood">فصيلة الدم</label><input id="pBlood" placeholder="مثلاً: O+"></div>
-<div class="field"><label for="pCond">أمراض مزمنة</label><input id="pCond" placeholder="مثلاً: سكر، ضغط"></div>
-<div class="field"><label for="pMeds">أدوية بتاخدها بانتظام</label><input id="pMeds"></div>
-<div class="row"><div class="field"><label for="pC1n">رقم طوارئ 1: الاسم</label><input id="pC1n" placeholder="ماما"></div><div class="field"><label for="pC1p">الرقم</label><input id="pC1p" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div></div>
+<div class="field"><label for="pCond">أمراض مزمنة</label><input id="pCond" placeholder="مثلًا: سكري، ضغط"></div>
+<div class="field"><label for="pMeds">أدوية تأخذها بانتظام</label><input id="pMeds"></div>
+<div class="row"><div class="field"><label for="pC1n">رقم طوارئ 1: الاسم</label><input id="pC1n" placeholder="أمي"></div><div class="field"><label for="pC1p">الرقم</label><input id="pC1p" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div></div>
 <div class="row"><div class="field"><label for="pC2n">رقم طوارئ 2: الاسم</label><input id="pC2n"></div><div class="field"><label for="pC2p">الرقم</label><input id="pC2p" type="tel" inputmode="tel"></div></div>
 <button class="btn" id="saveMe">احفظ</button>
 <div class="note" id="savedNote"></div>
 </div>
-<div class="card" id="coCard">
+<div class="card hidden" id="coCard">
 <b>كود الشركة أو الجمعية</b>
 <p class="lead" id="coLead">لو شغلك أو جمعيتك إدّتك كود، اكتبه هنا.</p>
 <div class="field"><label for="coCode">الكود</label><input id="coCode" autocomplete="off" autocapitalize="characters" dir="ltr" placeholder="NRG-2026"></div>
@@ -616,19 +616,19 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </div>
 <div class="card">
 <b>الخصوصية</b>
-<p class="lead">كل بياناتك على الموبايل ده. تقدر تمسحها كلها في أي وقت.</p>
+<p class="lead">كل بياناتك على هذا الهاتف. يمكنك مسحها كلها في أي وقت.</p>
 <button class="btn ghost" id="wipeMe" style="color:#B3261E;border-color:#B3261E">امسح كل بياناتي</button>
-<a class="btn ghost" href="privacy.html" style="text-align:center;text-decoration:none">اقرا سياسة الخصوصية</a>
+<a class="btn ghost" href="privacy.html" style="text-align:center;text-decoration:none">اقرأ سياسة الخصوصية</a>
 </div>
 <div class="card">
 <b>وضع العرض</b>
-<p class="lead">مشهد صيدلية جاهز للعروض والفيديو: فاطمة بتكلم الصيدلي، وتكتشف الحساسية، وتسألك. حضّر الأصوات مرة وإنت على النت، وبعدها يشتغل من غير نت.</p>
-<button class="btn ghost" id="demoPrep">حضّر أصوات العرض</button>
+<p class="lead">مشهد صيدلية جاهز للعروض والفيديو: فاطمة تكلّم الصيدلي، وتكتشف الحساسية، وتسألك. جهّز الأصوات مرة وأنت متصل بالإنترنت، وبعدها يعمل بدون إنترنت.</p>
+<button class="btn ghost" id="demoPrep">جهّز أصوات العرض</button>
 <button class="btn" id="demoRun">▶ شغّل العرض</button>
 </div>
 <div class="card">
 <b>الإشارات</b>
-<p class="lead">علّم بدالك إشاراتك، وتقدر تستخدمها جوه المهمة والمحادثة.</p>
+<p class="lead">علّم بدالك إشاراتك، واستخدمها داخل المهمة والمحادثة.</p>
 <button class="btn ghost" id="openSignsMe">افتح الكاميرا</button>
 </div>
 </div>
@@ -900,7 +900,7 @@ const EN={
 'فلوس وفواتير':'Money and bills','أدفع فاتورة':'Pay a bill','أشحن رصيد':'Top up my phone','عايز أشحن رصيد':'I want to top up my phone credit','البنك':'The bank','عايز أخلّص حاجة في البنك':'I want to do something at the bank','أحوّل فلوس':'Send money','عايز أحوّل فلوس':'I want to send money',
 'البطاقة':'ID card','عايز أطلع أو أجدد البطاقة':'I want to get or renew my ID card','الورق المطلوب':'Papers needed','عايز أعرف الورق المطلوب':'I want to know which papers are needed',
 'عايز أصرف الروشتة دي':'I want to fill this prescription','عايز أدفع فاتورة الكهربا':'I want to pay the electricity bill','عايز أشتري حاجة':'I want to buy something',
-' (زي المرة اللي فاتت)':' (like last time)',
+' (مثل المرة السابقة)':' (like last time)',
 'بقرا الصورة...':'Reading the photo...',
 'الصورة مش واضحة. صوّر تاني قريب ومن غير ضل.':'The photo is not clear. Take it again, closer and without shadow.',
 'النت ضعيف. جرّب تاني.':'Weak internet. Try again.',
@@ -923,51 +923,51 @@ const EN={
 'اتنسخ ✓':'Copied ✓',
 // ---- profile
 'لغة التطبيق':'App language',
-'لغة الكلام مع اللي قدامك بتختارها من فوق في الرئيسية.':'The language Badalak speaks to people is chosen at the top of the home screen.',
+'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'The language Badalak speaks to people is chosen at the top of the home screen.',
 'مقفول':'Off','شغّال':'On',
-'بنستخدمها عشان نرد عنك من غير ما نسألك كل مرة. محفوظة على الموبايل ده بس، وأرقام الطوارئ مش بتخرج منه أبداً.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
+'نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
 'الاسم':'Name','أنا':'I am','ذكر':'Male','أنثى':'Female',
-'بدالك يتكلم بصوت':'Badalak speaks with a voice of',
+'صوت بدالك':'Badalak speaks with a voice of',
 'مثل صوتي (ذكر أو أنثى)':'Like me (male or female)',
 
 'سرعة صوت بدالك':'Speed of Badalak\'s voice',
-'هادي':'Calm','عادي':'Normal','أسرع':'Faster',
-'بدالك يفتكر مهامك اللي فاتت':'Badalak remembers your past tasks',
-'أيوه، عشان يقولي «زي المرة اللي فاتت؟»':'Yes, so it can ask «like last time?»',
-'لأ':'No',
-'حساسية من أدوية أو أكل':'Allergy to medicine or food',
+'هادئ':'Calm','عادي':'Normal','أسرع':'Faster',
+'بدالك يتذكر مهامك السابقة':'Badalak remembers your past tasks',
+'نعم، لتطلب «مثل المرة السابقة»':'Yes, so it can ask «like last time?»',
+'لأ':'No','لا':'No','مفعّل':'On','متوقف':'Off',
+'حساسية من أدوية أو طعام':'Allergy to medicine or food',
 'مثلاً: البنسلين':'Example: penicillin',
 'التأمين الصحي':'Health insurance',
-'مثلاً: مفيش، أو اسم الشركة':'Example: none, or the company name',
+'مثلًا: لا يوجد، أو اسم الشركة':'Example: none, or the company name',
 'العنوان':'Address',
-'حاجات بدالك لازم يعرفها':'Things Badalak should know',
+'معلومات يحتاج بدالك أن يعرفها':'Things Badalak should know',
 'بيانات الطوارئ':'Emergency info',
 'فصيلة الدم':'Blood type',
 'مثلاً: O+':'Example: O+',
 'أمراض مزمنة':'Long-term illnesses',
-'مثلاً: سكر، ضغط':'Example: diabetes, blood pressure',
-'أدوية بتاخدها بانتظام':'Medicines you take regularly',
+'مثلًا: سكري، ضغط':'Example: diabetes, blood pressure',
+'أدوية تأخذها بانتظام':'Medicines you take regularly',
 'رقم طوارئ 1: الاسم':'Emergency contact 1: name',
 'ماما':'Mom',
 'الرقم':'Number',
 'رقم طوارئ 2: الاسم':'Emergency contact 2: name',
 'احفظ':'Save',
-'اتحفظ ✓ بدالك هيستخدم البيانات دي في المهام.':'Saved ✓ Badalak will use this in your tasks.',
+'تم الحفظ ✓ سيستخدم بدالك هذه البيانات في المهام.':'Saved ✓ Badalak will use this in your tasks.',
 'كود الشركة أو الجمعية':'Company or association code',
 'لو شغلك أو جمعيتك إدّتك كود، اكتبه هنا.':'If your work or association gave you a code, type it here.',
 'الكود':'Code',
 'فعّل الكود':'Use the code',
 'الخصوصية':'Privacy',
-'كل بياناتك على الموبايل ده. تقدر تمسحها كلها في أي وقت.':'All your data is on this phone. You can delete all of it anytime.',
+'كل بياناتك على هذا الهاتف. يمكنك مسحها كلها في أي وقت.':'All your data is on this phone. You can delete all of it anytime.',
 'امسح كل بياناتي':'Delete all my data',
-'اقرا سياسة الخصوصية':'Read the privacy policy',
-'هتتمسح بياناتك ومهامك وإشاراتك من الموبايل ده. متأكد؟':'Your info, tasks and signs will be deleted from this phone. Are you sure?',
+'اقرأ سياسة الخصوصية':'Read the privacy policy',
+'ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟':'Your info, tasks and signs will be deleted from this phone. Are you sure?',
 'وضع العرض':'Demo mode',
-'مشهد صيدلية جاهز للعروض والفيديو: فاطمة بتكلم الصيدلي، وتكتشف الحساسية، وتسألك. حضّر الأصوات مرة وإنت على النت، وبعدها يشتغل من غير نت.':'A ready pharmacy scene for shows and videos: Badalak talks to the pharmacist, finds the allergy, and asks you. Prepare the voices once while online, then it works offline.',
-'حضّر أصوات العرض':'Prepare demo voices',
+'مشهد صيدلية جاهز للعروض والفيديو: فاطمة تكلّم الصيدلي، وتكتشف الحساسية، وتسألك. جهّز الأصوات مرة وأنت متصل بالإنترنت، وبعدها يعمل بدون إنترنت.':'A ready pharmacy scene for shows and videos: Badalak talks to the pharmacist, finds the allergy, and asks you. Prepare the voices once while online, then it works offline.',
+'جهّز أصوات العرض':'Prepare demo voices',
 '▶ شغّل العرض':'▶ Play the demo',
 'الإشارات':'Signs',
-'علّم بدالك إشاراتك، وتقدر تستخدمها جوه المهمة والمحادثة.':'Teach Badalak your signs, and use them in tasks and translation.',
+'علّم بدالك إشاراتك، واستخدمها داخل المهمة والمحادثة.':'Teach Badalak your signs, and use them in tasks and translation.',
 'افتح الكاميرا':'Open the camera',
 // ---- quota
 'بَدالَك مقدَّم من {co}':'Badalak is offered by {co}',
@@ -1069,7 +1069,7 @@ const EN={
 'السماع محتاج نت. اتأكد من النت ودوس هنا':'Listening needs internet. Check your internet and tap here',
 'السماع عن طريق السيرفر وصل لحده النهارده. اكتب، أو دوس هنا تجرّب تاني':'Listening through the server reached today\'s limit. Type, or tap here to try again',
 '💊 أفكّرك قبل ما {m} يخلص؟ العلبة بتكفيك قد إيه؟':'💊 Remind you before {m} runs out? How long does the box last?',
-'عايز {m} (زي المرة اللي فاتت)':'I want {m} (like last time)',
+'أريد {m} (مثل المرة السابقة)':'I want {m} (like last time)',
 '💊 تذكير {m}':'💊 Reminder: {m}',
 '✓ هفكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.':'✓ I\'ll remind you on {d}, 3 days before it runs out.',
 '💊 {m} قرب يخلص - اطلبه من بدالك':'💊 {m} is running out - order it with Badalak',
@@ -1141,7 +1141,7 @@ const EN={
 'لو الكلام ما طلعش في المكالمة، حط الموبايل قريب من السماعة ودوس تاني.':'If they can\'t hear it on the call, hold the phone near the speaker and tap again.',
 'نوع تاني من الطوارئ':'A different emergency',
 'أرقام الطوارئ في مصر':'Emergency numbers in Egypt','أرقام الطوارئ في {c}':'Emergency numbers in {c}','أرقام الطوارئ في:':'Emergency numbers in:','غيّر ▾':'Change ▾','البلد':'Country',
-'أرقام الطوارئ بتمشي على البلد ده.':'The SOS screen uses this country\'s emergency numbers.','اتحفظ ✓ أرقام الطوارئ دلوقتي بتاعة {c}.':'Saved ✓ Emergency numbers are now for {c}.',
+'أرقام الطوارئ حسب هذا البلد.':'The SOS screen uses this country\'s emergency numbers.','تم الحفظ ✓ أرقام الطوارئ الآن حسب {c}.':'Saved ✓ Emergency numbers are now for {c}.',
 'الدفاع المدني':'Civil defence','الحماية المدنية':'Civil protection','الطوارئ':'Emergency','الطوارئ الموحد':'Unified emergency','الطوارئ (إسعاف وشرطة ومطافي)':'Emergency (ambulance, police, fire)',
 'الطوارئ الموحد (الرياض ومكة والمدينة والشرقية)':'Unified emergency (Riyadh, Makkah, Madinah, Eastern Province)','إسعاف (الصليب الأحمر)':'Ambulance (Red Cross)','إسعاف ومطافي':'Ambulance and fire',
 'شرطة (في المدن)':'Police (in towns)','الحرس الوطني (في الأرياف)':'National Guard (rural areas)','إسعاف ووقاية مدنية':'Ambulance and civil protection','الدرك':'Gendarmerie',
@@ -1495,7 +1495,6 @@ const GU={
 "عايز أصرف الروشتة دي": "أبي أصرف هذي الوصفة",
 "عايز أدفع فاتورة الكهربا": "أبي أدفع فاتورة الكهرباء",
 "عايز أشتري حاجة": "أبي أشتري غرض",
-" (زي المرة اللي فاتت)": " (مثل المرة اللي فاتت)",
 "بقرا الصورة...": "أقرا الصورة...",
 "الصورة مش واضحة. صوّر تاني قريب ومن غير ضل.": "الصورة مو واضحة. صوّر مرة ثانية من قريب وبدون ظل.",
 "النت ضعيف. جرّب تاني.": "النت ضعيف. جرّب مرة ثانية.",
@@ -1510,22 +1509,10 @@ const GU={
 "↻ اعملها تاني": "↻ سوّها مرة ثانية",
 "لسه مفيش مهام. ابدأ أول مهمة من \"اتكلم بدالي\".": "للحين ما فيه مهام. ابدأ أول مهمة من \"تكلّم عني\".",
 "اتنسخ ✓": "انتسخ ✓",
-"لغة الكلام مع اللي قدامك بتختارها من فوق في الرئيسية.": "لهجة الكلام مع اللي قدامك تختارها من فوق في الرئيسية.",
 "مقفول": "مقفل",
-"بنستخدمها عشان نرد عنك من غير ما نسألك كل مرة. محفوظة على الموبايل ده بس، وأرقام الطوارئ مش بتخرج منه أبداً.": "نستخدمها عشان نرد عنك بدون ما نسألك كل مرة. محفوظة على هذا الجوال بس، وأرقام الطوارئ ما تطلع منه أبداً.",
-"بدالك يفتكر مهامك اللي فاتت": "بدالك يتذكر مهامك اللي فاتت",
-"أيوه، عشان يقولي «زي المرة اللي فاتت؟»": "إيه، عشان يقول لي «مثل المرة اللي فاتت؟»",
 "لأ": "لا",
-"مثلاً: مفيش، أو اسم الشركة": "مثلاً: ما فيه، أو اسم الشركة",
-"حاجات بدالك لازم يعرفها": "أشياء لازم بدالك يعرفها",
-"مثلاً: سكر، ضغط": "مثلاً: سكري، ضغط",
-"أدوية بتاخدها بانتظام": "أدوية تاخذها بانتظام",
 "ماما": "أمي",
-"اتحفظ ✓ بدالك هيستخدم البيانات دي في المهام.": "انحفظ ✓ بدالك بيستخدم هذي البيانات في المهام.",
 "لو شغلك أو جمعيتك إدّتك كود، اكتبه هنا.": "لو شغلك أو جمعيتك عطوك كود، اكتبه هنا.",
-"كل بياناتك على الموبايل ده. تقدر تمسحها كلها في أي وقت.": "كل بياناتك على هذا الجوال. تقدر تمسحها كلها في أي وقت.",
-"هتتمسح بياناتك ومهامك وإشاراتك من الموبايل ده. متأكد؟": "بتنمسح بياناتك ومهامك وإشاراتك من هذا الجوال. متأكد؟",
-"علّم بدالك إشاراتك، وتقدر تستخدمها جوه المهمة والمحادثة.": "علّم بدالك إشاراتك، وتقدر تستخدمها داخل المهمة والمحادثة.",
 "الموبايل ده متفعّل مع {co}.": "هذا الجوال مفعّل مع {co}.",
 "خلصت مهام الشهر ده": "خلصت مهام هذا الشهر",
 "فاضلك {n} مهمة الشهر ده": "باقي لك {n} مهمة هذا الشهر",
@@ -1621,7 +1608,6 @@ const GU={
 "السماع محتاج نت. اتأكد من النت ودوس هنا": "السماع يحتاج نت. تأكد من النت واضغط هنا",
 "السماع عن طريق السيرفر وصل لحده النهارده. اكتب، أو دوس هنا تجرّب تاني": "السماع عن طريق السيرفر وصل حدّه اليوم. اكتب، أو اضغط هنا وجرّب مرة ثانية",
 "💊 أفكّرك قبل ما {m} يخلص؟ العلبة بتكفيك قد إيه؟": "💊 أذكّرك قبل ما {m} يخلص؟ العلبة تكفيك كم؟",
-"عايز {m} (زي المرة اللي فاتت)": "أبي {m} (مثل المرة اللي فاتت)",
 "✓ هفكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.": "✓ بذكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.",
 "💊 {m} قرب يخلص - اطلبه من بدالك": "💊 {m} قرّب يخلص - اطلبه من بدالك",
 "افتح بدالك ودوس اطلبه تاني": "افتح بدالك واضغط اطلبه مرة ثانية",
@@ -1633,7 +1619,6 @@ const GU={
 "اتقال: ": "انقال:",
 "✨ بيجهّز ردود...": "✨ يجهّز ردود...",
 "بسمع...": "أسمع...",
-"متوقف": "واقف",
 "المايك مقفول ({e}). اسمح بيه من إعدادات المتصفح": "المايك مقفل ({e}). اسمح له من إعدادات المتصفح",
 "السماع وقف. دوس هنا": "السماع وقف. اضغط هنا",
 "مصلحة حكومية": "دائرة حكومية",
@@ -1655,8 +1640,6 @@ const GU={
 "لو الكلام ما طلعش في المكالمة، حط الموبايل قريب من السماعة ودوس تاني.": "لو الكلام ما طلع في المكالمة، حط الجوال قريب من السماعة واضغط مرة ثانية.",
 "نوع تاني من الطوارئ": "نوع ثاني من الطوارئ",
 "البلد": "الدولة",
-"أرقام الطوارئ بتمشي على البلد ده.": "أرقام الطوارئ تمشي على هذي الدولة.",
-"اتحفظ ✓ أرقام الطوارئ دلوقتي بتاعة {c}.": "انحفظ ✓ أرقام الطوارئ الحين حقت {c}.",
 "الفلاش مش مدعوم": "الفلاش مو مدعوم",
 "الفلاش مش متاح": "الفلاش مو متاح",
 "إقفل": "سكّر",
@@ -2098,9 +2081,9 @@ function vg(){const p=profile();return p.voice==='m'||p.voice==='f'?p.voice:(p.s
 function vRate(){const r=parseFloat(profile().rate);return r>=0.8&&r<=1.6?r:1.15}
 function voiceName(){const m=vg()==='m';const n={'ar-EG':['فاطمة','ممدوح'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']}[LANG]||['فاطمة','ممدوح'];return n[m?1:0]}
 function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m'}
-$('wipeMe').onclick=()=>{if(!confirm(tr('هتتمسح بياناتك ومهامك وإشاراتك من الموبايل ده. متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
+$('wipeMe').onclick=()=>{if(!confirm(tr('ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
  let done=false;const go=()=>{if(!done){done=true;location.reload()}};try{const r=indexedDB.deleteDatabase('wasl-signs');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,1500)}catch(e){go()}};
-$('saveMe').onclick=()=>{const p={};for(const id in PF)p[PF[id]]=$(id).value.trim();store.set('wasl_profile',p);$('savedNote').textContent=tr('اتحفظ ✓ بدالك هيستخدم البيانات دي في المهام.')};
+$('saveMe').onclick=()=>{const p={};for(const id in PF)p[PF[id]]=$(id).value.trim();store.set('wasl_profile',p);$('savedNote').textContent=tr('تم الحفظ ✓ سيستخدم بدالك هذه البيانات في المهام.')};
 /* App language switch: saved on this phone; the page reloads in the new language and comes back here with what was typed. */
 function drawUiSw(){$('uiAr').setAttribute('aria-pressed',String(UI!=='en'));$('uiEn').setAttribute('aria-pressed',String(UI==='en'))}
 function setUI(u){buzz([30]);if(u===UI)return;store.set('wasl_ui',u);try{const d={};for(const id in PF)d[id]=$(id).value;sessionStorage.setItem('wasl_me_draft',JSON.stringify(d))}catch(e){}
@@ -2114,7 +2097,7 @@ $('quick').innerHTML=QUICK.map(q=>`<button class="qbtn">${esc(cap1(q.replace(/^(
 $('quick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('goal').value=QUICK[i];$('goal').focus()});
 
 /* ---------- my tasks ---------- */
-function bindRedo(){document.querySelectorAll('#taskList .redo').forEach(b=>b.onclick=()=>{drawPics(null);taskPhoto=null;$('goal').value=b.dataset.g+tr(' (زي المرة اللي فاتت)');const dt=$('goal').closest('details');if(dt)dt.open=true;show('talk')})}
+function bindRedo(){document.querySelectorAll('#taskList .redo').forEach(b=>b.onclick=()=>{drawPics(null);taskPhoto=null;$('goal').value=b.dataset.g+tr(' (مثل المرة السابقة)');const dt=$('goal').closest('details');if(dt)dt.open=true;show('talk')})}
 function drawTasks(){const t=store.get('wasl_tasks',[]);
  $('taskList').innerHTML=t.length?t.slice().reverse().map(x=>`<div class="task-item"><b>${esc(x.title)}</b><small>${esc(x.date)}</small><p>${esc(x.summary||tr('اتقفلت قبل ما تخلص.'))}</p>${x.goal?`<button class="btn ghost redo" data-g="${esc(x.goal)}" style="min-height:44px;font-size:16px">${tr('↻ اعملها تاني')}</button>`:''}</div>`).join(''):'<div class="empty">'+tr('لسه مفيش مهام. ابدأ أول مهمة من "اتكلم بدالي".')+'</div>';bindRedo()}
 
@@ -2424,7 +2407,7 @@ let refillMed='',refillGoal='',refillDue=0;
 function showRefill(med){refillMed=med;refillGoal=T?T.goal:'';$('tRefQ').textContent=tr('💊 أفكّرك قبل ما {m} يخلص؟ العلبة بتكفيك قد إيه؟',{m:med});$('tRefOk').classList.add('hidden');$('tRefCal').classList.add('hidden');$('tRefOpts').classList.remove('hidden');$('tRefill').classList.remove('hidden')}
 $('tRefOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(!d){$('tRefill').classList.add('hidden');return}
  refillDue=Date.now()+Math.max(1,d-3)*864e5;const when=new Date(refillDue).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
- if(!DEMO){const r=store.get('wasl_refills',[]).filter(x=>x.med!==refillMed);r.push({id:Date.now(),med:refillMed,goal:tr('عايز {m} (زي المرة اللي فاتت)',{m:refillMed}),due:refillDue});store.set('wasl_refills',r)}
+ if(!DEMO){const r=store.get('wasl_refills',[]).filter(x=>x.med!==refillMed);r.push({id:Date.now(),med:refillMed,goal:tr('أريد {m} (مثل المرة السابقة)',{m:refillMed}),due:refillDue});store.set('wasl_refills',r)}
  $('tRefOpts').classList.add('hidden');$('tRefQ').textContent=tr('💊 تذكير {m}',{m:refillMed});$('tRefOk').textContent=tr('✓ هفكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.',{d:when});$('tRefOk').classList.remove('hidden');$('tRefCal').classList.remove('hidden');buzz([40])});
 $('tRefCal').onclick=()=>{const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const st=new Date(refillDue);st.setHours(10,0,0,0);
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Badalak//AR','BEGIN:VEVENT','UID:wasl-'+Date.now()+'@wasl','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(st),'DTEND:'+f(st.getTime()+18e5),'SUMMARY:'+tr('💊 {m} قرب يخلص - اطلبه من بدالك',{m:refillMed}),'DESCRIPTION:'+tr('افتح بدالك ودوس اطلبه تاني'),'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+tr('{m} قرب يخلص',{m:refillMed}),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -2515,7 +2498,7 @@ async function prepDemo(){const btn=$('demoPrep'),en=LANG==='en-US',gu=LANG==='a
  for(const k of keys){btn.textContent=tr('بحضّر الأصوات {n}/{m}...',{n:ok,m:keys.length});try{await ttsBlob(mascTTS(L[k]),vl,DLG[k]||'f',true);ok++}catch(e){}}
  btn.disabled=false;btn.textContent=ok===keys.length?tr('الأصوات جاهزة ✓ (يشتغل من غير نت)'):tr('اتحضّر {n} من {m}، جرّب تاني',{n:ok,m:keys.length});}
 $('demoRun').onclick=runDemo;$('demoPrep').onclick=prepDemo;
-/* ?demo: one list with the four scenes in order. All four work with no internet (the face-to-face voices need «حضّر أصوات العرض» once, online). */
+/* ?demo: one list with the four scenes in order. All four work with no internet (the face-to-face voices need «جهّز أصوات العرض» once, online). */
 Object.assign(EN,{'العرض التجريبي':'Demo','بيشتغل من غير نت':'Works with no internet','صيدلية: بدالك بيتكلم عنك':'Pharmacy: Badalak speaks for you','طلب دوا على واتساب':'Order medicine on WhatsApp','طوارئ':'Emergency','قفل':'Close'});
 const DEMOS=[{i:'💊',l:'صيدلية: بدالك بيتكلم عنك',go:runDemo},{i:'💬',l:'طلب دوا على واتساب',go:()=>{oSetup();show('order');$('oDemo').click()}},
  {i:'🔳',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html?demo'+(GULF?'&l=ar-SA':UI==='en'?'&l=en-US':'')}},{i:'🚨',l:'طوارئ',go:()=>$('sosBtn').click()}];
@@ -2668,7 +2651,7 @@ function drawSosCountry(){const c=country(),eg=countryCode()==='EG';
  $('sosTypes').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pickSos(ts[i]));
  if(sosT&&!$('sosStep2').classList.contains('hidden')){if(sosDial(sosT,c))pickSos(sosT,true);else $('sosAgain').click()}}
 $('sosCty').onchange=()=>setCountry($('sosCty').value);
-if($('pCountry')){countryOptions($('pCountry'));$('pCountry').onchange=()=>{setCountry($('pCountry').value);$('savedNote').textContent=tr('اتحفظ ✓ أرقام الطوارئ دلوقتي بتاعة {c}.',{c:cName(country())});
+if($('pCountry')){countryOptions($('pCountry'));$('pCountry').onchange=()=>{setCountry($('pCountry').value);$('savedNote').textContent=tr('تم الحفظ ✓ أرقام الطوارئ الآن حسب {c}.',{c:cName(country())});
  if(UI!=='en'&&store.get('wasl_lang',null)==null&&(window.GULF_CC||['SA','AE','KW','QA','BH','OM']).includes(countryCode())!==GULF){try{const d={};for(const id in PF)d[id]=$(id).value;sessionStorage.setItem('wasl_me_draft',JSON.stringify(d));sessionStorage.setItem('wasl_me_cty','1')}catch(e){}location.replace(location.pathname+'?go=me')}}}
 drawSosCountry();
 function mapLink(){return sosPos?`https://maps.google.com/?q=${sosPos.lat.toFixed(6)},${sosPos.lng.toFixed(6)}`:''}
@@ -3000,7 +2983,7 @@ if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='fi
  const go=new URLSearchParams(location.search).get('go');
  if(go==='sos')setTimeout(()=>$('sosBtn').click(),300);if(go==='free')setTimeout(()=>{if(!welcomed()){$('welcome').classList.remove('hidden');return}openFreeScreen()},300);
  /* back from switching the app language: open بياناتي again with what was typed */
- if(go==='me'){history.replaceState(null,'',location.pathname);setTimeout(()=>{$('openMe').click();try{const d=JSON.parse(sessionStorage.getItem('wasl_me_draft')||'null');sessionStorage.removeItem('wasl_me_draft');if(d)for(const id in d)if($(id))$(id).value=d[id];if(sessionStorage.getItem('wasl_me_cty')){sessionStorage.removeItem('wasl_me_cty');$('savedNote').textContent=tr('اتحفظ ✓ أرقام الطوارئ دلوقتي بتاعة {c}.',{c:cName(country())})}}catch(e){}},50)}
+ if(go==='me'){history.replaceState(null,'',location.pathname);setTimeout(()=>{$('openMe').click();try{const d=JSON.parse(sessionStorage.getItem('wasl_me_draft')||'null');sessionStorage.removeItem('wasl_me_draft');if(d)for(const id in d)if($(id))$(id).value=d[id];if(sessionStorage.getItem('wasl_me_cty')){sessionStorage.removeItem('wasl_me_cty');$('savedNote').textContent=tr('تم الحفظ ✓ أرقام الطوارئ الآن حسب {c}.',{c:cName(country())})}}catch(e){}},50)}
 })();
 /* ================= PICTURES (one interface for everyone, #48) =================
    For users who read little (many Deaf users' first language is sign language). Home is big situation
@@ -3633,7 +3616,7 @@ $('oBack').onclick=()=>{OD=null;show('home')};
 $('oRefOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=oCur();if(!o)return;const d=+b.dataset.d;o.refDone=true;oSave(o);
  if(!d){$('oRef').classList.add('hidden');return}
  const due=Date.now()+Math.max(1,d-3)*864e5;const when=new Date(due).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
- if(!o.demo){const r=store.get('wasl_refills',[]).filter(x=>x.med!==o.med);r.push({id:Date.now(),med:o.med,goal:tr('عايز {m} (زي المرة اللي فاتت)',{m:o.med}),due});store.set('wasl_refills',r)}
+ if(!o.demo){const r=store.get('wasl_refills',[]).filter(x=>x.med!==o.med);r.push({id:Date.now(),med:o.med,goal:tr('أريد {m} (مثل المرة السابقة)',{m:o.med}),due});store.set('wasl_refills',r)}
  $('oRefOpts').classList.add('hidden');$('oRefOk').textContent=tr('✓ هفكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.',{d:when});$('oRefOk').classList.remove('hidden');buzz([40])});
 
 /* ---------- home: button and the open order ---------- */
@@ -3861,12 +3844,12 @@ async function signShow(where,text){text=String(text||'').trim();if(!text)return
    «حجم الكلام» and «تباين عالي». Everything is kept on this phone only (wasl_* keys, so «امسح كل بياناتي» clears it). */
 Object.assign(EN,{
 'عرض الكلام':'How words look','حجم الكلام':'Text size','كبير':'Large','أكبر':'Larger',
-'كلام اللي قدامك والكروت بيكبروا.':"The other person's words and the cards get bigger.",
+'يكبر كلام الشخص أمامك والبطاقات.':"The other person's words and the cards get bigger.",
 'تباين عالي':'High contrast','ألوان أقوى، وكلام أبيض على أسود':'Stronger colours, white words on black',
-'تنبيه الكلام':'Speech alert','اهتزاز ونور على جنب الشاشة لما اللي قدامك يبدأ يتكلم':'A vibration and a light on the screen edge when the other person starts talking',
+'تنبيه الكلام':'Speech alert','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام':'A vibration and a light on the screen edge when the other person starts talking',
 'جملي':'My sentences','جملي:':'My sentences:',
-'جمل بتقولها كتير، زي اسمك أو عنوانك. بتظهر زراير في الترجمة وجوه المهمة. محفوظة على الموبايل ده بس.':'Sentences you say often, like your name or address. They show as buttons in Translate and in a task. Saved on this phone only.',
-'جملة جديدة':'New sentence','مثلاً: أنا أصم، اكتبلي لو سمحت':"e.g. I'm Deaf, please write it down",'ضيف':'Add','احفظ التعديل':'Save change',
+'جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في الترجمة وداخل المهمة. محفوظة على هذا الهاتف فقط.':'Sentences you say often, like your name or address. They show as buttons in Translate and in a task. Saved on this phone only.',
+'جملة جديدة':'New sentence','مثلًا: أنا أصم، اكتب لي من فضلك':"e.g. I'm Deaf, please write it down",'أضف':'Add','احفظ التعديل':'Save change',
 '↑ فوق':'↑ Up','↓ تحت':'↓ Down','✎ عدّل':'✎ Edit','✕ امسح':'✕ Delete',
 'لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'No sentences yet. Type one and add it, or pick one of these:',
 'أنا أصم، اكتبلي لو سمحت':"I'm Deaf. Please write it down for me.",'ممكن تكتبلي العنوان؟':'Could you write the address down for me?',
@@ -3874,7 +3857,7 @@ Object.assign(EN,{
 'وصلت لأقصى عدد ({n}). امسح كلمة الأول.':'You reached the limit ({n}). Delete a word first.',
 'الجملة دي موجودة.':'That sentence is already saved.','الكلمة دي موجودة.':'That word is already saved.','اتحفظت ✓':'Saved ✓',
 'كلماتي':'My words',
-'أسماء وكلمات تخصك: اسم دكتورك، شارعك، الدوا اللي بتاخده، أسماء أهلك. بدالك بيبعتها مع الطلبات للذكاء الاصطناعي عشان يكتبها صح. محفوظة على الموبايل ده.':"Names and words of yours: your doctor, your street, the medicine you take, your family's names. Badalak sends them with requests so the AI spells them right. Saved on this phone.",
+'أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.':"Names and words of yours: your doctor, your street, the medicine you take, your family's names. Badalak sends them with requests so the AI spells them right. Saved on this phone.",
 'كلمة جديدة':'New word','مثلاً: د. سامي، شارع التحرير':'e.g. Dr. Samy, Tahrir Street','امسح {w}':'Delete {w}',
 '✨ ظبّطها':'✨ Polish','خلّي بدالك يظبط الجملة':'Let Badalak polish the sentence',
 'بدالك هيقول كده. تقدر تعدّل:':'Badalak will say this. You can edit it:','رجّع كلامي':'Use my words',
@@ -3882,15 +3865,10 @@ Object.assign(EN,{
 'اكتب كلامك الأول':'Type your words first','بدالك سابها زي ما هي':'Badalak kept it as it is','لحظة...':'One moment...'
 });
 Object.assign(GU,{
-'عرض الكلام':'عرض الكلام','كلام اللي قدامك والكروت بيكبروا.':'كلام اللي قدامك والكروت يكبرون.',
-'اهتزاز ونور على جنب الشاشة لما اللي قدامك يبدأ يتكلم':'اهتزاز ونور على طرف الشاشة لما اللي قدامك يبدأ يتكلم',
-'جمل بتقولها كتير، زي اسمك أو عنوانك. بتظهر زراير في الترجمة وجوه المهمة. محفوظة على الموبايل ده بس.':'جمل تقولها وايد، مثل اسمك أو عنوانك. تطلع أزرار في الترجمة وداخل المهمة. محفوظة على هذا الجوال بس.',
-'مثلاً: أنا أصم، اكتبلي لو سمحت':'مثلاً: أنا أصم، اكتب لي لو سمحت','ضيف':'أضف',
-'لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'للحين ما فيه جمل. اكتب جملة وأضفها، أو اختر وحدة من هذي:',
+'عرض الكلام':'عرض الكلام','لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'للحين ما فيه جمل. اكتب جملة وأضفها، أو اختر وحدة من هذي:',
 'أنا أصم، اكتبلي لو سمحت':'أنا أصم، اكتب لي لو سمحت','ممكن تكتبلي العنوان؟':'ممكن تكتب لي العنوان؟',
 'وصلت لأقصى عدد ({n}). امسح جملة الأول.':'وصلت للحد ({n}). امسح جملة أول.','وصلت لأقصى عدد ({n}). امسح كلمة الأول.':'وصلت للحد ({n}). امسح كلمة أول.',
 'الجملة دي موجودة.':'هذي الجملة موجودة.','الكلمة دي موجودة.':'هذي الكلمة موجودة.','اتحفظت ✓':'انحفظت ✓',
-'أسماء وكلمات تخصك: اسم دكتورك، شارعك، الدوا اللي بتاخده، أسماء أهلك. بدالك بيبعتها مع الطلبات للذكاء الاصطناعي عشان يكتبها صح. محفوظة على الموبايل ده.':'أسماء وكلمات تخصك: اسم دكتورك، شارعك، الدواء اللي تاخذه، أسماء أهلك. بدالك يرسلها مع الطلبات للذكاء الاصطناعي عشان يكتبها صح. محفوظة على هذا الجوال.',
 '✨ ظبّطها':'✨ رتّبها','خلّي بدالك يظبط الجملة':'خلّ بدالك يرتّب الجملة',
 'بدالك هيقول كده. تقدر تعدّل:':'بدالك بيقول كذا. تقدر تعدّل:',
 'النت ضعيف. سيبت كلامك زي ما هو.':'النت ضعيف. خلّيت كلامك مثل ما هو.',
@@ -3926,17 +3904,17 @@ window.speechAlert=function(){if(DEMO||!store.get('wasl_alert',true))return;if(!
 /* ---------- بياناتي: the new cards ---------- */
 const sw=(id,ic,t,sm)=>`<button class="psw" id="${id}" role="switch" aria-checked="false"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="tx"><b>${esc(tr(t))}</b><small>${esc(tr(sm))}</small></span><span class="swl" id="${id}L"></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
 const html=`<div class="card" id="viewCard"><b id="fsT">${esc(tr('حجم الكلام'))}</b><div class="seg seg3" role="group" aria-labelledby="fsT"><button id="fsN" data-v="n">${esc(tr('عادي'))}</button><button id="fsL" data-v="l" style="font-size:20px">${esc(tr('كبير'))}</button><button id="fsX" data-v="x" style="font-size:22px">${esc(tr('أكبر'))}</button></div>
-<p class="lead" style="margin:0;font-size:14px">${esc(tr('كلام اللي قدامك والكروت بيكبروا.'))}</p>
+<p class="lead" style="margin:0;font-size:14px">${esc(tr('يكبر كلام الشخص أمامك والبطاقات.'))}</p>
 ${sw('hcSw','<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>','تباين عالي','ألوان أقوى، وكلام أبيض على أسود')}
-${sw('saSw','<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/>','تنبيه الكلام','اهتزاز ونور على جنب الشاشة لما اللي قدامك يبدأ يتكلم')}</div>
-<div class="card" id="phCard"><b>${esc(tr('جملي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('جمل بتقولها كتير، زي اسمك أو عنوانك. بتظهر زراير في الترجمة وجوه المهمة. محفوظة على الموبايل ده بس.'))}</p>
-<div id="phList"></div><div class="field"><label for="phIn">${esc(tr('جملة جديدة'))}</label><div class="addrow"><input id="phIn" maxlength="${PH_LEN}" placeholder="${esc(tr('مثلاً: أنا أصم، اكتبلي لو سمحت'))}"><button class="btn" id="phAdd" type="button">${esc(tr('ضيف'))}</button></div></div><div class="note" id="phNote" aria-live="polite"></div></div>
-<div class="card" id="wdCard"><b>${esc(tr('كلماتي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('أسماء وكلمات تخصك: اسم دكتورك، شارعك، الدوا اللي بتاخده، أسماء أهلك. بدالك بيبعتها مع الطلبات للذكاء الاصطناعي عشان يكتبها صح. محفوظة على الموبايل ده.'))}</p>
-<div class="wlist" id="wdList"></div><div class="field"><label for="wdIn">${esc(tr('كلمة جديدة'))}</label><div class="addrow"><input id="wdIn" maxlength="${W_LEN}" placeholder="${esc(tr('مثلاً: د. سامي، شارع التحرير'))}"><button class="btn" id="wdAdd" type="button">${esc(tr('ضيف'))}</button></div></div><div class="note" id="wdNote" aria-live="polite"></div></div>`;
+${sw('saSw','<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/>','تنبيه الكلام','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام')}</div>
+<div class="card" id="phCard"><b>${esc(tr('جملي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في الترجمة وداخل المهمة. محفوظة على هذا الهاتف فقط.'))}</p>
+<div id="phList"></div><div class="field"><label for="phIn">${esc(tr('جملة جديدة'))}</label><div class="addrow"><input id="phIn" maxlength="${PH_LEN}" placeholder="${esc(tr('مثلًا: أنا أصم، اكتب لي من فضلك'))}"><button class="btn" id="phAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="phNote" aria-live="polite"></div></div>
+<div class="card" id="wdCard"><b>${esc(tr('كلماتي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.'))}</p>
+<div class="wlist" id="wdList"></div><div class="field"><label for="wdIn">${esc(tr('كلمة جديدة'))}</label><div class="addrow"><input id="wdIn" maxlength="${W_LEN}" placeholder="${esc(tr('مثلاً: د. سامي، شارع التحرير'))}"><button class="btn" id="wdAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="wdNote" aria-live="polite"></div></div>`;
 $('meViewAt').outerHTML=html;
 
 function setFs(v){const h=document.documentElement;h.classList.remove('fsl','fsx');if(v==='l'||v==='x')h.classList.add('fs'+v);store.set('wasl_fs',v==='l'||v==='x'?v:'n');drawView();try{fitHear()}catch(e){}}
-function setSw(id,on){$(id).setAttribute('aria-checked',String(on));$(id+'L').textContent=tr(on?'شغّال':'مقفول')}
+function setSw(id,on){$(id).setAttribute('aria-checked',String(on));$(id+'L').textContent=tr(on?'مفعّل':'متوقف')}
 function drawView(){const v=store.get('wasl_fs','n');['fsN','fsL','fsX'].forEach(id=>$(id).setAttribute('aria-pressed',String($(id).dataset.v===v||(id==='fsN'&&v!=='l'&&v!=='x'))));
  setSw('hcSw',document.documentElement.classList.contains('hc'));setSw('saSw',!!store.get('wasl_alert',true))}
 ['fsN','fsL','fsX'].forEach(id=>$(id).onclick=()=>{buzz([30]);setFs($(id).dataset.v)});
@@ -3955,7 +3933,7 @@ function drawPh(){const L=myPhr(),el=$('phList');
   else if(a==='rm'){M.splice(i,1);if(phEdit===i)phEditEnd();phSave(M,true)}
   else if(a==='ed'){phEdit=i;$('phIn').value=M[i];$('phAdd').textContent=tr('احفظ التعديل');$('phIn').focus()}}));
  drawPhrBtns()}
-function phEditEnd(){phEdit=-1;$('phAdd').textContent=tr('ضيف')}
+function phEditEnd(){phEdit=-1;$('phAdd').textContent=tr('أضف')}
 function phSave(M,quiet){store.set('wasl_phr',M.slice(0,PH_MAX));drawPh();if(!quiet)$('phNote').textContent=tr('اتحفظت ✓')}
 $('phAdd').onclick=()=>{const t=clean($('phIn').value,PH_LEN);if(!t){$('phIn').focus();return}const M=myPhr();$('phNote').textContent='';
  if(phEdit>=0&&phEdit<M.length){M[phEdit]=t;phEditEnd();$('phIn').value='';phSave(M);return}
