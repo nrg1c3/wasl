@@ -211,7 +211,7 @@ async function pastWelcome(page) {
     await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
     const r = await page.evaluate(() => ({ on: document.getElementById('talk').classList.contains('on'), t: [...document.querySelectorAll('#pics button')].map(x => x.textContent),
       hs: document.documentElement.scrollWidth - innerWidth }));
-    r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && !r.t.some(x => /دوّر على دوا/.test(x)) && /دوا بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دوا بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
+    r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && !r.t.some(x => /دوّر على دواء/.test(x)) && /دواء بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دواء بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
     r.t.some(x => /دكتور|فلوس وفواتير/.test(x)) ? fail(tag + ' pharmacy', 'old sections shown') : pass(tag + ' pharmacy', 'no doctor / bills sections');
     r.hs > 0 ? fail(tag + ' pharmacy', `scrolls sideways by ${r.hs}px`) : pass(tag + ' pharmacy', 'no sideways scroll');
     // box / strip / bottle (#50): pictures after the card, «رجوع» back to the cards, the choice goes in the sentence
@@ -222,13 +222,13 @@ async function pastWelcome(page) {
     q.length === 4 && /علبة/.test(q[1]) && /شريط/.test(q[2]) && /مش مهم/.test(q[3]) ? pass(tag + ' pharmacy', 'headache: box / strip / doesn\'t matter') : fail(tag + ' pharmacy', `qty: ${q.join(' | ')}`);
     await page.locator('#pics button.back').click(); await page.waitForTimeout(200);
     (await cards()).length === 15 ? pass(tag + ' pharmacy', 'qty «رجوع» back to the cards') : fail(tag + ' pharmacy', 'qty «رجوع» lost the cards');
-    await page.locator('#pics button', { hasText: 'دوا للبرد' }).click(); await page.waitForTimeout(200);
+    await page.locator('#pics button', { hasText: 'دواء للبرد' }).click(); await page.waitForTimeout(200);
     q = await cards();
     const qs = await page.evaluate(() => { const b = [...document.querySelectorAll('#pics button')]; return { hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48 || x.offsetWidth < 48).length }; });
     q.length === 5 && /إزازة/.test(q[3]) && !qs.hs && !qs.small ? pass(tag + ' pharmacy', 'cold: box / strip / bottle, 48px+, no sideways scroll') : fail(tag + ' pharmacy', `qty: ${q.join(' | ')} ${JSON.stringify(qs)}`);
     await page.locator('#pics button', { hasText: 'شريط' }).click(); await page.waitForTimeout(200);
     const goal = await page.evaluate(() => document.getElementById('goal').value);
-    goal === 'عايز شريط دوا للبرد والكحة' ? pass(tag + ' pharmacy', 'sentence: ' + goal) : fail(tag + ' pharmacy', 'sentence: ' + goal);
+    goal === 'عايز شريط دواء للبرد والكحة' ? pass(tag + ' pharmacy', 'sentence: ' + goal) : fail(tag + ' pharmacy', 'sentence: ' + goal);
     await page.evaluate(() => drawPics(PICS[0], true)); await page.waitForTimeout(200);
     await page.locator('#pics button.back').click(); await page.waitForTimeout(300);
     (await page.evaluate(() => document.getElementById('home').classList.contains('on'))) ? pass(tag + ' pharmacy', '«رجوع» goes home') : fail(tag + ' pharmacy', '«رجوع» did not go home');
@@ -401,13 +401,13 @@ async function pastWelcome(page) {
     const cards = () => page.evaluate(() => [...document.querySelectorAll('#pics button')].map(b => b.textContent));
     const pop = () => page.evaluate(() => { const p = document.getElementById('medsPop'); return p && !p.classList.contains('hidden') ? p.innerText.replace(/\s+/g, ' ') : ''; });
     let t = await cards();
-    t.some(x => /دوا بتاعي/.test(x)) && !t.some(x => /عدّل أدويتي/.test(x)) ? pass(tag + ' meds', '«➕ دوا بتاعي» after the ready cards') : fail(tag + ' meds', 'cards: ' + t.join(' | '));
-    await page.locator('#pics button', { hasText: 'دوا بتاعي' }).click(); await page.waitForTimeout(150);
+    t.some(x => /دواء بتاعي/.test(x)) && !t.some(x => /عدّل أدويتي/.test(x)) ? pass(tag + ' meds', '«➕ دواء بتاعي» after the ready cards') : fail(tag + ' meds', 'cards: ' + t.join(' | '));
+    await page.locator('#pics button', { hasText: 'دواء بتاعي' }).click(); await page.waitForTimeout(150);
     /موبايلك بس/.test(await pop()) ? pass(tag + ' meds', 'consent before the first one') : fail(tag + ' meds', 'no consent: ' + await pop());
     await page.locator('#medsPop button', { hasText: 'لأ' }).click(); await page.waitForTimeout(100);
     const no = await page.evaluate(() => ({ ok: localStorage.getItem('wasl_meds_ok'), m: localStorage.getItem('wasl_meds') }));
     !(await pop()) && !no.ok && !no.m ? pass(tag + ' meds', '«لأ» closes and saves nothing') : fail(tag + ' meds', JSON.stringify(no));
-    await page.locator('#pics button', { hasText: 'دوا بتاعي' }).click(); await page.locator('#medsPop button', { hasText: 'موافق' }).click();
+    await page.locator('#pics button', { hasText: 'دواء بتاعي' }).click(); await page.locator('#medsPop button', { hasText: 'موافق' }).click();
     await page.locator('#medsPop button', { hasText: 'أكتب الاسم' }).click(); await page.fill('#mmIn', 'بانادول إكسترا');
     await page.locator('#medsPop button', { hasText: 'احفظ' }).click(); await page.waitForTimeout(150);
     t = await cards();
@@ -436,7 +436,7 @@ async function pastWelcome(page) {
     del === 0 ? pass(tag + ' meds', 'delete after «تمسح…؟»') : fail(tag + ' meds', 'after delete: ' + del);
     await page.evaluate(() => { medsSet(Array.from({ length: 10 }, (_, i) => ({ id: 'x' + i, name: 'دوا ' + (i + 1), at: 1 }))); openPharm(); medAdd(); });
     t = await cards();
-    !t.some(x => /دوا بتاعي/.test(x)) && /عندك 10 أدوية/.test(await pop()) ? pass(tag + ' meds', 'at 10: no «➕», delete one first') : fail(tag + ' meds', 'limit: ' + await pop());
+    !t.some(x => /دواء بتاعي/.test(x)) && /عندك 10 أدوية/.test(await pop()) ? pass(tag + ' meds', 'at 10: no «➕», delete one first') : fail(tag + ' meds', 'limit: ' + await pop());
     if (page.errs.length) fail(tag + ' meds', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
@@ -692,7 +692,7 @@ async function pastWelcome(page) {
     await ctx.close();
   }
 
-  // «دوّر على دوا» with a fake server: 3 places; the 2nd has it, so the 3rd is never called. Then a monthly call limit on the
+  // «دوّر على دواء» with a fake server: 3 places; the 2nd has it, so the 3rd is never called. Then a monthly call limit on the
   // 2nd call stops the whole run with its reason. Padding on the screen, 48px+ buttons, no sideways scroll.
   console.log('\n== find a medicine (hunt), fake server');
   for (const run of ['found', 'limit']) {
@@ -709,15 +709,15 @@ async function pastWelcome(page) {
         S.judges++; return J(S.judges === 1 ? { ok: true, has: 'no', held: false, price: '', summary: 'مش عندهم.' } : { ok: true, has: 'yes', held: true, price: '45 جنيه', summary: 'عندهم وحجزوه.' }); }
       if (/wasl-call-start/.test(u)) { S.starts.push(b.to); if (run === 'limit' && S.starts.length === 2) return J({ ok: false, why: 'calls' }, 403);
         return J({ cid: 'h' + S.starts.length, mode: 'sim' }); }
-      if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدوا.' } : { state: 'live', lines: L }); }
+      if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدواء.' } : { state: 'live', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call3', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
     // testers only: ?hunt turns the card on (and keeps it on), so it is card 5 of the pharmacy cards
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
-    if (run === 'found') card.length === 16 && /دوّر على دوا/.test(card[4]) ? pass('hunt', '?hunt shows «دوّر على دوا» as pharmacy card 5') : fail('hunt', 'tester card: ' + card.join(' | '));
-    await page.locator('#pics button', { hasText: 'دوّر على دوا' }).click(); await page.waitForTimeout(300);
+    if (run === 'found') card.length === 16 && /دوّر على دواء/.test(card[4]) ? pass('hunt', '?hunt shows «دوّر على دواء» as pharmacy card 5') : fail('hunt', 'tester card: ' + card.join(' | '));
+    await page.locator('#pics button', { hasText: 'دوّر على دواء' }).click(); await page.waitForTimeout(300);
     const look = await page.evaluate(() => { const c = document.querySelector('#hunt .cbody'), cs = getComputedStyle(c), b = [...document.querySelectorAll('#hunt button')].filter(x => x.offsetParent);
       return { pad: parseFloat(cs.paddingLeft), hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48).length }; });
     await page.fill('#hWhat', 'بانادول إكسترا'); await page.fill('#hArea', 'المقطم'); await page.click('#hFind'); await page.waitForTimeout(800);
