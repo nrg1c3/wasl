@@ -568,8 +568,6 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <textarea id="goal" class="goal" placeholder="مثلًا: أريد دواء الضغط الموجود في الوصفة"></textarea>
 <div class="qgrid hidden" id="quick"></div>
 </details>
-<button class="ordlink hidden" id="openOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg><span><b>لست في الصيدلية؟ اطلب دواء للبيت</b><small>أكتب للصيدلية على واتساب، وأقرأ لك ردهم</small></span></button>
-<button class="ordlink calllink" id="openCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>مكالمة: بدالك يتصل عنك</b><small>اكتب الرقم وما تريد، وبدالك يكلمهم ويكتب لك ردهم</small></span></button>
 <div style="flex:1"></div>
 <button class="btn or startbig" id="startTask">▶ ابدأ</button>
 </div>
@@ -2003,7 +2001,7 @@ function medEdit(){const m=medsGet();if(!m.length){medsClose();return medsRedraw
 /* «دوّر على دوا» shows to testers only until it is released: open the app once with ?hunt to turn it on, ?hunt=0 to turn it off */
 function huntOn(){try{const m=location.search.match(/[?&]hunt(?:=([^&]*))?(?:&|$)/);if(m){m[1]==='0'?localStorage.removeItem('wasl_tester_hunt'):localStorage.setItem('wasl_tester_hunt','1')}return localStorage.getItem('wasl_tester_hunt')==='1'}catch(e){return false}}
 function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[bk,...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:gridFromHome?[bk,...PICS]:PICS;
- $('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
+/* «وجهًا لوجه» is only for the person in front of you: ordering for home and calls live under «اتصال» */ if($('openOrder'))$('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
  /* a new list starts at the top: «رجوع» and the first card (the police station's «🚨 طوارئ») must be on screen, even when the place was low in the grid */
  const sb=$('pics').closest('.body');if(sb)sb.scrollTop=0;
  $('pics').innerHTML=list.map(x=>`<button class="pic${x.back?' back':''}${x.map?' pmap':''}${x.cam?' pcam':''}${x.sos?' psos':''}${x.mine?' pmine':''}"><i aria-hidden="true">${x.i}</i>${esc(x.l)}</button>`).join('');
@@ -3476,7 +3474,7 @@ function callIncoming(cid,mode){if(!$('cSetup'))callBuild();
  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
  $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;
  callState('think',tr('بيرد على المكالمة...'));show('call');buzz([150,80,150]);CL.timer=setTimeout(callPoll,300)}
-$('openCall').onclick=()=>{buzz([30]);callOpen()};
+if($('openCall'))$('openCall').onclick=()=>{buzz([30]);callOpen()};
 /* «بدالك على الكاونتر» lives in «وجهًا لوجه» only, not inside the pharmacy screen */ if($('openCounter'))$('openCounter').onclick=()=>{buzz([30]);location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')};
 /* «أنا أصم»: a big sign to show the person in front (phone held toward them, not flipped). */
 /* the sign is for the person in front: conversation language; the close hint is for the user: app language */
@@ -3601,7 +3599,7 @@ $('oRefOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=oCur(
  $('oRefOpts').classList.add('hidden');$('oRefOk').textContent=tr('✓ هفكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.',{d:when});$('oRefOk').classList.remove('hidden');buzz([40])});
 
 /* ---------- home: button and the open order ---------- */
-$('openOrder').onclick=oOpen;
+if($('openOrder'))$('openOrder').onclick=oOpen;
 function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0);return oAll().find(x=>x.id===id)})();const el=$('orderChip');
  if(!o||o.state==='done'||o.state==='cancel'){el.innerHTML='';return}
  el.innerHTML=`<button class="ochip"><span>💊</span><b>${esc(o.pharmacy)}: ${esc(O_STATE[o.state]||'')}</b><small>${tr('افتح')}</small></button>`;el.firstElementChild.onclick=oOpen}
