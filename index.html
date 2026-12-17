@@ -592,7 +592,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name"></div>
 <div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
 <div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">مثل صوتي (ذكر أو أنثى)</option><option value="f">أنثى</option><option value="m">ذكر</option></select></div>
-<div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادئ</option><option value="1.15">عادي</option><option value="1.3">أسرع</option></select></div>
+<div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادئ: أوضح لكبار السن</option><option value="1.15">عادي: مناسب لأغلب الناس</option><option value="1.3">أسرع: لمن يسمع جيدًا</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.</p></div>
 <div class="field"><label for="pMem">بدالك يتذكر مهامك السابقة</label><select id="pMem"><option value="on">نعم، لتطلب «مثل المرة السابقة»</option><option value="off">لا</option></select></div>
 <div class="field"><label for="pAll">حساسية من أدوية أو طعام</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
 <div class="field"><label for="pIns">التأمين الصحي</label><input id="pIns" placeholder="مثلًا: لا يوجد، أو اسم الشركة"></div>
@@ -931,7 +931,7 @@ const EN={
 'مثل صوتي (ذكر أو أنثى)':'Like me (male or female)',
 
 'سرعة صوت بدالك':'Speed of Badalak\'s voice',
-'هادئ':'Calm','عادي':'Normal','أسرع':'Faster',
+'هادئ: أوضح لكبار السن':'Calm: clearer for older people','عادي: مناسب لأغلب الناس':'Normal: right for most people','أسرع: لمن يسمع جيدًا':'Faster: for people who hear well','لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.':'If the person in front of you asks to repeat or slow down, Badalak says it again, slower, by itself.','بدالك بيعيد أبطأ...':'Badalak is repeating, slower...','هادئ':'Calm','عادي':'Normal','أسرع':'Faster',
 'بدالك يتذكر مهامك السابقة':'Badalak remembers your past tasks',
 'نعم، لتطلب «مثل المرة السابقة»':'Yes, so it can ask «like last time?»',
 'لأ':'No','لا':'No','مفعّل':'On','متوقف':'Off',
@@ -2078,7 +2078,12 @@ function taskProfile(){const p=profile(),o={};['name','sex','address','allergies
 /* Badalak's voice matches the user by default, so a man is never spoken for in a woman's voice unless he picks it. */
 function vg(){const p=profile();return p.voice==='m'||p.voice==='f'?p.voice:(p.sex==='f'?'f':'m')}
 /* How fast Badalak speaks, picked in بياناتي. Pitch stays the same. */
-function vRate(){const r=parseFloat(profile().rate);return r>=0.8&&r<=1.6?r:1.15}
+function vRate(){const r=parseFloat(profile().rate),b=r>=0.8&&r<=1.6?r:1.15;let sl=false;try{sl=!!(T&&T.slow)}catch(e){}return sl?Math.max(0.85,Math.round(b*0.82*100)/100):b}
+/* The hearing person asked Badalak to repeat or slow down («معلش تاني», «مش سامع», «براحة», «على مهلك»…). Short lines only, whole words only (Mohamed, 17 Dec 2026). */
+const SLOW_W=['معلش','معليش','مش سامع','ما سمعت','ماسمعت','مسمعتش','ما سمعتك','مش فاهم','ما فهمت','مافهمت','براحة','براحه','بالراحة','بالراحه','بشويش','شوي شوي','شوية شوية','على مهلك','ع مهلك','عيد تاني','عيدها','عيد','كرر','كررها','مرة تانية','مرة ثانية','أعد','اعد','again','repeat','slowly','slow down','pardon'],
+ SLOW_ALONE=['تاني','ثاني','نعم','أفندم','افندم','ايش','إيش','ايه','إيه','عفوا','عفوًا','sorry','what'];
+function slowAsk(t){const n=' '+String(t||'').toLowerCase().replace(/[؟?!.،,]/g,' ').replace(/\s+/g,' ').trim()+' ';if(n.length>42)return false;
+ return SLOW_ALONE.includes(n.trim())||SLOW_W.some(w=>n.includes(' '+w+' '))}
 function voiceName(){const m=vg()==='m';const n={'ar-EG':['فاطمة','ممدوح'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']}[LANG]||['فاطمة','ممدوح'];return n[m?1:0]}
 function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m'}
 $('wipeMe').onclick=()=>{if(!confirm(tr('ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
@@ -2316,6 +2321,8 @@ function playFiller(){if(DEMO||!T||T.over||!fillWanted||player||fillP||Date.now(
   const url=URL.createObjectURL(b);AUD.defaultPlaybackRate=vRate();AUD.src=url;AUD.playbackRate=vRate();await new Promise(res=>{AUD.onended=AUD.onerror=res;const pl=AUD.play();if(pl)pl.catch(res)});URL.revokeObjectURL(url);
   if(T&&!T.over&&fillWanted)startListening()}catch(e){}finally{fillP=null}})()}
 function flushHeard(){heardTimer=null;if(!T||T.over||!heardBuf.trim())return;const t=heardBuf.trim();heardBuf='';T.history.push({role:'hearing',text:t});logMsg('hearing',t);docAsk(t);
+ /* they asked to repeat or go slower: Badalak slows down for the rest of this task and says its last sentence again, without asking the agent */
+ if(T.lastSaid&&slowAsk(t)&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')){T.slow=true;haltListening();setHear(trH('بدالك بيقول'),T.lastSaid,'');setState('talk',tr('بدالك بيعيد أبطأ...'));speak(T.lastSaid,listenForHearing);return}
  if(!$('tDecide').classList.contains('hidden')||!$('tOk').classList.contains('hidden'))return;agent({type:'heard',text:t})}
 async function agent(event){if(!T||T.over)return;const my=++T.seq;
  setState('think',tr('بدالك بيفكر...'));$('tDecide').classList.add('hidden');$('tOk').classList.add('hidden');asking(null);
@@ -2379,7 +2386,7 @@ $('startTask').onclick=async()=>{const goal=$('goal').value.trim();if(!goal){$('
  if(!DEMO&&!store.get('wasl_consent2',false)){if(!confirm(tr('قبل أول مهمة:\n\nعشان بدالك يخلّص المهمة، الكلام اللي بيتقال قدامك بيتحول لكتابة بخدمة المتصفح (Google أو Apple)، وبعدها بيتبعت هو وطلبك واسمك والحساسية والتأمين لو كتبتهم لخدمة ذكاء اصطناعي (Claude من Anthropic)، والجمل اللي بدالك هيقولها بتتبعت لخدمة الصوت (Telnyx).\n\nلو المهمة نجحت، مفيش حاجة من دي بتتحفظ عندنا. لو حصل خطأ، بنحتفظ بالمحادثة 7 أيام عشان نصلّح التطبيق، وبعدها بتتمسح. وتقدر تمسح بياناتك من الموبايل في أي وقت.\n\nموافق؟')))return;store.set('wasl_consent2',true)}
  if(alOn){stopAlerts(true);drawAlChip()}
  const ok=DEMO?true:await micOk();if(ok!==true){alert(tr('بدالك محتاج المايك عشان يسمع اللي قدامك. اسمح بالمايك من إعدادات المتصفح ({e})',{e:ok}));return}
- T={goal,history:[],seq:0,over:false,title:goal,lastSaid:'',tid:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};lastTid=null;refillMed='';lastMap='';prefetchFillers();
+ T={goal,history:[],seq:0,over:false,slow:false,title:goal,lastSaid:'',tid:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};lastTid=null;refillMed='';lastMap='';prefetchFillers();
  $('tTitle').textContent=goal;$('tLog').innerHTML='';if(taskPhoto){$('hPhoto').src=taskPhoto;$('hPhoto').classList.remove('hidden')}else $('hPhoto').classList.add('hidden');drawProg({n:1,total:3});liveCap('',false);$('tLiveLab').textContent=tr('كلام اللي قدامك هيظهر هنا');drawCards('tCards',[]);
  ['tDecide','tSum','tType','tOk'].forEach(id=>$(id).classList.add('hidden'));asking(null);$('tFoot').classList.remove('hidden');
  setHear(trH('بدالك'),trH('أهلاً بيك'),trH('صاحب الموبايل أصم، وأنا مساعده.'));show('task');
