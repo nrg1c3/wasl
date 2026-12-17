@@ -1808,7 +1808,7 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
-Object.assign(EN,{'طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
+Object.assign(EN,{'أريد الذهاب إلى:':'Please take me to:','إغلاق':'Close','افتح في الخرائط':'Open in Maps','طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
 const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
 
@@ -2269,9 +2269,17 @@ const CARD={
 if(UI==='en'||GULF)Object.values(CARD).forEach(c=>c.l=tr(c.l));
 let lastMap='';
 const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+/* «اعرض للسائق» (his ask, Dec 17): the place in big letters over a map inside Badalak, to turn the phone to the driver.
+   The embedded map shows no «Upgrade to a smarter Google Maps» bar; «افتح في الخرائط» still opens the full app. */
+function driverMap(q){q=String(q||'').trim();if(!q)return;let d=$('drvMap');if(d)d.remove();d=document.createElement('div');d.id='drvMap';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.style.cssText='position:fixed;inset:0;z-index:55;background:#fff;color:#13262F;display:flex;flex-direction:column';
+ const emb='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&hl='+(UI==='en'?'en':'ar')+'&z=15&output=embed';
+ d.innerHTML=`<div style="padding:16px 16px 10px;text-align:center"><small style="font-size:16px;color:#5b6870">${esc(tr('أريد الذهاب إلى:'))}</small><b style="display:block;font-size:38px;line-height:1.25;margin-top:4px">${esc(q)}</b></div><iframe src="${esc(emb)}" title="${esc(q)}" style="flex:1;border:0;width:100%" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe><div style="display:flex;gap:10px;padding:12px"><button class="btn ghost" id="drvClose" style="flex:1">${esc(tr('إغلاق'))}</button><a class="btn or" id="drvOpen" href="${esc(mapUrl(q))}" target="_blank" rel="noopener" style="flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center">${esc(tr('افتح في الخرائط'))}</a></div>`;
+ document.body.appendChild(d);$('drvClose').onclick=()=>d.remove()}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.pmap[data-q]');if(!a)return;e.preventDefault();driverMap(a.dataset.q)},true);
 function drawCards(id,cards){const el=$(id);if(!el)return;
  el.innerHTML=(cards||[]).filter(c=>CARD[c.k]).map(c=>{const d=CARD[c.k];const v=String(c.v||'').trim();
-  if(c.k==='map'){if(!v)return'';lastMap=v;return `<a class="pcard pmap" style="--cc:${d.c}" href="${esc(mapUrl(v))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.s}</svg><b>${esc(v)}</b><small>${d.l}</small></a>`}
+  if(c.k==='map'){if(!v)return'';lastMap=v;return `<a class="pcard pmap" data-q="${esc(v)}" style="--cc:${d.c}" href="${esc(mapUrl(v))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.s}</svg><b>${esc(v)}</b><small>${d.l}</small></a>`}
   return `<div class="pcard${v.length>9?' long':''}" style="--cc:${d.c}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.s}</svg>${v?`<b>${esc(v)}</b>`:''}<small>${d.l}</small></div>`}).join('');
  if(el.innerHTML)buzz([60])}
 function liveCap(t,on){const b=$('tLive');$('tLiveText').innerHTML=nums(t);$('tLiveLab').textContent=tr(on?'اللي قدامك بيقول دلوقتي':'آخر كلام قاله اللي قدامك');b.classList.toggle('on',!!on);b.scrollTop=b.scrollHeight}
@@ -2382,7 +2390,7 @@ $('tSend').onclick=()=>{const t=$('tInput').value.trim();if(!t||!T)return;$('tIn
  T.history.push({role:'user',text:full});logMsg('user',full);agent({type:'typed',text:full})};
 $('tInput').onkeydown=e=>{if(e.key==='Enter')$('tSend').click()};
 $('tSign').onclick=()=>openSigns('task');
-$('tMap').onclick=()=>{const def=lastMap||(profile().address||'');const q=prompt(tr('اكتب العنوان اللي عايز توريه للي قدامك على الخريطة'),def);if(!q||!q.trim())return;lastMap=q.trim();if(T){T.history.push({role:'user',text:tr('فتحت الخريطة على: ')+lastMap})}window.open(mapUrl(lastMap),'_blank')};
+$('tMap').onclick=()=>{const def=lastMap||(profile().address||'');const q=prompt(tr('اكتب العنوان اللي عايز توريه للي قدامك على الخريطة'),def);if(!q||!q.trim())return;lastMap=q.trim();if(T){T.history.push({role:'user',text:tr('فتحت الخريطة على: ')+lastMap})}driverMap(lastMap)};
 function endTask(){if(DEMO){DEMO.timers.forEach(clearTimeout);DEMO=null;$('demoBadge').classList.add('hidden')}haltListening();clearTimeout(heardTimer);heardBuf='';if(player){try{player.pause()}catch(e){}}player=null;if(T&&!T.over){T.over=true;saveTask(T.summary||'')}T=null;onHeard=onInterim=onListenState=null;show('home')}
 $('tEnd').onclick=()=>{if((T&&T.summary)||confirm(tr('تنهي المهمة؟')))endTask()};
 $('tHome').onclick=endTask;
@@ -3073,6 +3081,7 @@ $('picWrite').onclick=gated(()=>typeGoal(''));
   d.onclick=e=>{if(e.target===d){d.remove();arm()}}}
  addEventListener('popstate',()=>{
   if($('exitAsk')){$('exitAsk').remove();arm();return}
+  if($('drvMap')){$('drvMap').remove();arm();return}
   const cur=document.querySelector('.screen.on'),grp=$('homeMain')&&$('homeMain').classList.contains('hidden');
   if(!cur||cur.id==='home'){if(grp){homeGroup('');arm();return}askExit();return}
   const b=cur.querySelector('.top .back');try{if(b)b.click()}catch(e){}
