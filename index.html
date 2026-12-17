@@ -2859,9 +2859,14 @@ function sgMeta(){return SG.metaP||(SG.metaP=(async()=>{let man=null;
 function sgLib(S){return SG.libP||(SG.libP=(async()=>{let ids=[];try{const r=await fetch('signs/templates/index.json');if(r.ok){const j=await r.json();if(j.feat===S.FEAT)ids=j.ids||[]}}catch(e){}
   const out=[];let i=0;const one=async()=>{while(i<ids.length){const id=ids[i++];try{const r=await fetch('signs/templates/'+encodeURIComponent(id)+'.json');if(r.ok)out.push(...S.fromTemplateFile(await r.json()))}catch(e){}}};
   await Promise.all([one(),one(),one(),one()]);SG.lib=new Set(out.map(t=>t.id)).size;return out})())}
+/* Tester switch (#signset): read only a short list of signs, so the camera picks among a few (fewer mix-ups).
+   Open the app once with ?signset=pharmacy (or ?signset=ID,ID,ID); ?signset=0 turns it off. The user's own taught signs stay. */
+const SIGNSETS={pharmacy:['HELLO','I-AM-DEAF','WANT_NEED','MEDICINE','PILLS','HEAD','PAIN','FEVER','STOMACH','HOW-MANY_HOW-MUCH','YES','NO','THANK-YOU','GOODBYE']};
+function signSet(){try{const m=location.search.match(/[?&]signset(?:=([^&]*))?(?:&|$)/);if(m){const v=decodeURIComponent(m[1]||'pharmacy').trim();v==='0'?localStorage.removeItem('wasl_tester_signset'):localStorage.setItem('wasl_tester_signset',v)}
+ const v=localStorage.getItem('wasl_tester_signset');if(!v)return null;const ids=SIGNSETS[v]||v.split(',').map(x=>x.trim()).filter(Boolean);return ids.length?new Set(ids):null}catch(e){return null}}
 async function sgTemplates(){const S=await loadS2V();const[lib,me]=await Promise.all([sgLib(S),S.mine.templates()]);SG.mineN={};
  me.forEach(t=>{SG.mineN[t.label]=(SG.mineN[t.label]||0)+1;if(!SG.meta[t.id]||SG.meta[t.id].mine)SG.meta[t.id]={id:t.id,ar:t.label,icon:t.icon||'✋',mine:true}});
- S.setTemplates(lib.concat(me));return lib.length+me.length}
+ const set=signSet(),all=lib.concat(me).filter(t=>!set||set.has(t.id)||String(t.id).startsWith('me:'));S.setTemplates(all);return all.length}
 /* old signs (one frame each, localStorage) can't be used any more */
 let sgOld=false;try{if(localStorage.getItem('signs')){const o=JSON.parse(localStorage.getItem('signs'));sgOld=Array.isArray(o)&&o.length>0;localStorage.removeItem('signs')}}catch(e){}
 
