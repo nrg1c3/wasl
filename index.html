@@ -722,8 +722,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </section>
 
 <!-- ============ FREE ============ -->
-<section id="free" class="screen" aria-label="المحادثة الحرة">
-<div class="top"><button class="back" id="freeBack">→ رجوع</button><b style="font-size:18px">ترجمة</b><button class="back" id="freeGo">▶ ابدأ</button></div>
+<section id="free" class="screen" aria-label="محادثة عامة">
+<div class="top"><button class="back" id="freeBack">→ رجوع</button><b style="font-size:18px">محادثة عامة</b><button class="back" id="freeGo">▶ ابدأ</button></div>
 <div class="body">
 <div class="state"><span class="dot" id="fDot"></span><span id="fState">دوس "ابدأ"، واسند الموبايل.</span></div>
 <p class="note srvnote">الموبايل ده بيسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، وبيصرف نت أكتر شوية.</p>
@@ -807,8 +807,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D97A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
 <h3 id="qbTitle">خلصت مهام الشهر ده</h3>
 <p class="lead" id="qbText" style="font-size:17px;color:var(--ink)"></p>
-<p class="lead">الطوارئ شغالة في أي وقت. والترجمة بتفضل تكتب الكلام، بس من غير ردود ذكية.</p>
-<button class="btn" id="qbFree">افتح الترجمة</button>
+<p class="lead">الطوارئ شغالة في أي وقت. والمحادثة العامة بتفضل تكتب الكلام، بس من غير ردود ذكية.</p>
+<button class="btn" id="qbFree">افتح المحادثة العامة</button>
 <button class="btn ghost" id="qbOk">تمام</button>
 </div></div>
 <div id="sayFix" class="ovl hidden" role="dialog" aria-modal="true" aria-labelledby="sfTitle"><div class="card">
@@ -873,7 +873,7 @@ const EN={
 'تنبيهات الأصوات مقفولة · شغّلها':'Sound alerts are off · Turn on',
 'تنبيهات الأصوات شغالة':'Sound alerts are on',
 'بدالك يتكلم عنك':'Speak for me',
-'ترجمة':'Translate',
+'محادثة عامة':'General chat',
 'طوارئ':'SOS',
 'باقي التطبيق':'More',
 'بياناتي':'My info',
@@ -916,8 +916,8 @@ const EN={
 'توقفت قبل أن تنتهي.':'Closed before it finished.',
 '↻ أعدها مرة أخرى':'↻ Do it again',
 'لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.':'No tasks yet. Start your first one from "Speak for me".',
-'مهمة انتهت':'tasks done','مرة ترجمة':'translations','ساعدتك':'helped you',
-'✓ {n} مهمة':'✓ {n} task{s}','💬 {n} ترجمة':'💬 {n} translation{s}','🔔 {n} تنبيه':'🔔 {n} alert{s}',
+'مهمة انتهت':'tasks done','محادثة':'chats','ساعدتك':'helped you',
+'✓ {n} مهمة':'✓ {n} task{s}','💬 {n} محادثة':'💬 {n} chat{s}','🔔 {n} تنبيه':'🔔 {n} alert{s}',
 'تقييمات بدالك':'Badalak ratings',
 'اتنسخ ✓':'Copied ✓',
 // ---- profile
@@ -973,12 +973,12 @@ const EN={
 'الموبايل ده متفعّل مع {co}.':'This phone is active with {co}.',
 'خلصت مهام الشهر ده':'You used all your tasks this month',
 'فاضلك {n} مهمة الشهر ده':'{n} task{s} left this month',
-'مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها الترجمة بتتحسب مهمة.':'Your tasks this month: {u} of {l}. They renew on {d}. SOS is never counted. Each time you open Translate counts as one task.',
+'مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها المحادثة العامة بتتحسب مهمة.':'Your tasks this month: {u} of {l}. They renew on {d}. SOS is never counted. Each time you open Translate counts as one task.',
 'استخدمت الـ {n} مهمة بتوعك مع {co} الشهر ده.':'You used your {n} tasks with {co} this month.',
 'استخدمت الـ {n} مهمة المجانية بتاعة الشهر ده.':'You used your {n} free tasks this month.',
 ' هيرجعوا تاني يوم {d}.':' They come back on {d}.',
-'الطوارئ شغالة في أي وقت. والترجمة بتفضل تكتب الكلام، بس من غير ردود ذكية.':'SOS always works. Translate still shows the words, but without smart replies.',
-'افتح الترجمة':'Open Translate',
+'الطوارئ شغالة في أي وقت. والمحادثة العامة بتفضل تكتب الكلام، بس من غير ردود ذكية.':'SOS always works. Translate still shows the words, but without smart replies.',
+'افتح المحادثة العامة':'Open General chat',
 'تمام':'OK',
 'بتأكد من الكود...':'Checking the code...',
 'اتفعّل ✓ الموبايل ده بقى مع {co}.':'Done ✓ This phone is now with {co}.',
@@ -1493,11 +1493,9 @@ const GU={
 "الموبايل ده متفعّل مع {co}.": "هذا الجوال مفعّل مع {co}.",
 "خلصت مهام الشهر ده": "خلصت مهام هذا الشهر",
 "فاضلك {n} مهمة الشهر ده": "باقي لك {n} مهمة هذا الشهر",
-"مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها الترجمة بتتحسب مهمة.": "مهامك هذا الشهر: {u} من {l}. تتجدد يوم {d}. الطوارئ ما تنحسب، وكل مرة تفتح فيها الترجمة تنحسب مهمة.",
 "استخدمت الـ {n} مهمة بتوعك مع {co} الشهر ده.": "استخدمت الـ {n} مهمة حقتك مع {co} هذا الشهر.",
 "استخدمت الـ {n} مهمة المجانية بتاعة الشهر ده.": "استخدمت الـ {n} مهمة المجانية حقت هذا الشهر.",
 " هيرجعوا تاني يوم {d}.": " ترجع يوم {d}.",
-"الطوارئ شغالة في أي وقت. والترجمة بتفضل تكتب الكلام، بس من غير ردود ذكية.": "الطوارئ شغّالة في أي وقت. والترجمة تظل تكتب الكلام، بس بدون ردود ذكية.",
 "تمام": "زين",
 "بتأكد من الكود...": "أتأكد من الكود...",
 "اتفعّل ✓ الموبايل ده بقى مع {co}.": "تفعّل ✓ هذا الجوال صار مع {co}.",
@@ -2445,9 +2443,9 @@ function statsData(){const t=store.get('wasl_tasks',[]),st=store.get('wasl_stats
  return{done,free:st.free||0,alerts:(store.get('wasl_alert_log',[])||[]).length,rated:rated.length,up}}
 /* the «✓ مهمة · 💬 ترجمة · 🔔 تنبيه» counters left the home screen (Mohamed, 17 Dec 2026: confusing, and a tap opened nothing). The numbers stay in «مهامي». */
 function drawStats(){const el=$('stats');if(el)el.classList.add('hidden')}
-function drawStatsOld(){const d=statsData(),el=$('stats');const parts=[];const pl=n=>({n,s:n===1?'':'s'});if(d.done)parts.push(tr('✓ {n} مهمة',pl(d.done)));if(d.free)parts.push(tr('💬 {n} ترجمة',pl(d.free)));if(d.alerts)parts.push(tr('🔔 {n} تنبيه',pl(d.alerts)));
+function drawStatsOld(){const d=statsData(),el=$('stats');const parts=[];const pl=n=>({n,s:n===1?'':'s'});if(d.done)parts.push(tr('✓ {n} مهمة',pl(d.done)));if(d.free)parts.push(tr('💬 {n} محادثة',pl(d.free)));if(d.alerts)parts.push(tr('🔔 {n} تنبيه',pl(d.alerts)));
  el.innerHTML=parts.map(p=>'<span>'+p+'</span>').join('');el.classList.toggle('hidden',!parts.length)}
-function drawKpis(){const d=statsData();$('kpis').innerHTML=`<div><b>${d.done}</b><small>${tr('مهمة انتهت')}</small></div><div><b>${d.free}</b><small>${tr('مرة ترجمة')}</small></div><div><b>${d.rated?Math.round(100*d.up/d.rated)+'%':'—'}</b><small>${tr('ساعدتك')}</small></div>`;$('shareRates').classList.toggle('hidden',!d.rated)}
+function drawKpis(){const d=statsData();$('kpis').innerHTML=`<div><b>${d.done}</b><small>${tr('مهمة انتهت')}</small></div><div><b>${d.free}</b><small>${tr('محادثة')}</small></div><div><b>${d.rated?Math.round(100*d.up/d.rated)+'%':'—'}</b><small>${tr('ساعدتك')}</small></div>`;$('shareRates').classList.toggle('hidden',!d.rated)}
 $('shareRates').onclick=async()=>{const t=store.get('wasl_tasks',[]).filter(x=>x.rating);const csv='date,completed,rating,reason\n'+t.map(x=>[new Date(x.id||0).toISOString().slice(0,16),x.done?1:0,x.rating,'"'+(x.why||'').replace(/"/g,'')+'"'].join(',')).join('\n');
  try{const f=new File([csv],'badalak-ratings.csv',{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:tr('تقييمات بدالك')});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='badalak-ratings.csv';a.click()};
@@ -3078,7 +3076,7 @@ const SIT=[
  {k:'basket',l:'كاشير',c:'#B8431A',t:'#FBE6D4',cash:1},
  {k:'places',l:'أماكن أخرى',c:'#8F4612',t:'#F6E6D8',more:1}];
 /* «وجهًا لوجه»: the person is in front of you (the cards above + these). «اتصال»: Badalak phones for you. */
-const TOOLS=[{k:'chat',l:'ترجمة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
+const TOOLS=[{k:'chat',l:'محادثة عامة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
 const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دواء للبيت',go:()=>oOpen()},{k:'steth',l:'موعد طبيب',go:()=>callOpen(tr('عايز أحجز كشف عند الدكتور'))},{k:'bank',l:'اتصال بالبنك',go:()=>callOpen(tr('عايز أسأل البنك عن حاجة'))}];
 if(UI==='en'||GULF){SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l));CALLS.forEach(x=>x.l=tr(x.l))}
 const welcomed=()=>store.get('wasl_welcome',false)===true;
@@ -3966,7 +3964,7 @@ Object.assign(EN,{
 'تباين عالي':'High contrast','ألوان أقوى، وكلام أبيض على أسود':'Stronger colours, white words on black',
 'تنبيه الكلام':'Speech alert','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام':'A vibration and a light on the screen edge when the other person starts talking',
 'جملي':'My sentences','جملي:':'My sentences:',
-'جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في الترجمة وداخل المهمة. محفوظة على هذا الهاتف فقط.':'Sentences you say often, like your name or address. They show as buttons in Translate and in a task. Saved on this phone only.',
+'جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في المحادثة العامة وداخل المهمة. محفوظة على هذا الهاتف فقط.':'Sentences you say often, like your name or address. They show as buttons in Translate and in a task. Saved on this phone only.',
 'جملة جديدة':'New sentence','مثلًا: أنا أصم، اكتب لي من فضلك':"e.g. I'm Deaf, please write it down",'أضف':'Add','احفظ التعديل':'Save change',
 '↑ فوق':'↑ Up','↓ تحت':'↓ Down','✎ عدّل':'✎ Edit','✕ امسح':'✕ Delete',
 'لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'No sentences yet. Type one and add it, or pick one of these:',
@@ -4025,7 +4023,7 @@ const html=`<div class="card" id="viewCard"><b id="fsT">${esc(tr('حجم الك�
 <p class="lead" style="margin:0;font-size:14px">${esc(tr('يكبر كلام الشخص أمامك والبطاقات.'))}</p>
 ${sw('hcSw','<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>','تباين عالي','ألوان أقوى، وكلام أبيض على أسود')}
 ${sw('saSw','<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/>','تنبيه الكلام','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام')}</div>
-<div class="card" id="phCard"><b>${esc(tr('جملي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في الترجمة وداخل المهمة. محفوظة على هذا الهاتف فقط.'))}</p>
+<div class="card" id="phCard"><b>${esc(tr('جملي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في المحادثة العامة وداخل المهمة. محفوظة على هذا الهاتف فقط.'))}</p>
 <div id="phList"></div><div class="field"><label for="phIn">${esc(tr('جملة جديدة'))}</label><div class="addrow"><input id="phIn" maxlength="${PH_LEN}" placeholder="${esc(tr('مثلًا: أنا أصم، اكتب لي من فضلك'))}"><button class="btn" id="phAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="phNote" aria-live="polite"></div></div>
 <div class="card" id="wdCard"><b>${esc(tr('كلماتي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.'))}</p>
 <div class="wlist" id="wdList"></div><div class="field"><label for="wdIn">${esc(tr('كلمة جديدة'))}</label><div class="addrow"><input id="wdIn" maxlength="${W_LEN}" placeholder="${esc(tr('مثلاً: د. سامي، شارع التحرير'))}"><button class="btn" id="wdAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="wdNote" aria-live="polite"></div></div>`;
