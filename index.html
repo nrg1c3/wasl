@@ -160,7 +160,7 @@ nav svg{width:24px;height:24px}
 .pgrid button{min-height:86px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font-size:18px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pgrid i{font-style:normal;font-size:28px}
 .pclose{min-height:48px;border:0;border-radius:14px;background:var(--line);font-size:16px;font-weight:700;color:var(--ink)}
-#flip{position:fixed;inset:0;background:#fff;color:#000;display:none;align-items:center;justify-content:center;font-size:44px;font-weight:800;padding:30px;text-align:center;transform:rotate(180deg);z-index:30}
+#flip{position:fixed;inset:0;background:#fff;color:#000;display:none;align-items:center;justify-content:center;font-size:44px;font-weight:800;padding:30px;text-align:center;transform:rotate(180deg);z-index:80}
 .note{font-size:13px;color:var(--mute);line-height:1.6}.srvnote{display:none;margin:2px 0 6px}.srvlisten .srvnote{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* emergency */
@@ -699,7 +699,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <img id="hPhoto" class="hidden" alt="الصورة اللي صوّرها صاحب الموبايل">
 </div>
 <div class="bar"></div>
-<div class="live" id="tLive" aria-live="polite"><small id="tLiveLab">كلام اللي قدامك هيظهر هنا</small><p id="tLiveText"></p><div class="cards" id="tCards"></div></div>
+<div class="live" id="tLive" aria-live="polite"><small id="tLiveLab">كلام الشخص أمامك سيظهر هنا</small><p id="tLiveText"></p><div class="cards" id="tCards"></div></div>
 <div class="tbody" id="tbody">
 <div class="thead"><div><small>المهمة</small><b id="tTitle">مهمة</b></div><span class="stepchip" id="tStep">خطوة 1</span></div>
 <div class="prog" id="tProg"></div>
@@ -727,14 +727,13 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="body">
 <div class="state"><span class="dot" id="fDot"></span><span id="fState">دوس "ابدأ"، واسند الموبايل.</span></div>
 <p class="note srvnote">الموبايل ده بيسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، وبيصرف نت أكتر شوية.</p>
-<div id="cap" aria-live="polite">كلام اللي قدامك هيظهر هنا...</div>
+<div id="cap" aria-live="polite">كلام الشخص أمامك سيظهر هنا...</div>
 <div class="cards lg" id="fCards"></div>
 <div class="sug" id="fSug"></div>
 <div class="phr hidden" id="fPhr"></div>
-<div class="typerow"><label class="sr" for="fInput">اكتب كلامك</label><input id="fInput" placeholder="أو اكتب كلامك هنا..."><button class="fix" id="fFix" type="button">✨ ظبّطها</button><button id="fSay">انطق</button></div>
+<div class="typerow"><label class="sr" for="fInput">اكتب كلامك</label><input id="fInput" placeholder="أو اكتب كلامك هنا..."><button class="fix" id="fFix" type="button">✨ صحّح الكلام</button><button id="fSay">انطق</button></div>
 <div class="card fixbox hidden" id="fFixBox" aria-live="polite"><label for="fFixT"><b>بدالك هيقول كده. تقدر تعدّل:</b></label><textarea id="fFixT" class="goal" rows="2"></textarea><small class="note" id="fFixNote"></small><div class="row"><button class="btn or" id="fFixSay" type="button">انطق</button><button class="btn ghost" id="fFixMine" type="button">رجّع كلامي</button><button class="btn ghost" id="fFixNo" type="button">إلغاء</button></div></div>
-<div class="row"><button class="btn ghost" id="fSign">إشارة</button><button class="btn ghost" id="fPay">الدفع</button><button class="btn ghost" id="fFlip">اعرض للي قدامي</button></div>
-<div class="row"><button class="btn ghost" id="fMed">💊 شكل الدوا في الصيدلية</button></div>
+<div class="row"><button class="btn ghost" id="fSign">إشارة</button><button class="btn ghost" id="fFlip">اعرض للي قدامي</button></div>
 <div class="note" id="fSaid"></div>
 </div>
 </section>
@@ -1005,7 +1004,7 @@ const EN={
 'صاحب الموبايل أصم، وأنا مساعده. اتكلم عادي وأنا هوصّل كلامك.':'The owner of this phone is Deaf, and I\'m the assistant. Speak normally and I\'ll pass on your words.',
 'صاحب الموبايل أصم، وأنا مساعده.':'The owner of this phone is Deaf, and I\'m the assistant.',
 'الصورة اللي صوّرها صاحب الموبايل':'The photo the phone owner took',
-'كلام اللي قدامك هيظهر هنا':'What the other person says shows here',
+'كلام الشخص أمامك سيظهر هنا':'What the other person says shows here',
 'اللي قدامك بيقول دلوقتي':'They are saying now',
 'آخر كلام قاله اللي قدامك':'The last thing they said',
 'الموبايل ده بيسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، وبيصرف نت أكتر شوية.':'This phone listens through Badalak\'s server, so it needs internet and uses a bit more data.',
@@ -1100,7 +1099,7 @@ const EN={
 // ---- translate screen
 'المحادثة الحرة':'Translate',
 'دوس "ابدأ"، واسند الموبايل.':'Tap "Start", and stand the phone up.',
-'كلام اللي قدامك هيظهر هنا...':'What they say shows here...',
+'كلام الشخص أمامك سيظهر هنا...':'What they say shows here...',
 'اكتب كلامك':'Type your words',
 'أو اكتب كلامك هنا...':'Or type your words here...',
 'انطق':'Say',
@@ -1529,7 +1528,6 @@ const GU={
 "صاحب الموبايل أصم، وأنا مساعده. اتكلم عادي وأنا هوصّل كلامك.": "صاحب الجوال أصم، وأنا مساعده. تكلّم عادي وأنا أوصّل كلامك.",
 "صاحب الموبايل أصم، وأنا مساعده.": "صاحب الجوال أصم، وأنا مساعده.",
 "الصورة اللي صوّرها صاحب الموبايل": "الصورة اللي صوّرها صاحب الجوال",
-"كلام اللي قدامك هيظهر هنا": "كلام اللي قدامك يطلع هنا",
 "اللي قدامك بيقول دلوقتي": "اللي قدامك يقول الحين",
 "الموبايل ده بيسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، وبيصرف نت أكتر شوية.": "هذا الجوال يسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، ويصرف نت أكثر شوي.",
 "اتأكد الأول:": "تأكد أول:",
@@ -1592,7 +1590,6 @@ const GU={
 "{m} قرب يخلص": "{m} قرّب يخلص",
 "اطلبه تاني": "اطلبه مرة ثانية",
 "دوس \"ابدأ\"، واسند الموبايل.": "اضغط \"ابدأ\"، وسند الجوال.",
-"كلام اللي قدامك هيظهر هنا...": "كلام اللي قدامك يطلع هنا...",
 "خلصت مهام الشهر: الكلام هيفضل يتكتب، من غير ردود ذكية": "خلصت مهام الشهر: الكلام يظل ينكتب، بدون ردود ذكية",
 "✨ بيجهّز ردود...": "✨ يجهّز ردود...",
 "بسمع...": "أسمع...",
@@ -1801,7 +1798,7 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','عايز أروح مشوار، وأعرف الأجرة كام':'أبي أروح مشوار، وأعرف الأجرة كم','عايز أروح: ':'أبي أروح: ','عايز في البنك: ':'أبي في البنك: ','عايز أفتح حساب في البنك':'أبي أفتح حساب في البنك','عايز أستفسر عن الكارت أو الحساب بتاعي':'أبي أستفسر عن البطاقة أو الحساب حقي','عايز أسحب فلوس من حسابي':'أبي أسحب فلوس من حسابي','عايز أودع فلوس في حسابي':'أبي أودع فلوس في حسابي','عايز أصرف أو أودع شيك':'أبي أصرف أو أودع شيك','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
-Object.assign(EN,{'بدالك يسأل أي شخص في الشارع عن الطريق':'Badalak asks someone in the street the way','جهات حكومية':'Government offices','محافظ إلكترونية':'E-wallets','فواتير':'Bills','سحب من المحفظة':'Withdraw from a wallet','إيداع في المحفظة':'Deposit into a wallet','إنترنت':'Internet','نوع آخر':'Other type','اكتب نوع الفاتورة':'Type the bill type','نوع الفاتورة':'Bill type','الشبكة':'Network','المحفظة':'Wallet','رقم الهاتف أو رقم الحساب':'Phone or account number','رقم الهاتف':'Phone number','المبلغ (لو تعرفه)':'Amount (if you know it)','المبلغ':'Amount','أو صوّر الفاتورة':'Or take a photo of the bill','قل للكاشير':'Tell the cashier','موبايل':'Mobile','إنترنت أرضي':'Home internet','كهرباء':'Electricity','مياه':'Water','غاز':'Gas','أخرى':'Other','محفظة إلكترونية':'E-wallet','الدفع عند الكاشير':'Pay at the cashier','المكان على الخريطة':'Place on the map','عايز أروح: ':'I want to go to: ','كم الأجرة؟':'How much is the fare?','إلى البيت':'Home','النزول هنا':'Drop me here','صورة عنوان مكتوب':'Photo of a written address','صوّر ورقة العنوان':'Photo of the address paper','خدمة عملاء':'Customer service','فتح حساب':'Open an account','استفسار عن كارت أو حساب':'Ask about a card or account','خزينة':'Teller','سحب':'Withdraw','إيداع':'Deposit','شيكات':'Cheques','عايز في البنك: ':'At the bank I want: ','عايز أفتح حساب في البنك':'I want to open a bank account','عايز أستفسر عن الكارت أو الحساب بتاعي':'I want to ask about my card or account','عايز أودع فلوس في حسابي':'I want to deposit money in my account','عايز أصرف أو أودع شيك':'I want to cash or deposit a cheque','إلى أين تريد الذهاب؟':'Where do you want to go?','البيت':'Home','احفظ عنوان البيت في بياناتي':'Save your home address in My info','حدّد المكان على الخريطة':'Pick the place on the map','اكتب العنوان أو الصق لينك اللوكيشن':'Type the address or paste a location link','اعرض للسائق':'Show the driver','حرّك الخريطة حتى يكون الدبوس على المكان':'Move the map until the pin is on the place','هذا هو المكان':'This is the place','المكان على الخريطة':'The place on the map','بجوار {n}':'next to {n}','أريد الذهاب إلى: ':'I want to go here: ','أريد الذهاب إلى:':'Please take me to:','إغلاق':'Close','افتح في الخرائط':'Open in Maps','طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
+Object.assign(EN,{'كلام الشخص أمامك سيظهر هنا':'What the other person says shows here','كلام الشخص أمامك سيظهر هنا...':'What they say shows here...','✨ صحّح الكلام':'✨ Fix my words','بدالك يصحّح الجملة':'Badalak fixes the sentence','اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»':'Type your words first, then tap «Show them»','بدالك يسأل أي شخص في الشارع عن الطريق':'Badalak asks someone in the street the way','جهات حكومية':'Government offices','محافظ إلكترونية':'E-wallets','فواتير':'Bills','سحب من المحفظة':'Withdraw from a wallet','إيداع في المحفظة':'Deposit into a wallet','إنترنت':'Internet','نوع آخر':'Other type','اكتب نوع الفاتورة':'Type the bill type','نوع الفاتورة':'Bill type','الشبكة':'Network','المحفظة':'Wallet','رقم الهاتف أو رقم الحساب':'Phone or account number','رقم الهاتف':'Phone number','المبلغ (لو تعرفه)':'Amount (if you know it)','المبلغ':'Amount','أو صوّر الفاتورة':'Or take a photo of the bill','قل للكاشير':'Tell the cashier','موبايل':'Mobile','إنترنت أرضي':'Home internet','كهرباء':'Electricity','مياه':'Water','غاز':'Gas','أخرى':'Other','محفظة إلكترونية':'E-wallet','الدفع عند الكاشير':'Pay at the cashier','المكان على الخريطة':'Place on the map','عايز أروح: ':'I want to go to: ','كم الأجرة؟':'How much is the fare?','إلى البيت':'Home','النزول هنا':'Drop me here','صورة عنوان مكتوب':'Photo of a written address','صوّر ورقة العنوان':'Photo of the address paper','خدمة عملاء':'Customer service','فتح حساب':'Open an account','استفسار عن كارت أو حساب':'Ask about a card or account','خزينة':'Teller','سحب':'Withdraw','إيداع':'Deposit','شيكات':'Cheques','عايز في البنك: ':'At the bank I want: ','عايز أفتح حساب في البنك':'I want to open a bank account','عايز أستفسر عن الكارت أو الحساب بتاعي':'I want to ask about my card or account','عايز أودع فلوس في حسابي':'I want to deposit money in my account','عايز أصرف أو أودع شيك':'I want to cash or deposit a cheque','إلى أين تريد الذهاب؟':'Where do you want to go?','البيت':'Home','احفظ عنوان البيت في بياناتي':'Save your home address in My info','حدّد المكان على الخريطة':'Pick the place on the map','اكتب العنوان أو الصق لينك اللوكيشن':'Type the address or paste a location link','اعرض للسائق':'Show the driver','حرّك الخريطة حتى يكون الدبوس على المكان':'Move the map until the pin is on the place','هذا هو المكان':'This is the place','المكان على الخريطة':'The place on the map','بجوار {n}':'next to {n}','أريد الذهاب إلى: ':'I want to go here: ','أريد الذهاب إلى:':'Please take me to:','إغلاق':'Close','افتح في الخرائط':'Open in Maps','طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
 const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
 
@@ -2368,7 +2365,7 @@ $('startTask').onclick=async()=>{const goal=$('goal').value.trim();if(!goal){$('
  if(alOn){stopAlerts(true);drawAlChip()}
  const ok=DEMO?true:await micOk();if(ok!==true){alert(tr('بدالك محتاج المايك عشان يسمع اللي قدامك. اسمح بالمايك من إعدادات المتصفح ({e})',{e:ok}));return}
  T={goal,history:[],seq:0,over:false,slow:false,title:goal,lastSaid:'',tid:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};lastTid=null;refillMed='';lastMap='';prefetchFillers();
- $('tTitle').textContent=goal;$('tLog').innerHTML='';if(taskPhoto){$('hPhoto').src=taskPhoto;$('hPhoto').classList.remove('hidden')}else $('hPhoto').classList.add('hidden');drawProg({n:1,total:3});liveCap('',false);$('tLiveLab').textContent=tr('كلام اللي قدامك هيظهر هنا');drawCards('tCards',[]);
+ $('tTitle').textContent=goal;$('tLog').innerHTML='';if(taskPhoto){$('hPhoto').src=taskPhoto;$('hPhoto').classList.remove('hidden')}else $('hPhoto').classList.add('hidden');drawProg({n:1,total:3});liveCap('',false);$('tLiveLab').textContent=tr('كلام الشخص أمامك سيظهر هنا');drawCards('tCards',[]);
  ['tDecide','tSum','tType','tOk'].forEach(id=>$(id).classList.add('hidden'));asking(null);$('tFoot').classList.remove('hidden');
  setHear(trH('بدالك'),trH('أهلاً بيك'),trH('صاحب الموبايل أصم، وأنا مساعده.'));show('task');
  heardBuf='';clearTimeout(heardTimer);
@@ -2555,8 +2552,10 @@ const DEFAULT_REPLIES_AR=['ممكن تتكلم أبطأ شوية؟','أنا أص
 const DEFAULT_REPLIES_EN=['Could you speak a little slower?',"I'm Deaf. Please read my words on the screen.",'Could you write it for me?','Thank you very much.'];
 const DEFAULT_REPLIES_GU=['ممكن تتكلم أبطأ شوي؟','أنا أصم، اقرا كلامي من الشاشة','ممكن تكتب لي؟','شكراً جزيلاً'];
 const defaultReplies=()=>LANG==='en-US'?DEFAULT_REPLIES_EN:LANG==='ar-SA'?DEFAULT_REPLIES_GU:DEFAULT_REPLIES_AR;
-function drawReplies(list,smart){$('fSug').innerHTML=list.map(t=>`<button>${optIc(t)}${esc(t)}</button>`).join('');
- $('fSug').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fSpeak(list[i]))}
+function drawReplies(list,smart){let it=list.map(t=>({l:t,say:t,ic:optIc(t)}));
+ if(fSituation==='كاشير')it=PAY.map(p=>({l:p.l,say:paySay(p.k),ic:'<i aria-hidden="true">'+p.i+'</i> '})).concat(it);
+ $('fSug').innerHTML=it.map(x=>`<button>${x.ic}${esc(x.l)}</button>`).join('');
+ $('fSug').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fSpeak(it[i].say))}
 function fSpeak(t){$('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(freeOn)startListening()})}
 async function smartReplies(text){if(fNoSmart)return;const n=++fSeq;$('fState').textContent=tr('✨ بيجهّز ردود...');
  try{const d=await postJSON(REPLY_URL,{text,situation:fSituation,lang:LANG,ui:UI},12000);
@@ -2567,7 +2566,7 @@ let openFreeScreen=()=>{show('free');fSid=null;fNoSmart=false;fSituation='عام
 /* «كاشير» (his pick, Dec 17): Badalak doesn't introduce itself or ask to pay. It stays quiet and listens; what the cashier asks
    («معاك فكة؟», «عايز كيس؟») shows as text, and the user answers with a tap or by typing, which Badalak says. */
 function cashierReplies(){return LANG==='en-US'?['I have change','I don\'t have change','I\'ll pay cash','I\'ll pay by card','No bag, thanks','Yes, a bag please']:LANG==='ar-SA'?['معي فكة','ما معي فكة','بدفع كاش','بدفع بالبطاقة','لا، ما أبي كيس','إيه، أبي كيس']:['معايا فكة','مش معايا فكة','هدفع كاش','هدفع بالفيزا','لا، مش عايز كيس','أيوه، عايز كيس']}
-function openCashier(){openFreeScreen();fSituation='كاشير';drawReplies(cashierReplies(),false);if(!freeOn)$('freeGo').click()}
+function openCashier(){openFreeScreen();fSituation='كاشير';drawReplies(cashierReplies().filter(t=>!/كاش|فيزا|بالبطاقة|cash|card/i.test(t)),false);if(!freeOn)$('freeGo').click()}
 $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){freeOn=false;haltListening();$('freeGo').textContent=tr('▶ ابدأ');$('fState').textContent=tr('متوقف');$('fDot').className='dot';return}
  const ok=await micOk();if(ok!==true){$('fState').textContent=tr('المايك مقفول ({e}). اسمح بيه من إعدادات المتصفح',{e:ok});return}
  freeOn=true;bumpStat('free');if(!fSid){fSid=Date.now().toString(36);freeCount()}$('freeGo').textContent=tr('⏸ وقف');$('fDot').className='dot';$('fState').textContent=fNoSmart?tr('خلصت مهام الشهر: الكلام هيفضل يتكتب، من غير ردود ذكية'):tr('بسمع...');
@@ -2576,7 +2575,7 @@ $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){
 $('freeBack').onclick=()=>{freeOn=false;haltListening();$('freeGo').textContent=tr('▶ ابدأ');onHeard=onInterim=onListenState=null;show('home')};
 $('fSay').onclick=()=>{const t=$('fInput').value.trim();if(t){$('fInput').value='';fSpeak(t)}};
 $('fInput').onkeydown=e=>{if(e.key==='Enter')$('fSay').click()};
-$('fFlip').onclick=()=>{const t=$('fInput').value||$('fSaid').textContent.replace(tr('قيل: '),'');if(!t)return;$('flip').textContent=t;$('flip').style.display='flex'};
+$('fFlip').onclick=()=>{const t=($('fInput').value||$('fSaid').textContent.replace(tr('قيل: '),'')).trim();if(!t){$('fSaid').textContent=tr('اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»');$('fInput').focus();return}$('flip').classList.remove('up');$('flip').textContent=t;$('flip').style.display='flex'};
 $('flip').onclick=()=>{$('flip').style.display='none';$('flip').classList.remove('up')};
 $('fSign').onclick=()=>openSigns('free');
 
@@ -2596,9 +2595,9 @@ function choosePay(p){closePay();const say=paySay(p.k);
   if(!$('tDecide').classList.contains('hidden')){agent({type:'decision',text:tr('هدفع {p}',{p:p.l})});return}
   haltListening();T.history.push({role:'wasl',text:say});logMsg('wasl',say);T.lastSaid=say;setHear(trH('بدالك بيقول'),say,'');setState('talk',tr('بدالك بيتكلم...'));speak(say,listenForHearing);return}
  fSpeak(say)}
-$('tPay').onclick=()=>openPay('task');$('fPay').onclick=()=>openPay('free');
+$('tPay').onclick=()=>openPay('task');if($('fPay'))$('fPay').onclick=()=>openPay('free');
 /* medicine shapes (meds.js): the user picks tablets / syrup / drops..., confirms, and the phone says it to the pharmacist */
-$('fMed').onclick=()=>{buzz([30]);if(!window.WaslMeds)return;WaslMeds.open({lang:LANG==='en-US'?'en':LANG==='ar-SA'?'gulf':'ar',send:trH('قولها للصيدلي'),onPick:s=>fSpeak(s)})};
+if($('fMed'))$('fMed').onclick=()=>{buzz([30]);if(!window.WaslMeds)return;WaslMeds.open({lang:LANG==='en-US'?'en':LANG==='ar-SA'?'gulf':'ar',send:trH('قولها للصيدلي'),onPick:s=>fSpeak(s)})};
 $('payClose').onclick=closePay;$('paySheet').onclick=e=>{if(e.target.id==='paySheet')closePay()};
 
 /* ================= EMERGENCY ================= */
@@ -3069,7 +3068,7 @@ function riKey(t){t=String(t||'');
  if(/تاني|ثاني|كرر|عيد/.test(t)||/again|repeat/i.test(t))return'repeat';
  return'talk'}
 function optIc(t){return `<span class="ri">${svgI(riKey(t))}</span>`}
-[['tWrite','pen'],['tSign','hand'],['tPay','money'],['tMap','pin'],['tEnd','x'],['fSign','hand'],['fPay','money'],['fFlip','flip']].forEach(([id,k])=>$(id).insertAdjacentHTML('afterbegin',svgI(k)));
+[['tWrite','pen'],['tSign','hand'],['tPay','money'],['tMap','pin'],['tEnd','x'],['fSign','hand'],['fFlip','flip']].forEach(([id,k])=>$(id)&&$(id).insertAdjacentHTML('afterbegin',svgI(k)));
 /* home: ready situations for «اتكلم بدالي», then the other tools. Each starts in one tap. */
 const SIT=[
  {k:'pill',l:'صيدلية',c:'#1F6F80',t:'#E1EFF1',ph:1},
@@ -3978,7 +3977,7 @@ Object.assign(EN,{
 'كلماتي':'My words',
 'أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.':"Names and words of yours: your doctor, your street, the medicine you take, your family's names. Badalak sends them with requests so the AI spells them right. Saved on this phone.",
 'كلمة جديدة':'New word','مثلاً: د. سامي، شارع التحرير':'e.g. Dr. Samy, Tahrir Street','امسح {w}':'Delete {w}',
-'✨ ظبّطها':'✨ Polish','خلّي بدالك يظبط الجملة':'Let Badalak polish the sentence',
+'✨ صحّح الكلام':'✨ Polish','بدالك يصحّح الجملة':'Let Badalak polish the sentence',
 'بدالك هيقول كده. تقدر تعدّل:':'Badalak will say this. You can edit it:','رجّع كلامي':'Use my words',
 'النت ضعيف. سيبت كلامك زي ما هو.':'Weak connection. Your words are kept as you typed them.',
 'اكتب كلامك الأول':'Type your words first','بدالك سابها زي ما هي':'Badalak kept it as it is','لحظة...':'One moment...'
@@ -3988,7 +3987,7 @@ Object.assign(GU,{
 'أنا أصم، اكتبلي لو سمحت':'أنا أصم، اكتب لي لو سمحت','ممكن تكتبلي العنوان؟':'ممكن تكتب لي العنوان؟',
 'وصلت لأقصى عدد ({n}). امسح جملة الأول.':'وصلت للحد ({n}). امسح جملة أول.','وصلت لأقصى عدد ({n}). امسح كلمة الأول.':'وصلت للحد ({n}). امسح كلمة أول.',
 'الجملة دي موجودة.':'هذي الجملة موجودة.','الكلمة دي موجودة.':'هذي الكلمة موجودة.','اتحفظت ✓':'انحفظت ✓',
-'✨ ظبّطها':'✨ رتّبها','خلّي بدالك يظبط الجملة':'خلّ بدالك يرتّب الجملة',
+
 'بدالك هيقول كده. تقدر تعدّل:':'بدالك بيقول كذا. تقدر تعدّل:',
 'النت ضعيف. سيبت كلامك زي ما هو.':'النت ضعيف. خلّيت كلامك مثل ما هو.',
 'اكتب كلامك الأول':'اكتب كلامك أول','بدالك سابها زي ما هي':'بدالك خلّاها مثل ما هي'
@@ -4002,7 +4001,7 @@ const myPhr=()=>list('wasl_phr',PH_MAX,PH_LEN);
 const myWords=()=>DEMO?[]:list('wasl_words',W_MAX,W_LEN);
 window.myWords=myWords;
 // the static parts added to the page (translation screen) follow the app language too
-try{trDom($('fFixBox'));$('fFix').textContent=tr('✨ ظبّطها');$('fFix').setAttribute('aria-label',tr('خلّي بدالك يظبط الجملة'))}catch(e){}
+try{trDom($('fFixBox'));$('fFix').textContent=tr('✨ صحّح الكلام');$('fFix').setAttribute('aria-label',tr('بدالك يصحّح الجملة'))}catch(e){}
 
 /* ---------- كلماتي go with the AI requests (task agent, smart replies, refine) ---------- */
 const _pj=postJSON;
@@ -4086,7 +4085,7 @@ let fHeard=[],fixSeq=0,fixOrig='';
 const fg=$('freeGo').onclick;$('freeGo').onclick=async function(){const r=await fg.apply(this,arguments);
  if(freeOn&&typeof onHeard==='function'&&!onHeard.__rf){const oh=onHeard;onHeard=function(t){const s=clean(t,300);if(s){fHeard.push(s);if(fHeard.length>6)fHeard.shift()}return oh.apply(this,arguments)};onHeard.__rf=true;onHeard.__sg=oh.__sg}
  return r};
-const ofr=openFreeScreen;openFreeScreen=function(){fHeard=[];fixSeq++;$('fFixBox').classList.add('hidden');$('fFix').disabled=false;$('fFix').textContent=tr('✨ ظبّطها');drawPhrBtns();return ofr&&ofr.apply(this,arguments)};
+const ofr=openFreeScreen;openFreeScreen=function(){fHeard=[];fixSeq++;$('fFixBox').classList.add('hidden');$('fFix').disabled=false;$('fFix').textContent=tr('✨ صحّح الكلام');drawPhrBtns();return ofr&&ofr.apply(this,arguments)};
 const st=$('startTask').onclick;$('startTask').onclick=function(){drawPhrBtns();return st&&st.apply(this,arguments)};
 function fixKeep(){$('fSaid').textContent=tr('النت ضعيف. سيبت كلامك زي ما هو.')}
 $('fFix').onclick=async()=>{const t=clean($('fInput').value,300),b=$('fFix');if(!t){$('fSaid').textContent=tr('اكتب كلامك الأول');$('fInput').focus();return}
@@ -4097,7 +4096,7 @@ $('fFix').onclick=async()=>{const t=clean($('fInput').value,300),b=$('fFix');if(
   fixOrig=t;$('fFixT').value=out;$('fFixNote').textContent=d.refined===false?tr('بدالك سابها زي ما هي'):'';$('fFixBox').classList.remove('hidden');
   requestAnimationFrame(()=>{try{$('fFixBox').scrollIntoView({block:'nearest'})}catch(e){}})}
  catch(e){if(my===fixSeq)fixKeep()}
- finally{if(my===fixSeq){b.disabled=false;b.textContent=tr('✨ ظبّطها')}}};
+ finally{if(my===fixSeq){b.disabled=false;b.textContent=tr('✨ صحّح الكلام')}}};
 $('fFixSay').onclick=()=>{const t=clean($('fFixT').value,300);if(!t){$('fFixT').focus();return}buzz([30]);$('fFixBox').classList.add('hidden');$('fInput').value='';fSpeak(t)};
 $('fFixMine').onclick=()=>{$('fFixBox').classList.add('hidden');$('fInput').value=fixOrig;$('fInput').focus()};
 $('fFixNo').onclick=()=>{$('fFixBox').classList.add('hidden')};
