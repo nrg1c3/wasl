@@ -1958,6 +1958,10 @@ const AI_DOWN='الخدمة الذكية واقفة دلوقتي. جرّب بع�
   let dev=get('wasl_dev');
   if(!dev||!/^[A-Za-z0-9_-]{8,64}$/.test(dev)){dev=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9]/g,'').slice(0,32);set('wasl_dev',dev)}
   let tok=get('wasl_tok')||'', triedAt=+(get('wasl_tok_at')||0), pending=null;
+  // Judges' / owner's code (?jc=CODE in the link): only code holders get real calls and the receive number; everyone else gets the simulator.
+  // Kept on this phone, taken out of the address bar. ?jc= with nothing clears it.
+  let jc=get('wasl_jc')||'';
+  try{const u=new URL(location.href);if(u.searchParams.has('jc')){const q=u.searchParams.get('jc')||'';jc=/^[A-Za-z0-9]{12,40}$/.test(q)?q:'';set('wasl_jc',jc);u.searchParams.delete('jc');history.replaceState(history.state,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}
   async function register(){
     if(pending)return pending;
     pending=(async()=>{try{const r=await _fetch(API_BASE+'wasl-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:API_K,d:dev})});const j=await r.json();tok=(j&&j.t)||'';set('wasl_tok',tok)}catch(e){}triedAt=Date.now();set('wasl_tok_at',String(triedAt));pending=null})();
@@ -1968,7 +1972,7 @@ const AI_DOWN='الخدمة الذكية واقفة دلوقتي. جرّب بع�
     let b;try{b=JSON.parse(o.body)}catch(e){return _fetch(u,o)}
     if(!b||b.k!==API_K)return _fetch(u,o);
     if(!tok&&Date.now()-triedAt>6*3600e3)await register();
-    const send=()=>_fetch(u,Object.assign({},o,{body:JSON.stringify(Object.assign(b,{t:tok}))}));
+    const send=()=>_fetch(u,Object.assign({},o,{body:JSON.stringify(Object.assign(b,{t:tok},jc?{jc}:{}))}));
     let r=await send();
     if(r.status===429){const j=await r.clone().json().catch(()=>({}));if(j&&j.why==='token'){tok='';await register();r=await send()}}
     return r;
@@ -3670,7 +3674,8 @@ function callFinish(st){if(!CL||CL.over)return;CL.over=true;clearTimeout(CL.time
    Nothing is recorded; the call text is wiped from the phone when the user taps «تمام» after the summary. */
 const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=120000,RX_POLL=3000,RX_MIN=30;
 let RX=null; // {mode, number, until, on, pingT, pollT, clockT, ringT, cid, busy}
-const RX_WHY={quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
+Object.assign(EN,{'استقبال المكالمات متاح في نسخة التجربة بس.':'Receiving calls is only available in the trial version.'});
+const RX_WHY={code:'استقبال المكالمات متاح في نسخة التجربة بس.',closed:'استقبال المكالمات متاح في نسخة التجربة بس.',quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
 function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقبل مكالمات'));
  const row=(ic,t,sm)=>`<li><span class="rxi" aria-hidden="true">${ic}</span><span>${esc(tr(t))}${sm?`<small class="rxsm">${esc(tr(sm))}</small>`:''}</span></li>`;
  s.innerHTML=`<div class="top"><button class="back" id="rBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('استقبل مكالمات')}</b><span style="width:70px"></span></div>
