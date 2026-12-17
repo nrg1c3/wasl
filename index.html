@@ -400,14 +400,14 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
    (library clips are 540x960; the signer sits in x 45-465, y 310-679), the word and the words under it, then the buttons */
 .wsbig .ws:not(.full){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage stage" "cap seq" "tog tog" "ctl ctl";grid-template-rows:auto auto auto auto;row-gap:8px}
 .wsbig .ws:not(.full)>.sgt{justify-self:start}
-.wsbig .ws:not(.full) .ws-stage{height:auto;width:100%;max-width:calc(42vh*420/369);justify-self:center;aspect-ratio:420/369}
+.wsbig .ws:not(.full) .ws-stage{height:auto;width:100%;max-width:calc(40vh*420/369);justify-self:center;aspect-ratio:420/369}
 .wsbig .ws:not(.full) .ws-stage video{inset:auto;left:0;top:0;width:128.572%;height:auto;aspect-ratio:9/16;object-fit:cover;transform:translate(-8.333%,-32.292%)}
 .wsbig .ws:not(.full) .ws-cap{align-self:center}.wsbig .ws:not(.full) .ws-seq{align-self:center}
 #call.asking #cSg .ws:not(.full){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage tog" "stage cap" "stage seq" "stage ctl";grid-template-rows:auto auto 1fr auto;row-gap:6px}
 #call.asking #cSg .ws:not(.full) .ws-stage{height:var(--wsh,26vh);width:auto;max-width:none;aspect-ratio:9/16}
 #call.asking #cSg .ws:not(.full) .ws-stage video{inset:0;width:100%;height:100%;transform:none}
-/* the pharmacy card pinned at the top as a thin bar while the call scrolls under it */
-#trial .trcard{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:0;max-height:none;overflow:visible;border-radius:18px;box-shadow:0 -14px 0 6px #fff,0 6px 14px rgba(19,38,47,.25)}
+/* the pharmacy card pinned at the top as a thin bar (outside the scrolling part) while the call scrolls under it */
+#trial .trcard{position:relative;margin:10px 18px 0;flex-shrink:0;z-index:3;display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:0;max-height:none;overflow:visible;border-radius:18px;box-shadow:0 6px 14px rgba(19,38,47,.25)}
 #trial .trcard .trh{gap:10px;min-width:0}#trial .trcard .si{width:42px;height:42px}#trial .trcard .si svg{width:22px;height:22px}
 #trial .trcard b{font-size:19px;line-height:1.25}#trial .trcard small{font-size:12.5px}
 #trial .trcard .trbars{margin:0;margin-inline-start:auto;margin-inline-end:4px;height:30px;gap:5px}#trial .trcard .trbars i{width:4px;height:calc(var(--h) * .7)}
@@ -4394,7 +4394,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  // the pharmacy's reply in sign language under its words (library clips, no server); the medicine name is written, never signed
  async function signs(items,r){const box=document.createElement('div');box.className='sgbox trsg wsbig';box.setAttribute('aria-label',T_('كلام الطرف التاني بالإشارة'));$('trList').appendChild(box);
   try{await WaslSigns.load()}catch(e){}live(r);const s=$('trBody');s.scrollTop=s.scrollHeight;
-  await Promise.race([WaslSigns.play(items,box,{}).catch(()=>{}),new Promise(ok=>setTimeout(ok,16000))]);live(r);s.scrollTop=s.scrollHeight}
+  const pl=WaslSigns.play(items,box,{}).catch(()=>{});[150,600,1500].forEach(t=>setTimeout(()=>{s.scrollTop=s.scrollHeight},t));await Promise.race([pl,new Promise(ok=>setTimeout(ok,16000))]);live(r);s.scrollTop=s.scrollHeight}
  async function pharmacy(name,answer,r){
   card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));
   await wait(1600,r);dropNote();
@@ -4411,7 +4411,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
    add(`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div>`);
    foot(true);buzz([60,40,60])}catch(e){}}
  window.trialOpen=function(){const s=$('trial');
-  s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><b style="font-size:18px">${esc(T_('دواء للبيت'))}</b><span style="width:70px"></span></div>${bar()}<div id="trBody"><div class="trcard" id="trCard"></div><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
+  s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><b style="font-size:18px">${esc(T_('دواء للبيت'))}</b><span style="width:70px"></span></div>${bar()}<div class="trcard" id="trCard"></div><div id="trBody"><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
   $('trBack').onclick=back;show('trial');
   // fetch Nada's two lines now, so they play without a wait
   [L1,L2].forEach(t=>{ttsBlob(T_(t),VL,'f',true).catch(()=>{})});
