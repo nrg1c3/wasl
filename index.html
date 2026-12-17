@@ -367,6 +367,37 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #me .psw .si{border-radius:50%;background:#F2F4F5}#me .psw .si svg{stroke:var(--ink)}
 #me .swl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #me .field select,#me .field input,#me .field textarea{background:#F2F4F5;border-color:#F2F4F5;border-radius:16px}
+/* judges' trial mode (?trial=1): orange strip, hint, recorded pharmacy call (picture 6, Mohamed 17 Dec 2026) */
+.trbar{display:flex;align-items:center;gap:8px;margin:6px 18px 0;padding:8px 14px;border:1px solid #F4C3A6;background:#FDF0E7;color:#C4441A;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.35;flex-shrink:0}
+.trbar svg{width:17px;height:17px;flex-shrink:0}
+html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offset:5px}
+.trhint{grid-column:1/-1;justify-self:center;background:#13262F;color:#fff;border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:700;text-align:center;margin-top:4px}
+#trial{background:#fff}
+#trial .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}
+#trial .top .back{background:#F2F4F5;color:var(--ink)}
+#trBody{flex:1;overflow-y:auto;padding:12px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.trcard{background:linear-gradient(135deg,#1F3D4B,#13262F);color:#fff;border-radius:22px;padding:16px 18px 14px;box-shadow:0 8px 20px rgba(19,38,47,.28)}
+.trcard .trh{display:flex;align-items:center;gap:14px}
+.trcard .si{width:54px;height:54px;border-radius:50%;background:#fff;color:#13262F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.trcard .si svg{width:28px;height:28px}
+.trcard b{display:block;font-size:23px;font-weight:800;line-height:1.3}.trcard small{display:block;font-size:14px;color:#C9D3D8;font-weight:600}
+.trbars{display:flex;justify-content:center;align-items:center;gap:7px;height:40px;margin-top:10px}
+.trbars i{display:block;width:5px;height:var(--h);border-radius:3px;background:linear-gradient(#F48C50,#D94F1C);opacity:var(--o);transform-origin:center}
+.trcard.live .trbars i{animation:trWave 1s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes trWave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.trmsg{border-radius:18px;padding:10px 16px 12px;font-size:17px;font-weight:600;line-height:1.55;color:var(--ink);animation:trIn .3s ease-out}
+.trmsg em{display:block;font-style:normal;font-size:12.5px;font-weight:800;margin-bottom:2px}
+.trmsg.me{background:#FDEBDD;margin-inline-end:52px}.trmsg.me em{color:#D94F1C}
+.trmsg.ph{background:#F2F4F5;margin-inline-start:52px}.trmsg.ph em{color:#0E7C7B}
+.trwait{display:flex;align-items:center;gap:8px;background:#E7F4F3;color:#0E7C7B;border-radius:999px;padding:11px 18px;font-size:15.5px;font-weight:700}
+.trwait svg{width:18px;height:18px;animation:trSpin 1.2s linear infinite;flex-shrink:0}
+@keyframes trSpin{to{transform:rotate(360deg)}}@keyframes trIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.trok{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#3BAA6E,#23925A);color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(35,146,90,.28);animation:trIn .3s ease-out}
+.trok .si{width:50px;height:50px;border-radius:50%;background:#fff;color:#23925A;display:flex;align-items:center;justify-content:center;flex-shrink:0}.trok .si svg{width:28px;height:28px}
+.trok b{display:block;font-size:21px;font-weight:800}.trok small{display:block;font-size:14.5px;font-weight:600;color:#E3F5EA}
+.trfoot{display:flex;gap:12px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom));flex-shrink:0}
+.trfoot button{min-height:54px;border:0;border-radius:999px;font:800 18px Cairo,sans-serif;padding:0 26px;flex:1;max-width:240px}
+.trfoot .trend{background:#E0362C;color:#fff;flex:0 1 220px}.trfoot .trdone{background:#13262F;color:#fff}.trfoot .tragain{background:#F2F4F5;color:var(--ink)}
 /* profile switch */
 .psw{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:start;color:var(--ink);min-height:56px}
 .psw .si{width:48px;height:48px;border-radius:14px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}.psw .si svg{width:28px;height:28px;stroke:var(--ord)}
@@ -853,6 +884,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <section id="call" class="screen" aria-label="مكالمة"></section>
 <section id="hunt" class="screen" aria-label="ابحث عن دواء"></section>
 <section id="rcv" class="screen" aria-label="استقبل مكالمات"></section>
+<section id="trial" class="screen" aria-label="مكالمة تجربة"></section>
 
 <section id="sos" class="screen" aria-label="الطوارئ">
 <div class="top" style="background:#A3221A"><button class="back" id="sosBack" style="background:#7E1912">→ رجوع</button><b style="font-size:20px">طوارئ</b><span style="width:70px"></span></div>
@@ -1961,6 +1993,9 @@ const AI_DOWN='الخدمة الذكية واقفة دلوقتي. جرّب بع�
   // Judges' / owner's code (?jc=CODE in the link): only code holders get real calls and the receive number; everyone else gets the simulator.
   // Kept on this phone, taken out of the address bar. ?jc= with nothing clears it.
   let jc=get('wasl_jc')||'';
+  // Judges' trial mode (?trial=1 on, ?trial=0 off): recorded calls only, so the real-calls code is not sent while it is on.
+  try{const u=new URL(location.href);if(u.searchParams.has('trial')){const q=u.searchParams.get('trial');set('wasl_trial',q==='1'?'1':'');u.searchParams.delete('trial');history.replaceState(history.state,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}
+  window.TRIAL=get('wasl_trial')==='1';
   try{const u=new URL(location.href);if(u.searchParams.has('jc')){const q=u.searchParams.get('jc')||'';jc=/^[A-Za-z0-9]{12,40}$/.test(q)?q:'';set('wasl_jc',jc);u.searchParams.delete('jc');history.replaceState(history.state,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}
   async function register(){
     if(pending)return pending;
@@ -1972,7 +2007,7 @@ const AI_DOWN='الخدمة الذكية واقفة دلوقتي. جرّب بع�
     let b;try{b=JSON.parse(o.body)}catch(e){return _fetch(u,o)}
     if(!b||b.k!==API_K)return _fetch(u,o);
     if(!tok&&Date.now()-triedAt>6*3600e3)await register();
-    const send=()=>_fetch(u,Object.assign({},o,{body:JSON.stringify(Object.assign(b,{t:tok},jc?{jc}:{}))}));
+    const send=()=>_fetch(u,Object.assign({},o,{body:JSON.stringify(Object.assign(b,{t:tok},jc&&!window.TRIAL?{jc}:{}))}));
     let r=await send();
     if(r.status===429){const j=await r.clone().json().catch(()=>({}));if(j&&j.why==='token'){tok='';await register();r=await send()}}
     return r;
@@ -3197,7 +3232,7 @@ const SIT=[
  {k:'places',l:'أماكن أخرى',c:'#8F4612',t:'#F6E6D8',more:1}];
 /* «وجهًا لوجه»: the person is in front of you (the cards above + these). «اتصال»: Badalak phones for you. */
 const TOOLS=[{k:'chat',l:'محادثة عامة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
-const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دواء للبيت',go:()=>oOpen()},{k:'steth',l:'موعد طبيب',go:()=>callOpen(tr('عايز أحجز كشف عند الدكتور'))},{k:'bank',l:'اتصال بالبنك',go:()=>callOpen(tr('عايز أسأل البنك عن حاجة'))}];
+const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دواء للبيت',go:()=>window.TRIAL&&window.trialOpen?trialOpen():oOpen()},{k:'steth',l:'موعد طبيب',go:()=>callOpen(tr('عايز أحجز كشف عند الدكتور'))},{k:'bank',l:'اتصال بالبنك',go:()=>callOpen(tr('عايز أسأل البنك عن حاجة'))}];
 if(UI==='en'||GULF){SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l));CALLS.forEach(x=>x.l=tr(x.l))}
 const welcomed=()=>store.get('wasl_welcome',false)===true;
 const gated=fn=>()=>{buzz([30]);if(!welcomed()){$('welcome').classList.remove('hidden');return}fn()};
@@ -4300,6 +4335,67 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  if(scr==='talk'){const f={pharm:window.openPharm||(typeof openPharm==='function'&&openPharm),taxi:typeof openTaxi==='function'&&openTaxi,doc:typeof openDoctor==='function'&&openDoctor,bank:typeof openBank==='function'&&openBank,places:typeof openPlaces==='function'&&openPlaces}[op];if(f)f();return}
  const btn={me:'openMe',mytasks:'openTasks',alerts:'openAlerts'}[scr];if(btn&&document.getElementById(btn))document.getElementById(btn).click();
  else if(scr==='free'&&typeof openFreeScreen==='function')openFreeScreen()}catch(e){}},50));
+</script>
+<script>
+/* ===== Judges' trial mode (picture 6, Mohamed 17 Dec 2026). Link ?trial=1 turns it on for this phone, ?trial=0 off.
+   An orange strip says calls here are recorded; «دواء للبيت» plays a recorded pharmacy call: صيدلية النور hasn't got it,
+   Badalak thanks them, calls صيدلية الشفاء, which has it. Badalak's lines are spoken in Nada's voice (server voice, cached);
+   the pharmacists' words are text only, like the demo video. Nobody is called. ===== */
+(function(){
+ if(!window.TRIAL)return;
+ const T_=s=>tr(s);
+ Object.assign(EN,{'وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد':'Trial mode · calls here are recorded, nobody is called','جرّب: افتح «مكالمات» وبعدين «دواء للبيت»':'Try it: open «Calls», then «Medicine home»','مكالمة تجربة · بنادول إكسترا':'Trial call · Panadol Extra','صيدلية النور':'Al Nour Pharmacy','صيدلية الشفاء':'Al Shifa Pharmacy','بدالك قال':'Badalak said','الصيدلية بتقول':'The pharmacy says','السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟':'Hello, I am Badalak, a smart assistant speaking for a Deaf customer. Do you have Panadol Extra?','للأسف يا فندم، بنادول إكسترا مش موجود عندنا.':'Sorry, we don\'t have Panadol Extra.','شكرًا يا فندم، مع السلامة.':'Thank you, goodbye.','بيتصل بصيدلية الشفاء...':'Calling Al Shifa Pharmacy...','بيرن...':'Ringing...','أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.':'Yes, we have it. We\'ll send it right away, and the delivery person will contact you about the address.','لقيناه في صيدلية الشفاء':'Found at Al Shifa Pharmacy','الدليفري هيكلمك عشان العنوان':'The delivery person will call you about the address','إنهاء المكالمة':'End call','تمام':'Done','جرّب تاني':'Try again','مكالمة تجربة':'Trial call'});
+ const FLASK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>';
+ const LOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>';
+ const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+ const bar=()=>`<div class="trbar" role="note">${FLASK}<span>${esc(T_('وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد'))}</span></div>`;
+ document.documentElement.classList.add('trial');
+ const hh=document.querySelector('#home .hhead');if(hh)hh.insertAdjacentHTML('afterend',bar());
+ const hm=$('homeMain');if(hm)hm.insertAdjacentHTML('beforeend',`<p class="trhint">${esc(T_('جرّب: افتح «مكالمات» وبعدين «دواء للبيت»'))}</p>`);
+ const L1='السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟',L2='شكرًا يا فندم، مع السلامة.';
+ const NO='للأسف يا فندم، بنادول إكسترا مش موجود عندنا.',YES='أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.';
+ const VL=UI==='en'?'en-US':'ar-EG';
+ let run=0;
+ const wait=(ms,r)=>new Promise((ok,no)=>setTimeout(()=>r===run?ok():no(0),ms));
+ const live=r=>{if(r!==run)throw 0};
+ // Nada's voice from the server, kept in the demo cache; the phone's voice if that fails. Resolves when she has finished.
+ function say(t,r){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
+  (async()=>{try{const b=await ttsBlob(T_(t),VL,'f',true);if(r!==run)return fin();const u=URL.createObjectURL(b);player=AUD;AUD.src=u;AUD.playbackRate=1;
+   AUD.onended=()=>{URL.revokeObjectURL(u);fin()};AUD.onerror=()=>{URL.revokeObjectURL(u);fin()};await AUD.play()}
+   catch(e){if(r!==run)return fin();speak(T_(t),fin,{g:'f',vl:VL})}})();
+  setTimeout(fin,20000)})}
+ function stop(){run++;try{AUD.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+ const bars=()=>[10,18,26,34,22,38,28,16,32,40,24,14,30,20,12].map((h,i)=>`<i style="--h:${h}px;--o:${(.5+.5*Math.sin(Math.PI*i/14)).toFixed(2)};--d:${(i%5)*.12}s"></i>`).join('');
+ function card(name){$('trCard').innerHTML=`<div class="trh"><span class="si">${svgI('phone')}</span><span><b>${esc(T_(name))}</b><small>${esc(T_('مكالمة تجربة · بنادول إكسترا'))}</small></span></div><div class="trbars" aria-hidden="true">${bars()}</div>`}
+ function add(html){const b=$('trList');b.insertAdjacentHTML('beforeend',html);const s=$('trBody');s.scrollTop=s.scrollHeight}
+ const msg=(who,t)=>`<div class="trmsg ${who}" role="status"><em>${esc(T_(who==='me'?'بدالك قال':'الصيدلية بتقول'))}</em>${esc(T_(t))}</div>`;
+ const note=t=>`<div class="trwait" id="trWait" role="status">${LOAD}<span>${esc(T_(t))}</span></div>`;
+ const dropNote=()=>{const w=$('trWait');if(w)w.remove()};
+ function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('جرّب تاني'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
+  if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
+ function back(){stop();show('home');homeGroup('call')}
+ async function pharmacy(name,answer,r){
+  card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));
+  await wait(1600,r);dropNote();
+  add(msg('me',L1));await say(L1,r);live(r);
+  await wait(2600,r); // the pharmacist listens a few seconds before answering
+  add(msg('ph',answer));await wait(2200,r)}
+ async function play(){stop();const r=run;foot(false);
+  try{
+   await pharmacy('صيدلية النور',NO,r);
+   add(msg('me',L2));await say(L2,r);live(r);
+   $('trCard').classList.remove('live');add(note('بيتصل بصيدلية الشفاء...'));await wait(2600,r);
+   await pharmacy('صيدلية الشفاء',YES,r);
+   $('trCard').classList.remove('live');
+   add(`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div>`);
+   foot(true);buzz([60,40,60])}catch(e){}}
+ window.trialOpen=function(){const s=$('trial');
+  s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><b style="font-size:18px">${esc(T_('دواء للبيت'))}</b><span style="width:70px"></span></div>${bar()}<div id="trBody"><div class="trcard" id="trCard"></div><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
+  $('trBack').onclick=back;show('trial');
+  // fetch Nada's two lines now, so they play without a wait
+  [L1,L2].forEach(t=>{ttsBlob(T_(t),VL,'f',true).catch(()=>{})});
+  play()};
+})();
 </script>
 </body>
 </html>
