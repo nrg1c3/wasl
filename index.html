@@ -578,7 +578,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 
 <section id="mytasks" class="screen" aria-label="مهامي">
 <div class="top"><button class="back" id="tasksBack">→ رجوع</button><b style="font-size:18px">مهامي</b><span style="width:70px"></span></div>
-<div class="body"><a class="btn wa" id="fbLink" href="feedback.html" style="text-decoration:none">📝 قولنا رأيك في بَدالَك</a><div class="card" id="kpiCard"><div class="kpis" id="kpis"></div><button class="btn ghost" id="shareRates">شارك التقييمات</button><p class="lead" style="margin:0;font-size:13px">بيبعت التاريخ والتقييم بس، من غير أي كلام أو بيانات. للمشاركين في التجربة.</p></div><p class="lead">كل مهمة خلصت، وملخصها.</p><div class="card" id="taskList"></div></div>
+<div class="body"><a class="btn wa" id="fbLink" href="feedback.html" style="text-decoration:none">📝 قل لنا رأيك في بَدالَك</a><div class="card" id="kpiCard"><div class="kpis" id="kpis"></div><button class="btn ghost" id="shareRates">شارك التقييمات</button><p class="lead" style="margin:0;font-size:13px">يرسل التاريخ والتقييم فقط، بدون أي كلام أو بيانات. للمشاركين في التجربة.</p></div><p class="lead">كل مهمة انتهت، وملخصها.</p><div class="card" id="taskList"></div></div>
 </section>
 
 <section id="me" class="screen" aria-label="بياناتي">
@@ -910,14 +910,14 @@ const EN={
 'الخدمة الذكية واقفة دلوقتي. دوس هنا عشان تجرّب تاني':'The smart service is down right now. Tap here to try again',
 'بسمع... الردود الذكية واقفة دلوقتي':'Listening... smart replies are down right now',
 // ---- my tasks
-'📝 قولنا رأيك في بَدالَك':'📝 Tell us what you think of Badalak',
+'📝 قل لنا رأيك في بَدالَك':'📝 Tell us what you think of Badalak',
 'شارك التقييمات':'Share ratings',
-'بيبعت التاريخ والتقييم بس، من غير أي كلام أو بيانات. للمشاركين في التجربة.':'Sends only the date and the rating, no words or personal data. For pilot testers.',
-'كل مهمة خلصت، وملخصها.':'Every finished task, with its summary.',
-'اتقفلت قبل ما تخلص.':'Closed before it finished.',
-'↻ اعملها تاني':'↻ Do it again',
-'لسه مفيش مهام. ابدأ أول مهمة من "اتكلم بدالي".':'No tasks yet. Start your first one from "Speak for me".',
-'مهمة خلصت':'tasks done','مرة ترجمة':'translations','ساعدتك':'helped you',
+'يرسل التاريخ والتقييم فقط، بدون أي كلام أو بيانات. للمشاركين في التجربة.':'Sends only the date and the rating, no words or personal data. For pilot testers.',
+'كل مهمة انتهت، وملخصها.':'Every finished task, with its summary.',
+'توقفت قبل أن تنتهي.':'Closed before it finished.',
+'↻ أعدها مرة أخرى':'↻ Do it again',
+'لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.':'No tasks yet. Start your first one from "Speak for me".',
+'مهمة انتهت':'tasks done','مرة ترجمة':'translations','ساعدتك':'helped you',
 '✓ {n} مهمة':'✓ {n} task{s}','💬 {n} ترجمة':'💬 {n} translation{s}','🔔 {n} تنبيه':'🔔 {n} alert{s}',
 'تقييمات بدالك':'Badalak ratings',
 'اتنسخ ✓':'Copied ✓',
@@ -1503,11 +1503,6 @@ const GU={
 "الخدمة الذكية واقفة دلوقتي، بجرّب تاني...": "الخدمة الذكية واقفة الحين، أجرّب مرة ثانية...",
 "الخدمة الذكية واقفة دلوقتي. دوس هنا عشان تجرّب تاني": "الخدمة الذكية واقفة الحين. اضغط هنا عشان تجرّب مرة ثانية",
 "بسمع... الردود الذكية واقفة دلوقتي": "أسمع... الردود الذكية واقفة الحين",
-"📝 قولنا رأيك في بَدالَك": "📝 قل لنا رأيك في بَدالَك",
-"بيبعت التاريخ والتقييم بس، من غير أي كلام أو بيانات. للمشاركين في التجربة.": "يرسل التاريخ والتقييم بس، بدون أي كلام أو بيانات. للمشاركين في التجربة.",
-"اتقفلت قبل ما تخلص.": "انقفلت قبل ما تخلص.",
-"↻ اعملها تاني": "↻ سوّها مرة ثانية",
-"لسه مفيش مهام. ابدأ أول مهمة من \"اتكلم بدالي\".": "للحين ما فيه مهام. ابدأ أول مهمة من \"تكلّم عني\".",
 "اتنسخ ✓": "انتسخ ✓",
 "مقفول": "مقفل",
 "لأ": "لا",
@@ -2104,7 +2099,7 @@ $('quick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('goal').va
 /* ---------- my tasks ---------- */
 function bindRedo(){document.querySelectorAll('#taskList .redo').forEach(b=>b.onclick=()=>{drawPics(null);taskPhoto=null;$('goal').value=b.dataset.g+tr(' (مثل المرة السابقة)');const dt=$('goal').closest('details');if(dt)dt.open=true;show('talk')})}
 function drawTasks(){const t=store.get('wasl_tasks',[]);
- $('taskList').innerHTML=t.length?t.slice().reverse().map(x=>`<div class="task-item"><b>${esc(x.title)}</b><small>${esc(x.date)}</small><p>${esc(x.summary||tr('اتقفلت قبل ما تخلص.'))}</p>${x.goal?`<button class="btn ghost redo" data-g="${esc(x.goal)}" style="min-height:44px;font-size:16px">${tr('↻ اعملها تاني')}</button>`:''}</div>`).join(''):'<div class="empty">'+tr('لسه مفيش مهام. ابدأ أول مهمة من "اتكلم بدالي".')+'</div>';bindRedo()}
+ $('taskList').innerHTML=t.length?t.slice().reverse().map(x=>`<div class="task-item"><b>${esc(x.title)}</b><small>${esc(x.date)}</small><p>${esc(x.summary||tr('توقفت قبل أن تنتهي.'))}</p>${x.goal?`<button class="btn ghost redo" data-g="${esc(x.goal)}" style="min-height:44px;font-size:16px">${tr('↻ أعدها مرة أخرى')}</button>`:''}</div>`).join(''):'<div class="empty">'+tr('لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.')+'</div>';bindRedo()}
 
 /* ---------- audio: voice out ---------- */
 const AUD=new Audio();AUD.preload='auto';/* Speak a bit faster than the voice's natural pace; pitch stays the same. Every new src starts at this rate. */AUD.defaultPlaybackRate=1.15;AUD.playbackRate=1.15;try{AUD.preservesPitch=true}catch(e){}let audUnlocked=false,player=null;
@@ -2434,7 +2429,7 @@ function statsData(){const t=store.get('wasl_tasks',[]),st=store.get('wasl_stats
 function drawStats(){const el=$('stats');if(el)el.classList.add('hidden')}
 function drawStatsOld(){const d=statsData(),el=$('stats');const parts=[];const pl=n=>({n,s:n===1?'':'s'});if(d.done)parts.push(tr('✓ {n} مهمة',pl(d.done)));if(d.free)parts.push(tr('💬 {n} ترجمة',pl(d.free)));if(d.alerts)parts.push(tr('🔔 {n} تنبيه',pl(d.alerts)));
  el.innerHTML=parts.map(p=>'<span>'+p+'</span>').join('');el.classList.toggle('hidden',!parts.length)}
-function drawKpis(){const d=statsData();$('kpis').innerHTML=`<div><b>${d.done}</b><small>${tr('مهمة خلصت')}</small></div><div><b>${d.free}</b><small>${tr('مرة ترجمة')}</small></div><div><b>${d.rated?Math.round(100*d.up/d.rated)+'%':'—'}</b><small>${tr('ساعدتك')}</small></div>`;$('shareRates').classList.toggle('hidden',!d.rated)}
+function drawKpis(){const d=statsData();$('kpis').innerHTML=`<div><b>${d.done}</b><small>${tr('مهمة انتهت')}</small></div><div><b>${d.free}</b><small>${tr('مرة ترجمة')}</small></div><div><b>${d.rated?Math.round(100*d.up/d.rated)+'%':'—'}</b><small>${tr('ساعدتك')}</small></div>`;$('shareRates').classList.toggle('hidden',!d.rated)}
 $('shareRates').onclick=async()=>{const t=store.get('wasl_tasks',[]).filter(x=>x.rating);const csv='date,completed,rating,reason\n'+t.map(x=>[new Date(x.id||0).toISOString().slice(0,16),x.done?1:0,x.rating,'"'+(x.why||'').replace(/"/g,'')+'"'].join(',')).join('\n');
  try{const f=new File([csv],'badalak-ratings.csv',{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:tr('تقييمات بدالك')});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='badalak-ratings.csv';a.click()};
