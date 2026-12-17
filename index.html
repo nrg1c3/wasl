@@ -1909,7 +1909,7 @@ const PICS=[
   {i:'🤒',l:'دواء للحرارة',g:'عايز حاجة للسخونية',n:'دوا للسخونية',q:'bsz'},{i:'🤢',l:'دواء للمعدة',g:'عايز حاجة لوجع المعدة',n:'دوا لوجع المعدة',q:'bsz'},
   {i:'🌼',l:'دواء للحساسية',g:'عايز دوا للحساسية',n:'دواء للحساسية',q:'bsz'},{i:'👁️',l:'قطرة للعين',g:'عايز قطرة للعين'},{i:'👃',l:'قطرة للأنف',g:'عايز قطرة للمناخير'},
   {i:'🩸',l:'دواء للسكر',g:'عايز دوا للسكر',n:'دواء للسكر',q:'bs'},{i:'💵❓',l:'كم سعر الدواء؟',g:'الدوا ده سعره كام؟'},{i:'🩺',l:'قياس الضغط',g:'عايز أقيس الضغط'}]},
- {i:'🩺',l:'دكتور',sub:[{i:'📅',l:'أحجز كشف',g:'عايز أحجز كشف'},{i:'🤒',l:'تعبان',g:'عايز أقول للدكتور إني تعبان وعايز أكشف'},{i:'🧪',l:'تحاليل',g:'عايز أعمل تحاليل'},{i:'📄',l:'ورقة معايا',cam:'ورقة من الدكتور'}]},
+ {i:'🩺',l:'دكتور',rx:1,sub:[{i:'📅',l:'أحجز كشف',g:'عايز أحجز كشف'},{i:'🤒',l:'تعبان',g:'عايز أقول للدكتور إني تعبان وعايز أكشف'},{i:'🧪',l:'تحاليل',g:'عايز أعمل تحاليل'},{i:'📄',l:'ورقة معايا',cam:'ورقة من الدكتور'}]},
  /* hospital and labs (#46): the errand only; the referral card reads a photo; insurance asks what to do so staff answer with the step */
  {i:'🏥',l:'مستشفى وتحاليل',sub:[{i:'🛎️',l:'أول مرة هنا',g:'أول مرة آجي هنا، أروح فين؟'},{i:'📅',l:'حجز',g:'عايز أحجز ميعاد'},{i:'🧪',l:'تحليل أو أشعة',g:'عايز أعمل تحليل أو أشعة'},
   {i:'📄',l:'تحويل من دكتور',cam:'ورقة تحويل من دكتور',pick:1},{i:'🪪',l:'تأمين صحي',g:'عندي تأمين صحي، أعمل إيه؟'},{i:'📋',l:'نتيجة',g:'عايز أستلم نتيجة التحليل أو الأشعة'}]},
@@ -1940,7 +1940,7 @@ if(UI==='en'||GULF)PICS.forEach(c=>{c.l=tr(c.l);if(c.g)c.g=tr(c.g);(c.sub||[]).f
 const QTY={b:{l:'علبة',s:'عايز علبة {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l16-8 16 8v20l-16 8-16-8z" fill="#FFF6DC" stroke="#B8902F" stroke-width="3" stroke-linejoin="round"/><path d="M8 16l16 8 16-8M24 24v20" stroke="#B8902F" stroke-width="3" fill="none"/><path d="M14 28l6 3" stroke="#C0392B" stroke-width="3" stroke-linecap="round"/></svg>'},
  s:{l:'شريط',s:'عايز شريط {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="5" fill="#E7ECEE" stroke="#5B6B73" stroke-width="3"/><g fill="#fff" stroke="#2B67B5" stroke-width="2.5"><circle cx="13" cy="20" r="4"/><circle cx="24" cy="20" r="4"/><circle cx="35" cy="20" r="4"/><circle cx="13" cy="29" r="4"/><circle cx="24" cy="29" r="4"/><circle cx="35" cy="29" r="4"/></g></svg>'},
  z:{l:'زجاجة',s:'عايز إزازة {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="3" width="12" height="7" rx="2" fill="#7A5230"/><path d="M17 10h14v5l4 6v20a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V21l4-6z" fill="#F6E3C8" stroke="#7A5230" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="25" width="16" height="10" rx="2" fill="#fff" stroke="#7A5230" stroke-width="2"/></svg>'}};
-function drawQty(x,cat){const list=[{i:'↩️',l:tr('رجوع'),back:1},...x.q.split('').map(k=>({i:QTY[k].svg,l:tr(QTY[k].l),g:tr(QTY[k].s,{n:x.n})})),{i:'🤷',l:tr('لا يهم'),g:x.g}];
+function drawQty(x,cat){const fh=picsFromHome;window.qtyBack=()=>drawPics(cat,fh);const list=[...x.q.split('').map(k=>({i:QTY[k].svg,l:tr(QTY[k].l),g:tr(QTY[k].s,{n:x.n})})),{i:'🤷',l:tr('لا يهم'),g:x.g}];
  $('pics').innerHTML=`<p class="qhead"><span aria-hidden="true">${x.i}</span>${esc(x.l)}</p>`+list.map(o=>`<button class="pic${o.back?' back':''}"><i aria-hidden="true">${o.i}</i>${esc(o.l)}</button>`).join('');
  $('pics').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const o=list[k];buzz([30]);if(o.back)return drawPics(cat,picsFromHome);taskPhoto=null;$('goal').value=o.g;$('startTask').click()});
  try{$('pics').scrollIntoView({block:'nearest'})}catch(e){}}
@@ -2002,10 +2002,11 @@ function medEdit(){const m=medsGet();if(!m.length){medsClose();return medsRedraw
 
 /* «دوّر على دوا» shows to testers only until it is released: open the app once with ?hunt to turn it on, ?hunt=0 to turn it off */
 function huntOn(){try{const m=location.search.match(/[?&]hunt(?:=([^&]*))?(?:&|$)/);if(m){m[1]==='0'?localStorage.removeItem('wasl_tester_hunt'):localStorage.setItem('wasl_tester_hunt','1')}return localStorage.getItem('wasl_tester_hunt')==='1'}catch(e){return false}}
-function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[...(fromHome?[]:[bk]),...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:PICS; /* opened from home: the top «رجوع» already goes home, so no second back tile */
+function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:PICS; /* opened from home: the top «رجوع» already goes home, so no second back tile */
 /* «وجهًا لوجه» is only for the person in front of you: ordering for home and calls live under «اتصال» */ if($('openOrder'))$('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
  /* a new list starts at the top: «رجوع» and the first card (the police station's «🚨 طوارئ») must be on screen, even when the place was low in the grid */
- $('camBtn').classList.toggle('hidden',!!(cat&&(cat.noCam||(cat._up&&cat._up.noCam))));
+ /* the top «رجوع» goes back one step, so no back tile; the camera is for a prescription, so only at the pharmacy and the doctor (his call, Dec 17) */
+ window.picsCur={cat,home:!!fromHome};window.qtyBack=null;$('camBtn').classList.toggle('hidden',!(cat&&(cat.ph||cat.rx)));
  const sb=$('pics').closest('.body');if(sb)sb.scrollTop=0;
  $('pics').innerHTML=list.map(x=>`<button class="pic${x.back?' back':''}${x.map?' pmap':''}${x.cam?' pcam':''}${x.sos?' psos':''}${x.mine?' pmine':''}"><i aria-hidden="true">${x.i}</i>${esc(x.l)}${x.sl?`<small class="psub">${esc(tr(x.sl))}</small>`:''}</button>`).join('');
  $('pics').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const x=list[k];buzz([30]);
@@ -2029,7 +2030,7 @@ async function readPhoto(f){if(!f)return;const my=++readSeq;
   $('readOv').style.display='none';taskPhoto=data;$('goal').value=d.goal;$('startTask').click()}
  catch(e){if(my===readSeq)$('readT').textContent=tr(aiDown(e)?AI_DOWN:'النت ضعيف. جرّب تاني.')}}
 $('readCancel').onclick=()=>{readSeq++;$('readOv').style.display='none'};
-$('talkBack').onclick=()=>show('home');
+$('talkBack').onclick=()=>{if(window.qtyBack&&$('pics').offsetParent)return window.qtyBack();const pc=window.picsCur||{};const c=pc.cat;if(c&&!pc.home&&$('pics').offsetParent){if(c._up)return drawPics(c._up,c._upHome);return drawPics(null,gridFromHome)}show('home')};
 $('openMe').onclick=()=>{loadMe();$('coNote').textContent='';show('me');quotaGet()};$('meBack').onclick=()=>show('home');
 $('openTasks').onclick=()=>{drawTasks();try{const d=statsData();$('fbLink').href='feedback.html?t='+d.done+'&u='+d.up+'&d='+(d.rated-d.up)}catch(e){}show('mytasks')};$('tasksBack').onclick=()=>show('home');
 $('alChip').onclick=()=>$('openAlerts').click();
