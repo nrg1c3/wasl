@@ -1909,12 +1909,12 @@ const PICS=[
   {i:'🤕',l:'مسكن للصداع',g:'عايز مسكن للصداع',n:'مسكن للصداع',q:'bs'},{i:'🤧',l:'دواء للبرد',g:'عايز دوا للبرد والكحة',n:'دوا للبرد والكحة',q:'bsz'},
   {i:'🤒',l:'دواء للحرارة',g:'عايز حاجة للسخونية',n:'دوا للسخونية',q:'bsz'},{i:'🤢',l:'دواء للمعدة',g:'عايز حاجة لوجع المعدة',n:'دوا لوجع المعدة',q:'bsz'},
   {i:'🌼',l:'دواء للحساسية',g:'عايز دوا للحساسية',n:'دواء للحساسية',q:'bsz'},{i:'👁️',l:'قطرة للعين',g:'عايز قطرة للعين'},{i:'👃',l:'قطرة للأنف',g:'عايز قطرة للمناخير'},
-  {i:'🩸',l:'دواء للسكر',g:'عايز دوا للسكر',n:'دواء للسكر',q:'bs'},{i:'💵❓',l:'كم سعر الدواء؟',g:'الدوا ده سعره كام؟'},{i:'🩺',l:'قياس الضغط',g:'عايز أقيس الضغط'}]},
+  {i:'🩸',l:'دواء للسكر',g:'عايز دوا للسكر',n:'دواء للسكر',q:'bs'},{i:'💵❓',l:'كم سعر الدواء؟',qs:'price'},{i:'🩺',l:'قياس الضغط',g:'عايز أقيس الضغط'}]},
  {i:'🩺',l:'دكتور',rx:1,sub:[{i:'📅',l:'أحجز كشف',g:'عايز أحجز كشف'},{i:'🤒',l:'تعبان',g:'عايز أقول للدكتور إني تعبان وعايز أكشف'},{i:'🧪',l:'تحاليل',g:'عايز أعمل تحاليل'},{i:'📄',l:'ورقة معايا',cam:'ورقة من الدكتور'}]},
  /* hospital and labs (#46): the errand only; the referral card reads a photo; insurance asks what to do so staff answer with the step */
  {i:'🏥',l:'مستشفى وتحاليل',sub:[{i:'🛎️',l:'أول مرة هنا',g:'أول مرة آجي هنا، أروح فين؟'},{i:'📅',l:'حجز',g:'عايز أحجز ميعاد'},{i:'🧪',l:'تحليل أو أشعة',g:'عايز أعمل تحليل أو أشعة'},
   {i:'📄',l:'تحويل من دكتور',cam:'ورقة تحويل من دكتور',pick:1},{i:'🪪',l:'تأمين صحي',g:'عندي تأمين صحي، أعمل إيه؟'},{i:'📋',l:'نتيجة',g:'عايز أستلم نتيجة التحليل أو الأشعة'}]},
- {i:'🚕',l:'مواصلات',taxi:1,sub:[{i:'🏠',l:'إلى البيت',g:'عايز أروح البيت'},{i:'🗺️',l:'المكان على الخريطة',dest:1},{i:'📍',l:'صورة عنوان مكتوب',cam:'صورة عنوان مكتوب'},{i:'💵',l:'كم الأجرة؟',g:'عايز أعرف الأجرة كام'},{i:'✋',l:'النزول هنا',g:'عايز أنزل هنا لو سمحت'}]},
+ {i:'🚕',l:'مواصلات',taxi:1,sub:[{i:'🏠',l:'إلى البيت',g:'عايز أروح البيت'},{i:'🗺️',l:'المكان على الخريطة',dest:1},{i:'📍',l:'صورة عنوان مكتوب',cam:'صورة عنوان مكتوب'},{i:'💵',l:'كم الأجرة؟',qs:'fare'},{i:'✋',l:'النزول هنا',qs:'drop'}]},
  {i:'🛒',l:'محل',sub:[{i:'📷',l:'حاجة زي دي',cam:'حاجة عايز أشتريها'},{i:'🏷️',l:'السعر كام',g:'عايز أعرف سعر الحاجة دي'},{i:'🔄',l:'أبدّل أو أرجّع',g:'عايز أبدّل أو أرجّع حاجة اشتريتها'},{i:'❓',l:'فين مكانها',g:'عايز أعرف مكان حاجة في المحل'}]},
  {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'أدفع فاتورة',cam:'فاتورة'},{i:'📱',l:'أشحن رصيد',g:'عايز أشحن رصيد'},{i:'🏦',l:'البنك',g:'عايز أخلّص حاجة في البنك'},{i:'💸',l:'أحوّل فلوس',g:'عايز أحوّل فلوس'}]},
  /* telecom (#46): the errand only, no fees or steps invented; the bill card reads a photo like the other photo cards */
@@ -2011,7 +2011,7 @@ function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(
  const sb=$('pics').closest('.body');if(sb)sb.scrollTop=0;
  $('pics').innerHTML=list.map(x=>`<button class="pic${x.back?' back':''}${x.map?' pmap':''}${x.cam?' pcam':''}${x.sos?' psos':''}${x.mine?' pmine':''}"><i aria-hidden="true">${x.i}</i>${esc(x.l)}${x.sl?`<small class="psub">${esc(tr(x.sl))}</small>`:''}</button>`).join('');
  $('pics').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const x=list[k];buzz([30]);
-  if(x.back){if(cat&&cat._up)return drawPics(cat._up,cat._upHome);if(!cat||picsFromHome){drawPics(null);return show('home')}return drawPics(null,gridFromHome)}if(x.sub){x._up=cat;x._upHome=picsFromHome;return drawPics(x)}if(x.write)return typeGoal(x.write);if(x.dest)return destPick();if(x.cam){camHint=x.cam;if(x.pick)$('picIn').accept=x.pdf?'image/*,application/pdf':'image/*';$(x.pick?'picIn':'camIn').click();return}if(x.q)return drawQty(x,cat);if(x.call)return callOpen(x.cg);if(x.sos)return $('sosBtn').click();if(x.addMed)return medAdd();if(x.editMeds)return medEdit();if(x.map)return openNearPharm();if(x.hunt)return huntOpen();
+  if(x.back){if(cat&&cat._up)return drawPics(cat._up,cat._upHome);if(!cat||picsFromHome){drawPics(null);return show('home')}return drawPics(null,gridFromHome)}if(x.sub){x._up=cat;x._upHome=picsFromHome;return drawPics(x)}if(x.write)return typeGoal(x.write);if(x.dest)return destPick();if(x.qs)return quickSay(x.qs);if(x.cam){camHint=x.cam;if(x.pick)$('picIn').accept=x.pdf?'image/*,application/pdf':'image/*';$(x.pick?'picIn':'camIn').click();return}if(x.q)return drawQty(x,cat);if(x.call)return callOpen(x.cg);if(x.sos)return $('sosBtn').click();if(x.addMed)return medAdd();if(x.editMeds)return medEdit();if(x.map)return openNearPharm();if(x.hunt)return huntOpen();
   taskPhoto=null;$('goal').value=x.g;$('startTask').click()})}
 $('camBtn').onclick=()=>{camHint='روشتة أو حاجة عايز أطلبها';$('camIn').click()};
 function shrink(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const m=1024,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',0.72))};img.onerror=no;img.src=URL.createObjectURL(file)})}
@@ -3135,6 +3135,13 @@ const BANK={i:'🏦',l:'بنك',noCam:1,sub:[
  {i:'💵',l:'خزينة',sub:[{i:'⬆️',l:'سحب',g:'عايز أسحب فلوس من حسابي'},{i:'⬇️',l:'إيداع',g:'عايز أودع فلوس في حسابي'},{i:'🧾',l:'شيكات',g:'عايز أصرف أو أودع شيك'}]}]};
 if(UI==='en'||GULF){const t1=x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g);if(x.write)x.write=tr(x.write);(x.sub||[]).forEach(t1)};t1(BANK)}
 /* one «مواصلات» screen (his pick, Dec 17): the button outside and the one inside «أماكن أخرى» open the same cards */
+/* Quick phrases (his call, Dec 17): the driver or the pharmacist needs these at once, so Badalak says one short line
+   in the conversation dialect, with no greeting or introduction, then listens and shows the answer as text. */
+const QSAY={fare:{'ar-EG':'الأجرة كام لو سمحت؟','ar-SA':'كم الأجرة لو سمحت؟','en-US':'How much is the fare, please?',sit:'مواصلات'},
+ drop:{'ar-EG':'لو سمحت نزّلني هنا.','ar-SA':'لو سمحت نزّلني هنا.','en-US':'Please drop me here.',sit:'مواصلات'},
+ price:{'ar-EG':'الدوا ده بكام لو سمحت؟','ar-SA':'كم سعر هالدواء لو سمحت؟','en-US':'How much is this medicine, please?',sit:'صيدلية'}};
+function quickSay(k){const q=QSAY[k];if(!q)return;const t=q[LANG]||q['ar-EG'];openFreeScreen();fSituation=q.sit;
+ $('fSaid').textContent=tr('اتقال: ')+t;speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
 function openTaxi(){try{sessionStorage.setItem('wasl_open','taxi')}catch(e){}drawPics(PICS.find(c=>c.taxi),true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openBank(){try{sessionStorage.setItem('wasl_open','bank')}catch(e){}drawPics(BANK,true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openPharm(){try{sessionStorage.setItem('wasl_open','pharm')}catch(e){}drawPics(PICS[0],true);taskPhoto=null;$('goal').value=tr('أريد من الصيدلية: ');show('talk');quotaGet()}
