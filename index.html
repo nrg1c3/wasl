@@ -590,8 +590,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <p class="lead">بنستخدمها عشان نرد عنك من غير ما نسألك كل مرة. محفوظة على الموبايل ده بس، وأرقام الطوارئ مش بتخرج منه أبداً.</p>
 <div class="card">
 <div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name"></div>
-<div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">راجل</option><option value="f">ست / بنت</option></select></div>
-<div class="field"><label for="pVoice">بدالك يتكلم بصوت</label><select id="pVoice"><option value="auto">زيّي (حسب أنا راجل ولا ست)</option><option value="f">ست</option><option value="m">راجل</option></select></div>
+<div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
+<div class="field"><label for="pVoice">بدالك يتكلم بصوت</label><select id="pVoice"><option value="auto">مثل صوتي (ذكر أو أنثى)</option><option value="f">أنثى</option><option value="m">ذكر</option></select></div>
 <div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادي</option><option value="1.15">عادي</option><option value="1.3">أسرع</option></select></div>
 <div class="field"><label for="pMem">بدالك يفتكر مهامك اللي فاتت</label><select id="pMem"><option value="on">أيوه، عشان يقولي «زي المرة اللي فاتت؟»</option><option value="off">لأ</option></select></div>
 <div class="field"><label for="pAll">حساسية من أدوية أو أكل</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
@@ -926,10 +926,10 @@ const EN={
 'لغة الكلام مع اللي قدامك بتختارها من فوق في الرئيسية.':'The language Badalak speaks to people is chosen at the top of the home screen.',
 'مقفول':'Off','شغّال':'On',
 'بنستخدمها عشان نرد عنك من غير ما نسألك كل مرة. محفوظة على الموبايل ده بس، وأرقام الطوارئ مش بتخرج منه أبداً.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
-'الاسم':'Name','أنا':'I am','راجل':'A man','ست / بنت':'A woman / girl',
+'الاسم':'Name','أنا':'I am','ذكر':'Male','أنثى':'Female',
 'بدالك يتكلم بصوت':'Badalak speaks with a voice of',
-'زيّي (حسب أنا راجل ولا ست)':'Like me (man or woman)',
-'ست':'A woman',
+'مثل صوتي (ذكر أو أنثى)':'Like me (male or female)',
+
 'سرعة صوت بدالك':'Speed of Badalak\'s voice',
 'هادي':'Calm','عادي':'Normal','أسرع':'Faster',
 'بدالك يفتكر مهامك اللي فاتت':'Badalak remembers your past tasks',
@@ -1513,10 +1513,6 @@ const GU={
 "لغة الكلام مع اللي قدامك بتختارها من فوق في الرئيسية.": "لهجة الكلام مع اللي قدامك تختارها من فوق في الرئيسية.",
 "مقفول": "مقفل",
 "بنستخدمها عشان نرد عنك من غير ما نسألك كل مرة. محفوظة على الموبايل ده بس، وأرقام الطوارئ مش بتخرج منه أبداً.": "نستخدمها عشان نرد عنك بدون ما نسألك كل مرة. محفوظة على هذا الجوال بس، وأرقام الطوارئ ما تطلع منه أبداً.",
-"راجل": "رجّال",
-"ست / بنت": "امرأة / بنت",
-"زيّي (حسب أنا راجل ولا ست)": "مثلي (رجّال ولا امرأة)",
-"ست": "امرأة",
 "بدالك يفتكر مهامك اللي فاتت": "بدالك يتذكر مهامك اللي فاتت",
 "أيوه، عشان يقولي «زي المرة اللي فاتت؟»": "إيه، عشان يقول لي «مثل المرة اللي فاتت؟»",
 "لأ": "لا",
