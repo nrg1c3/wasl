@@ -1808,7 +1808,7 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
-Object.assign(EN,{'صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
+Object.assign(EN,{'هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
 const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
 
@@ -3049,6 +3049,26 @@ function typeGoal(pre){drawPics(null);taskPhoto=null;$('goal').value=pre||'';sho
 $('sitGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>{const x=SIT[+b.dataset.i];if(x.ph)openPharm();else if(x.more)openPlaces();else startSit(x.g)}));
 $('toolGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>TOOLS[+b.dataset.i].go()));
 $('picWrite').onclick=gated(()=>typeGoal(''));
+/* ---------- Android back (his pick): back always returns to the home screen; on home it asks before leaving Badalak.
+   A spare history entry catches the back press, so the installed app no longer closes at once. ---------- */
+(function(){try{
+ const arm=()=>{try{history.pushState({wasl:1},'')}catch(e){}};
+ history.replaceState({wasl:0},'');arm();
+ function askExit(){if($('exitAsk'))return;const d=document.createElement('div');d.id='exitAsk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+  d.innerHTML=`<div style="background:#fff;color:#13262F;border-radius:22px;padding:22px;width:100%;max-width:460px;text-align:center"><b style="display:block;font-size:22px;margin-bottom:16px">${esc(tr('هل تريد الخروج من بدالك؟'))}</b><div style="display:flex;gap:10px"><button class="btn ghost" id="exitNo" style="flex:1">${esc(tr('لا'))}</button><button class="btn or" id="exitYes" style="flex:1">${esc(tr('نعم'))}</button></div></div>`;
+  document.body.appendChild(d);
+  $('exitNo').onclick=()=>{d.remove();arm()};
+  $('exitYes').onclick=()=>{d.remove();history.back()};
+  d.onclick=e=>{if(e.target===d){d.remove();arm()}}}
+ addEventListener('popstate',()=>{
+  if($('exitAsk')){$('exitAsk').remove();arm();return}
+  const cur=document.querySelector('.screen.on'),grp=$('homeMain')&&$('homeMain').classList.contains('hidden');
+  if(!cur||cur.id==='home'){if(grp){homeGroup('');arm();return}askExit();return}
+  const b=cur.querySelector('.top .back');try{if(b)b.click()}catch(e){}
+  const now=document.querySelector('.screen.on');if(now&&now.id!=='home')show('home');
+  if(typeof homeGroup==='function')homeGroup('');arm()});
+}catch(e){}})();
 /* pharmacy from home: straight to the pharmacy cards, the box ready for «عايز من الصيدلية: »; «رجوع» goes home (#40) */
 function openPlaces(){drawPics(null,true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openPharm(){drawPics(PICS[0],true);taskPhoto=null;$('goal').value=tr('أريد من الصيدلية: ');show('talk');quotaGet()}
