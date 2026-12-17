@@ -555,22 +555,22 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </nav>
 </section>
 
-<section id="talk" class="screen" aria-label="اتكلم بدالي">
-<div class="top"><button class="back" id="talkBack">→ رجوع</button><b style="font-size:18px">اتكلم بدالي</b><span style="width:70px"></span></div>
+<section id="talk" class="screen" aria-label="بدالك يتكلم عنك">
+<div class="top"><button class="back" id="talkBack">→ رجوع</button><b style="font-size:18px">بدالك يتكلم عنك</b><span style="width:70px"></span></div>
 <div class="body">
-<h2 style="font-size:32px">عايز إيه؟</h2>
-<button class="cambtn" id="camBtn"><span aria-hidden="true">📷</span>صوّر الروشتة أو الحاجة</button>
+<h2 style="font-size:32px">ماذا تريد؟</h2>
+<button class="cambtn" id="camBtn"><span aria-hidden="true">📷</span>صوّر الوصفة أو الشيء</button>
 <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="picIn" accept="image/*" class="hidden">
-<div class="picgrid" id="pics" role="group" aria-label="اختار بالصور"></div>
+<div class="picgrid" id="pics" role="group" aria-label="اختر بالصور"></div>
 <details class="typebox"><summary>أو اكتب طلبك</summary>
 <label class="sr" for="goal">اكتب طلبك</label>
-<textarea id="goal" class="goal" placeholder="مثلاً: عايز دوا الضغط اللي في الروشتة"></textarea>
+<textarea id="goal" class="goal" placeholder="مثلًا: أريد دواء الضغط الموجود في الوصفة"></textarea>
 <div class="qgrid hidden" id="quick"></div>
 </details>
-<button class="ordlink hidden" id="openOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg><span><b>مش في الصيدلية؟ اطلب دواء للبيت</b><small>أكتب للصيدلية على واتساب، وأقرالك ردهم</small></span></button>
-<button class="ordlink calllink" id="openCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>مكالمة: بدالك يتصل عنك</b><small>اكتب الرقم واللي عايزه، وبدالك يكلمهم ويكتبلك ردهم</small></span></button>
-<button class="ordlink calllink" id="openCounter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>بدالك على الكاونتر: الموظف يكلمك</b><small>وريه كود على موبايلك، يعمل سكان ويتكلم، وإنت تقرا كلامه</small></span></button>
+<button class="ordlink hidden" id="openOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg><span><b>لست في الصيدلية؟ اطلب دواء للبيت</b><small>أكتب للصيدلية على واتساب، وأقرأ لك ردهم</small></span></button>
+<button class="ordlink calllink" id="openCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>مكالمة: بدالك يتصل عنك</b><small>اكتب الرقم وما تريد، وبدالك يكلمهم ويكتب لك ردهم</small></span></button>
+<button class="ordlink calllink" id="openCounter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>بدالك على الكاونتر: الموظف يكلمك</b><small>اعرض له رمزًا على هاتفك، يمسحه ويتكلم، وأنت تقرأ كلامه</small></span></button>
 <div style="flex:1"></div>
 <button class="btn or startbig" id="startTask">▶ ابدأ</button>
 </div>
@@ -648,7 +648,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="field"><label for="oPhNum">رقم واتساب الصيدلية</label><input id="oPhNum" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
 </div>
 <div class="card">
-<b>عايز إيه؟</b>
+<b>ماذا تريد؟</b>
 <button class="cambtn" id="oCam"><span aria-hidden="true">📷</span>صوّر الروشتة</button>
 <input type="file" id="oCamIn" accept="image/*" capture="environment" class="hidden">
 <label class="sr" for="oGoal">اكتب طلبك</label>
@@ -742,7 +742,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <!-- ============ EMERGENCY ============ -->
 <!-- ============ CALL (built in the script, so every word goes through tr()) ============ -->
 <section id="call" class="screen" aria-label="مكالمة"></section>
-<section id="hunt" class="screen" aria-label="دوّر على دوا"></section>
+<section id="hunt" class="screen" aria-label="ابحث عن دواء"></section>
 <section id="rcv" class="screen" aria-label="استقبل مكالمات"></section>
 
 <section id="sos" class="screen" aria-label="الطوارئ">
@@ -843,10 +843,10 @@ const EN={
 'الخط اتقفل أو ضاع':'Line blocked or lost','الخط بتاعي اتقفل أو ضاع، عايز أرجّعه':'My phone line was blocked or lost, I want it back',
 'فاتورة':'Bill','باقة':'Package','عايز أغيّر الباقة':'I want to change my package','الخط أو النت مش شغّال':'Line or internet not working',
 'الخط أو النت مش شغّال كويس':'My line or internet is not working well','شكوى':'Complaint','عايز أقدّم شكوى':'I want to make a complaint',
-'قطرة للعين':'Eye drops','عايز قطرة للعين':'I want eye drops','قطرة للمناخير':'Nose drops','عايز قطرة للمناخير':'I want nose drops',
-'دوا للحساسية':'Allergy medicine','عايز دوا للحساسية':'I want allergy medicine','دوا للسكر':'Diabetes medicine','عايز دوا للسكر':'I want diabetes medicine',
+'قطرة للعين':'Eye drops','عايز قطرة للعين':'I want eye drops','قطرة للأنف':'Nose drops','عايز قطرة للمناخير':'I want nose drops',
+'دواء للحساسية':'Allergy medicine','عايز دوا للحساسية':'I want allergy medicine','دواء للسكر':'Diabetes medicine','عايز دوا للسكر':'I want diabetes medicine',
 'دوا للبرد والكحة':'cold and cough medicine','دوا للسخونية':'fever medicine','دوا لوجع المعدة':'stomach ache medicine',
-'علبة':'Box','شريط':'Strip','إزازة':'Bottle','مش مهم':'Doesn\'t matter','عايز علبة {n}':'I want a box of {n}','عايز شريط {n}':'I want a strip of {n}','عايز إزازة {n}':'I want a bottle of {n}',
+'علبة':'Box','شريط':'Strip','زجاجة':'Bottle','لا يهم':'Doesn\'t matter','عايز علبة {n}':'I want a box of {n}','عايز شريط {n}':'I want a strip of {n}','عايز إزازة {n}':'I want a bottle of {n}',
 'علّم بدالك إشاراتك، كلمة كلمة':'teach Badalak your signs, one word at a time',
 '💊 شكل الدوا في الصيدلية':'💊 Medicine form (pharmacy)',
 'قولها للصيدلي':'Say it to the pharmacist',
@@ -873,7 +873,7 @@ const EN={
 'إخفاء':'Hide',
 'تنبيهات الأصوات مقفولة · شغّلها':'Sound alerts are off · Turn on',
 'تنبيهات الأصوات شغالة':'Sound alerts are on',
-'اتكلم بدالي':'Speak for me',
+'بدالك يتكلم عنك':'Speak for me',
 'ترجمة':'Translate',
 'طوارئ':'SOS',
 'باقي التطبيق':'More',
@@ -882,18 +882,18 @@ const EN={
 'التنبيهات':'Alerts',
 '→ رجوع':'← Back',
 // ---- talk screen
-'عايز إيه؟':'What do you want?',
-'صوّر الروشتة أو الحاجة':'Take a photo of the prescription or the item',
-'اختار بالصور':'Choose with pictures',
+'ماذا تريد؟':'What do you want?',
+'صوّر الوصفة أو الشيء':'Take a photo of the prescription or the item',
+'اختر بالصور':'Choose with pictures',
 'أو اكتب طلبك':'Or type what you want',
 'اكتب طلبك':'Type what you want',
-'مثلاً: عايز دوا الضغط اللي في الروشتة':'Example: I want the blood pressure medicine on my prescription',
-'مش في الصيدلية؟ اطلب دواء للبيت':'Not at the pharmacy? Order medicine to your home',
-'أكتب للصيدلية على واتساب، وأقرالك ردهم':'I write to the pharmacy on WhatsApp and read you their reply',
+'مثلًا: أريد دواء الضغط الموجود في الوصفة':'Example: I want the blood pressure medicine on my prescription',
+'لست في الصيدلية؟ اطلب دواء للبيت':'Not at the pharmacy? Order medicine to your home',
+'أكتب للصيدلية على واتساب، وأقرأ لك ردهم':'I write to the pharmacy on WhatsApp and read you their reply',
 '▶ ابدأ':'▶ Start',
 '🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ مش بتتحسب':'🎁 30 free tasks a month · 🆘 Emergency is not counted','🎁 فاضلك {n} من {l} مهمة الشهر ده · 🆘 الطوارئ مش بتتحسب':'🎁 {n} of {l} tasks left this month · 🆘 Emergency is not counted','ثبّت بَدالَك: دوس ⋮ فوق، وبعدين «تثبيت التطبيق»':'Install Badalak: tap ⋮ at the top, then "Install app"',
 'رجوع':'Back',
-'صيدلية':'Pharmacy','أصرف روشتة':'Fill a prescription','دوا معايا علبته':'I have the medicine box','مسكن للصداع':'Headache medicine','عايز مسكن للصداع':'I want something for a headache','دوا للبرد':'Cold medicine','عايز دوا للبرد والكحة':'I want medicine for a cold and cough',
+'صيدلية':'Pharmacy','صرف وصفة':'Fill a prescription','دواء معي علبته':'I have the medicine box','مسكن للصداع':'Headache medicine','عايز مسكن للصداع':'I want something for a headache','دواء للبرد':'Cold medicine','عايز دوا للبرد والكحة':'I want medicine for a cold and cough',
 'دكتور':'Doctor','أحجز كشف':'Book a visit','عايز أحجز كشف':'I want to book a doctor visit','تعبان':'I feel sick','عايز أقول للدكتور إني تعبان وعايز أكشف':'I want to tell the doctor I feel sick and need a check-up','تحاليل':'Lab tests','عايز أعمل تحاليل':'I want to do lab tests','ورقة معايا':'I have a paper',
 'مواصلات':'Transport','أروح البيت':'Go home','عايز أروح البيت':'I want to go home','عنوان مكتوب':'Written address','الأجرة كام':'How much is the fare','عايز أعرف الأجرة كام':'I want to know how much the fare is','أنزل هنا':'Stop here','عايز أنزل هنا لو سمحت':'I want to get off here, please',
 'محل':'Shop','حاجة زي دي':'Something like this','السعر كام':'What is the price','عايز أعرف سعر الحاجة دي':'I want to know the price of this','أبدّل أو أرجّع':'Exchange or return','عايز أبدّل أو أرجّع حاجة اشتريتها':'I want to exchange or return something I bought','فين مكانها':'Where is it','عايز أعرف مكان حاجة في المحل':'I want to know where something is in the shop',
@@ -1193,7 +1193,7 @@ const EN={
 'لسه مفيش تنبيهات.':'No alerts yet.',
 'خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.':'Keep this page open. Badalak tries to keep the screen on so it keeps listening. Sounds are recognised on the phone itself, and no sound is sent out.',
 'تمام، شُفت':'OK, I saw it',
-'جرس الباب':'Doorbell','جرس الباب والخبط':'Doorbell and knocking','الطفل بيعيط':'The baby is crying','عياط طفل':'Baby crying','إنذار حريق!':'Fire alarm!','إنذار حريق ودخان':'Fire and smoke alarm','فيه إنذار أو سرينة':'An alarm or siren','إنذار وسرينة':'Alarm and siren','التليفون بيرن':'The phone is ringing','التليفون':'Phone','المنبه بيرن':'The alarm clock is ringing','المنبه':'Alarm clock','حد بيزعق أو بينادي':'Someone is shouting or calling','زعيق وصريخ':'Shouting and screaming','حاجة اتكسرت':'Something broke','كسر إزاز':'Breaking glass','فيه مية مفتوحة أو بتغلي':'Water is running or boiling','مية وغلاية':'Water and kettle','كلاكس عربية':'A car horn','كلاكس':'Car horn','كلب بينبح':'A dog is barking','نباح كلب':'Dog barking',
+'جرس الباب':'Doorbell','جرس الباب وطرق الباب':'Doorbell and knocking','الطفل يبكي':'The baby is crying','بكاء طفل':'Baby crying','إنذار حريق!':'Fire alarm!','إنذار حريق ودخان':'Fire and smoke alarm','يوجد إنذار أو صفارة':'An alarm or siren','إنذار وصفارة':'Alarm and siren','الهاتف يرن':'The phone is ringing','التليفون':'Phone','المنبه يرن':'The alarm clock is ringing','المنبه':'Alarm clock','شخص يصرخ أو ينادي':'Someone is shouting or calling','صراخ ونداء':'Shouting and screaming','شيء انكسر':'Something broke','كسر زجاج':'Breaking glass','ماء مفتوح أو يغلي':'Water is running or boiling','الماء والغلاية':'Water and kettle','بوق سيارة':'A car horn','بوق السيارة':'Car horn','كلب ينبح':'A dog is barking','نباح كلب':'Dog barking',
 'بيجهّز...':'Getting ready...',
 'بيحمّل موديل الأصوات، ثواني.':'Loading the sound model, a few seconds.',
 'بسمع البيت بدالك...':'Listening to your home for you...',
@@ -1241,8 +1241,8 @@ const EN={
 'دواء للبيت':'Medicine home','أنا أصم':'I am Deaf',
 'اكتب بنفسي':'Type it myself',
 'صوّر الروشتة':'Photo of the prescription','صوّر علبة الدوا':'Photo of the medicine box','اكتب اسم الدوا':'Type the medicine name',
-'عايز من الصيدلية: ':'I want from the pharmacy: ',
-'حاجة للمعدة':'Stomach ache','عايز حاجة لوجع المعدة':'I want something for a stomach ache','حاجة للسخونية':'Fever','عايز حاجة للسخونية':'I want something for a fever','أقيس الضغط':'Check my blood pressure','عايز أقيس الضغط':'I want to check my blood pressure','الدوا بكام؟':'How much is it?','الدوا ده سعره كام؟':'How much does this medicine cost?',
+'أريد من الصيدلية: ':'I want from the pharmacy: ',
+'دواء للمعدة':'Stomach ache','عايز حاجة لوجع المعدة':'I want something for a stomach ache','دواء للحرارة':'Fever','عايز حاجة للسخونية':'I want something for a fever','قياس الضغط':'Check my blood pressure','عايز أقيس الضغط':'I want to check my blood pressure','كم سعر الدواء؟':'How much is it?','الدوا ده سعره كام؟':'How much does this medicine cost?',
 'من فضلك اكتبلي، أو شاورلي':'Please write to me, or point',
 'دوس في أي حتة عشان تقفل':'Tap anywhere to close',
 // ---- pharmacy order
@@ -1364,8 +1364,8 @@ const EN={
 '📞 اتصل':'📞 Call',
 'مكالمة: بدالك يتصل عنك':'Call: Badalak phones for you',
 'بدالك على الكاونتر: الموظف يكلمك':'At the counter: staff talk to you',
-'وريه كود على موبايلك، يعمل سكان ويتكلم، وإنت تقرا كلامه':'Show a code on your phone; staff scan it and talk, you read their words',
-'اكتب الرقم واللي عايزه، وبدالك يكلمهم ويكتبلك ردهم':'Write the number and what you need. Badalak talks to them and writes their answer for you',
+'اعرض له رمزًا على هاتفك، يمسحه ويتكلم، وأنت تقرأ كلامه':'Show a code on your phone; staff scan it and talk, you read their words',
+'اكتب الرقم وما تريد، وبدالك يكلمهم ويكتب لك ردهم':'Write the number and what you need. Badalak talks to them and writes their answer for you',
 'الطرف التاني':'Them',
 'إنت':'You',
 // ---- sign → voice
@@ -1436,16 +1436,16 @@ const GU={
 'الخط اتقفل أو ضاع':'الخط انقفل أو ضاع','الخط بتاعي اتقفل أو ضاع، عايز أرجّعه':'خطي انقفل أو ضاع، أبي أرجّعه',
 'باقة':'باقة','عايز أغيّر الباقة':'أبي أغيّر الباقة','الخط أو النت مش شغّال':'الخط أو النت ما يشتغل',
 'الخط أو النت مش شغّال كويس':'الخط أو النت ما يشتغل زين','شكوى':'شكوى','عايز أقدّم شكوى':'أبي أقدّم شكوى',
-'قطرة للعين':'قطرة للعين','عايز قطرة للعين':'أبي قطرة للعين','قطرة للمناخير':'قطرة للأنف','عايز قطرة للمناخير':'أبي قطرة للأنف',
-'دوا للحساسية':'دواء للحساسية','عايز دوا للحساسية':'أبي دواء للحساسية','دوا للسكر':'دواء للسكر','عايز دوا للسكر':'أبي دواء للسكر',
+'قطرة للعين':'قطرة للعين','عايز قطرة للعين':'أبي قطرة للعين','عايز قطرة للمناخير':'أبي قطرة للأنف',
+'عايز دوا للحساسية':'أبي دواء للحساسية','عايز دوا للسكر':'أبي دواء للسكر',
 'دوا للبرد والكحة':'دواء للزكام والكحة','دوا للسخونية':'دواء للحرارة','دوا لوجع المعدة':'دواء لوجع المعدة',
-'إزازة':'قارورة','مش مهم':'مو مهم','عايز علبة {n}':'أبي علبة {n}','عايز شريط {n}':'أبي شريط {n}','عايز إزازة {n}':'أبي قارورة {n}',
-'حاجة للمعدة':'شي للمعدة','عايز حاجة لوجع المعدة':'أبي شي لوجع المعدة','حاجة للسخونية':'شي للحرارة','عايز حاجة للسخونية':'أبي شي للحرارة','عايز أقيس الضغط':'أبي أقيس الضغط','الدوا بكام؟':'الدواء بكم؟','الدوا ده سعره كام؟':'هذا الدواء بكم؟',
+'عايز علبة {n}':'أبي علبة {n}','عايز شريط {n}':'أبي شريط {n}','عايز إزازة {n}':'أبي قارورة {n}',
+'عايز حاجة لوجع المعدة':'أبي شي لوجع المعدة','عايز حاجة للسخونية':'أبي شي للحرارة','عايز أقيس الضغط':'أبي أقيس الضغط','الدوا ده سعره كام؟':'هذا الدواء بكم؟',
 'قولها للصيدلي':'قلها للصيدلي',
 'مش فاهم أنهي ورقة محتاجها. اطلب منه يورّيهالي.':'ما فهمت أي ورقة يحتاجها. اطلب منه يوريني إياها.',
 'آسف، مش فاهم أنهي ورقة محتاجها. ممكن توريهالي؟':'آسف، ما فهمت أي ورقة تحتاجها. ممكن توريني إياها؟',
 'بدالك على الكاونتر: الموظف يكلمك':'بدالك على الكاونتر: الموظف يكلمك',
-'وريه كود على موبايلك، يعمل سكان ويتكلم، وإنت تقرا كلامه':'وريه كود على جوالك، يمسحه ويتكلم، وأنت تقرأ كلامه',
+
 'بدالك على الكاونتر':'بدالك على الكاونتر',
 'عرض بالإشارة':'عرض بالإشارة',
 "مفيش نت.": "ما فيه نت.",
@@ -1457,18 +1457,8 @@ const GU={
 "ثبّت بَدالَك على هاتفك، ويعمل بدون إنترنت": "ثبّت بَدالَك على جوالك، ويشتغل بدون نت",
 "تنبيهات الأصوات مقفولة · شغّلها": "تنبيهات الأصوات مقفلة · شغّلها",
 "تنبيهات الأصوات شغالة": "تنبيهات الأصوات شغّالة",
-"اتكلم بدالي": "تكلّم عني",
-"عايز إيه؟": "وش تبي؟",
-"صوّر الروشتة أو الحاجة": "صوّر الوصفة أو الغرض",
-"اختار بالصور": "اختر بالصور",
-"مثلاً: عايز دوا الضغط اللي في الروشتة": "مثلاً: أبي دواء الضغط اللي في الوصفة",
-"مش في الصيدلية؟ اطلب دواء للبيت": "مو في الصيدلية؟ اطلب دواء للبيت",
-"أكتب للصيدلية على واتساب، وأقرالك ردهم": "أكتب للصيدلية على واتساب، وأقرا لك ردهم",
-"أصرف روشتة": "أصرف وصفة",
-"دوا معايا علبته": "دواء معي علبته",
 "مسكن للصداع": "مسكّن للصداع",
 "عايز مسكن للصداع": "أبي مسكّن للصداع",
-"دوا للبرد": "دواء للزكام",
 "عايز دوا للبرد والكحة": "أبي دواء للزكام والكحة",
 "أحجز كشف": "أحجز موعد",
 "عايز أحجز كشف": "أبي أحجز موعد عند الدكتور",
@@ -1676,23 +1666,7 @@ const GU={
 "لسه مفيش تنبيهات.": "للحين ما فيه تنبيهات.",
 "خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.": "خلّ هذي الصفحة مفتوحة. بدالك يحاول يخلي الشاشة شغّالة عشان يظل يسمع. التعرّف على الأصوات يصير على الجوال نفسه، وولا صوت يطلع برّا.",
 "تمام، شُفت": "تمام، شفت",
-"جرس الباب والخبط": "جرس الباب والطق",
-"الطفل بيعيط": "الطفل يصيح",
-"عياط طفل": "صياح طفل",
-"فيه إنذار أو سرينة": "فيه إنذار أو صفارة",
-"إنذار وسرينة": "إنذار وصفارة",
-"التليفون بيرن": "التليفون يرن",
-"المنبه بيرن": "المنبّه يرن",
 "المنبه": "المنبّه",
-"حد بيزعق أو بينادي": "أحد يصارخ أو ينادي",
-"زعيق وصريخ": "صراخ وصياح",
-"حاجة اتكسرت": "شي انكسر",
-"كسر إزاز": "كسر زجاج",
-"فيه مية مفتوحة أو بتغلي": "فيه ماي مفتوح أو يغلي",
-"مية وغلاية": "ماي وغلاية",
-"كلاكس عربية": "هرن سيارة",
-"كلاكس": "هرن",
-"كلب بينبح": "كلب ينبح",
 "بيجهّز...": "يجهّز...",
 "بيحمّل موديل الأصوات، ثواني.": "يحمّل موديل الأصوات، ثواني.",
 "بسمع البيت بدالك...": "أسمع البيت عنك...",
@@ -1731,7 +1705,6 @@ const GU={
 "صوّر الروشتة": "صوّر الوصفة",
 "صوّر علبة الدوا": "صوّر علبة الدواء",
 "اكتب اسم الدوا": "اكتب اسم الدواء",
-"عايز من الصيدلية: ": "أبي من الصيدلية:",
 "من فضلك اكتبلي، أو شاورلي": "لو سمحت اكتب لي، أو أشّر لي",
 "دوس في أي حتة عشان تقفل": "اضغط في أي مكان عشان تسكّر",
 "بدالك يكتب الطلب للصيدلية على واتساب بتاعك، ويقرالك ردهم، حتى لو كان رسالة صوتية.": "بدالك يكتب الطلب للصيدلية على واتساب حقك، ويقرا لك ردهم، حتى لو كان رسالة صوتية.",
@@ -1771,7 +1744,6 @@ const GU={
 "إنستا باي": "Apple Pay",
 // ---- «مكالمة» (phone call for the user)
 "مكالمة: بدالك يتصل عنك": "مكالمة: بدالك يتصل عنك",
-"اكتب الرقم واللي عايزه، وبدالك يكلمهم ويكتبلك ردهم": "اكتب الرقم وش تبي، وبدالك يكلمهم ويكتب لك ردهم",
 "بدالك يتصل بالرقم ويتكلم بالنيابة عنك، وكلام الطرف التاني يظهر لك مكتوب.": "بدالك يتصل بالرقم ويتكلم بالنيابة عنك، وكلام الطرف الثاني يطلع لك مكتوب.",
 "رقم التليفون": "رقم الجوال أو التلفون",
 "عايز بدالك يقول إيه؟": "وش تبي بدالك يقول؟",
@@ -1914,6 +1886,8 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 /* The conversation language (how Badalak talks to the hearing person) is separate from the app language. First run on an English phone: English. */
 let LANG=store.get('wasl_lang',null);if(LANG==='en-US'&&!UI_PICKED){LANG=null;store.set('wasl_lang',null)} // set by the old English-phone default, not by the user
 if(!LANG){LANG=UI==='en'?'en-US':GULF?'ar-SA':'ar-EG';if(UI==='en')store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=LANG;
+/* The dialect shown in the list is the one Badalak speaks; the screen text must follow the same pick. Save it, and if the page was built for the other dialect, rebuild it once. */
+if(UI!=='en'){store.set('wasl_lang',LANG);try{if((LANG==='ar-SA')!==GULF&&!sessionStorage.getItem('wasl_gfix')){sessionStorage.setItem('wasl_gfix','1');location.replace(location.pathname+location.search)}}catch(e){}}
 $('lang').onchange=()=>{LANG=$('lang').value;store.set('wasl_lang',LANG);
  // one list for everything (#36): English turns the screen English, an Arabic dialect turns it Arabic in that dialect
  const want=LANG==='en-US'?'en':'ar';if(want!==UI){store.set('wasl_ui',want);location.replace(location.pathname);return}
@@ -1934,11 +1908,11 @@ const PICS=[
     «أقرب صيدلية» comes right after the two photo cards, on screen without scrolling.
     The two photo cards open the phone's pictures too (pick: no capture), since people photograph the paper at home.
     Cards with q ask next, in pictures, how much: b box, s strip, z bottle (#50). n is the medicine kind in «عايز علبة <n>». */
- {i:'💊',l:'صيدلية',ph:1,sub:[{i:'📄',l:'أصرف روشتة',cam:'روشتة',pick:1},{i:'📦',l:'دوا معايا علبته',cam:'علبة دوا',pick:1},{i:PH_MAP_SVG,l:'أقرب صيدلية',map:1},{i:'🔎',l:'دوّر على دوا',hunt:1},
-  {i:'🤕',l:'مسكن للصداع',g:'عايز مسكن للصداع',n:'مسكن للصداع',q:'bs'},{i:'🤧',l:'دوا للبرد',g:'عايز دوا للبرد والكحة',n:'دوا للبرد والكحة',q:'bsz'},
-  {i:'🤒',l:'حاجة للسخونية',g:'عايز حاجة للسخونية',n:'دوا للسخونية',q:'bsz'},{i:'🤢',l:'حاجة للمعدة',g:'عايز حاجة لوجع المعدة',n:'دوا لوجع المعدة',q:'bsz'},
-  {i:'🌼',l:'دوا للحساسية',g:'عايز دوا للحساسية',n:'دوا للحساسية',q:'bsz'},{i:'👁️',l:'قطرة للعين',g:'عايز قطرة للعين'},{i:'👃',l:'قطرة للمناخير',g:'عايز قطرة للمناخير'},
-  {i:'🩸',l:'دوا للسكر',g:'عايز دوا للسكر',n:'دوا للسكر',q:'bs'},{i:'💵❓',l:'الدوا بكام؟',g:'الدوا ده سعره كام؟'},{i:'🩺',l:'أقيس الضغط',g:'عايز أقيس الضغط'}]},
+ {i:'💊',l:'صيدلية',ph:1,sub:[{i:'📄',l:'صرف وصفة',cam:'روشتة',pick:1},{i:'📦',l:'دواء معي علبته',cam:'علبة دوا',pick:1},{i:PH_MAP_SVG,l:'أقرب صيدلية',map:1},{i:'🔎',l:'ابحث عن دواء',hunt:1},
+  {i:'🤕',l:'مسكن للصداع',g:'عايز مسكن للصداع',n:'مسكن للصداع',q:'bs'},{i:'🤧',l:'دواء للبرد',g:'عايز دوا للبرد والكحة',n:'دوا للبرد والكحة',q:'bsz'},
+  {i:'🤒',l:'دواء للحرارة',g:'عايز حاجة للسخونية',n:'دوا للسخونية',q:'bsz'},{i:'🤢',l:'دواء للمعدة',g:'عايز حاجة لوجع المعدة',n:'دوا لوجع المعدة',q:'bsz'},
+  {i:'🌼',l:'دواء للحساسية',g:'عايز دوا للحساسية',n:'دواء للحساسية',q:'bsz'},{i:'👁️',l:'قطرة للعين',g:'عايز قطرة للعين'},{i:'👃',l:'قطرة للأنف',g:'عايز قطرة للمناخير'},
+  {i:'🩸',l:'دواء للسكر',g:'عايز دوا للسكر',n:'دواء للسكر',q:'bs'},{i:'💵❓',l:'كم سعر الدواء؟',g:'الدوا ده سعره كام؟'},{i:'🩺',l:'قياس الضغط',g:'عايز أقيس الضغط'}]},
  {i:'🩺',l:'دكتور',sub:[{i:'📅',l:'أحجز كشف',g:'عايز أحجز كشف'},{i:'🤒',l:'تعبان',g:'عايز أقول للدكتور إني تعبان وعايز أكشف'},{i:'🧪',l:'تحاليل',g:'عايز أعمل تحاليل'},{i:'📄',l:'ورقة معايا',cam:'ورقة من الدكتور'}]},
  /* hospital and labs (#46): the errand only; the referral card reads a photo; insurance asks what to do so staff answer with the step */
  {i:'🏥',l:'مستشفى وتحاليل',sub:[{i:'🛎️',l:'أول مرة هنا',g:'أول مرة آجي هنا، أروح فين؟'},{i:'📅',l:'حجز',g:'عايز أحجز ميعاد'},{i:'🧪',l:'تحليل أو أشعة',g:'عايز أعمل تحليل أو أشعة'},
@@ -1969,8 +1943,8 @@ if(UI==='en'||GULF)PICS.forEach(c=>{c.l=tr(c.l);if(c.g)c.g=tr(c.g);(c.sub||[]).f
 /* box / strip / bottle: drawn, not emoji (there is no emoji for a strip of pills) */
 const QTY={b:{l:'علبة',s:'عايز علبة {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l16-8 16 8v20l-16 8-16-8z" fill="#FFF6DC" stroke="#B8902F" stroke-width="3" stroke-linejoin="round"/><path d="M8 16l16 8 16-8M24 24v20" stroke="#B8902F" stroke-width="3" fill="none"/><path d="M14 28l6 3" stroke="#C0392B" stroke-width="3" stroke-linecap="round"/></svg>'},
  s:{l:'شريط',s:'عايز شريط {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="5" fill="#E7ECEE" stroke="#5B6B73" stroke-width="3"/><g fill="#fff" stroke="#2B67B5" stroke-width="2.5"><circle cx="13" cy="20" r="4"/><circle cx="24" cy="20" r="4"/><circle cx="35" cy="20" r="4"/><circle cx="13" cy="29" r="4"/><circle cx="24" cy="29" r="4"/><circle cx="35" cy="29" r="4"/></g></svg>'},
- z:{l:'إزازة',s:'عايز إزازة {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="3" width="12" height="7" rx="2" fill="#7A5230"/><path d="M17 10h14v5l4 6v20a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V21l4-6z" fill="#F6E3C8" stroke="#7A5230" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="25" width="16" height="10" rx="2" fill="#fff" stroke="#7A5230" stroke-width="2"/></svg>'}};
-function drawQty(x,cat){const list=[{i:'↩️',l:tr('رجوع'),back:1},...x.q.split('').map(k=>({i:QTY[k].svg,l:tr(QTY[k].l),g:tr(QTY[k].s,{n:x.n})})),{i:'🤷',l:tr('مش مهم'),g:x.g}];
+ z:{l:'زجاجة',s:'عايز إزازة {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="3" width="12" height="7" rx="2" fill="#7A5230"/><path d="M17 10h14v5l4 6v20a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V21l4-6z" fill="#F6E3C8" stroke="#7A5230" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="25" width="16" height="10" rx="2" fill="#fff" stroke="#7A5230" stroke-width="2"/></svg>'}};
+function drawQty(x,cat){const list=[{i:'↩️',l:tr('رجوع'),back:1},...x.q.split('').map(k=>({i:QTY[k].svg,l:tr(QTY[k].l),g:tr(QTY[k].s,{n:x.n})})),{i:'🤷',l:tr('لا يهم'),g:x.g}];
  $('pics').innerHTML=`<p class="qhead"><span aria-hidden="true">${x.i}</span>${esc(x.l)}</p>`+list.map(o=>`<button class="pic${o.back?' back':''}"><i aria-hidden="true">${o.i}</i>${esc(o.l)}</button>`).join('');
  $('pics').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const o=list[k];buzz([30]);if(o.back)return drawPics(cat,picsFromHome);taskPhoto=null;$('goal').value=o.g;$('startTask').click()});
  try{$('pics').scrollIntoView({block:'nearest'})}catch(e){}}
@@ -2740,17 +2714,17 @@ $('sbTorch').onclick=()=>{torchTrack?stopTorch():startTorch()};
 
 /* ================= SOUND ALERTS ================= */
 const GROUPS=[
- {id:'door',icon:'🚪',ar:'جرس الباب',chip:'جرس الباب والخبط',color:'#1F5F8B',vib:[400,150,400],labels:['Doorbell','Ding-dong','Knock','Chime','Bell','Jingle bell','Tubular bells','Bicycle bell','Ding','Wind chime','Glockenspiel']},
- {id:'baby',icon:'👶',ar:'الطفل بيعيط',chip:'عياط طفل',color:'#8A4FBF',vib:[300,100,300,100,300],labels:['Baby cry, infant cry','Crying, sobbing','Whimper']},
+ {id:'door',icon:'🚪',ar:'جرس الباب',chip:'جرس الباب وطرق الباب',color:'#1F5F8B',vib:[400,150,400],labels:['Doorbell','Ding-dong','Knock','Chime','Bell','Jingle bell','Tubular bells','Bicycle bell','Ding','Wind chime','Glockenspiel']},
+ {id:'baby',icon:'👶',ar:'الطفل يبكي',chip:'بكاء طفل',color:'#8A4FBF',vib:[300,100,300,100,300],labels:['Baby cry, infant cry','Crying, sobbing','Whimper']},
  {id:'fire',icon:'🔥',ar:'إنذار حريق!',chip:'إنذار حريق ودخان',color:'#C0261A',vib:[1000,200,1000,200,1000],urgent:true,labels:['Smoke detector, smoke alarm','Fire alarm']},
- {id:'alarm',icon:'🚨',ar:'فيه إنذار أو سرينة',chip:'إنذار وسرينة',color:'#C0261A',vib:[700,200,700],urgent:true,labels:['Siren','Civil defense siren','Ambulance (siren)','Police car (siren)','Fire engine, fire truck (siren)','Alarm','Car alarm','Buzzer']},
- {id:'phone',icon:'📞',ar:'التليفون بيرن',chip:'التليفون',color:'#2E7D5B',vib:[250,100,250,100,250],labels:['Telephone bell ringing','Ringtone','Telephone']},
- {id:'clock',icon:'⏰',ar:'المنبه بيرن',chip:'المنبه',color:'#B8431A',vib:[300,300,300,300],labels:['Alarm clock']},
- {id:'shout',icon:'📢',ar:'حد بيزعق أو بينادي',chip:'زعيق وصريخ',color:'#B8431A',vib:[500,100,500],labels:['Screaming','Shout','Yell','Children shouting']},
- {id:'glass',icon:'💥',ar:'حاجة اتكسرت',chip:'كسر إزاز',color:'#7A5A1A',vib:[600,100,600],labels:['Shatter','Glass','Breaking']},
- {id:'water',icon:'🚰',ar:'فيه مية مفتوحة أو بتغلي',chip:'مية وغلاية',color:'#1F5F8B',vib:[300,200,300],labels:['Water tap, faucet','Boiling','Kettle whistle','Steam whistle']},
- {id:'car',icon:'🚗',ar:'كلاكس عربية',chip:'كلاكس',color:'#7A5A1A',vib:[200,100,200],labels:['Vehicle horn, car horn, honking','Toot','Air horn, truck horn']},
- {id:'dog',icon:'🐕',ar:'كلب بينبح',chip:'نباح كلب',color:'#5B6870',vib:[200,100,200],labels:['Bark','Dog','Growling']}
+ {id:'alarm',icon:'🚨',ar:'يوجد إنذار أو صفارة',chip:'إنذار وصفارة',color:'#C0261A',vib:[700,200,700],urgent:true,labels:['Siren','Civil defense siren','Ambulance (siren)','Police car (siren)','Fire engine, fire truck (siren)','Alarm','Car alarm','Buzzer']},
+ {id:'phone',icon:'📞',ar:'الهاتف يرن',chip:'التليفون',color:'#2E7D5B',vib:[250,100,250,100,250],labels:['Telephone bell ringing','Ringtone','Telephone']},
+ {id:'clock',icon:'⏰',ar:'المنبه يرن',chip:'المنبه',color:'#B8431A',vib:[300,300,300,300],labels:['Alarm clock']},
+ {id:'shout',icon:'📢',ar:'شخص يصرخ أو ينادي',chip:'صراخ ونداء',color:'#B8431A',vib:[500,100,500],labels:['Screaming','Shout','Yell','Children shouting']},
+ {id:'glass',icon:'💥',ar:'شيء انكسر',chip:'كسر زجاج',color:'#7A5A1A',vib:[600,100,600],labels:['Shatter','Glass','Breaking']},
+ {id:'water',icon:'🚰',ar:'ماء مفتوح أو يغلي',chip:'الماء والغلاية',color:'#1F5F8B',vib:[300,200,300],labels:['Water tap, faucet','Boiling','Kettle whistle','Steam whistle']},
+ {id:'car',icon:'🚗',ar:'بوق سيارة',chip:'بوق السيارة',color:'#7A5A1A',vib:[200,100,200],labels:['Vehicle horn, car horn, honking','Toot','Air horn, truck horn']},
+ {id:'dog',icon:'🐕',ar:'كلب ينبح',chip:'نباح كلب',color:'#5B6870',vib:[200,100,200],labels:['Bark','Dog','Growling']}
 ];
 if(UI==='en'||GULF)GROUPS.forEach(g=>{g.ar=tr(g.ar);g.chip=tr(g.chip)});
 const DEFAULT_ON=['door','baby','fire','alarm','phone','clock'];
@@ -2787,7 +2761,7 @@ function stopAlerts(keepMsg){alOn=false;drawAlChip();try{alNode&&alNode.disconne
 let alSamples=store.get('wasl_snd_samples',[]),learning=null;
 function vecOf(cats){const v=new Float32Array(521);cats.forEach(c=>{const i=c.index;if(i>=0&&i<521)v[i]=c.score});return v}
 function cosSim(a,b){let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return na&&nb?d/Math.sqrt(na*nb):0}
-const LBL_AR={'speech':'كلام','silence':'هدوء','bird':'عصافير','bird vocalization, bird call, bird song':'عصافير','chirp, tweet':'زقزقة','music':'مزيكا','doorbell':'جرس الباب','ding-dong':'جرس الباب','knock':'خبط','bell':'جرس','chime':'رنة جرس','telephone bell ringing':'تليفون بيرن','ringtone':'رنة تليفون','alarm':'إنذار','siren':'سرينة','baby cry, infant cry':'عياط طفل','dog':'كلب','bark':'نباح','vehicle':'عربية','television':'تلفزيون','inside, small room':'صوت أوضة','water':'مية','tick':'تكتكة','alarm clock':'منبه'};
+const LBL_AR={'speech':'كلام','silence':'هدوء','bird':'عصافير','bird vocalization, bird call, bird song':'عصافير','chirp, tweet':'زقزقة','music':'مزيكا','doorbell':'جرس الباب','ding-dong':'جرس الباب','knock':'خبط','bell':'جرس','chime':'رنة جرس','telephone bell ringing':'تليفون بيرن','ringtone':'رنة تليفون','alarm':'إنذار','siren':'سرينة','baby cry, infant cry':'بكاء طفل','dog':'كلب','bark':'نباح','vehicle':'عربية','television':'تلفزيون','inside, small room':'صوت أوضة','water':'مية','tick':'تكتكة','alarm clock':'منبه'};
 const arLabel=n=>UI==='en'?n:(LBL_AR[String(n||'').toLowerCase()]||n);
 function onSounds(cats,v,rms){
  const top=cats.slice(0,5);const seen={};
@@ -2878,7 +2852,7 @@ function sgBuild(){if(SG.ui)return;SG.ui=true;const b=$('signs');
 <div id="sPick" class="spick hidden" role="group" aria-labelledby="sPickQ"><b id="sPickQ">${tr('قصدك أنهي؟')}</b><div class="scards lg" id="sPickC"></div><button class="back" id="sPickNo">${tr('ولا واحدة')}</button></div>
 <div class="scards" id="sSent" aria-live="polite"></div>
 <div class="row"><button class="btn or" id="sUse">${tr('قوله')}</button><button class="btn ghost" id="sClear">${tr('امسح')}</button></div>
-<details id="sGridD"><summary>🖼 ${tr('اختار بالصور')}</summary><div class="scards sm" id="sGrid"></div></details>
+<details id="sGridD"><summary>🖼 ${tr('اختر بالصور')}</summary><div class="scards sm" id="sGrid"></div></details>
 <details id="sTeach"><summary>${tr('علّم بدالك إشارة جديدة')}</summary>
 <p class="note" id="sOld" style="color:#ffd7b0" hidden>${tr('الإشارات القديمة محتاجة تتسجّل تاني بالطريقة الجديدة.')}</p>
 <label for="sLabel" style="display:block;margin:8px 0 4px;font-weight:700">${tr('معنى الإشارة')}</label>
@@ -3075,7 +3049,7 @@ $('toolGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>TOOLS[+b
 $('picWrite').onclick=gated(()=>typeGoal(''));
 /* pharmacy from home: straight to the pharmacy cards, the box ready for «عايز من الصيدلية: »; «رجوع» goes home (#40) */
 function openPlaces(){drawPics(null,true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
-function openPharm(){drawPics(PICS[0],true);taskPhoto=null;$('goal').value=tr('عايز من الصيدلية: ');show('talk');quotaGet()}
+function openPharm(){drawPics(PICS[0],true);taskPhoto=null;$('goal').value=tr('أريد من الصيدلية: ');show('talk');quotaGet()}
 /* ================= «مكالمة»: Badalak phones a number for the user =================
    The user writes the number and what to say. The server (Wasl - Call Start / Session) dials with Telnyx, whose live voice
    assistant says first that it is an AI assistant speaking for a Deaf person, speaks for the user and writes down the other side.
@@ -3264,7 +3238,7 @@ Object.assign(EN,{
 'بفكر في الرد...':'Reading the answer...',
 'بيدوّر...':'Searching...',
 'دوّر تاني':'Search again',
-'دوّر على دوا':'Find a medicine',
+'ابحث عن دواء':'Find a medicine',
 'غالباً قافل':'Probably closed',
 'فاتح دلوقتي':'Open now',
 'كمّل':'Continue',
@@ -3298,11 +3272,11 @@ Object.assign(EN,{
 'خدمة المكالمات مشغولة النهارده.':'The call service is busy today.',
 'خلصت مهامك المجانية الشهر ده.':'Your free tasks for this month are used up.',
 'قبل أول مرة:\n\nبدالك هيدوّر على النت على أقرب أماكن عندها اللي إنت عايزه. اللي كتبته والمنطقة بيتبعتوا لخدمة ذكاء اصطناعي (Claude من Anthropic) عشان تدوّر.\n\nمفيش مكالمة بتتعمل غير لما تدوس «اتصل». وبعد كل مكالمة، آخر كلامها بيتبعت للخدمة دي عشان تعرف لو الدوا موجود، ومش بيتحفظ.\n\nموافق؟':'Before the first time:\n\nBadalak searches the web for the nearest places that have what you want. What you wrote and your area are sent to an AI service (Claude by Anthropic) to search.\n\nNo call is made until you press «call». After each call, its last words are sent to that service to tell whether the medicine is there, and they are not kept.\n\nDo you agree?'});
-function huntBuild(){$('hunt').innerHTML=`<div class="top"><button class="back" id="hBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('دوّر على دوا')}</b><span style="width:70px"></span></div>
+function huntBuild(){$('hunt').innerHTML=`<div class="top"><button class="back" id="hBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('ابحث عن دواء')}</b><span style="width:70px"></span></div>
 <div class="cbody" id="hBody">
 <div id="hSetup" style="display:flex;flex-direction:column;gap:12px">
 <p class="lead">${tr('بدالك يدوّر على أقرب صيدليات، ويتصل بيهم واحدة ورا التانية لحد ما يلاقي الدوا.')}</p>
-<div class="field"><label for="hWhat">${tr('عايز إيه؟')}</label><textarea id="hWhat" class="goal" rows="2" placeholder="${esc(tr('مثلاً: بانادول إكسترا'))}"></textarea><p class="cerr hidden" id="hWhatErr" role="alert"></p></div>
+<div class="field"><label for="hWhat">${tr('ماذا تريد؟')}</label><textarea id="hWhat" class="goal" rows="2" placeholder="${esc(tr('مثلاً: بانادول إكسترا'))}"></textarea><p class="cerr hidden" id="hWhatErr" role="alert"></p></div>
 <div class="field"><label for="hArea">${tr('إنت فين؟ (المنطقة)')}</label><input id="hArea" placeholder="${esc(tr('مثلاً: المقطم، القاهرة'))}"></div>
 <p class="cerr hidden" id="hErr" role="alert"></p>
 <button class="btn or startbig" id="hFind">${tr('🔎 دوّر')}</button>
