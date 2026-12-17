@@ -530,7 +530,6 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div id="instBar" class="hidden" style="display:flex;align-items:center;gap:10px;background:#13262F;color:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span id="instTxt" style="flex:1;font-weight:700;font-size:15px;line-height:1.4">ثبّت بَدالَك على موبايلك، ويشتغل من غير نت</span><button id="instGo" style="background:#E4602A;color:#fff;border:0;border-radius:12px;padding:8px 14px;font:800 15px Cairo,sans-serif">ثبّت</button><button id="instX" aria-label="إخفاء" style="background:none;border:0;color:#BFD3D8;font-size:20px;padding:4px">✕</button></div>
 <button class="alchip" id="alChip"><span class="d"></span><span id="alChipT">تنبيهات الأصوات مقفولة · شغّلها</span></button>
 <div id="coBadge" class="cobadge hidden"></div>
-<p class="homeq" id="homeQ">🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ مش بتتحسب</p>
 <div class="stats hidden" id="stats"></div>
 <div id="refills"></div>
 <div id="orderChip"></div>
@@ -561,7 +560,6 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <button class="ordlink calllink" id="openCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>مكالمة: بدالك يتصل عنك</b><small>اكتب الرقم واللي عايزه، وبدالك يكلمهم ويكتبلك ردهم</small></span></button>
 <button class="ordlink calllink" id="openCounter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>بدالك على الكاونتر: الموظف يكلمك</b><small>وريه كود على موبايلك، يعمل سكان ويتكلم، وإنت تقرا كلامه</small></span></button>
 <div style="flex:1"></div>
-<p class="qleft hidden" id="qLeft" aria-live="polite"></p>
 <button class="btn or startbig" id="startTask">▶ ابدأ</button>
 </div>
 </section>
@@ -603,7 +601,6 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="field"><label for="coCode">الكود</label><input id="coCode" autocomplete="off" autocapitalize="characters" dir="ltr" placeholder="NRG-2026"></div>
 <button class="btn ghost" id="coGo">فعّل الكود</button>
 <div class="note" id="coNote" aria-live="polite"></div>
-<p class="lead" id="qLine"></p>
 </div>
 <div class="card">
 <b>الخصوصية</b>
@@ -783,7 +780,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </section>
 <div id="bigAlert" role="alertdialog" aria-live="assertive">
 <div id="baIcon">🔔</div>
-<div id="baText">حد على الباب</div>
+<div id="baText">جرس الباب</div>
 <div id="baSub"></div>
 <button id="baOk">تمام، شُفت</button>
 </div>
@@ -1184,7 +1181,7 @@ const EN={
 'لسه مفيش تنبيهات.':'No alerts yet.',
 'خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.':'Keep this page open. Badalak tries to keep the screen on so it keeps listening. Sounds are recognised on the phone itself, and no sound is sent out.',
 'تمام، شُفت':'OK, I saw it',
-'حد على الباب':'Someone is at the door','جرس الباب والخبط':'Doorbell and knocking','الطفل بيعيط':'The baby is crying','عياط طفل':'Baby crying','إنذار حريق!':'Fire alarm!','إنذار حريق ودخان':'Fire and smoke alarm','فيه إنذار أو سرينة':'An alarm or siren','إنذار وسرينة':'Alarm and siren','التليفون بيرن':'The phone is ringing','التليفون':'Phone','المنبه بيرن':'The alarm clock is ringing','المنبه':'Alarm clock','حد بيزعق أو بينادي':'Someone is shouting or calling','زعيق وصريخ':'Shouting and screaming','حاجة اتكسرت':'Something broke','كسر إزاز':'Breaking glass','فيه مية مفتوحة أو بتغلي':'Water is running or boiling','مية وغلاية':'Water and kettle','كلاكس عربية':'A car horn','كلاكس':'Car horn','كلب بينبح':'A dog is barking','نباح كلب':'Dog barking',
+'جرس الباب':'Doorbell','جرس الباب والخبط':'Doorbell and knocking','الطفل بيعيط':'The baby is crying','عياط طفل':'Baby crying','إنذار حريق!':'Fire alarm!','إنذار حريق ودخان':'Fire and smoke alarm','فيه إنذار أو سرينة':'An alarm or siren','إنذار وسرينة':'Alarm and siren','التليفون بيرن':'The phone is ringing','التليفون':'Phone','المنبه بيرن':'The alarm clock is ringing','المنبه':'Alarm clock','حد بيزعق أو بينادي':'Someone is shouting or calling','زعيق وصريخ':'Shouting and screaming','حاجة اتكسرت':'Something broke','كسر إزاز':'Breaking glass','فيه مية مفتوحة أو بتغلي':'Water is running or boiling','مية وغلاية':'Water and kettle','كلاكس عربية':'A car horn','كلاكس':'Car horn','كلب بينبح':'A dog is barking','نباح كلب':'Dog barking',
 'بيجهّز...':'Getting ready...',
 'بيحمّل موديل الأصوات، ثواني.':'Loading the sound model, a few seconds.',
 'بسمع البيت بدالك...':'Listening to your home for you...',
@@ -1313,7 +1310,7 @@ const EN={
 'الخط كان مشغول.':'The line was busy.',
 'الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567':'This number is not complete. Write all of it, for example 01001234567 or +971501234567',
 'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.':'This number can\'t be called. Check it and try again.',
-'الطرف التاني بيقول':'They are saying',
+'الطرف التاني بيقول':'They are saying','{x} بيقول':'{x} says','{x} بتقول':'{x} says','المتصل بيقول':'The caller says',
 'المكالمة اتقفلت':'The call has ended',
 'المكالمة اتلغت.':'The call was cancelled.',
 'المكالمة خلصت · بدالك بيقفل الخط':'The call is done · Badalak is hanging up',
@@ -1335,7 +1332,7 @@ const EN={
 'عايز أعرف مواعيد الشغل':'I want to know the opening hours',
 'عايز بدالك يقول إيه؟':'What should Badalak say?',
 'قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح أول ما المكالمة تخلص، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟':'Before your first call:\n\nBadalak will call this number and first say that it is an AI assistant speaking for you.\n\nThe words pass through the telecom company and its voice assistant so they can be spoken and written down. The assistant gets only your name and the goal of the call, and asks you before using anything else.\n\nThe call is not recorded. The words are deleted as soon as the call ends. If an error happens, we keep them for 7 days to fix it.\n\nDo you agree?',
-'كل كلام المكالمة':'The whole call',
+'ملخّص المكالمة':'Call summary',
 'مثلاً: عايز أحجز كشف عند دكتور العظام بكرة':'For example: I want to book a visit with the orthopedic doctor tomorrow',
 'محدش رد على المكالمة.':'Nobody answered the call.',
 'مقدرتش أبعت. جرّب تاني.':'Couldn\'t send. Try again.',
@@ -1693,7 +1690,6 @@ const GU={
 "لسه مفيش تنبيهات.": "للحين ما فيه تنبيهات.",
 "خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.": "خلّ هذي الصفحة مفتوحة. بدالك يحاول يخلي الشاشة شغّالة عشان يظل يسمع. التعرّف على الأصوات يصير على الجوال نفسه، وولا صوت يطلع برّا.",
 "تمام، شُفت": "تمام، شفت",
-"حد على الباب": "أحد على الباب",
 "جرس الباب والخبط": "جرس الباب والطق",
 "الطفل بيعيط": "الطفل يصيح",
 "عياط طفل": "صياح طفل",
@@ -1802,7 +1798,7 @@ const GU={
 "عايز أعرف مواعيد الشغل": "أبي أعرف أوقات الدوام",
 "المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي": "المكالمة ما تتسجّل، وبدالك يقول للطرف الثاني إنه مساعد بالذكاء الاصطناعي",
 "بيتصل...": "يتصل...",
-"الطرف التاني بيقول": "الطرف الثاني يقول",
+"الطرف التاني بيقول": "الطرف الثاني يقول","{x} بيقول": "{x} يقول","{x} بتقول": "{x} تقول","المتصل بيقول": "المتصل يقول",
 "الطرف التاني": "الطرف الثاني",
 "اكتب اللي عايز بدالك يقوله": "اكتب اللي تبي بدالك يقوله",
 "الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567": "الرقم مو كامل. اكتبه كامل، مثلاً 0501234567 أو +971501234567",
@@ -2251,7 +2247,7 @@ function logMsg(role,text){if(!text)return;const d=document.createElement('div')
  d.innerHTML='<b>'+tr(role==='hearing'?'اللي قدامك':role==='wasl'?'بدالك قال':'إنت قررت')+'</b>'+nums(text);
  if(role==='wasl'&&!DEMO){const fb=document.createElement('button');fb.className='sayfix';fb.type='button';fb.textContent=tr('كلمة اتنطقت غلط؟');fb.onclick=()=>sayFixOpen(text);d.appendChild(fb)}
  const log=$('tLog');log.appendChild(d);while(log.children.length>4)log.removeChild(log.firstChild);$('tbody').scrollTop=$('tbody').scrollHeight}
-/* ---------- monthly tasks: 30 free a month per phone (or the company's number). SOS is never counted; each translation visit counts once. ---------- */
+/* ---------- tasks: free with no monthly limit since 17 Dec 2026; the server still counts them for stats. ---------- */
 let QS=null;
 async function quotaGet(ms){if(DEMO)return null;try{const q=await postJSON(QUOTA_URL,{op:'status'},ms||5000);if(q&&typeof q.left==='number'){QS=q;quotaDraw();return q}}catch(e){if(e&&e.data&&typeof e.data.left==='number'){QS=e.data;quotaDraw();return QS}}return null}
 function arDate(iso){try{return new Date(String(iso)+'T12:00:00').toLocaleDateString(LOC,{day:'numeric',month:'long'})}catch(e){return String(iso||'')}}
@@ -2259,9 +2255,7 @@ function quotaDraw(){const q=QS;if(q)store.set('wasl_company',q.company||'');con
  $('coBadge').textContent=co?tr('بَدالَك مقدَّم من {co}',{co}):'';$('coBadge').classList.toggle('hidden',!co);
  $('coLead').textContent=co?tr('الموبايل ده متفعّل مع {co}.',{co}):tr('لو شغلك أو جمعيتك إدّتك كود، اكتبه هنا.');
  if(!q)return;
- $('homeQ').textContent=tr('🎁 فاضلك {n} من {l} مهمة الشهر ده · 🆘 الطوارئ مش بتتحسب',{n:q.left,l:q.limit});
- $('qLeft').textContent=q.left===0?tr('خلصت مهام الشهر ده'):tr('فاضلك {n} مهمة الشهر ده',{n:q.left,s:q.left===1?'':'s'});$('qLeft').classList.toggle('hidden',q.left>5);
- $('qLine').textContent=tr('مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها الترجمة بتتحسب مهمة.',{u:q.used,l:q.limit,d:arDate(q.renews)})}
+ /* no task counter on screen: Badalak is free with no monthly limit (Mohamed, 17 Dec 2026); the server only counts for stats */}
 function quotaShow(q){q=q||QS||{};const n=q.limit||30,co=q.company||'';
  $('qbText').textContent=(co?tr('استخدمت الـ {n} مهمة بتوعك مع {co} الشهر ده.',{n,co}):tr('استخدمت الـ {n} مهمة المجانية بتاعة الشهر ده.',{n}))+(q.renews?tr(' هيرجعوا تاني يوم {d}.',{d:arDate(q.renews)}):'');
  $('quotaBox').classList.remove('hidden');buzz([200,100,200])}
@@ -2742,7 +2736,7 @@ $('sbTorch').onclick=()=>{torchTrack?stopTorch():startTorch()};
 
 /* ================= SOUND ALERTS ================= */
 const GROUPS=[
- {id:'door',icon:'🚪',ar:'حد على الباب',chip:'جرس الباب والخبط',color:'#1F5F8B',vib:[400,150,400],labels:['Doorbell','Ding-dong','Knock','Chime','Bell','Jingle bell','Tubular bells','Bicycle bell','Ding','Wind chime','Glockenspiel']},
+ {id:'door',icon:'🚪',ar:'جرس الباب',chip:'جرس الباب والخبط',color:'#1F5F8B',vib:[400,150,400],labels:['Doorbell','Ding-dong','Knock','Chime','Bell','Jingle bell','Tubular bells','Bicycle bell','Ding','Wind chime','Glockenspiel']},
  {id:'baby',icon:'👶',ar:'الطفل بيعيط',chip:'عياط طفل',color:'#8A4FBF',vib:[300,100,300,100,300],labels:['Baby cry, infant cry','Crying, sobbing','Whimper']},
  {id:'fire',icon:'🔥',ar:'إنذار حريق!',chip:'إنذار حريق ودخان',color:'#C0261A',vib:[1000,200,1000,200,1000],urgent:true,labels:['Smoke detector, smoke alarm','Fire alarm']},
  {id:'alarm',icon:'🚨',ar:'فيه إنذار أو سرينة',chip:'إنذار وسرينة',color:'#C0261A',vib:[700,200,700],urgent:true,labels:['Siren','Civil defense siren','Ambulance (siren)','Police car (siren)','Fire engine, fire truck (siren)','Alarm','Car alarm','Buzzer']},
@@ -3110,7 +3104,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
 <div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button></div>
 <div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
-<details class="typebox" id="cLogBox"><summary>${tr('كل كلام المكالمة')}</summary><div class="log" id="cLog"></div></details>
+<details class="typebox" id="cLogBox"><summary>${tr('ملخّص المكالمة')}</summary><div class="log" id="cLog"></div></details>
 </div>
 </div>
 <div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('x')}${tr('إنهاء المكالمة')}</button></div>`;
@@ -3145,6 +3139,14 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;const g=$('cGoal');
  const rec=store.get('wasl_call_recent',[]);$('cRecent').innerHTML=rec.map(n=>`<button class="chip">${esc(n)}</button>`).join('');
  $('cRecent').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('cNum').value=rec[i];callErr('cNumErr','')});
  show('call');quotaGet()}
+/* who is talking on the call, by name: the place in «دوّر على دوا», else the number; «المتصل» on a call coming in (Mohamed, 17 Dec 2026) */
+function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
+ if(HU&&HU.run&&HU.places&&HU.places[HU.i])w=String(HU.places[HU.i].place||'').trim().slice(0,40);
+ if(!w&&CL&&CL.incoming){L.textContent=tr('المتصل بيقول');return}
+ if(!w&&CL&&CL.to)w=CL.to;
+ if(!w){L.textContent=tr('الطرف التاني بيقول');return}
+ const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} بتقول':'{x} بيقول',{x:'@@'});
+ L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(w)+'</bdi>':esc(w))}
 async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
@@ -3159,7 +3161,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
   $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
-  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));
+  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
  catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
@@ -3489,7 +3491,7 @@ addEventListener('pageshow',()=>{if($('rSetup')&&$('rcv').classList.contains('on
 function callIncoming(cid,mode){if(!$('cSetup'))callBuild();
  $('cEnd').disabled=false;CL={cid,mode:'live',goal:'',to:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,incoming:true,auto:mode==='auto',opened:false};
  $('cTitle').textContent=tr('مكالمة جاية (تجريبي)');$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
- $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));
+ $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
  $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;
  callState('think',tr('بيرد على المكالمة...'));show('call');buzz([150,80,150]);CL.timer=setTimeout(callPoll,300)}
 $('openCall').onclick=()=>{buzz([30]);callOpen()};
