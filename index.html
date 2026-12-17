@@ -890,7 +890,7 @@ const EN={
 '▶ ابدأ':'▶ Start',
 '🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ مش بتتحسب':'🎁 30 free tasks a month · 🆘 Emergency is not counted','🎁 فاضلك {n} من {l} مهمة الشهر ده · 🆘 الطوارئ مش بتتحسب':'🎁 {n} of {l} tasks left this month · 🆘 Emergency is not counted','ثبّت بَدالَك: دوس ⋮ فوق، وبعدين «تثبيت التطبيق»':'Install Badalak: tap ⋮ at the top, then "Install app"',
 'رجوع':'Back',
-'صيدلية':'Pharmacy','صرف وصفة':'Fill a prescription','دواء معي علبته':'I have the medicine box','مسكن للصداع':'Headache medicine','عايز مسكن للصداع':'I want something for a headache','دواء للبرد':'Cold medicine','عايز دوا للبرد والكحة':'I want medicine for a cold and cough',
+'صيدلية':'Pharmacy','ارفع وصفة من الهاتف':'Fill a prescription','دواء معي علبته':'I have the medicine box','مسكن للصداع':'Headache medicine','عايز مسكن للصداع':'I want something for a headache','دواء للبرد':'Cold medicine','عايز دوا للبرد والكحة':'I want medicine for a cold and cough',
 'دكتور':'Doctor','أحجز كشف':'Book a visit','عايز أحجز كشف':'I want to book a doctor visit','تعبان':'I feel sick','عايز أقول للدكتور إني تعبان وعايز أكشف':'I want to tell the doctor I feel sick and need a check-up','تحاليل':'Lab tests','عايز أعمل تحاليل':'I want to do lab tests','ورقة معايا':'I have a paper',
 'مواصلات':'Transport','أروح البيت':'Go home','عايز أروح البيت':'I want to go home','عنوان مكتوب':'Written address','الأجرة كام':'How much is the fare','عايز أعرف الأجرة كام':'I want to know how much the fare is','أنزل هنا':'Stop here','عايز أنزل هنا لو سمحت':'I want to get off here, please',
 'محل':'Shop','حاجة زي دي':'Something like this','السعر كام':'What is the price','عايز أعرف سعر الحاجة دي':'I want to know the price of this','أبدّل أو أرجّع':'Exchange or return','عايز أبدّل أو أرجّع حاجة اشتريتها':'I want to exchange or return something I bought','فين مكانها':'Where is it','عايز أعرف مكان حاجة في المحل':'I want to know where something is in the shop',
@@ -1902,7 +1902,7 @@ const PICS=[
     «أقرب صيدلية» comes right after the two photo cards, on screen without scrolling.
     The two photo cards open the phone's pictures too (pick: no capture), since people photograph the paper at home.
     Cards with q ask next, in pictures, how much: b box, s strip, z bottle (#50). n is the medicine kind in «عايز علبة <n>». */
- {i:'💊',l:'صيدلية',ph:1,sub:[{i:'📄',l:'صرف وصفة',cam:'روشتة',pick:1},{i:'📦',l:'دواء معي علبته',cam:'علبة دوا',pick:1},{i:PH_MAP_SVG,l:'أقرب صيدلية',map:1},{i:'🔎',l:'ابحث عن دواء',hunt:1},
+ {i:'💊',l:'صيدلية',ph:1,sub:[{i:'📄',l:'ارفع وصفة من الهاتف',cam:'روشتة',pick:1},{i:'📦',l:'دواء معي علبته',cam:'علبة دوا',pick:1},{i:PH_MAP_SVG,l:'أقرب صيدلية',map:1},{i:'🔎',l:'ابحث عن دواء',hunt:1},
   {i:'🤕',l:'مسكن للصداع',g:'عايز مسكن للصداع',n:'مسكن للصداع',q:'bs'},{i:'🤧',l:'دواء للبرد',g:'عايز دوا للبرد والكحة',n:'دوا للبرد والكحة',q:'bsz'},
   {i:'🤒',l:'دواء للحرارة',g:'عايز حاجة للسخونية',n:'دوا للسخونية',q:'bsz'},{i:'🤢',l:'دواء للمعدة',g:'عايز حاجة لوجع المعدة',n:'دوا لوجع المعدة',q:'bsz'},
   {i:'🌼',l:'دواء للحساسية',g:'عايز دوا للحساسية',n:'دواء للحساسية',q:'bsz'},{i:'👁️',l:'قطرة للعين',g:'عايز قطرة للعين'},{i:'👃',l:'قطرة للأنف',g:'عايز قطرة للمناخير'},
@@ -2000,7 +2000,7 @@ function medEdit(){const m=medsGet();if(!m.length){medsClose();return medsRedraw
 
 /* «دوّر على دوا» shows to testers only until it is released: open the app once with ?hunt to turn it on, ?hunt=0 to turn it off */
 function huntOn(){try{const m=location.search.match(/[?&]hunt(?:=([^&]*))?(?:&|$)/);if(m){m[1]==='0'?localStorage.removeItem('wasl_tester_hunt'):localStorage.setItem('wasl_tester_hunt','1')}return localStorage.getItem('wasl_tester_hunt')==='1'}catch(e){return false}}
-function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[bk,...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:gridFromHome?[bk,...PICS]:PICS;
+function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[...(fromHome?[]:[bk]),...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:PICS; /* opened from home: the top «رجوع» already goes home, so no second back tile */
 /* «وجهًا لوجه» is only for the person in front of you: ordering for home and calls live under «اتصال» */ if($('openOrder'))$('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
  /* a new list starts at the top: «رجوع» and the first card (the police station's «🚨 طوارئ») must be on screen, even when the place was low in the grid */
  const sb=$('pics').closest('.body');if(sb)sb.scrollTop=0;
