@@ -3190,13 +3190,13 @@ function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF
  d=document.createElement('div');d.id='payBox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.style.cssText='position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px';
  d.innerHTML=`<div style="background:#fff;color:#13262F;border-radius:22px;padding:18px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px;max-height:92vh;overflow:auto"><b style="font-size:22px">${esc(tr(T0))}</b>
-  <small style="font-weight:700">${esc(tr(optLab))}</small><div class="wchips" id="payOpt">${opts.map((o,i)=>`<button class="chip${i?'':' sel'}" data-v="${esc(o)}">${esc(tr(o))}</button>`).join('')}</div>${kind==='bill'?`<input id="payOther" class="hidden" placeholder="${esc(tr('اكتب نوع الفاتورة'))}" style="width:100%;font-size:20px;padding:10px;border-radius:12px;border:2px solid #ccc">`:''}
+  <small style="font-weight:700">${esc(tr(optLab))}</small><div class="wchips" id="payOpt">${opts.map((o,i)=>`<button class="chip${i?'':' sel'}" data-v="${esc(o)}">${esc(tr(o))}</button>`).join('')}</div>${kind==='cashout'&&EG?`<p id="payHint" class="hidden" style="margin:0;background:#FFF1E6;color:#8F4612;border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px">${esc(tr('🪪 خلي البطاقة والخط معاك'))}</p>`:''}${kind==='bill'?`<input id="payOther" class="hidden" placeholder="${esc(tr('اكتب نوع الفاتورة'))}" style="width:100%;font-size:20px;padding:10px;border-radius:12px;border:2px solid #ccc">`:''}
   <label style="font-weight:700">${esc(tr(kind==='bill'?'رقم الهاتف أو رقم الحساب':'رقم الهاتف'))}<input id="payNum" inputmode="numeric" dir="ltr" style="width:100%;font-size:26px;padding:10px;border-radius:12px;border:2px solid #ccc;margin-top:4px"></label>
   <label style="font-weight:700">${esc(tr(kind==='bill'?'المبلغ (لو تعرفه)':'المبلغ'))} (${esc(tr(cur))})<input id="payAmt" inputmode="decimal" dir="ltr" style="width:100%;font-size:26px;padding:10px;border-radius:12px;border:2px solid #ccc;margin-top:4px"></label>
   ${kind==='bill'?`<button class="btn ghost" id="payCam">📷 ${esc(tr('أو صوّر الفاتورة'))}</button>`:''}
   <div style="display:flex;gap:10px"><button class="btn ghost" id="payNo" style="flex:1">${esc(tr('إغلاق'))}</button><button class="btn or" id="payGo" style="flex:1">${esc(tr('قل للكاشير'))}</button></div></div>`;
  document.body.appendChild(d);let opt=opts[0];
- d.querySelectorAll('#payOpt .chip').forEach(b=>b.onclick=()=>{d.querySelectorAll('#payOpt .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');opt=b.dataset.v;if($('payOther')){$('payOther').classList.toggle('hidden',opt!=='نوع آخر');if(opt==='نوع آخر')$('payOther').focus()}});
+ d.querySelectorAll('#payOpt .chip').forEach(b=>b.onclick=()=>{d.querySelectorAll('#payOpt .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');opt=b.dataset.v;if($('payHint'))$('payHint').classList.toggle('hidden',opt!=='أورانج كاش');if($('payOther')){$('payOther').classList.toggle('hidden',opt!=='نوع آخر');if(opt==='نوع آخر')$('payOther').focus()}});
  $('payNo').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
  if($('payCam'))$('payCam').onclick=()=>{d.remove();camHint='فاتورة';$('picIn').accept='image/*';$('camIn').click()};
  $('payGo').onclick=()=>{const num=$('payNum').value.replace(/[^\d٠-٩+]/g,''),amt=$('payAmt').value.replace(/[^\d٠-٩.,]/g,'');
@@ -3224,12 +3224,26 @@ function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LA
    and an SMS says the amount left the wallet. Badalak never asks for the PIN and never shows a box for it.
    Only Vodafone Cash for now: the other wallets work differently, so they get no steps until checked. */
 const WSTEPS={'فودافون كاش|cashout':[
- {i:'📲',t:'هيوصلك طلب سحب على موبايلك من فودافون كاش',n:'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.',b:'✅ وافقت على الطلب'},
- {i:'💵',t:'استلم الفلوس من الكاشير',n:'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.',b:'تمام'}]};
+ {i:'📲',t:'هيوصلك طلب سحب على موبايلك من فودافون كاش',n:'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. عندك حوالي دقيقة ونص توافق. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.',b:'✅ وافقت على الطلب'},
+ {i:'💵',t:'استلم الفلوس من الكاشير',n:'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.',b:'تمام'}],
+ /* Orange Cash (orange.eg): an SMS asks her to dial a code to finish, then an SMS with the new balance */
+ 'أورانج كاش|cashout':[
+ {i:'📩',t:'هتوصلك رسالة من أورانج كاش',n:'اتصل بالكود اللي في الرسالة وكمّل من موبايلك.',b:'✅ كمّلت'},
+ {i:'💵',t:'استلم الفلوس من الكاشير',n:'وهتوصلك رسالة برصيدك الجديد.',b:'تمام'}],
+ /* Etisalat Cash: the cashier starts it, she confirms with a code from her phone; an agent guide says it can also come as a voice call */
+ 'اتصالات كاش|cashout':[
+ {i:'📲',t:'أكّد الطلب من موبايلك بالكود اللي في الرسالة',n:'الرقم السري على موبايلك مش هنا. لو جالك اتصال صوتي، اطلب من الكاشير يخليها رسالة.',b:'✅ أكّدت'},
+ {i:'💵',t:'استلم الفلوس من الكاشير',n:'وهتوصلك رسالة من اتصالات كاش إن المبلغ اتسحب من المحفظة.',b:'تمام'}]};
 Object.assign(EN,{'هيوصلك طلب سحب على موبايلك من فودافون كاش':'A Vodafone Cash withdrawal request will reach your phone',
- 'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.':'Approve it on your phone with your wallet PIN. Never type the PIN here or tell it to the cashier.',
+ 'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. عندك حوالي دقيقة ونص توافق. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.':'Approve it on your phone with your wallet PIN. You have about a minute and a half. Never type the PIN here or tell it to the cashier.',
  '✅ وافقت على الطلب':'✅ I approved it','استلم الفلوس من الكاشير':'Take the cash from the cashier',
- 'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.':'Vodafone Cash will send you a message that the amount left your wallet.','تمام':'OK','الخطوة {n} من {m}':'Step {n} of {m}'});
+ 'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.':'Vodafone Cash will send you a message that the amount left your wallet.','تمام':'OK','الخطوة {n} من {m}':'Step {n} of {m}',
+ 'هتوصلك رسالة من أورانج كاش':'Orange Cash will send you a message','اتصل بالكود اللي في الرسالة وكمّل من موبايلك.':'Dial the code in the message and finish on your phone.',
+ '✅ كمّلت':'✅ Done','وهتوصلك رسالة برصيدك الجديد.':'You will get a message with your new balance.',
+ 'أكّد الطلب من موبايلك بالكود اللي في الرسالة':'Confirm the request on your phone with the code in the message',
+ 'الرقم السري على موبايلك مش هنا. لو جالك اتصال صوتي، اطلب من الكاشير يخليها رسالة.':'Your PIN goes on your phone, not here. If you get a voice call, ask the cashier to make it a message.',
+ '✅ أكّدت':'✅ Confirmed','وهتوصلك رسالة من اتصالات كاش إن المبلغ اتسحب من المحفظة.':'Etisalat Cash will send you a message that the amount left your wallet.',
+ '🪪 خلي البطاقة والخط معاك':'🪪 Keep your ID card and your SIM with you'});
 function payWalletSteps(kind,opt){let c=$('paySteps');if(c)c.remove();const st=!GULF&&WSTEPS[opt+'|'+kind];if(!st)return;
  c=document.createElement('div');c.id='paySteps';c.className='card';c.setAttribute('aria-live','polite');
  c.style.cssText='border:3px solid #E4602A;gap:10px';let k=0;
