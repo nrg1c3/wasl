@@ -372,7 +372,9 @@ html.en:not(.tr) body{visibility:hidden}
 .simbadge{font-size:13px;font-weight:800;background:#FFF1C2;color:#5C4300;border:1px solid #D9B84A;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .cerr{margin:0;color:#B3261E;font-weight:700;font-size:15px;line-height:1.5}
 .crecent{display:flex;flex-wrap:wrap;gap:8px}.crecent .chip{direction:ltr}
-.chunt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E1EFF1;color:#14505C;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15px}.chunt.hidden{display:none}.chunt button{min-height:48px;border-radius:12px;padding:0 12px;font-weight:800}
+.chunt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E1EFF1;color:#14505C;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15px}.chunt.hidden{display:none}
+/* moving on to the next pharmacy: big and clear (video + users who read a little) */
+.chunt.next{flex-direction:column;align-items:stretch;gap:10px;background:#1F6F80;color:#fff;padding:16px 14px;text-align:center;font-size:clamp(22px,6.4vw,28px);line-height:1.35}.chunt.next small{display:block;font-size:clamp(17px,4.8vw,20px);font-weight:700;opacity:.92;margin-top:4px}.chunt.next button{background:#fff;color:#14505C;border:0}.chunt button{min-height:48px;border-radius:12px;padding:0 12px;font-weight:800}
 .hplaces{display:flex;flex-direction:column;gap:8px}.hplace{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid #D6E4E7;border-radius:14px;padding:10px 12px}.hplace.now{border-color:#1F6F80;background:#F1F8F9}.hplace b{font-size:17px}.hplace small{font-size:14px;color:#3D4B4F}.hst{font-weight:800;font-size:16px;margin-top:4px}.hline{font-size:15px;line-height:1.6}
 .hhold{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;min-height:48px}.hhold input{width:26px;height:26px}
 .cheard{background:#000;color:#ffd7b0;border-radius:16px;padding:10px 14px;min-height:92px;flex-shrink:0}
@@ -3261,6 +3263,7 @@ Object.assign(EN,{
 'مفيش نت. جرّب تاني لما النت يرجع.':'No internet. Try again when it is back.',
 'مكان':'Place',
 'مكان {i} من {n}: {p}':'Place {i} of {n}: {p}',
+'بدالك بيتصل بالصيدلية اللي بعدها':'Badalak is calling the next pharmacy',
 'ممكن تدوّر تاني بمنطقة تانية.':'You can search again in another area.',
 'وحجزوهولك.':'They are keeping it for you.',
 'وقّف الدور':'Stop the calls',
@@ -3347,7 +3350,11 @@ async function huntNext(){if(!HU)return;
  if(CALL_WHY==='calls'||CALL_WHY==='daily'||CALL_WHY==='quota'||CALL_WHY==='consent'){p.st='wait';HU.stop=true;HU.why=W[CALL_WHY]?tr(W[CALL_WHY]):'';show('hunt');return huntNext()}
  p.st='skip';p.line='';HU.i++;show('hunt');huntDraw();setTimeout(huntNext,800)}
 function huntBanner(){const b=$('cHunt');if(!b)return;const on=!!(HU&&HU.run);b.classList.toggle('hidden',!on);
- if(on){$('cHuntT').textContent='🔎 '+tr('مكان {i} من {n}: {p}',{i:HU.i+1,n:HU.places.length,p:(HU.places[HU.i]||{}).place||''});$('cHuntStop').onclick=()=>{huntStop()}}}
+ const next=on&&HU.i>0&&!HU.stop;b.classList.toggle('next',next);
+ if(on){const pl=(HU.places[HU.i]||{}).place||'';
+  if(next)$('cHuntT').innerHTML='📞 '+esc(tr('بدالك بيتصل بالصيدلية اللي بعدها'))+'<small>'+esc(tr('مكان {i} من {n}: {p}',{i:HU.i+1,n:HU.places.length,p:pl}))+'</small>';
+  else $('cHuntT').textContent='🔎 '+tr('مكان {i} من {n}: {p}',{i:HU.i+1,n:HU.places.length,p:pl});
+  $('cHuntStop').onclick=()=>{huntStop()}}}
 function huntStop(){if(!HU)return;HU.stop=true;clearTimeout(HU.waitT);buzz([60]);
  if(CL&&!CL.over&&HU.cid&&CL.cid===HU.cid){callEnd();return} // its end goes through huntAfter, which stops
  if(!HU.run){HU=null;show('home');return}
@@ -3362,6 +3369,8 @@ async function huntAfter(st,ok){const my=HU;if(!my)return;const p=my.places[my.i
  if(HU!==my)return;
  if(p.st==='yes'){my.found=my.i;my.stop=true}
  my.i++;my.cid='';huntDraw();
+ // not found here and another place is next: say it big on the call screen right away
+ if(p.st!=='yes'&&!my.stop&&my.places[my.i]){huntBanner();const b=$('cHunt');if(b)try{b.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}}
  my.waitT=setTimeout(huntResume,p.st==='yes'?2500:3500)}
 function huntResume(){if(!HU)return;clearTimeout(HU.waitT);CL=null;const b=$('cHunt');if(b)b.classList.add('hidden');show('hunt');huntNext()}
 function huntDone(){if(!HU)return;HU.run=false;$('hStop').classList.add('hidden');$('hHold').disabled=false;const b=$('cHunt');if(b)b.classList.add('hidden');huntDraw();
