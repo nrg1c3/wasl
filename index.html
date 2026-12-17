@@ -1905,7 +1905,7 @@ const PICS=[
   {i:'📄',l:'تحويل من طبيب',cam:'ورقة تحويل من دكتور',pick:1},{i:'🪪',l:'تأمين صحي',g:'عندي تأمين صحي، أعمل إيه؟'},{i:'📋',l:'نتيجة',g:'عايز أستلم نتيجة التحليل أو الأشعة'}]},
  {i:'🚕',l:'مواصلات',taxi:1,sub:[{i:'🏠',l:'إلى البيت',g:'عايز أروح البيت'},{i:'🗺️',l:'المكان على الخريطة',dest:1},{i:'📷',l:'صوّر ورقة العنوان',cam:'صورة عنوان مكتوب'},{i:'💵',l:'كم الأجرة؟',qs:'fare'},{i:'✋',l:'النزول هنا',qs:'drop'}]},
  {i:'🛒',l:'محل',sub:[{i:'📷',l:'شيء مثل هذا',cam:'حاجة عايز أشتريها'},{i:'🏷️',l:'كم السعر؟',qs:'item'},{i:'🔄',l:'تبديل أو إرجاع',g:'عايز أبدّل أو أرجّع حاجة اشتريتها'},{i:'❓',l:'أين مكانه؟',qs:'where'},{i:'🧾',l:'الدفع عند الكاشير',cash:1}]},
- {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'فواتير',pay:'bill'},...(GULF?[]:[{i:'👛',l:'محافظ إلكترونية',sub:[{i:'💵',l:'سحب',pay:'cashout'},{i:'💸',l:'إيداع',pay:'deposit'}]}])]},
+ {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'فواتير',pay:'bill'},{i:'📱',l:'شحن رصيد',pay:'topup'},...(GULF?[]:[{i:'👛',l:'محافظ إلكترونية',sub:[{i:'💵',l:'سحب',pay:'cashout'},{i:'💸',l:'إيداع',pay:'deposit'}]}])]},
  /* telecom (#46): the errand only, no fees or steps invented; the bill card reads a photo like the other photo cards */
  {i:'📶',l:'اتصالات',sub:[{i:'🆕',l:'خط جديد',g:'عايز أطلع خط جديد'},{i:'🚫',l:'الخط توقف أو ضاع',g:'الخط بتاعي اتقفل أو ضاع، عايز أرجّعه'},{i:'🧾',l:'فاتورة',cam:'فاتورة موبايل',pick:1},
   {i:'🌐',l:'باقة',g:'عايز أغيّر الباقة'},{i:'⚠️',l:'الخط أو الإنترنت لا يعمل',g:'الخط أو النت مش شغّال كويس'},{i:'📢',l:'شكوى',g:'عايز أقدّم شكوى'}]},
@@ -1994,7 +1994,7 @@ function medEdit(){const m=medsGet();if(!m.length){medsClose();return medsRedraw
 
 /* «دوّر على دوا» shows to testers only until it is released: open the app once with ?hunt to turn it on, ?hunt=0 to turn it off */
 function huntOn(){try{const m=location.search.match(/[?&]hunt(?:=([^&]*))?(?:&|$)/);if(m){m[1]==='0'?localStorage.removeItem('wasl_tester_hunt'):localStorage.setItem('wasl_tester_hunt','1')}return localStorage.getItem('wasl_tester_hunt')==='1'}catch(e){return false}}
-function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:PICS; /* opened from home: the top «رجوع» already goes home, so no second back tile */
+function drawPics(cat,fromHome){if(!cat)gridFromHome=!!fromHome;picsFromHome=!!(cat&&fromHome);const bk={i:'↩️',l:tr('رجوع'),back:1},list=cat?[...cat.sub.filter(x=>!x.hunt||huntOn()),...(cat.ph?medCards():[])]:PICS.filter(x=>!x.ph&&!x.rx); /* «أماكن أخرى» (his call, Dec 17): no صيدلية or دكتور inside, they have their own buttons outside */ /* opened from home: the top «رجوع» already goes home, so no second back tile */
 /* «وجهًا لوجه» is only for the person in front of you: ordering for home and calls live under «اتصال» */ if($('openOrder'))$('openOrder').classList.toggle('hidden',!(cat&&cat.ph));
  /* a new list starts at the top: «رجوع» and the first card (the police station's «🚨 طوارئ») must be on screen, even when the place was low in the grid */
  /* the top «رجوع» goes back one step, so no back tile; the camera is for a prescription, so only at the pharmacy and the doctor (his call, Dec 17) */
