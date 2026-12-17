@@ -3126,8 +3126,8 @@ $('picWrite').onclick=gated(()=>typeGoal(''));
 /* pharmacy from home: straight to the pharmacy cards, the box ready for «عايز من الصيدلية: »; «رجوع» goes home (#40) */
 function openPlaces(){drawPics(null,true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 /* «بنك» (his pick, Dec 17): like a real bank, two counters. «خدمة عملاء» (open an account, ask about a card or account)
-   and «خزينة» (withdraw, deposit, cheques), plus «اكتب بنفسي». */
-const BANK={i:'🏦',l:'بنك',noCam:1,sub:[{i:'✍️',l:'اكتب بنفسي',write:'عايز في البنك: '},
+   and «خزينة» (withdraw, deposit, cheques), «أو اكتب طلبك» under them is the write-it-yourself way. */
+const BANK={i:'🏦',l:'بنك',noCam:1,sub:[
  {i:'🙋',l:'خدمة عملاء',sub:[{i:'🆕',l:'فتح حساب',g:'عايز أفتح حساب في البنك'},{i:'💳',l:'استفسار عن كارت أو حساب',g:'عايز أستفسر عن الكارت أو الحساب بتاعي'}]},
  {i:'💵',l:'خزينة',sub:[{i:'⬆️',l:'سحب',g:'عايز أسحب فلوس من حسابي'},{i:'⬇️',l:'إيداع',g:'عايز أودع فلوس في حسابي'},{i:'🧾',l:'شيكات',g:'عايز أصرف أو أودع شيك'}]}]};
 if(UI==='en'||GULF){const t1=x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g);if(x.write)x.write=tr(x.write);(x.sub||[]).forEach(t1)};t1(BANK)}
