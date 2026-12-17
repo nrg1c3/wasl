@@ -2570,7 +2570,7 @@ $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){
  freeOn=true;bumpStat('free');if(!fSid){fSid=Date.now().toString(36);freeCount()}$('freeGo').textContent=tr('⏸ وقف');$('fDot').className='dot';$('fState').textContent=fNoSmart?tr('خلصت مهام الشهر: الكلام هيفضل يتكتب، من غير ردود ذكية'):tr('بسمع...');
  onHeard=t=>{const c=$('cap');c.innerHTML=nums(t);c.scrollTop=c.scrollHeight;docAsk(t);smartReplies(t)};onInterim=t=>{const c=$('cap');if(t==='…'||!t){c.textContent=c.textContent.replace(/\s*…$/,'')+(t?' …':'')}else c.innerHTML=nums(t);c.scrollTop=c.scrollHeight};onListenState=s=>{if(s==='blocked')$('fState').textContent=tr('المايك مقفول. اسمح بيه من إعدادات المتصفح');if(s==='nosr')$('fState').textContent=NOSR_MSG;if(LISTEN_WHY[s]||s==='stuck'){$('fState').textContent=LISTEN_WHY[s]||tr('السماع وقف. دوس هنا');$('fState').onclick=()=>{$('fState').onclick=null;$('fState').textContent=tr('بسمع...');resumeListening()}}};
  startListening()};
-$('freeBack').onclick=()=>{freeOn=false;haltListening();$('freeGo').textContent=tr('▶ ابدأ');onHeard=onInterim=onListenState=null;show('home')};
+$('freeBack').onclick=()=>{freeOn=false;if($('paySteps'))$('paySteps').remove();haltListening();$('freeGo').textContent=tr('▶ ابدأ');onHeard=onInterim=onListenState=null;show('home')};
 $('fSay').onclick=()=>{const t=$('fInput').value.trim();if(t){$('fInput').value='';fSpeak(t)}};
 $('fInput').onkeydown=e=>{if(e.key==='Enter')$('fSay').click()};
 if($('fFlip'))$('fFlip').onclick=()=>{const t=($('fInput').value||$('fSaid').textContent.replace(tr('قيل: '),'')).trim();if(!t){$('fSaid').textContent=tr('اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»');$('fInput').focus();return}$('flip').classList.remove('up');$('flip').textContent=t;$('flip').style.display='flex'};
@@ -3179,7 +3179,25 @@ function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LA
  let b=$('payBig');if(b)b.remove();b=document.createElement('div');b.id='payBig';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:50;background:#13262F;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center';
  b.innerHTML=`<button aria-label="${esc(tr('إغلاق'))}" style="position:absolute;top:calc(2px + env(safe-area-inset-top));inset-inline-end:4px;min-width:48px;min-height:48px;background:none;border:0;color:#fff;font-size:22px">✕</button><small style="font-size:15px">${esc(tr(opt))}${money?' · '+esc(money):''}</small><b dir="ltr" style="display:block;font-size:40px;line-height:1.25;letter-spacing:3px;overflow-wrap:anywhere">${esc(num)}</b>`;
  document.body.appendChild(b);b.querySelector('button').onclick=()=>b.remove();
+ payWalletSteps(kind,opt);
  $('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
+/* Wallet steps after «قل للكاشير» (his call, Dec 17): Vodafone Cash withdrawal at a counter like Basata.
+   The cashier starts it, a request reaches her phone, she approves it there with her wallet PIN, takes the cash,
+   and an SMS says the amount left the wallet. Badalak never asks for the PIN and never shows a box for it.
+   Only Vodafone Cash for now: the other wallets work differently, so they get no steps until checked. */
+const WSTEPS={'فودافون كاش|cashout':[
+ {i:'📲',t:'هيوصلك طلب سحب على موبايلك من فودافون كاش',n:'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.',b:'✅ وافقت على الطلب'},
+ {i:'💵',t:'استلم الفلوس من الكاشير',n:'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.',b:'تمام'}]};
+Object.assign(EN,{'هيوصلك طلب سحب على موبايلك من فودافون كاش':'A Vodafone Cash withdrawal request will reach your phone',
+ 'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.':'Approve it on your phone with your wallet PIN. Never type the PIN here or tell it to the cashier.',
+ '✅ وافقت على الطلب':'✅ I approved it','استلم الفلوس من الكاشير':'Take the cash from the cashier',
+ 'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.':'Vodafone Cash will send you a message that the amount left your wallet.','تمام':'OK','الخطوة {n} من {m}':'Step {n} of {m}'});
+function payWalletSteps(kind,opt){let c=$('paySteps');if(c)c.remove();const st=!GULF&&WSTEPS[opt+'|'+kind];if(!st)return;
+ c=document.createElement('div');c.id='paySteps';c.className='card';c.setAttribute('aria-live','polite');
+ c.style.cssText='border:3px solid #E4602A;gap:10px';let k=0;
+ const draw=()=>{const x=st[k];c.innerHTML=`<small class="note" style="font-weight:800">${esc(tr('الخطوة {n} من {m}',{n:k+1,m:st.length}))}</small><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="font-size:44px;line-height:1">${x.i}</span><b style="font-size:21px;line-height:1.45">${esc(tr(x.t))}</b></div><p style="margin:0;font-size:17px;line-height:1.6">${esc(tr(x.n))}</p><button class="btn or">${esc(tr(x.b))}</button>`;
+  c.querySelector('button').onclick=()=>{buzz([30]);k++;if(k<st.length)draw();else c.remove()}};
+ draw();const ref=$('free').querySelector('.state');ref.parentNode.insertBefore(c,ref)}
 function openTaxi(){try{sessionStorage.setItem('wasl_open','taxi')}catch(e){}drawPics(PICS.find(c=>c.taxi),true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openBank(){try{sessionStorage.setItem('wasl_open','bank')}catch(e){}drawPics(BANK,true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 function openPharm(){try{sessionStorage.setItem('wasl_open','pharm')}catch(e){}drawPics(PICS[0],true);taskPhoto=null;$('goal').value=tr('أريد من الصيدلية: ');show('talk');quotaGet()}
