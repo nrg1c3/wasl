@@ -2450,7 +2450,9 @@ const DL={
  a2no:'تمام، هناخد أوجمنتين. شكراً جزيلاً.',
  p2:'آه، ياخد كلاسيد 500. قرص كل 12 ساعة لمدة أسبوع، والعلبة بـ 90 جنيه.',
  a3:'لحظة، بسأله.',
- a4:'تمام، هناخد كلاسيد. شكراً جزيلاً، ربنا يخليك.',
+ a4:'تمام، هناخد كلاسيد. الحساب كام لو سمحت؟',
+ p3:'الحساب 90 جنيه.',
+ a5:'اتفضل. شكراً جزيلاً، ربنا يخليك.',
  a4no:'لأ شكراً، مش هناخده دلوقتي. شكراً لحضرتك.'};
 /* The same scene in English, for an English conversation (LANG en-US). */
 const DL_EN={
@@ -2461,7 +2463,9 @@ const DL_EN={
  a2no:"OK, we'll take the Augmentin. Thank you very much.",
  p2:"Yes, he can take Klacid 500. One tablet every 12 hours for a week, and the box is 90 pounds.",
  a3:"One moment, I'll ask him.",
- a4:"OK, we'll take the Klacid. Thank you so much.",
+ a4:"OK, we'll take the Klacid. How much is it, please?",
+ p3:"That's 90 pounds.",
+ a5:"Here you go. Thank you so much.",
  a4no:"No, thank you, we won't take it now. Thank you."};
 /* The same scene in Gulf Arabic, for a Gulf conversation (LANG ar-SA): a pharmacy in Dubai, prices in dirhams.
    The prices are demo numbers for the scene, not real price quotes. */
@@ -2473,7 +2477,9 @@ const DL_GU={
  a2no:'تمام، بناخذ أوجمنتين. مشكور، الله يعطيك العافية.',
  p2:'إيه، يقدر ياخذ كلاسيد 500. حبة كل 12 ساعة لمدة أسبوع، والعلبة بـ 38 درهم.',
  a3:'لحظة، بسأله.',
- a4:'تمام، بناخذ كلاسيد. مشكور، الله يعطيك العافية.',
+ a4:'تمام، بناخذ كلاسيد. كم الحساب لو سمحت؟',
+ p3:'الحساب 38 درهم.',
+ a5:'تفضل. مشكور، الله يعطيك العافية.',
  a4no:'لا مشكور، ما بناخذه الحين. الله يعطيك العافية.'};
 /* What the user reads in the Gulf scene (the Egyptian scene's lines go through tr() as before). */
 const DU_GU={title:'صرف مضاد حيوي',goal:'أبي المضاد الحيوي اللي في الوصفة',
@@ -2483,30 +2489,33 @@ const DU_GU={title:'صرف مضاد حيوي',goal:'أبي المضاد الحي
  s2:'اشتريت كلاسيد 500 بـ 38 درهم بدل أوجمنتين، لأن فيه بنسلين. الجرعة: حبة كل 12 ساعة لمدة 7 أيام.',
  s3:'ما اشتريت شي. الصيدلي اقترح كلاسيد 500 بـ 38 درهم بديل عن أوجمنتين.'};
 const dl=()=>DEMO&&DEMO.vl==='en-US'?DL_EN:DEMO&&DEMO.vl==='ar-SA'?DL_GU:DL;
-const DLG={p1:'m',p2:'m'};
+const DLG={p1:'m',p2:'m',p3:'m'};
 function demoStep(ev){const D=DEMO;
- const DL=dl(),G=D.vl==='ar-SA'&&UI!=='en'?DU_GU:null;
- if(ev.type==='start'){D.st=1;return{say:DL.a0,action:'speak',task_title:G?G.title:tr('صرف مضاد حيوي'),step:{n:1,total:4},cards:[]}}
- if(ev.type==='heard'&&D.st===1){D.st=2;return{say:DL.a1,action:'ask_user',question:G?G.q1:tr('أوجمنتين فيه بنسلين، وإنت عندك حساسية منه. أسأله على بديل؟'),options:G?G.o1:[tr('أيوه، اسأله على بديل'),tr('لأ، خده')],cards:[{k:'available',v:''},{k:'price',v:G?'45':'180'},{k:'warn',v:G?G.warn:tr('بنسلين')}],step:{n:2,total:4}}}
- if(ev.type==='decision'&&D.st===2){if(/بديل|alternative/i.test(ev.text)){D.st=3;return{say:DL.a2,action:'speak',step:{n:3,total:4}}}
-  D.st=9;return{say:DL.a2no,action:'done',summary:G?G.s1:tr('اشتريت أوجمنتين 1 جرام بـ 180 جنيه. تنبيه: فيه بنسلين وإنت عندك حساسية منه.')}}
- if(ev.type==='heard'&&D.st===3){D.st=4;return{say:DL.a3,action:'ask_user',question:G?G.q2:tr('البديل كلاسيد 500 بـ 90 جنيه. قرص كل 12 ساعة لمدة أسبوع. ناخده؟'),options:G?G.o2:[tr('أيوه، خده'),tr('لأ، شكراً')],cards:[{k:'alt',v:G?G.alt:tr('كلاسيد 500')},{k:'dose',v:G?G.dose:tr('كل 12 ساعة')},{k:'price',v:G?'38':'90'}],step:{n:4,total:4}}}
- if(ev.type==='decision'&&D.st===4){D.st=9;if(/أيوه|^إيه|^yes/i.test(ev.text))return{say:DL.a4,action:'done',med:G?G.alt:tr('كلاسيد 500'),summary:G?G.s2:tr('اشتريت كلاسيد 500 بـ 90 جنيه بدل أوجمنتين، لأنه فيه بنسلين. الجرعة: قرص كل 12 ساعة لمدة 7 أيام.')};
-  return{say:DL.a4no,action:'done',summary:G?G.s3:tr('مشتريتش حاجة. الصيدلي اقترح كلاسيد 500 بـ 90 جنيه بديل لأوجمنتين.')}}
+ const DL=dl(),gu=D.vl==='ar-SA',P=gu?{a:'45',b:'38',c:tr('درهم')}:{a:'180',b:'90',c:tr('جنيه')};
+ if(ev.type==='start'){D.st=1;return{say:DL.a0,action:'speak',task_title:tr('صرف مضاد حيوي'),step:{n:1,total:5},cards:[]}}
+ if(ev.type==='heard'&&D.st===1){D.st=2;return{say:DL.a1,action:'ask_user',question:tr('أوجمنتين فيه بنسلين، وعندك حساسية منه. هل أسأله عن بديل؟'),options:[tr('نعم، اسأله عن بديل'),tr('لا، خذه')],cards:[{k:'available',v:''},{k:'price',v:P.a},{k:'warn',v:tr('بنسلين')}],step:{n:2,total:5}}}
+ if(ev.type==='decision'&&D.st===2){if(/بديل|alternative/i.test(ev.text)){D.st=3;return{say:DL.a2,action:'speak',step:{n:3,total:5}}}
+  D.st=9;return{say:DL.a2no,action:'done',summary:tr('اشتريت أوجمنتين 1 جرام بـ {p} {c}. تنبيه: فيه بنسلين وعندك حساسية منه.',{p:P.a,c:P.c})}}
+ if(ev.type==='heard'&&D.st===3){D.st=4;return{say:DL.a3,action:'ask_user',question:tr('البديل كلاسيد 500 بـ {p} {c}. قرص كل 12 ساعة لمدة أسبوع. هل نأخذه؟',{p:P.b,c:P.c}),options:[tr('نعم، خذه'),tr('لا، شكرًا')],cards:[{k:'alt',v:tr('كلاسيد 500')},{k:'dose',v:tr('كل 12 ساعة')},{k:'price',v:P.b}],step:{n:4,total:5}}}
+ if(ev.type==='decision'&&D.st===4){if(/نعم|أيوه|^إيه|^yes/i.test(ev.text)){D.st=5;return{say:DL.a4,action:'speak',step:{n:5,total:5}}}
+  D.st=9;return{say:DL.a4no,action:'done',summary:tr('لم تشترِ شيئًا. اقترح الصيدلي كلاسيد 500 بـ {p} {c} بديلًا عن أوجمنتين.',{p:P.b,c:P.c})}}
+ /* paying: the pharmacist says the price, Badalak shows it big, the user pays and taps «دفعت» (Mohamed, 17 Dec 2026) */
+ if(ev.type==='heard'&&D.st===5){D.st=6;return{say:'',action:'ask_user',question:tr('الحساب {p} {c}. ادفع للصيدلي.',{p:P.b,c:P.c}),options:[tr('✓ دفعت')],cards:[{k:'price',v:P.b}],step:{n:5,total:5}}}
+ if(ev.type==='decision'&&D.st===6){D.st=9;return{say:DL.a5,action:'done',med:tr('كلاسيد 500'),summary:tr('اشتريت كلاسيد 500 بـ {p} {c} بدل أوجمنتين، لأن فيه بنسلين. الجرعة: قرص كل 12 ساعة لمدة 7 أيام.',{p:P.b,c:P.c})}}
  return{say:'',action:'speak'}}
-function demoHear(){const D=DEMO;if(!D)return;const k=D.st===1?'p1':D.st===3?'p2':null;if(!k)return;
+function demoHear(){const D=DEMO;if(!D)return;const k=D.st===1?'p1':D.st===3?'p2':D.st===5?'p3':null;if(!k)return;
  const line=dl()[k],w=line.split(' ');let i=0;
  D.timers.push(setTimeout(()=>{if(DEMO!==D)return;
   const tick=setInterval(()=>{if(DEMO!==D||i>=w.length){clearInterval(tick);return}i++;onInterim&&onInterim(w.slice(0,i).join(' '))},260);D.timers.push(tick);
   speak(line,()=>{if(DEMO!==D)return;clearInterval(tick);onHeard&&onHeard(line);clearTimeout(heardTimer);D.timers.push(setTimeout(()=>{if(DEMO===D)flushHeard()},500))},{g:'m'})},1100))}
 function runDemo(){DEMO={profile:{name:tr('محمد'),sex:'m',allergies:tr('البنسلين'),voice:'f'},st:0,timers:[],vl:LANG==='en-US'?'en-US':LANG==='ar-SA'?'ar-SA':'ar-EG'};$('demoBadge').classList.remove('hidden');
- taskPhoto=null;$('goal').value=DEMO.vl==='ar-SA'&&UI!=='en'?DU_GU.goal:tr('عايز المضاد الحيوي اللي في الروشتة');$('startTask').click()}
+ taskPhoto=null;$('goal').value=tr('أريد المضاد الحيوي الموجود في الوصفة');$('startTask').click()}
 async function prepDemo(){const btn=$('demoPrep'),en=LANG==='en-US',gu=LANG==='ar-SA',L=en?DL_EN:gu?DL_GU:DL,vl=en?'en-US':gu?'ar-SA':'ar-EG',keys=Object.keys(L);let ok=0;btn.disabled=true;
  for(const k of keys){btn.textContent=tr('بحضّر الأصوات {n}/{m}...',{n:ok,m:keys.length});try{await ttsBlob(mascTTS(L[k]),vl,DLG[k]||'f',true);ok++}catch(e){}}
  btn.disabled=false;btn.textContent=ok===keys.length?tr('الأصوات جاهزة ✓ (يشتغل من غير نت)'):tr('اتحضّر {n} من {m}، جرّب تاني',{n:ok,m:keys.length});}
 $('demoRun').onclick=runDemo;$('demoPrep').onclick=prepDemo;
 /* ?demo: one list with the four scenes in order. All four work with no internet (the face-to-face voices need «جهّز أصوات العرض» once, online). */
-Object.assign(EN,{'العرض التجريبي':'Demo','بيشتغل من غير نت':'Works with no internet','صيدلية: بدالك بيتكلم عنك':'Pharmacy: Badalak speaks for you','طلب دوا على واتساب':'Order medicine on WhatsApp','طوارئ':'Emergency','قفل':'Close'});
+Object.assign(EN,{'صرف مضاد حيوي':'Antibiotic from the pharmacy','أوجمنتين فيه بنسلين، وعندك حساسية منه. هل أسأله عن بديل؟':'Augmentin has penicillin, and you are allergic to it. Should I ask for an alternative?','نعم، اسأله عن بديل':'Yes, ask for an alternative','لا، خذه':'No, take it','اشتريت أوجمنتين 1 جرام بـ {p} {c}. تنبيه: فيه بنسلين وعندك حساسية منه.':'You bought Augmentin 1 g for {p} {c}. Warning: it has penicillin and you are allergic to it.','البديل كلاسيد 500 بـ {p} {c}. قرص كل 12 ساعة لمدة أسبوع. هل نأخذه؟':'The alternative is Klacid 500 for {p} {c}. One tablet every 12 hours for a week. Take it?','نعم، خذه':'Yes, take it','لا، شكرًا':'No, thank you','لم تشترِ شيئًا. اقترح الصيدلي كلاسيد 500 بـ {p} {c} بديلًا عن أوجمنتين.':'You did not buy anything. The pharmacist offered Klacid 500 for {p} {c} instead of Augmentin.','الحساب {p} {c}. ادفع للصيدلي.':'The total is {p} {c}. Pay the pharmacist.','✓ دفعت':'✓ I paid','اشتريت كلاسيد 500 بـ {p} {c} بدل أوجمنتين، لأن فيه بنسلين. الجرعة: قرص كل 12 ساعة لمدة 7 أيام.':'You bought Klacid 500 for {p} {c} instead of Augmentin, because it has penicillin. Dose: one tablet every 12 hours for 7 days.','جنيه':'pounds','درهم':'dirhams','أريد المضاد الحيوي الموجود في الوصفة':'I want the antibiotic on the prescription','العرض التجريبي':'Demo','بيشتغل من غير نت':'Works with no internet','صيدلية: بدالك بيتكلم عنك':'Pharmacy: Badalak speaks for you','طلب دوا على واتساب':'Order medicine on WhatsApp','طوارئ':'Emergency','قفل':'Close'});
 const DEMOS=[{i:'💊',l:'صيدلية: بدالك بيتكلم عنك',go:runDemo},{i:'💬',l:'طلب دوا على واتساب',go:()=>{oSetup();show('order');$('oDemo').click()}},
  {i:'🔳',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html?demo'+(GULF?'&l=ar-SA':UI==='en'?'&l=en-US':'')}},{i:'🚨',l:'طوارئ',go:()=>$('sosBtn').click()}];
 function demoMenu(){let m=$('demoMenu');
