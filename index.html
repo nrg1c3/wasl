@@ -2519,10 +2519,15 @@ function drawReplies(list,smart){$('fSug').innerHTML=list.map(t=>`<button>${optI
  $('fSug').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fSpeak(list[i]))}
 function fSpeak(t){$('fSaid').textContent=tr('اتقال: ')+t;speak(t,()=>{if(freeOn)startListening()})}
 async function smartReplies(text){if(fNoSmart)return;const n=++fSeq;$('fState').textContent=tr('✨ بيجهّز ردود...');
- try{const d=await postJSON(REPLY_URL,{text,situation:'عام',lang:LANG,ui:UI},12000);
+ try{const d=await postJSON(REPLY_URL,{text,situation:fSituation,lang:LANG,ui:UI},12000);
   if(n!==fSeq)return;drawCards('fCards',d.cards||[]);if(d.replies&&d.replies.length){drawReplies(d.replies,true);$('fState').textContent=tr('✨ ردود على حسب الكلام')+(d.situation&&d.situation!=='عام'?' · '+tr(d.situation):'')}}catch(e){if(n===fSeq)$('fState').textContent=tr(aiDown(e)?'بسمع... الردود الذكية واقفة دلوقتي':'بسمع...')}}
 /* «ترجمة»: opened from the home tool (TOOLS), the quota box and ?go=free */
-let openFreeScreen=()=>{show('free');fSid=null;fNoSmart=false;drawReplies(defaultReplies(),false)};
+let fSituation='عام';
+let openFreeScreen=()=>{show('free');fSid=null;fNoSmart=false;fSituation='عام';drawReplies(defaultReplies(),false)};
+/* «كاشير» (his pick, Dec 17): Badalak doesn't introduce itself or ask to pay. It stays quiet and listens; what the cashier asks
+   («معاك فكة؟», «عايز كيس؟») shows as text, and the user answers with a tap or by typing, which Badalak says. */
+function cashierReplies(){return LANG==='en-US'?['I have change','I don\'t have change','I\'ll pay cash','I\'ll pay by card','No bag, thanks','Yes, a bag please']:LANG==='ar-SA'?['معي فكة','ما معي فكة','بدفع كاش','بدفع بالبطاقة','لا، ما أبي كيس','إيه، أبي كيس']:['معايا فكة','مش معايا فكة','هدفع كاش','هدفع بالفيزا','لا، مش عايز كيس','أيوه، عايز كيس']}
+function openCashier(){openFreeScreen();fSituation='كاشير';drawReplies(cashierReplies(),false);if(!freeOn)$('freeGo').click()}
 $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){freeOn=false;haltListening();$('freeGo').textContent=tr('▶ ابدأ');$('fState').textContent=tr('متوقف');$('fDot').className='dot';return}
  const ok=await micOk();if(ok!==true){$('fState').textContent=tr('المايك مقفول ({e}). اسمح بيه من إعدادات المتصفح',{e:ok});return}
  freeOn=true;bumpStat('free');if(!fSid){fSid=Date.now().toString(36);freeCount()}$('freeGo').textContent=tr('⏸ وقف');$('fDot').className='dot';$('fState').textContent=fNoSmart?tr('خلصت مهام الشهر: الكلام هيفضل يتكتب، من غير ردود ذكية'):tr('بسمع...');
@@ -3028,10 +3033,10 @@ function optIc(t){return `<span class="ri">${svgI(riKey(t))}</span>`}
 /* home: ready situations for «اتكلم بدالي», then the other tools. Each starts in one tap. */
 const SIT=[
  {k:'pill',l:'صيدلية',c:'#1F6F80',t:'#E1EFF1',ph:1},
- {k:'basket',l:'كاشير',c:'#B8431A',t:'#FBE6D4',g:'عايز أدفع حساب الحاجات دي عند الكاشير'},
  {k:'steth',l:'حجز طبيب',c:'#2E7D5B',t:'#E3F1EA',g:'عايز أحجز كشف عند الدكتور'},
  {k:'bus',l:'مواصلات',c:'#7A5A00',t:'#F5EDD3',g:'عايز أركب مواصلة، وأعرف أنزل فين والأجرة كام'},
  {k:'bank',l:'بنك',c:'#13262F',t:'#E4EAEC',g:'عايز أخلّص حاجة في البنك'},
+ {k:'basket',l:'كاشير',c:'#B8431A',t:'#FBE6D4',cash:1},
  {k:'places',l:'أماكن أخرى',c:'#8F4612',t:'#F6E6D8',more:1}];
 /* «وجهًا لوجه»: the person is in front of you (the cards above + these). «اتصال»: Badalak phones for you. */
 const TOOLS=[{k:'chat',l:'ترجمة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
@@ -3051,7 +3056,7 @@ $('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);hom
 $('callGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>CALLS[+b.dataset.i].go()));
 function startSit(g){drawPics(null);taskPhoto=null;$('goal').value=g;$('startTask').click()}
 function typeGoal(pre){drawPics(null);taskPhoto=null;$('goal').value=pre||'';show('talk');quotaGet();const dt=$('goal').closest('details');if(dt)dt.open=true;setTimeout(()=>{const g=$('goal');g.focus();g.setSelectionRange(g.value.length,g.value.length)},60)}
-$('sitGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>{const x=SIT[+b.dataset.i];if(x.ph)openPharm();else if(x.more)openPlaces();else startSit(x.g)}));
+$('sitGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>{const x=SIT[+b.dataset.i];if(x.ph)openPharm();else if(x.cash)openCashier();else if(x.more)openPlaces();else startSit(x.g)}));
 $('toolGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>TOOLS[+b.dataset.i].go()));
 $('picWrite').onclick=gated(()=>typeGoal(''));
 /* ---------- Android back (his pick): back always returns to the home screen; on home it asks before leaving Badalak.
