@@ -395,7 +395,22 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 .trok{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#3BAA6E,#23925A);color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(35,146,90,.28);animation:trIn .3s ease-out}
 .trok .si{width:50px;height:50px;border-radius:50%;background:#fff;color:#23925A;display:flex;align-items:center;justify-content:center;flex-shrink:0}.trok .si svg{width:28px;height:28px}
 .trok b{display:block;font-size:21px;font-weight:800}.trok small{display:block;font-size:14.5px;font-weight:600;color:#E3F5EA}
-#trial .trsg .ws-stage{--wsh:200px}#trial .trsg{margin-inline-start:52px;animation:trIn .3s ease-out}
+#trial .trsg{animation:trIn .3s ease-out}
+/* big sign panel (Mohamed's yes on the picture, 17 Dec 2026): the clip fills the panel's width, cropped to the sharp middle of the clip
+   (library clips are 540x960; the signer sits in x 45-465, y 310-679), the word and the words under it, then the buttons */
+.wsbig .ws:not(.full){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage stage" "cap seq" "tog tog" "ctl ctl";grid-template-rows:auto auto auto auto;row-gap:8px}
+.wsbig .ws:not(.full)>.sgt{justify-self:start}
+.wsbig .ws:not(.full) .ws-stage{height:auto;width:100%;max-width:calc(42vh*420/369);justify-self:center;aspect-ratio:420/369}
+.wsbig .ws:not(.full) .ws-stage video{inset:auto;left:0;top:0;width:128.572%;height:auto;aspect-ratio:9/16;object-fit:cover;transform:translate(-8.333%,-32.292%)}
+.wsbig .ws:not(.full) .ws-cap{align-self:center}.wsbig .ws:not(.full) .ws-seq{align-self:center}
+#call.asking #cSg .ws:not(.full){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage tog" "stage cap" "stage seq" "stage ctl";grid-template-rows:auto auto 1fr auto;row-gap:6px}
+#call.asking #cSg .ws:not(.full) .ws-stage{height:var(--wsh,26vh);width:auto;max-width:none;aspect-ratio:9/16}
+#call.asking #cSg .ws:not(.full) .ws-stage video{inset:0;width:100%;height:100%;transform:none}
+/* the pharmacy card pinned at the top as a thin bar while the call scrolls under it */
+#trial .trcard{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:18px;box-shadow:0 -14px 0 6px #fff,0 6px 14px rgba(19,38,47,.25)}
+#trial .trcard .trh{gap:10px;min-width:0}#trial .trcard .si{width:42px;height:42px}#trial .trcard .si svg{width:22px;height:22px}
+#trial .trcard b{font-size:19px;line-height:1.25}#trial .trcard small{font-size:12.5px}
+#trial .trcard .trbars{margin:0;margin-inline-start:auto;margin-inline-end:4px;height:30px;gap:5px}#trial .trcard .trbars i{width:4px;height:calc(var(--h) * .7)}
 .trfoot{display:flex;gap:12px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom));flex-shrink:0}
 .trfoot button{min-height:54px;border:0;border-radius:999px;font:800 18px Cairo,sans-serif;padding:0 26px;flex:1;max-width:240px}
 .trfoot .trend{background:#E0362C;color:#fff;flex:0 1 220px}.trfoot .trdone{background:#13262F;color:#fff}.trfoot .tragain{background:#F2F4F5;color:var(--ink)}
@@ -4142,7 +4157,7 @@ async function signShow(where,text){text=String(text||'').trim();if(!text)return
  $('tSgT').onclick=()=>vsToggle('task');$('fSgT').onclick=()=>vsToggle('free');
  // the call screen is built when first opened: add its toggle and player then (#call-signs)
  const cb=callBuild;callBuild=function(){const r=cb.apply(this,arguments);const h=document.querySelector('#call .cheard');
-  if(h&&!$('cSg')){h.insertAdjacentHTML('afterend','<div class="sgrow">'+btn('cSgT')+'</div><div class="sgbox hidden" id="cSg" aria-label="'+esc(tr('كلام الطرف التاني بالإشارة'))+'"></div>');$('cSgT').onclick=()=>vsToggle('call');vsDraw()}
+  if(h&&!$('cSg')){h.insertAdjacentHTML('afterend','<div class="sgrow">'+btn('cSgT')+'</div><div class="sgbox wsbig hidden" id="cSg" aria-label="'+esc(tr('كلام الطرف التاني بالإشارة'))+'"></div>');$('cSgT').onclick=()=>vsToggle('call');vsDraw()}
   $('cSign').onclick=()=>{if(!CL||CL.over)return;buzz([30]);if(CL.auto&&$('cTake'))$('cTake').click();openSigns('call')};return r};
  // each new sentence from the other side of the call is also shown in signs (when «عرض بالإشارة» is on)
  const cd=callDraw;callDraw=function(d){const my=CL,r=cd.apply(this,arguments);if(my&&my===CL&&!my.over){let lc=null;(my.lines||[]).forEach(l=>{if(l.r==='callee')lc=l});
@@ -4368,7 +4383,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
   setTimeout(fin,20000)})}
  function stop(){run++;try{AUD.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{WaslSigns.stop()}catch(e){}}
  const bars=()=>[10,18,26,34,22,38,28,16,32,40,24,14,30,20,12].map((h,i)=>`<i style="--h:${h}px;--o:${(.5+.5*Math.sin(Math.PI*i/14)).toFixed(2)};--d:${(i%5)*.12}s"></i>`).join('');
- function card(name){$('trCard').innerHTML=`<div class="trh"><span class="si">${svgI('phone')}</span><span><b>${esc(T_(name))}</b><small>${esc(T_('مكالمة تجربة · بنادول إكسترا'))}</small></span></div><div class="trbars" aria-hidden="true">${bars()}</div>`}
+ function card(name){$('trCard').innerHTML=`<div class="trh"><span class="si">${svgI('phone')}</span><span><b>${esc(T_(name))}</b><small>${esc(T_('بنادول إكسترا'))}</small></span></div><div class="trbars" aria-hidden="true">${bars()}</div>`}
  function add(html){const b=$('trList');b.insertAdjacentHTML('beforeend',html);const s=$('trBody');s.scrollTop=s.scrollHeight}
  const msg=(who,t)=>`<div class="trmsg ${who}" role="status"><em>${esc(T_(who==='me'?'بدالك قال':'الصيدلية بتقول'))}</em>${esc(T_(t))}</div>`;
  const note=t=>`<div class="trwait" id="trWait" role="status">${LOAD}<span>${esc(T_(t))}</span></div>`;
@@ -4377,7 +4392,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
   if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
  function back(){stop();show('home');homeGroup('call')}
  // the pharmacy's reply in sign language under its words (library clips, no server); the medicine name is written, never signed
- async function signs(items,r){const box=document.createElement('div');box.className='sgbox trsg';box.setAttribute('aria-label',T_('كلام الطرف التاني بالإشارة'));$('trList').appendChild(box);
+ async function signs(items,r){const box=document.createElement('div');box.className='sgbox trsg wsbig';box.setAttribute('aria-label',T_('كلام الطرف التاني بالإشارة'));$('trList').appendChild(box);
   try{await WaslSigns.load()}catch(e){}live(r);const s=$('trBody');s.scrollTop=s.scrollHeight;
   await Promise.race([WaslSigns.play(items,box,{}).catch(()=>{}),new Promise(ok=>setTimeout(ok,16000))]);live(r);s.scrollTop=s.scrollHeight}
  async function pharmacy(name,answer,r){
