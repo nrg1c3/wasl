@@ -2444,7 +2444,9 @@ $('tRate').querySelectorAll('button').forEach(b=>b.onclick=()=>{resetRate();b.cl
 $('tWhy').querySelectorAll('button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');setRate({why:[...$('tWhy').querySelectorAll('button.on')].map(x=>x.textContent).join('، ')})});
 function statsData(){const t=store.get('wasl_tasks',[]),st=store.get('wasl_stats',{});const done=t.filter(x=>x.done||x.summary).length;const rated=t.filter(x=>x.rating);const up=rated.filter(x=>x.rating==='up').length;
  return{done,free:st.free||0,alerts:(store.get('wasl_alert_log',[])||[]).length,rated:rated.length,up}}
-function drawStats(){const d=statsData(),el=$('stats');const parts=[];const pl=n=>({n,s:n===1?'':'s'});if(d.done)parts.push(tr('✓ {n} مهمة',pl(d.done)));if(d.free)parts.push(tr('💬 {n} ترجمة',pl(d.free)));if(d.alerts)parts.push(tr('🔔 {n} تنبيه',pl(d.alerts)));
+/* the «✓ مهمة · 💬 ترجمة · 🔔 تنبيه» counters left the home screen (Mohamed, 17 Dec 2026: confusing, and a tap opened nothing). The numbers stay in «مهامي». */
+function drawStats(){const el=$('stats');if(el)el.classList.add('hidden')}
+function drawStatsOld(){const d=statsData(),el=$('stats');const parts=[];const pl=n=>({n,s:n===1?'':'s'});if(d.done)parts.push(tr('✓ {n} مهمة',pl(d.done)));if(d.free)parts.push(tr('💬 {n} ترجمة',pl(d.free)));if(d.alerts)parts.push(tr('🔔 {n} تنبيه',pl(d.alerts)));
  el.innerHTML=parts.map(p=>'<span>'+p+'</span>').join('');el.classList.toggle('hidden',!parts.length)}
 function drawKpis(){const d=statsData();$('kpis').innerHTML=`<div><b>${d.done}</b><small>${tr('مهمة خلصت')}</small></div><div><b>${d.free}</b><small>${tr('مرة ترجمة')}</small></div><div><b>${d.rated?Math.round(100*d.up/d.rated)+'%':'—'}</b><small>${tr('ساعدتك')}</small></div>`;$('shareRates').classList.toggle('hidden',!d.rated)}
 $('shareRates').onclick=async()=>{const t=store.get('wasl_tasks',[]).filter(x=>x.rating);const csv='date,completed,rating,reason\n'+t.map(x=>[new Date(x.id||0).toISOString().slice(0,16),x.done?1:0,x.rating,'"'+(x.why||'').replace(/"/g,'')+'"'].join(',')).join('\n');
