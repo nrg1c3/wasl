@@ -733,7 +733,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="phr hidden" id="fPhr"></div>
 <div class="typerow"><label class="sr" for="fInput">اكتب كلامك</label><input id="fInput" placeholder="أو اكتب كلامك هنا..."><button class="fix" id="fFix" type="button">✨ صحّح الكلام</button><button id="fSay">انطق</button></div>
 <div class="card fixbox hidden" id="fFixBox" aria-live="polite"><label for="fFixT"><b>بدالك هيقول كده. تقدر تعدّل:</b></label><textarea id="fFixT" class="goal" rows="2"></textarea><small class="note" id="fFixNote"></small><div class="row"><button class="btn or" id="fFixSay" type="button">انطق</button><button class="btn ghost" id="fFixMine" type="button">رجّع كلامي</button><button class="btn ghost" id="fFixNo" type="button">إلغاء</button></div></div>
-<div class="row"><button class="btn ghost" id="fSign">إشارة</button><button class="btn ghost" id="fFlip">اعرض للي قدامي</button></div>
+<div class="row"><button class="btn ghost" id="fSign">إشارة</button></div>
 <div class="note" id="fSaid"></div>
 </div>
 </section>
@@ -2575,7 +2575,7 @@ $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){
 $('freeBack').onclick=()=>{freeOn=false;haltListening();$('freeGo').textContent=tr('▶ ابدأ');onHeard=onInterim=onListenState=null;show('home')};
 $('fSay').onclick=()=>{const t=$('fInput').value.trim();if(t){$('fInput').value='';fSpeak(t)}};
 $('fInput').onkeydown=e=>{if(e.key==='Enter')$('fSay').click()};
-$('fFlip').onclick=()=>{const t=($('fInput').value||$('fSaid').textContent.replace(tr('قيل: '),'')).trim();if(!t){$('fSaid').textContent=tr('اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»');$('fInput').focus();return}$('flip').classList.remove('up');$('flip').textContent=t;$('flip').style.display='flex'};
+if($('fFlip'))$('fFlip').onclick=()=>{const t=($('fInput').value||$('fSaid').textContent.replace(tr('قيل: '),'')).trim();if(!t){$('fSaid').textContent=tr('اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»');$('fInput').focus();return}$('flip').classList.remove('up');$('flip').textContent=t;$('flip').style.display='flex'};
 $('flip').onclick=()=>{$('flip').style.display='none';$('flip').classList.remove('up')};
 $('fSign').onclick=()=>openSigns('free');
 
