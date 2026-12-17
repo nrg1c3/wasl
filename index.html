@@ -318,6 +318,54 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #home .hnav button{background:none;font-size:15px;font-weight:800;min-height:62px}
 @media (max-height:780px){.hbars{height:46px;gap:7px}.hbars i{height:calc(var(--h)*.72)}.hwave b{font-size:20px}.hwave small{font-size:13.5px}#homeMain{gap:10px}#homeMain .hbig{min-height:150px}#homeMain .hbig:first-child{min-height:160px}#homeMain .hbig:first-child b{font-size:30px}#homeMain .hbig .si{width:46px;height:46px}#homeMain .hbig .si svg{width:26px;height:26px}}
 @media (max-height:700px){.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig:first-child{min-height:136px}#homeMain .hbig b{font-size:21px}#homeMain .hbig:first-child b{font-size:27px}#homeMain .hbig small{font-size:13.5px}}
+/* the five screens in the home look (Mohamed's yes to the six pictures, 17 Dec 2026): colour tiles with the icon in a white circle,
+   white headers, white cards. Pictures: design-proposals/screens/1-5. */
+#sitGrid,#callGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#sitGrid button,#callGrid button{position:relative;overflow:hidden;min-height:116px!important;border-radius:24px!important;color:#fff!important;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 10px 20px -10px var(--g2)!important;align-items:flex-start!important;justify-content:flex-end!important;padding:12px 16px 14px!important;font-size:21px!important;text-align:start!important;line-height:1.25}
+#callGrid button{min-height:130px!important}
+#sitGrid .si,#callGrid .si{position:absolute;top:12px;inset-inline-start:12px;width:46px!important;height:46px!important;border-radius:50%!important;background:#fff!important}
+#sitGrid .si svg,#callGrid .si svg{width:26px!important;height:26px!important;stroke:var(--g2)!important}
+.sit .hbg{display:none}
+#sitGrid .hbg,#callGrid .hbg{display:block;position:absolute;inset-inline-end:-18px;bottom:-26px;width:110px;height:110px;opacity:.16;pointer-events:none}
+#sitGrid .hbg svg,#callGrid .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
+#sitGrid button:nth-child(1){--g1:#2A9AAA;--g2:#1C6F7C}#sitGrid button:nth-child(2){--g1:#3BA776;--g2:#23835A}#sitGrid button:nth-child(3){--g1:#F2B23E;--g2:#C27A12}
+#sitGrid button:nth-child(4){--g1:#2E4D5E;--g2:#13262F}#sitGrid button:nth-child(5){--g1:#F07B3F;--g2:#D94F1C}#sitGrid button:nth-child(6){--g1:#8C7BD8;--g2:#6553B8}
+#callGrid button:nth-child(1){--g1:#2E4D5E;--g2:#13262F}#callGrid button:nth-child(2){--g1:#F07B3F;--g2:#D94F1C}#callGrid button:nth-child(3){--g1:#3BA776;--g2:#23835A}#callGrid button:nth-child(4){--g1:#5C7CFA;--g2:#3B5BDB}
+#toolGrid button{background:#F2F4F5!important;color:var(--ink)!important;box-shadow:none!important;border-radius:22px!important;min-height:96px!important;font-size:15px!important}
+#toolGrid .si{width:44px!important;height:44px!important;border-radius:50%!important;background:#13262F!important}#toolGrid .si svg{width:24px!important;height:24px!important;stroke:#fff!important}
+#home .ghead .hback{background:#F2F4F5;color:var(--ink)}#home .ghead b{font-size:24px}
+/* «مكالمات»: the number card on top (receiving calls lives here now, no separate home square) */
+.rxcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,#2A9AAA,#1C6F7C);box-shadow:0 10px 22px -10px #1C6F7C}
+.rxcard .rxct{font-size:19px;font-weight:800}.rxcn{font-size:24px;font-weight:800;direction:ltr;text-align:end;letter-spacing:.5px}
+.rxsw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:0;border-radius:26px;background:rgba(255,255,255,.16);color:#fff;font:800 18px Cairo,sans-serif;padding:0 14px}
+.rxsw .sw{background:rgba(255,255,255,.35)}.rxsw[aria-checked="true"] .sw{background:#fff}.rxsw[aria-checked="true"] .sw i{transform:translateX(-26px);background:#1C6F7C}
+[dir="ltr"] .rxsw[aria-checked="true"] .sw i{transform:translateX(26px)}
+.rxmd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rxmd button{min-height:46px;border:1.5px solid rgba(255,255,255,.55);border-radius:23px;background:transparent;color:#fff;font:800 15px Cairo,sans-serif;padding:0 8px;line-height:1.2}
+.rxmd button.on{background:#fff;color:#1C6F7C;border-color:#fff}
+.rxnt{margin:0;font-size:13px;font-weight:700;opacity:.9;line-height:1.5}.rxer{margin:0;background:#fff;color:#B3261E;border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px}
+.rxto{font-size:20px;font-weight:800;margin-top:4px}
+/* الصيدلية and the other places: white header, an orange camera button, white cards with the picture in a coloured circle */
+#talk .top,#me .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}
+#talk .top .back,#me .top .back{background:#F2F4F5;color:var(--ink)}
+#talk .body{background:#fff}
+#camBtn{border:0;border-radius:999px;min-height:70px;background:linear-gradient(90deg,#D94F1C,#F07B3F);color:#fff;font-size:22px;justify-content:flex-start;gap:14px;padding:0 9px 0 20px;box-shadow:0 10px 20px -10px #D94F1C}
+#camBtn>span{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}#camBtn>span svg{width:28px;height:28px;stroke:#D94F1C}
+#talk .pic:not(.psos):not(.back){background:#fff;border:1px solid #EEF0F1;outline:0;box-shadow:0 8px 18px -12px rgba(30,40,50,.45);border-radius:24px;gap:8px;font-size:18px}
+#talk .pic i{width:64px;height:64px;border-radius:50%;background:var(--pt,#E3F1F3);display:flex;align-items:center;justify-content:center;font-size:34px}
+#talk .pic i svg{width:36px;height:36px}
+#talk .pic:nth-child(4n+2){--pt:#FDEBDD}#talk .pic:nth-child(4n+3){--pt:#EEF0FB}#talk .pic:nth-child(4n){--pt:#FFF4DB}
+#talk .psos i{background:rgba(255,255,255,.2)}
+/* بياناتي: grey page, white cards with a coloured icon by each title, orange for the chosen option */
+#me .body{background:#F6F7F8}
+#me .card{background:#fff;border:0;border-radius:24px;box-shadow:0 8px 18px -12px rgba(30,40,50,.35)}
+.mehd{display:flex;align-items:center;gap:10px}.mehd .mi{width:38px;height:38px;border-radius:50%;background:var(--mt);display:flex;align-items:center;justify-content:center;flex-shrink:0}.mehd .mi svg{width:21px;height:21px;stroke:var(--mc)}
+.mehd b,.mehd label{font-size:19px!important;font-weight:800!important;color:var(--ink)!important}
+#me .seg{gap:0;background:#F2F4F5;border-radius:28px;padding:4px}
+#me .seg button{border:0;border-radius:24px;background:transparent;min-height:48px}
+#me .seg button[aria-pressed="true"]{background:linear-gradient(90deg,#D94F1C,#F07B3F);color:#fff;box-shadow:0 6px 12px -6px #D94F1C}
+#me .psw .si{border-radius:50%;background:#F2F4F5}#me .psw .si svg{stroke:var(--ink)}
+#me .swl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#me .field select,#me .field input,#me .field textarea{background:#F2F4F5;border-color:#F2F4F5;border-radius:16px}
 /* profile switch */
 .psw{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:start;color:var(--ink);min-height:56px}
 .psw .si{width:48px;height:48px;border-radius:14px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}.psw .si svg{width:28px;height:28px;stroke:var(--ord)}
@@ -623,7 +671,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="top"><button class="back" id="talkBack">→ رجوع</button><b style="font-size:18px">بدالك يتكلم عنك</b><span style="width:70px"></span></div>
 <div class="body">
 <h2 style="font-size:32px">ماذا تريد؟</h2>
-<button class="cambtn" id="camBtn"><span aria-hidden="true">📷</span>صوّر الروشتة</button>
+<button class="cambtn" id="camBtn"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg></span>صوّر الروشتة</button>
 <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="picIn" accept="image/*" class="hidden">
 <div class="picgrid" id="pics" role="group" aria-label="اختر بالصور"></div>
@@ -1857,6 +1905,7 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','عايز أروح مشوار، وأعرف الأجرة كام':'أبي أروح مشوار، وأعرف الأجرة كم','عايز أروح: ':'أبي أروح: ','عايز في البنك: ':'أبي في البنك: ','عايز أفتح حساب في البنك':'أبي أفتح حساب في البنك','عايز أستفسر عن الكارت أو الحساب بتاعي':'أبي أستفسر عن البطاقة أو الحساب حقي','عايز أسحب فلوس من حسابي':'أبي أسحب فلوس من حسابي','عايز أودع فلوس في حسابي':'أبي أودع فلوس في حسابي','عايز أصرف أو أودع شيك':'أبي أصرف أو أودع شيك','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
+Object.assign(EN,{'مكالمات':'Calls','بدالك يتصل ويرد عنك':'Badalak calls and answers for you','رقمك على بدالك':'Your Badalak number','بدالك يرد عنك':'Badalak answers for you','اتصل بـ':'Call','رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح':'A test number until a phone company joins · keep the app open'});
 Object.assign(EN,{'كلام الشخص أمامك سيظهر هنا':'What the other person says shows here','كلام الشخص أمامك سيظهر هنا...':'What they say shows here...','✨ صحّح الكلام':'✨ Fix my words','بدالك يصحّح الجملة':'Badalak fixes the sentence','اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»':'Type your words first, then tap «Show them»','بدالك يسأل أي شخص في الشارع عن الطريق':'Badalak asks someone in the street the way','جهات حكومية':'Government offices','محافظ إلكترونية':'E-wallets','فواتير':'Bills','سحب من المحفظة':'Withdraw from a wallet','إيداع في المحفظة':'Deposit into a wallet','إنترنت':'Internet','نوع آخر':'Other type','اكتب نوع الفاتورة':'Type the bill type','نوع الفاتورة':'Bill type','الشبكة':'Network','المحفظة':'Wallet','رقم الهاتف أو رقم الحساب':'Phone or account number','رقم الهاتف':'Phone number','المبلغ (لو تعرفه)':'Amount (if you know it)','المبلغ':'Amount','أو صوّر الفاتورة':'Or take a photo of the bill','قل للكاشير':'Tell the cashier','موبايل':'Mobile','إنترنت أرضي':'Home internet','كهرباء':'Electricity','مياه':'Water','غاز':'Gas','أخرى':'Other','محفظة إلكترونية':'E-wallet','الدفع عند الكاشير':'Pay at the cashier','المكان على الخريطة':'Place on the map','عايز أروح: ':'I want to go to: ','كم الأجرة؟':'How much is the fare?','إلى البيت':'Home','النزول هنا':'Drop me here','صورة عنوان مكتوب':'Photo of a written address','صوّر ورقة العنوان':'Photo of the address paper','خدمة عملاء':'Customer service','فتح حساب':'Open an account','استفسار عن كارت أو حساب':'Ask about a card or account','خزينة':'Teller','سحب':'Withdraw','إيداع':'Deposit','شيكات':'Cheques','عايز في البنك: ':'At the bank I want: ','عايز أفتح حساب في البنك':'I want to open a bank account','عايز أستفسر عن الكارت أو الحساب بتاعي':'I want to ask about my card or account','عايز أودع فلوس في حسابي':'I want to deposit money in my account','عايز أصرف أو أودع شيك':'I want to cash or deposit a cheque','إلى أين تريد الذهاب؟':'Where do you want to go?','البيت':'Home','احفظ عنوان البيت في بياناتي':'Save your home address in My info','حدّد المكان على الخريطة':'Pick the place on the map','اكتب العنوان أو الصق لينك اللوكيشن':'Type the address or paste a location link','اعرض للسائق':'Show the driver','حرّك الخريطة حتى يكون الدبوس على المكان':'Move the map until the pin is on the place','هذا هو المكان':'This is the place','المكان على الخريطة':'The place on the map','بجوار {n}':'next to {n}','أريد الذهاب إلى: ':'I want to go here: ','أريد الذهاب إلى:':'Please take me to:','إغلاق':'Close','افتح في الخرائط':'Open in Maps','طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
 const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
@@ -3147,13 +3196,18 @@ const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دو�
 if(UI==='en'||GULF){SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l));CALLS.forEach(x=>x.l=tr(x.l))}
 const welcomed=()=>store.get('wasl_welcome',false)===true;
 const gated=fn=>()=>{buzz([30]);if(!welcomed()){$('welcome').classList.remove('hidden');return}fn()};
-const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||'transparent'}"${x.tag?` aria-label="${esc(x.l+' ('+tr(x.tag)+')')}"`:''}><span class="si">${svgI(x.k)}</span>${esc(x.l)}${x.tag?`<small class="tag" aria-hidden="true">${esc(tr(x.tag))}</small>`:''}</button>`;
+const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||'transparent'}"${x.tag?` aria-label="${esc(x.l+' ('+tr(x.tag)+')')}"`:''}><span class="hbg" aria-hidden="true">${svgI(x.k)}</span><span class="si">${svgI(x.k)}</span>${esc(x.l)}${x.tag?`<small class="tag" aria-hidden="true">${esc(tr(x.tag))}</small>`:''}</button>`;
 const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c[0]};--h1:${c[0]};--h2:${c[1]};--hs:${c[2]}"><span class="hbg" aria-hidden="true">${svgI(k)}</span><span class="si">${svgI(k)}</span><span class="tx"><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
-$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',['#1F3D4B','#13262F','rgba(19,38,47,.45)'],'اتصال','بدالك يتصل عنك')+hBig('in','phonein',['#2A9AAA','#1C6F7C','rgba(28,111,124,.45)'],'استقبال مكالمة','بدالك يرد عنك')+`</div>`+
- `<div class="hgrp hidden" id="grpCall"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('اتصال')}</b></div><div class="sit tools" id="callGrid" role="group" aria-label="${esc(tr('اتصال'))}">${CALLS.map(sitBtn).join('')}</div></div>`+
+$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',['#1F3D4B','#13262F','rgba(19,38,47,.45)'],'مكالمات','بدالك يتصل ويرد عنك')+`</div>`+
+ `<div class="hgrp hidden" id="grpCall"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('مكالمات')}</b></div>`+
+ `<div class="rxcard" id="rxCard"><b class="rxct">${tr('رقمك على بدالك')}</b><bdi dir="ltr" class="rxcn" id="rxCN">+1 ••• ••• ••••</bdi>`+
+ `<button class="rxsw" id="rxSw" role="switch" aria-checked="false"><span>${tr('بدالك يرد عنك')}</span><span class="sw" aria-hidden="true"><i></i></span></button>`+
+ `<div class="rxmd" role="group" aria-label="${esc(tr('مين يرد؟'))}"><button data-m="ask">${tr('اسألني قبل ما ترد')}</button><button data-m="auto">${tr('رد بدالي على طول')}</button></div>`+
+ `<p class="rxnt">${tr('رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح')}</p><p class="rxer hidden" id="rxEr" role="alert"></p></div>`+
+ `<b class="rxto">${tr('اتصل بـ')}</b><div class="sit tools" id="callGrid" role="group" aria-label="${esc(tr('اتصال'))}">${CALLS.map(sitBtn).join('')}</div></div>`+
  `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('وجهًا لوجه')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div><div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('وجهًا لوجه'))}">${SIT.map(sitBtn).join('')}</div>`+
  `<div class="sit tools" id="toolGrid">${TOOLS.map(sitBtn).join('')}</div></div>`;
-function homeGroup(g){try{sessionStorage.setItem('wasl_grp',g||'')}catch(e){}$('homeMain').classList.toggle('hidden',!!g);$('grpCall').classList.toggle('hidden',g!=='call');$('grpFace').classList.toggle('hidden',g!=='face');$('hWave').classList.toggle('hidden',!!g);const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
+function homeGroup(g){try{sessionStorage.setItem('wasl_grp',g||'')}catch(e){}$('homeMain').classList.toggle('hidden',!!g);$('grpCall').classList.toggle('hidden',g!=='call');$('grpFace').classList.toggle('hidden',g!=='face');$('hWave').classList.toggle('hidden',!!g);if(g==='call'&&window.rxSync)rxSync();const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
 $('homeMain').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(g==='in'){rcvOpen();return}homeGroup(g)}));
 $('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);homeGroup('')});
 $('callGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>CALLS[+b.dataset.i].go()));
@@ -3642,8 +3696,8 @@ function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقب�
 <button class="btn or startbig" id="rSee"><span aria-hidden="true">👀</span> ${tr('شوف')}</button></div>
 </div>`;
  $('rBack').onclick=()=>{rcvStop(true);show('home')};
- $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx1',true);rcvPane('rSetup')};
- $('rNo').onclick=()=>{buzz([30]);show('home')};
+ $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx1',true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('call');$('rxSw').click();return}rcvPane('rSetup')};
+ $('rNo').onclick=()=>{buzz([30]);window.rxFromCard=false;show('home')};
  s.querySelectorAll('.rxmode').forEach(b=>b.onclick=()=>{buzz([30]);s.querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x===b));store.set('wasl_rx_mode',b.dataset.m)});
  $('rGo').onclick=rcvStart;$('rStop').onclick=()=>{buzz([30]);rcvStop(true);rcvPane('rSetup')};
  $('rCopy').onclick=async()=>{buzz([30]);try{await navigator.clipboard.writeText(RX&&RX.number||'');$('rCopy').lastChild.textContent=' '+tr('اتنسخ ✓')}catch(e){}};
@@ -3696,12 +3750,24 @@ async function rcvPoll(){if(!RX||!RX.on)return;
 function rcvRing(){rcvPane('rRing');if(!$('rcv').classList.contains('on'))show('rcv');clearInterval(RX.ringT);const b=()=>buzz([400,150,400,150,400]);b();RX.ringT=setInterval(b,2500)}
 function rcvSee(){if(!RX||!RX.cid)return;clearInterval(RX.ringT);buzz([30]);callIncoming(RX.cid,RX.mode)}
 /* after an incoming call: back to waiting (the number is still on), or to the start when it stopped meanwhile */
-function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('rcv');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX){rcvPane('rSetup');if(RX.offMsg){RX.offMsg=false;rcvFail(tr('الاستقبال خلص.'))}}}}
+function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('home');homeGroup('call');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX){rcvPane('rSetup');if(RX.offMsg){RX.offMsg=false;rcvFail(tr('الاستقبال خلص.'))}}}}
 function rcvStop(tell){if(!RX)return;const was=RX.on;RX.on=false;clearInterval(RX.pingT);clearTimeout(RX.pollT);clearTimeout(RX.clockT);clearInterval(RX.ringT);
  if(was&&tell)postJSON(LISTEN_URL,{op:'off',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},8000).catch(()=>{});
- RX.cid=''}
+ RX.cid='';if(window.rxSync)rxSync()}
 /* leaving for any screen but a call stops receiving (and tells the server) */
-function rcvLeave(id){if(RX&&RX.on&&id!=='rcv'&&id!=='call')rcvStop(true)}
+function rcvLeave(id){if(RX&&RX.on&&id!=='rcv'&&id!=='call'&&id!=='home')rcvStop(true)}
+/* «مكالمات» card: the number, the «بدالك يرد عنك» switch and who answers. The first time it opens the consent list on the receiving screen. */
+function rxSync(){if(!$('rxSw'))return;const on=!!(RX&&RX.on);$('rxSw').setAttribute('aria-checked',String(on));$('rxCN').textContent=on&&RX.number?RX.number:'+1 ••• ••• ••••';
+ const m=store.get('wasl_rx_mode','ask')==='auto'?'auto':'ask';$('rxCard').querySelectorAll('.rxmd button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',String(b.dataset.m===m))})}
+window.rxSync=rxSync;
+if($('rxSw')){$('rxSw').onclick=gated(async()=>{$('rxEr').classList.add('hidden');
+  if(RX&&RX.on){rcvStop(true);rxSync();return}
+  if(!store.get('wasl_consent_rx1',false)){window.rxFromCard=true;rcvOpen();return}
+  if(!$('rSetup'))rcvBuild();$('rxSw').disabled=true;await rcvStart();$('rxSw').disabled=false;
+  if(!(RX&&RX.on)){const t=($('rErr')&&$('rErr').textContent)||tr('النت ضعيف. جرّب تاني.');$('rxEr').textContent=t;$('rxEr').classList.remove('hidden')}
+  rxSync()});
+ $('rxCard').querySelectorAll('.rxmd button').forEach(b=>b.onclick=()=>{buzz([30]);store.set('wasl_rx_mode',b.dataset.m);if(RX&&RX.on){RX.mode=b.dataset.m;rcvPing()}rxSync()});
+ rxSync()}
 addEventListener('pagehide',()=>{if(RX&&RX.on){store.set('wasl_rx_left',Date.now());rcvStop(true)}});
 /* back from the background (page kept in memory): the receiving screen shows the notice instead of a stale number */
 addEventListener('pageshow',()=>{if($('rSetup')&&$('rcv').classList.contains('on')&&!(RX&&RX.on))rcvLeftNotice()});
@@ -4129,6 +4195,22 @@ ${sw('saSw','<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/>','تنبيه ال�
 <div class="card" id="wdCard"><b>${esc(tr('كلماتي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.'))}</p>
 <div class="wlist" id="wdList"></div><div class="field"><label for="wdIn">${esc(tr('كلمة جديدة'))}</label><div class="addrow"><input id="wdIn" maxlength="${W_LEN}" placeholder="${esc(tr('مثلاً: د. سامي، شارع التحرير'))}"><button class="btn" id="wdAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="wdNote" aria-live="polite"></div></div>`;
 $('meViewAt').outerHTML=html;
+/* بياناتي: a coloured icon by each card title (the picture Mohamed approved, 17 Dec 2026) */
+(function(){const I={lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ type:'<path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/>',
+ msg:'<path d="M22 17a2 2 0 0 1-2 2H6.8a2 2 0 0 0-1.4.6l-2.2 2.2A.7.7 0 0 1 2 21.3V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>',
+ book:'<path d="M12 5v16"/><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
+ play:'<path d="M5 5a2 2 0 0 1 3-1.7l12 7a2 2 0 0 1 0 3.4l-12 7A2 2 0 0 1 5 19z"/>',
+ hand:'<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+ const add=(el,k,c,t)=>{if(!el||el.closest('.mehd'))return;const w=document.createElement('div');w.className='mehd';w.style.cssText='--mc:'+c+';--mt:'+t;
+  w.innerHTML='<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg></span>';el.parentNode.insertBefore(w,el);w.appendChild(el)};
+ add($('uiT'),'lang','#1C6F7C','#E3F1F3');add(document.querySelector('label[for="pCountry"]'),'globe','#23835A','#E6F4EC');add($('fsT'),'type','#D94F1C','#FDEBDD');
+ add(document.querySelector('#phCard>b'),'msg','#3B5BDB','#EEF0FB');add(document.querySelector('#wdCard>b'),'book','#C27A12','#FFF4DB');
+ const by={'الخصوصية':['shield','#B3261E','#FCE8E6'],'وضع العرض':['play','#D94F1C','#FDEBDD'],'الإشارات':['hand','#6553B8','#EFECFA'],'كود الشركة أو الجمعية':['user','#1C6F7C','#E3F1F3']};
+ document.querySelectorAll('#me .card>b:first-child').forEach(b=>{const t=b.textContent.trim();for(const k in by)if(t===k||t===tr(k)){const v=by[k];add(b,v[0],v[1],v[2])}})})();
 
 function setFs(v){const h=document.documentElement;h.classList.remove('fsl','fsx');if(v==='l'||v==='x')h.classList.add('fs'+v);store.set('wasl_fs',v==='l'||v==='x'?v:'n');drawView();try{fitHear()}catch(e){}}
 function setSw(id,on){$(id).setAttribute('aria-checked',String(on));$(id+'L').textContent=tr(on?'مفعّل':'متوقف')}
