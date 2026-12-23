@@ -306,6 +306,12 @@ async function pastWelcome(page) {
       await page.evaluate(() => { store.set('wasl_consent_cap', true); micOk = async () => true; capOpen(); }); await page.waitForTimeout(300);
       const cap = await page.evaluate(() => { const o = {}; if (!capOn) return { on: false }; capSt('listening'); capNow('أهلًا'); o.live = document.getElementById('cpNow').textContent; capAdd('أهلًا وسهلًا'); capNow('الموعد'); capStop(); o.t = document.getElementById('cpText').textContent; o.srv = srvCan; o.on = true; o.off = !capOn && !wantListen; capOn = true; o.srv = srvCan(); capOn = false; return o; });
       cap.on && cap.live === 'أهلًا' && cap.t === 'أهلًا وسهلًا الموعد' && cap.off && cap.srv === false ? pass(tag + ' captions', 'words show while spoken, kept after stop, no server path') : fail(tag + ' captions', JSON.stringify(cap));
+      // «أصوات حولي»: the list opens with nothing chosen, «صوت آخر» asks for a name, and the taught sound matches itself, not another one
+      await page.evaluate(() => { show('home'); document.getElementById('openAlerts').click(); });
+      const snd = await page.evaluate(() => { const g = $('lrnG'), o = { t: $('lrnV').textContent, off: $('lrnGo').disabled }; g.value = 'other'; g.onchange(); o.nameOff = $('lrnGo').disabled; $('lrnN').value = 'قطة'; $('lrnN').oninput(); o.on = !$('lrnGo').disabled;
+        const v = i => { const x = new Float32Array(521); x[i] = .8; x[i + 1] = .4; return x; }; alSamples.push({ g: 'u1', n: 'قطة', vs: [sndPack(v(76))], d: 1 }); alSel.push('u1'); o.same = sndSim(v(76), alSamples[0].vs); o.other = sndSim(v(300), alSamples[0].vs);
+        onSounds([], v(300), .1); o.none = !$('bigAlert').classList.contains('on'); onSounds([], v(76), .1); o.name = $('baText').textContent; $('baOk').click(); alSamples.length = 0; return o; });
+      snd.t === 'نوع الصوت' && snd.off && snd.nameOff && snd.on && snd.same > .99 && snd.other < .1 && snd.none && snd.name === 'قطة' ? pass(tag + ' sounds', 'type list, own name, the alert shows the name') : fail(tag + ' sounds', JSON.stringify(snd));
       if (page.errs.length) fail(tag + ' messages', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }

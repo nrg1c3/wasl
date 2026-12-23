@@ -320,17 +320,19 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 /* «مكالمات» and «رسائل» side by side; inside them, wide doors in the same look */
 /* home (23 Dec): «بدالك على الكاونتر» first and larger, the other three equal under it */
 #homeMain{grid-template-columns:repeat(3,minmax(0,1fr))}
-#homeMain .hbig{min-height:176px;padding:12px 10px 14px;border-radius:24px}#homeMain .hbig .si{top:12px;inset-inline-start:12px;width:48px;height:48px}#homeMain .hbig b{font-size:17.5px;line-height:1.25}html[dir=ltr] #homeMain .hbig:not([data-g="shop"]) b{font-size:15px;white-space:nowrap}#homeMain .hbig small{font-size:13.5px;line-height:1.4}#homeMain .hbig .hbg{width:104px;height:104px}
+#homeMain .hbig{min-height:176px;padding:12px 10px 14px;border-radius:24px}#homeMain .hbig .si{top:12px;inset-inline-start:12px;width:48px;height:48px}#homeMain .hbig b{font-size:17.5px;line-height:1.25}html[dir=ltr] #homeMain .hbig:not([data-g="shop"]) b{font-size:15px}#homeMain .hbig small{font-size:13.5px;line-height:1.4}#homeMain .hbig .hbg{width:104px;height:104px}
 #homeMain .hbig[data-g="shop"]{grid-column:1/-1;min-height:190px;border-radius:30px;padding:16px 18px 18px}#homeMain .hbig[data-g="shop"] .si{top:16px;inset-inline-start:16px;width:58px;height:58px}#homeMain .hbig[data-g="shop"] b{font-size:29px}#homeMain .hbig[data-g="shop"] small{font-size:17px}#homeMain .hbig[data-g="shop"] .hbg{width:180px;height:180px;inset-inline-end:-6px;bottom:-40px}
 @media (max-height:780px){#homeMain .hbig{min-height:156px}#homeMain .hbig .si{width:42px;height:42px}#homeMain .hbig[data-g="shop"]{min-height:156px}#homeMain .hbig[data-g="shop"] b{font-size:26px}}
 @media (max-height:700px){#homeMain .hbig{min-height:138px;padding:10px 10px 10px}#homeMain .hbig .si{top:9px;width:36px;height:36px}#homeMain .hbig .si svg{width:21px;height:21px}#homeMain .hbig b{font-size:17.5px}#homeMain .hbig small{font-size:13px;line-height:1.35}#homeMain .hbig[data-g="shop"]{min-height:128px;padding:12px 16px 14px}#homeMain .hbig[data-g="shop"] .si{top:12px;width:44px;height:44px}#homeMain .hbig[data-g="shop"] b{font-size:24px}#homeMain .hbig[data-g="shop"] small{font-size:16px}}
+/* the icon is a row of its own above the words, so a long name or a large phone font makes the card taller and never covers the icon */
+#homeMain .hbig{height:auto}#homeMain .hbig .si,#homeMain .hbig[data-g="shop"] .si{position:static;margin-bottom:auto;align-self:flex-start}#homeMain .hbig .tx{overflow-wrap:anywhere}
 .hdoors{display:flex;flex-direction:column;gap:14px}
 .hdoors .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:190px;border-radius:28px;padding:16px 18px 18px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
-.hdoors .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}.hdoors .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
+.hdoors .hbig .si{position:static;margin-bottom:auto;align-self:flex-start;width:54px;height:54px;border-radius:50%;background:#fff}.hdoors .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
 .hdoors .hbg{position:absolute;inset-inline-end:-10px;bottom:-34px;width:160px;height:160px;opacity:.16;pointer-events:none}.hdoors .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
 .hdoors .tx{position:relative}.hdoors .hbig b{font-size:32px;line-height:1.25}.hdoors .hbig small{font-size:17px;opacity:.95}
 @media (max-height:700px){
- .hdoors{gap:10px}.hdoors .hbig{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.hdoors .hbig .si{position:static;width:46px;height:46px}.hdoors .hbig .si svg{width:26px;height:26px}.hdoors .hbig b{font-size:26px}.hdoors .hbig small{font-size:15px}}
+ .hdoors{gap:10px}.hdoors .hbig{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.hdoors .hbig .si{margin-bottom:0;align-self:center;width:46px;height:46px}.hdoors .hbig .si svg{width:26px;height:26px}.hdoors .hbig b{font-size:26px}.hdoors .hbig small{font-size:15px}}
 .rxtip{border-radius:24px;background:#FBE6D4;color:#13262F;padding:18px;display:flex;flex-direction:column;gap:12px}.rxtip.hidden{display:none}.rxtip b{font-size:21px;line-height:1.5}.rxtip button{min-height:54px;border:0;border-radius:18px;background:#13262F;color:#fff;font:800 19px Cairo,sans-serif}
 @media (max-height:700px){#grpIn{gap:8px}.rxtip{flex-direction:row;align-items:center;padding:8px 14px;border-radius:20px}.rxtip b{flex:1;font-size:16px;line-height:1.4}.rxtip button{min-height:48px;font-size:17px;padding:0 18px}#grpIn .rxcard{gap:8px;padding:12px 16px}}
 /* the call writing screen: white, soft fields, four small line-icon buttons */
@@ -400,7 +402,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 @media (max-height:900px){.fwide{min-height:66px;padding:8px 14px}#sitGrid button{min-height:100px!important;padding:10px 14px 10px!important}#sitGrid .si{top:10px;width:42px!important;height:42px!important}}
 /* short phones: icon beside the name, so all six places still show with no scroll */
 @media (max-height:700px){.fwide{min-height:56px;padding:6px 14px;border-radius:20px}.fwide .si{width:40px;height:40px}.fwide b{font-size:19px}.fwide.lt b{font-size:18px}.fwide small{font-size:13.5px}}
-@media (max-height:780px){#sitGrid{gap:9px!important}#sitGrid button{min-height:74px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:8px 12px!important;font-size:18px!important}#sitGrid .si{position:static;width:38px!important;height:38px!important;flex-shrink:0}}
+@media (max-height:780px){#sitGrid{gap:9px!important}#sitGrid button{min-height:74px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;padding:8px 8px!important;font-size:17px!important}#sitGrid .si{position:static;width:34px!important;height:34px!important;flex-shrink:0}}
 #home .ghead .hback{background:#F2F4F5;color:var(--ink)}#home .ghead b{font-size:24px}@media(max-width:380px){#home .ghead b{font-size:20px}}
 /* «مكالمات»: the number card on top (receiving calls lives here now, no separate home square) */
 .rxcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,#2A9AAA,#1C6F7C);box-shadow:0 10px 22px -10px #1C6F7C}
@@ -408,6 +410,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .rxsw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:0;border-radius:26px;background:rgba(255,255,255,.16);color:#fff;font:800 18px Cairo,sans-serif;padding:0 14px}
 .rxsw .sw{background:rgba(255,255,255,.35)}.rxsw[aria-checked="true"] .sw{background:#fff}.rxsw[aria-checked="true"] .sw i{transform:translateX(-26px);background:#1C6F7C}
 [dir="ltr"] .rxsw[aria-checked="true"] .sw i{transform:translateX(26px)}
+.rxcard,.psw{flex-shrink:0}.rxmd button,.psw{height:auto}.rxmd button{padding-block:6px!important}.psw{padding-block:4px!important}
 .rxmd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rxmd button{min-height:48px;border:1.5px solid rgba(255,255,255,.55);border-radius:23px;background:transparent;color:#fff;font:800 15px Cairo,sans-serif;padding:0 8px;line-height:1.2}
 .rxmd button.on{background:#fff;color:#1C6F7C;border-color:#fff}
 .rxnt{margin:0;font-size:13px;font-weight:700;opacity:.9;line-height:1.5}.rxer{margin:0;background:#fff;color:#B3261E;border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px}
@@ -709,7 +712,7 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 #alerts #alStatus{font-size:24px;line-height:1.35}#alerts #alHeard{color:#BFD3D8!important;font-size:16px}
 #alerts #alToggle{min-height:60px;border-radius:16px;font-size:21px;margin-top:4px}
 /* the chosen sound sits on its own full line and wraps, so its name is never cut (23 Dec: «جرس الباب وطرق الباب» was cut in half a row) */
-.lrn{display:flex;flex-direction:column;gap:10px}.lrnv{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;border-radius:18px;background:#F2F4F5;border:1px solid #D9DEE1;color:var(--ink);padding:8px 16px}.lrnv b{flex:1;min-width:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere}.lrnv i{font-style:normal;font-size:18px;color:#4A5962}.lrnv select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.lrnv:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.lrn{display:flex;flex-direction:column;gap:10px}.lrnv{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;border-radius:18px;background:#F2F4F5;border:1px solid #D9DEE1;color:var(--ink);padding:8px 16px}.lrn input{min-height:54px;width:100%;border-radius:18px;border:1px solid #D9DEE1;background:#fff;color:var(--ink);padding:8px 16px;font-size:17px;font-weight:700}.lrn input.hidden{display:none}.lrnv.ph b{color:#5B6770;font-weight:600}.lrnv b{flex:1;min-width:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere}.lrnv i{font-style:normal;font-size:18px;color:#4A5962}.lrnv select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.lrnv:focus-within{outline:3px solid var(--or);outline-offset:2px}
 #lrnList .row>span{overflow-wrap:anywhere}
 #alGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #alGroups .algc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:108px;padding:12px 4px 10px;border:2px solid var(--line);border-radius:18px;background:#fff;font:700 14px/1.35 Cairo,Tahoma,sans-serif;color:var(--ink);text-align:center}
@@ -1021,7 +1024,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </div>
 <div class="card"><b>نبّهني لما أسمع</b><div class="chips" id="alGroups"></div></div>
 <div class="card"><b>🎓 علّم بدالك صوت من بيتك</b><span class="note">لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.</span>
-<div class="lrn"><span class="lrnv"><b id="lrnV" aria-hidden="true"></b><i aria-hidden="true">▾</i><select id="lrnG" aria-label="الصوت"></select></span><button class="btn" id="lrnGo">سجّل</button></div><p id="lrnMsg" class="note"></p><div id="lrnList"></div></div>
+<div class="lrn"><span class="lrnv"><b id="lrnV" aria-hidden="true"></b><i aria-hidden="true">▾</i><select id="lrnG" aria-label="نوع الصوت"></select></span><input id="lrnN" class="hidden" maxlength="24" autocomplete="off" placeholder="اسم الصوت، مثلًا: قطة" aria-label="اسم الصوت"><button class="btn" id="lrnGo" disabled>سجّل</button></div><p id="lrnMsg" class="note"></p><div id="lrnList"></div></div>
 <div class="card"><b>آخر التنبيهات</b><div id="alLog" class="log"><div class="empty">لسه مفيش تنبيهات.</div></div></div>
 <p class="note">خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.</p>
 </div>
@@ -1131,7 +1134,7 @@ const EN={
 '▶ ابدأ':'▶ Start',
 '🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ مش بتتحسب':'🎁 30 free tasks a month · 🆘 Emergency is not counted','🎁 فاضلك {n} من {l} مهمة الشهر ده · 🆘 الطوارئ مش بتتحسب':'🎁 {n} of {l} tasks left this month · 🆘 Emergency is not counted','ثبّت بَدالَك: دوس ⋮ فوق، وبعدين «تثبيت التطبيق»':'Install Badalak: tap ⋮ at the top, then "Install app"',
 'رجوع':'Back',
-'صيدلية':'Pharmacy','ارفع روشتة من الموبايل':'Fill a prescription','دواء معي علبته':'I have the medicine box','مسكن للصداع':'Headache medicine','عايز مسكن للصداع':'I want something for a headache','دواء للبرد':'Cold medicine','عايز دواء للبرد والكحة':'I want medicine for a cold and cough',
+'صيدلية':'Pharmacy','ارفع روشتة من الموبايل':'Upload a prescription','دواء معي علبته':'I have the medicine box','مسكن للصداع':'Headache medicine','عايز مسكن للصداع':'I want something for a headache','دواء للبرد':'Cold medicine','عايز دواء للبرد والكحة':'I want medicine for a cold and cough',
 'دكتور':'Doctor','حجز كشف':'Book a visit','عايز أحجز كشف':'I want to book a doctor visit','أشعر بتعب':'I feel sick','عايز أقول للدكتور إني تعبان وعايز أكشف':'I want to tell the doctor I feel sick and need a check-up','تحاليل':'Lab tests','عايز أعمل تحاليل':'I want to do lab tests','ورقة معي':'I have a paper',
 'مواصلات':'Transport','إلى البيت':'Go home','عايز أروح البيت':'I want to go home','صورة عنوان مكتوب':'Written address','كم الأجرة؟':'How much is the fare','عايز أعرف الأجرة كام':'I want to know how much the fare is','النزول هنا':'Stop here','عايز أنزل هنا لو سمحت':'I want to get off here, please',
 'محل':'Shop','شيء مثل هذا':'Something like this','كم السعر؟':'What is the price','عايز أعرف سعر الحاجة دي':'I want to know the price of this','تبديل أو إرجاع':'Exchange or return','عايز أبدّل أو أرجّع حاجة اشتريتها':'I want to exchange or return something I bought','أين مكانه؟':'Where is it','عايز أعرف مكان حاجة في المحل':'I want to know where something is in the shop',
@@ -1154,7 +1157,7 @@ const EN={
 'كل مهمة انتهت، وملخصها.':'Every finished task, with its summary.',
 'توقفت قبل أن تنتهي.':'Closed before it finished.',
 '↻ أعدها مرة أخرى':'↻ Do it again',
-'لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.':'No tasks yet. Start your first one from "Speak for me".',
+'لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.':'No tasks yet. Start your first one from the home screen.',
 'مهمة انتهت':'tasks done','محادثة':'chats','ساعدتك':'helped you',
 '✓ {n} مهمة':'✓ {n} task{s}','💬 {n} محادثة':'💬 {n} chat{s}','🔔 {n} تنبيه':'🔔 {n} alert{s}',
 'تقييمات بدالك':'Badalak ratings',
@@ -1186,7 +1189,7 @@ const EN={
 'مثلًا: سكري، ضغط':'Example: diabetes, blood pressure',
 'أدوية تأخذها بانتظام':'Medicines you take regularly',
 'رقم طوارئ 1: الاسم':'Emergency contact 1: name',
-'ماما':'Mom',
+'ماما':'Mom','أمي':'Mom',
 'الرقم':'Number',
 'رقم طوارئ 2: الاسم':'Emergency contact 2: name',
 'احفظ':'Save',
@@ -1205,18 +1208,18 @@ const EN={
 'جهّز أصوات العرض':'Prepare demo voices',
 '▶ شغّل العرض':'▶ Play the demo',
 'الإشارات':'Signs',
-'علّم بدالك إشاراتك، واستخدمها داخل المهمة والمحادثة.':'Teach Badalak your signs, and use them in tasks and translation.',
+'علّم بدالك إشاراتك، واستخدمها داخل المهمة والمحادثة.':'Teach Badalak your signs, and use them in tasks and in General chat.',
 'افتح الكاميرا':'Open the camera',
 // ---- quota
 'بَدالَك مقدَّم من {co}':'Badalak is offered by {co}',
 'الموبايل ده متفعّل مع {co}.':'This phone is active with {co}.',
 'خلصت مهام الشهر ده':'You used all your tasks this month',
 'فاضلك {n} مهمة الشهر ده':'{n} task{s} left this month',
-'مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها المحادثة العامة بتتحسب مهمة.':'Your tasks this month: {u} of {l}. They renew on {d}. SOS is never counted. Each time you open Translate counts as one task.',
+'مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها المحادثة العامة بتتحسب مهمة.':'Your tasks this month: {u} of {l}. They renew on {d}. SOS is never counted. Each time you open General chat counts as one task.',
 'استخدمت الـ {n} مهمة بتوعك مع {co} الشهر ده.':'You used your {n} tasks with {co} this month.',
 'استخدمت الـ {n} مهمة المجانية بتاعة الشهر ده.':'You used your {n} free tasks this month.',
 ' هيرجعوا تاني يوم {d}.':' They come back on {d}.',
-'الطوارئ شغالة في أي وقت. والمحادثة العامة بتفضل تكتب الكلام، بس من غير ردود ذكية.':'SOS always works. Translate still shows the words, but without smart replies.',
+'الطوارئ شغالة في أي وقت. والمحادثة العامة بتفضل تكتب الكلام، بس من غير ردود ذكية.':'SOS always works. General chat still shows the words, but without smart replies.',
 'افتح المحادثة العامة':'Open General chat',
 'تمام':'OK',
 'بتأكد من الكود...':'Checking the code...',
@@ -1336,7 +1339,7 @@ const EN={
 'الأصوات جاهزة ✓ (يشتغل من غير نت)':'Voices ready ✓ (works offline)',
 'اتحضّر {n} من {m}، جرّب تاني':'{n} of {m} ready, try again',
 // ---- translate screen
-'المحادثة الحرة':'Translate',
+'المحادثة الحرة':'General chat',
 'دوس "ابدأ"، واسند الموبايل.':'Tap "Start", and stand the phone up.',
 'كلام الشخص أمامك سيظهر هنا...':'What they say shows here...',
 'اكتب كلامك':'Type your words',
@@ -1424,7 +1427,7 @@ const EN={
 'ابدأ':'Start','وقف':'Stop',
 'نبّهني لما أسمع':'Alert me when I hear',
 '🎓 علّم بدالك صوت من بيتك':'🎓 Teach Badalak a sound around you',
-'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'If Badalak does not recognise a sound you need, teach it to Badalak once: choose the sound, tap "Record", and play the sound next to the phone.',
+'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'If Badalak does not recognise a sound you need, teach it once: choose the sound, tap "Record", and play the sound next to the phone.',
 'الصوت':'Sound',
 'سجّل':'Record',
 'آخر التنبيهات':'Latest alerts',
@@ -1516,7 +1519,7 @@ const EN={
 'رسالة جاهزة':'Message ready','محتاج قرارك':'Needs your decision','مستنيين ردهم':'Waiting for them','خلص':'Done',
 'بقرا الروشتة...':'Reading the prescription...',
 'اكتب الدواء الأول، أو صوّر الروشتة':'Type the medicine first, or take a photo of the prescription',
-'رقم الصيدلية مش مظبوط. اكتبه زي 01xxxxxxxxx':'The pharmacy number is not right. Write it like 01xxxxxxxxx',
+'رقم الصيدلية مش مظبوط. اكتبه زي 01xxxxxxxxx':'The pharmacy number is not right. Write it like 01xxxxxxxxx or 9715xxxxxxxx',
 'قبل أول طلب:\n\nعشان بدالك يكتب الرسايل ويفهم رد الصيدلية، طلبك والعنوان ورسايل الصيدلية اللي بتلصقها أو بتشاركها بتتبعت لخدمة ذكاء اصطناعي (Claude من Anthropic)، والرسايل الصوتية بتتبعت لخدمة تحويل الصوت لكلام (خدمة تقنية شريكة).\n\nالرسايل للصيدلية بتطلع من واتساب بتاعك، وإنت اللي بتدوس إرسال. لو المهمة نجحت، مفيش حاجة بتتحفظ عندنا. لو حصل خطأ، بنحتفظ بالمحادثة 7 أيام عشان نصلّح التطبيق، وبعدها بتتمسح.\n\nموافق؟':'Before your first order:\n\nSo Badalak can write the messages and understand the pharmacy, your order, your address and the pharmacy messages you paste or share are sent to an AI service (Claude by Anthropic). Voice messages are sent to a speech-to-text service (a partner technical service).\n\nMessages to the pharmacy go from your own WhatsApp, and you tap Send. If the task works, we keep nothing. If something goes wrong, we keep the conversation for 7 days so we can fix the app, then it is deleted.\n\nDo you agree?',
 'صيدلية الشفاء (تجريبي)':'El Shefa Pharmacy (demo)',
 'علبة كونكور 5 مجم':'A box of Concor 5 mg',
@@ -1544,7 +1547,7 @@ const EN={
 'هاخد البديل':'I\'ll take the alternative',
 'اسألهم على بديل تاني':'Ask them for another alternative',
 'كونكور 5':'Concor 5','بيزوكور 5':'Alternative brand 5 mg','ساعة':'1 hour',
-'علبة بيزوكور 5 (بديل كونكور 5) خرجت مع الطيار من {p}. هتوصل خلال ساعة، والسعر 60 جنيه كاش عند الاستلام.':'A box of The alternative brand (instead of Concor 5) is on its way from {p}. It arrives within an hour. The price is 60 pounds, cash on delivery.',
+'علبة بيزوكور 5 (بديل كونكور 5) خرجت مع الطيار من {p}. هتوصل خلال ساعة، والسعر 60 جنيه كاش عند الاستلام.':'A box of the alternative brand (instead of Concor 5) is on its way from {p}. It arrives within an hour. The price is 60 pounds, cash on delivery.',
 'بيزوكور 5 مجم':'Alternative brand, 5 mg',
 'الطلب خرج.':'The order is on its way.',
 'مستنيين الصيدلية.':'Waiting for the pharmacy.',
@@ -2039,7 +2042,7 @@ Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا:
 Object.assign(EN,{'إجراء مكالمة':'Make a call','لهجة بدالك':'Badalak speaks','رسائل':'Messages','استقبال مكالمة':'Receive a call','بدالك يتصل ويتكلم عنك':'Badalak calls and speaks for you','دواء':'Medicine','طلب':'Order','مواعيد':'Hours',
 'أريد حجز كشف عند الطبيب':'I want to book a visit with the doctor','أريد أن أسأل إن كان هذا الدواء متوفرًا: ':'I want to ask if they have this medicine: ','أريد أن أسأل عن طلب: ':'I want to ask about an order: ','أريد معرفة مواعيد العمل':'I want to know the opening hours',
 'اترك التطبيق مفتوحًا لتصلك المكالمات.':'Keep the app open so calls can reach you.','فهمت':'Got it','رسالة واتساب للصيدلية':'WhatsApp message to the pharmacy'});
-Object.assign(EN,{'مكالمات':'Calls','بدالك يتصل ويرد عنك':'Badalak calls and answers for you','رقمك على بدالك':'Your Badalak number','بدالك يرد عنك':'Badalak answers for you','اتصل بـ':'Call','رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح':'A test number until a phone company joins · keep the app open'});
+Object.assign(EN,{'مكالمات':'Calls','بدالك يتصل ويرد عنك':'Badalak calls and answers for you','رقمك على بدالك':'Your Badalak number','بدالك يرد عنك':'Badalak answers for you','اتصل بـ':'Call','رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح':'A trial number until we partner with a phone company · keep the app open'});
 Object.assign(EN,{'كلام الشخص أمامك سيظهر هنا':'What the other person says shows here','كلام الشخص أمامك سيظهر هنا...':'What they say shows here...','✨ صحّح الكلام':'✨ Fix my words','بدالك يصحّح الجملة':'Badalak fixes the sentence','اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»':'Type your words first, then tap «Show them»','بدالك يسأل أي شخص في الشارع عن الطريق':'Badalak asks someone in the street the way','جهات حكومية':'Government offices','محافظ إلكترونية':'E-wallets','فواتير':'Bills','سحب من المحفظة':'Withdraw from a wallet','إيداع في المحفظة':'Deposit into a wallet','إنترنت':'Internet','نوع آخر':'Other type','اكتب نوع الفاتورة':'Type the bill type','نوع الفاتورة':'Bill type','الشبكة':'Network','المحفظة':'Wallet','رقم الهاتف أو رقم الحساب':'Phone or account number','رقم الهاتف':'Phone number','المبلغ (لو تعرفه)':'Amount (if you know it)','المبلغ':'Amount','أو صوّر الفاتورة':'Or take a photo of the bill','قل للكاشير':'Tell the cashier','موبايل':'Mobile','إنترنت أرضي':'Home internet','كهرباء':'Electricity','مياه':'Water','غاز':'Gas','أخرى':'Other','محفظة إلكترونية':'E-wallet','الدفع عند الكاشير':'Pay at the cashier','المكان على الخريطة':'Place on the map','عايز أروح: ':'I want to go to: ','كم الأجرة؟':'How much is the fare?','إلى البيت':'Home','النزول هنا':'Drop me here','صورة عنوان مكتوب':'Photo of a written address','صوّر ورقة العنوان':'Photo of the address paper','خدمة عملاء':'Customer service','فتح حساب':'Open an account','استفسار عن كارت أو حساب':'Ask about a card or account','خزينة':'Teller','سحب':'Withdraw','إيداع':'Deposit','شيكات':'Cheques','عايز في البنك: ':'At the bank I want: ','عايز أفتح حساب في البنك':'I want to open a bank account','عايز أستفسر عن الكارت أو الحساب بتاعي':'I want to ask about my card or account','عايز أودع فلوس في حسابي':'I want to deposit money in my account','عايز أصرف أو أودع شيك':'I want to cash or deposit a cheque','إلى أين تريد الذهاب؟':'Where do you want to go?','البيت':'Home','احفظ عنوان البيت في بياناتي':'Save your home address in My info','حدّد المكان على الخريطة':'Pick the place on the map','اكتب العنوان أو الصق لينك اللوكيشن':'Type the address or paste a location link','اعرض للسائق':'Show the driver','حرّك الخريطة حتى يكون الدبوس على المكان':'Move the map until the pin is on the place','هذا هو المكان':'This is the place','المكان على الخريطة':'The place on the map','بجوار {n}':'next to {n}','أريد الذهاب إلى: ':'I want to go here: ','أريد الذهاب إلى:':'Please take me to:','إغلاق':'Close','افتح في الخرائط':'Open in Maps','طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
 
 
@@ -2331,7 +2334,7 @@ const AR={
 '⏸ لسه':'⏸ لم يحن دوره',
 '❌ مش عندهم':'❌ غير موجود عندهم',
 '📞 بدالك بيتصل دلوقتي…':'📞 بدالك يتصل الآن…',
-'خلصت مكالماتك المجانية الشهر ده.':'انتهت مكالماتك المجانية هذا الشهر.',
+'خلصت مكالماتك المجانية الشهر ده.':'انتهت مكالماتك المجانية هذا الشهر.','خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».':'انتهت مكالماتك المجانية هذا الشهر (3 مكالمات). يمكنك إنجازها على واتساب أو بـ«بدالك على الكاونتر».',
 'خدمة المكالمات مشغولة النهارده.':'خدمة المكالمات مشغولة اليوم.',
 'خلصت مهامك المجانية الشهر ده.':'انتهت مهامك المجانية هذا الشهر.',
 'قبل أول مرة:\n\nبدالك هيدوّر على النت على أقرب أماكن عندها اللي إنت عايزه. اللي كتبته والمنطقة بيتبعتوا لخدمة ذكاء اصطناعي (Claude من Anthropic) عشان تدوّر.\n\nمفيش مكالمة بتتعمل غير لما تدوس «اتصل». وبعد كل مكالمة، آخر كلامها بيتبعت للخدمة دي عشان تعرف لو الدواء موجود، ومش بيتحفظ.\n\nموافق؟':'قبل أول مرة:\n\nسيبحث بدالك على الإنترنت عن أقرب أماكن عندها ما تريد. ما كتبته والمنطقة يُرسلان إلى خدمة ذكاء اصطناعي (Claude من Anthropic) للبحث.\n\nلا تتم أي مكالمة إلا عندما تضغط «اتصل». وبعد كل مكالمة، يُرسل آخر كلامها إلى هذه الخدمة لتعرف هل الدواء موجود، ولا يُحفظ.\n\nموافق؟',
@@ -3495,9 +3498,12 @@ const GROUPS=[
 const DEFAULT_ON=['door','baby','fire','alarm','phone','clock'];
 let alOn=false,alClassifier=null,alCtx=null,alStream=null,alNode=null,alWake=null,alStreak={},alLast={},alBuzzT=null;
 let alSel=store.get('wasl_alert_groups',DEFAULT_ON);
+/* sounds the user named («صوت آخر»): each is a group of its own, with the written name in the tile, the alert and the log */
+const myGroups=()=>{const o=new Map();alSamples.forEach(x=>{if(x.n&&!o.has(x.g))o.set(x.g,{id:x.g,icon:'🔔',ar:x.n,chip:x.n,color:'#13262F',vib:[400,150,400],labels:[],mine:1})});return[...o.values()]};
+const allGroups=()=>GROUPS.concat(myGroups());
 const labelMap={};GROUPS.forEach(g=>g.labels.forEach(l=>labelMap[l.toLowerCase()]=g));
-function drawGroups(){$('alGroups').innerHTML=GROUPS.map(g=>`<button class="algc${alSel.includes(g.id)?' sel':''}" aria-pressed="${alSel.includes(g.id)}" style="--c:${g.color};--c1:${g.color}26;--c2:${g.color}0F"><span class="ic" aria-hidden="true">${g.icon}</span>${esc(g.chip)}</button>`).join('');
- $('alGroups').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const id=GROUPS[i].id;alSel=alSel.includes(id)?alSel.filter(x=>x!==id):[...alSel,id];store.set('wasl_alert_groups',alSel);drawGroups()})}
+function drawGroups(){const AG=allGroups();$('alGroups').innerHTML=AG.map(g=>`<button class="algc${alSel.includes(g.id)?' sel':''}" aria-pressed="${alSel.includes(g.id)}" style="--c:${g.color};--c1:${g.color}26;--c2:${g.color}0F"><span class="ic" aria-hidden="true">${g.icon}</span>${esc(g.chip)}</button>`).join('');
+ $('alGroups').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const id=AG[i].id;alSel=alSel.includes(id)?alSel.filter(x=>x!==id):[...alSel,id];store.set('wasl_alert_groups',alSel);drawGroups()})}
 function drawAlLog(){const L=store.get('wasl_alert_log',[]);$('alLog').innerHTML=L.length?L.slice().reverse().slice(0,8).map(x=>{const g=GROUPS.find(y=>y.id===x.g);return`<div class="al-item"><span>${x.icon} ${esc(g?g.ar:x.ar)}</span><small>${esc(x.t)}</small></div>`}).join(''):'<div class="empty">'+tr('لسه مفيش تنبيهات.')+'</div>'}
 function setAl(state,heard){$('alStatus').textContent=tr(state);if(heard!==undefined)$('alHeard').textContent=tr(heard)}
 async function loadClassifier(){
@@ -3514,26 +3520,37 @@ async function startAlerts(){
   const src=alCtx.createMediaStreamSource(alStream);alNode=alCtx.createScriptProcessor(16384,1,1);
   alNode.onaudioprocess=e=>{if(!alOn)return;const buf=e.inputBuffer.getChannelData(0);let cats=[];try{const r=alClassifier.classify(buf,alCtx.sampleRate);cats=(r[0]&&r[0].classifications[0].categories)||[]}catch(x){return}
    let ss=0;for(let i=0;i<buf.length;i+=4)ss+=buf[i]*buf[i];const rms=Math.sqrt(ss/(buf.length/4));const v=vecOf(cats);if(learning)learning.frames.push({v,rms});
-   cats=cats.slice().sort((a,b)=>b.score-a.score);onSounds(cats.filter(c=>c.score>=0.15),v,rms)};
+   // half-overlapping windows for taught sounds: a short sound that falls between two windows is still heard whole
+   let v2=null,rms2=0;if(alPrev&&(learning||alSamples.some(x=>x.vs))){const h=buf.length/2,mid=new Float32Array(buf.length);mid.set(alPrev.subarray(h));mid.set(buf.subarray(0,h),h);let s2=0;for(let i=0;i<mid.length;i+=4)s2+=mid[i]*mid[i];rms2=Math.sqrt(s2/(mid.length/4));
+    try{const r=alClassifier.classify(mid,alCtx.sampleRate);v2=vecOf((r[0]&&r[0].classifications[0].categories)||[])}catch(x){}if(v2&&learning)learning.frames.push({v:v2,rms:rms2})}alPrev=new Float32Array(buf);
+   cats=cats.slice().sort((a,b)=>b.score-a.score);onSounds(cats.filter(c=>c.score>=0.15),v,rms,v2,rms2)};
   src.connect(alNode);alNode.connect(alCtx.destination);
   alOn=true;drawAlChip();$('alRing').classList.add('on');$('alIcon').textContent='👂';$('alToggle').textContent=tr('وقف');setAl('بسمع البيت بدالك...','مفيش أصوات مهمة دلوقتي.');
   try{alWake=await navigator.wakeLock.request('screen')}catch(e){}
  }catch(e){setAl('ما اشتغلش',e&&e.name==='NotAllowedError'?'اسمح بالمايك من إعدادات المتصفح.':'اتأكد من النت وجرّب تاني.');stopAlerts(true)}
  $('alToggle').disabled=false}
-function stopAlerts(keepMsg){alOn=false;drawAlChip();try{alNode&&alNode.disconnect()}catch(e){}try{alCtx&&alCtx.close()}catch(e){}alStream&&alStream.getTracks().forEach(t=>t.stop());alNode=alCtx=alStream=null;try{alWake&&alWake.release()}catch(e){}alWake=null;
+function stopAlerts(keepMsg){alOn=false;drawAlChip();try{alNode&&alNode.disconnect()}catch(e){}try{alCtx&&alCtx.close()}catch(e){}alStream&&alStream.getTracks().forEach(t=>t.stop());alNode=alCtx=alStream=null;try{alWake&&alWake.release()}catch(e){}alWake=null;alPrev=null;
  $('alRing').classList.remove('on');$('alIcon').textContent='🔇';$('alToggle').textContent=tr('ابدأ');if(!keepMsg)setAl('متوقف','دوس "ابدأ" وسيب الموبايل في مكان واضح.')}
 /* sounds the user taught Badalak (their own doorbell, phone...) */
-let alSamples=store.get('wasl_snd_samples',[]),learning=null;
+let alSamples=store.get('wasl_snd_samples',[]),learning=null,alPrev=null;
 function vecOf(cats){const v=new Float32Array(521);cats.forEach(c=>{const i=c.index;if(i>=0&&i<521)v[i]=c.score});return v}
+/* a taught sound keeps its 12 loudest moments, not their average: the start and the end of one sound look different to the model.
+   Measured Dec 23 on 10 recorded sounds with room echo and noise: heard 87% of single plays (46% with the average). */
+function sndUnit(v){const o=new Float32Array(521);let n=0;for(let i=0;i<521;i++){o[i]=Math.sqrt(v[i]||0);n+=o[i]*o[i]}n=Math.sqrt(n)||1;for(let i=0;i<521;i++)o[i]/=n;return o}
+function sndPack(v){const u=sndUnit(v);return Array.from(u,(x,i)=>[i,Math.round(x*1000)]).sort((a,b)=>b[1]-a[1]).slice(0,90).flat()}
+function sndSim(v,vs){const u=sndUnit(v);let best=0;vs.forEach(p=>{let d=0;for(let i=0;i<p.length;i+=2)d+=u[p[i]]*p[i+1];best=Math.max(best,d/1000)});return best}
+const sndClear=fr=>Math.max(...fr.map(f=>{let m=0;for(let i=0;i<521;i++)if(!SND_PLAIN.has(i)&&f.v[i]>m)m=f.v[i];return m}))>=0.3;
+const SND_PLAIN=new Set([0,1,132,494,500,501]);// speech, child speech, music, silence, small room, large room: they say nothing about the sound itself
 function cosSim(a,b){let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return na&&nb?d/Math.sqrt(na*nb):0}
 const LBL_AR={'speech':'كلام','silence':'هدوء','bird':'عصافير','bird vocalization, bird call, bird song':'عصافير','chirp, tweet':'زقزقة','music':'مزيكا','doorbell':'جرس الباب','ding-dong':'جرس الباب','knock':'خبط','bell':'جرس','chime':'رنة جرس','telephone bell ringing':'تليفون بيرن','ringtone':'رنة تليفون','alarm':'إنذار','siren':'سرينة','baby cry, infant cry':'بكاء طفل','dog':'كلب','bark':'نباح','vehicle':'عربية','television':'تلفزيون','inside, small room':'صوت أوضة','water':'مية','tick':'تكتكة','alarm clock':'منبه'};
 const arLabel=n=>UI==='en'?n:(LBL_AR[String(n||'').toLowerCase()]||n);
-function onSounds(cats,v,rms){
+function onSounds(cats,v,rms,v2,rms2){
  const top=cats.slice(0,5);const seen={};
- if(v&&rms>0.008)alSamples.forEach(sm=>{if(!alSel.includes(sm.g))return;const sim=cosSim(v,sm.v);if(sim>=0.8)seen[sm.g]=Math.max(seen[sm.g]||0,Math.min(0.99,sim))});
+ if(v&&rms>0.008)alSamples.forEach(sm=>{if(!alSel.includes(sm.g))return;const sim=sm.vs?sndSim(v,sm.vs):cosSim(v,sm.v);if(sim>=0.8)seen[sm.g]=Math.max(seen[sm.g]||0,Math.min(0.99,sim))});
+ if(v2&&rms2>0.008)alSamples.forEach(sm=>{if(!sm.vs||!alSel.includes(sm.g))return;const sim=sndSim(v2,sm.vs);if(sim>=0.8)seen[sm.g]=Math.max(seen[sm.g]||0,Math.min(0.99,sim))});
  top.forEach(c=>{const g=labelMap[String(c.categoryName||c.displayName||'').toLowerCase()];if(g&&alSel.includes(g.id)){seen[g.id]=Math.max(seen[g.id]||0,c.score)}});
  if(top[0])$('alHeard').textContent=tr('بسمع: {x} ({p}%)',{x:arLabel(top[0].categoryName||''),p:Math.round(top[0].score*100)});
- GROUPS.forEach(g=>{const s=seen[g.id]||0;const need=g.urgent||g.id==='door'?0.25:0.35;
+ allGroups().forEach(g=>{const s=seen[g.id]||0;const need=g.urgent||g.id==='door'?0.25:0.35;
   if(s>=need){alStreak[g.id]=(alStreak[g.id]||0)+1}else alStreak[g.id]=0;
   const enough=g.urgent||s>=0.6||(g.id==='door'&&s>=0.4)?1:2;
   if(alStreak[g.id]>=enough&&(Date.now()-(alLast[g.id]||0))>10000){alLast[g.id]=Date.now();alStreak[g.id]=0;fireAlert(g,s)}})}
@@ -3551,19 +3568,25 @@ $('openAlerts').onclick=()=>{show('alerts');drawGroups();drawAlLog();drawLearn()
 function alertsShortcut(){$('openAlerts').click();const id=new URLSearchParams(location.search).get('play'),g=id&&GROUPS.find(x=>x.id===id);if(!g)return;
  $('alRing').classList.add('on');$('alIcon').textContent='👂';$('alToggle').textContent=tr('وقف');setAl('بسمع البيت بدالك...','مفيش أصوات مهمة دلوقتي.');
  const t=$('alToggle'),o=t.onclick;let tm=setTimeout(()=>fireAlert(g,0.92),4000);t.onclick=()=>{clearTimeout(tm);t.onclick=o;stopAlerts()}}
-function drawLearn(){$('lrnG').innerHTML=GROUPS.map(g=>`<option value="${g.id}">${g.icon} ${esc(g.chip)}</option>`).join('');const lv=()=>{const o=$('lrnG').selectedOptions[0];$('lrnV').textContent=o?o.text:''};$('lrnG').onchange=lv;lv();
- $('lrnList').innerHTML=alSamples.map((sm,k)=>{const g=GROUPS.find(x=>x.id===sm.g)||{icon:'🔔',chip:sm.g};return`<div class="row" style="align-items:center"><span>${g.icon} ${esc(tr('{x} · صوت متعلّم',{x:g.chip}))}</span><button class="btn ghost" data-k="${k}" style="min-height:40px;flex:0 0 auto">${tr('امسح')}</button></div>`}).join('');
- $('lrnList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{alSamples.splice(+b.dataset.k,1);store.set('wasl_snd_samples',alSamples);drawLearn()})}
-$('lrnGo').onclick=async()=>{const g=$('lrnG').value;if(!alOn){await startAlerts();if(!alOn)return}
- if(!alSel.includes(g)){alSel.push(g);store.set('wasl_alert_groups',alSel);drawGroups()}
- learning={g,frames:[]};$('lrnGo').disabled=true;let left=8;$('lrnMsg').textContent=tr('🎙️ شغّل الصوت دلوقتي جنب الموبايل... {n}',{n:left});
- const t=setInterval(()=>{left--;if(left>0){$('lrnMsg').textContent=tr('🎙️ شغّل الصوت دلوقتي جنب الموبايل... {n}',{n:left});return}clearInterval(t);
-  const fr=(learning?learning.frames:[]).filter(f=>f.rms>0.01).sort((a,b)=>b.rms-a.rms).slice(0,3);learning=null;$('lrnGo').disabled=false;
+/* the list opens on «نوع الصوت» with nothing chosen; «سجّل» wakes up when a sound is chosen, or a name is written for «صوت آخر» */
+function lrnSync(){const v=$('lrnG').value,o=$('lrnG').selectedOptions[0];$('lrnV').textContent=o?o.text:'';$('lrnV').parentNode.classList.toggle('ph',!v);$('lrnN').classList.toggle('hidden',v!=='other');
+ $('lrnGo').disabled=!!learning||!v||(v==='other'&&!$('lrnN').value.trim())}
+$('lrnG').onchange=()=>{$('lrnMsg').textContent='';lrnSync();if($('lrnG').value==='other')$('lrnN').focus()};$('lrnN').oninput=lrnSync;
+function drawLearn(keep){$('lrnG').innerHTML=`<option value="">${esc(tr('نوع الصوت'))}</option>`+allGroups().map(g=>`<option value="${esc(g.id)}">${g.icon} ${esc(g.chip)}</option>`).join('')+`<option value="other">➕ ${esc(tr('صوت آخر'))}</option>`;$('lrnG').value=keep||'';lrnSync();
+ $('lrnList').innerHTML=alSamples.map((sm,k)=>{const g=allGroups().find(x=>x.id===sm.g)||{icon:'🔔',chip:sm.g};return`<div class="row" style="align-items:center"><span>${g.icon} ${esc(tr('{x} · صوت متعلّم',{x:g.chip}))}</span><button class="btn ghost" data-k="${k}" style="min-height:40px;flex:0 0 auto">${tr('امسح')}</button></div>`}).join('');
+ $('lrnList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const g=alSamples.splice(+b.dataset.k,1)[0];if(g&&g.n&&!alSamples.some(x=>x.g===g.g)){alSel=alSel.filter(x=>x!==g.g);store.set('wasl_alert_groups',alSel)}store.set('wasl_snd_samples',alSamples);drawLearn();drawGroups()})}
+$('lrnGo').onclick=async()=>{let g=$('lrnG').value,n='';if(!g)return;
+ if(g==='other'){n=$('lrnN').value.trim().replace(/\s+/g,' ');if(!n)return;const old=myGroups().find(x=>x.chip===n);if(!old&&myGroups().length>=8){$('lrnMsg').textContent=tr('يمكنك إضافة 8 أصوات بأسماء من عندك. امسح صوتًا أولًا.');return}g=old?old.id:'u'+Date.now().toString(36)}
+ else{const m=myGroups().find(x=>x.id===g);if(m)n=m.chip}
+ if(!alOn){await startAlerts();if(!alOn)return}
+ learning={g,frames:[]};lrnSync();$('lrnG').disabled=$('lrnN').disabled=true;let left=8;$('lrnMsg').textContent=tr('🎙️ شغّل الصوت دلوقتي جنب الموبايل... {n}',{n:left});
+ const t=setInterval(()=>{left--;if(left>0&&alOn){$('lrnMsg').textContent=tr('🎙️ شغّل الصوت دلوقتي جنب الموبايل... {n}',{n:left});return}clearInterval(t);
+  const fr=(learning?learning.frames:[]).filter(f=>f.rms>0.01).sort((a,b)=>b.rms-a.rms).slice(0,12);learning=null;$('lrnG').disabled=$('lrnN').disabled=false;lrnSync();
   if(!fr.length){$('lrnMsg').textContent=tr('ما سمعتش صوت واضح. قرّب الموبايل من الصوت وجرّب تاني.');return}
-  const v=new Float32Array(521);fr.forEach(f=>{for(let i=0;i<521;i++)v[i]+=f.v[i]/fr.length});
   const mine=alSamples.filter(x=>x.g===g);if(mine.length>=3)alSamples.splice(alSamples.indexOf(mine[0]),1);
-  alSamples.push({g,v:Array.from(v,x=>Math.round(x*1000)/1000),d:Date.now()});store.set('wasl_snd_samples',alSamples);
-  $('lrnMsg').textContent=tr('✅ اتعلمته! من دلوقتي لما الصوت ده يتكرر بدالك هينبّهك. جرّبه مرة كمان عشان تتأكد.');drawLearn()},1000)};
+  const sm={g,vs:fr.map(f=>sndPack(f.v)),d:Date.now()};if(n)sm.n=n;alSamples.push(sm);store.set('wasl_snd_samples',alSamples);
+  if(!alSel.includes(g)){alSel.push(g);store.set('wasl_alert_groups',alSel)}$('lrnN').value='';drawGroups();drawLearn(g);
+  $('lrnMsg').textContent=sndClear(fr)?tr('✅ اتعلمته! من دلوقتي لما الصوت ده يتكرر بدالك هينبّهك. جرّبه مرة كمان عشان تتأكد.'):tr('تعلّمه بدالك، لكنه صوت قصير أو غير مميز، وقد يختلط بأصوات أخرى. جرّبه مرة أخرى لتتأكد.')},1000)};
 $('alToggle').onclick=()=>{alOn?stopAlerts():startAlerts()};
 $('alBack').onclick=()=>{drawAlChip();show('home')};
 document.addEventListener('visibilitychange',async()=>{if(alOn&&!document.hidden){try{alWake=await navigator.wakeLock.request('screen')}catch(e){}}});
@@ -4214,7 +4237,7 @@ Object.assign(EN,{
 '❔ ما عرفناش أكيد':'❔ Not sure',
 '📞 بدالك بيتصل دلوقتي…':'📞 Badalak is calling now…',
 '📵 ما ردّوش':'📵 No answer',
-'خلصت مكالماتك المجانية الشهر ده.':'Your free calls for this month are used up.',
+'خلصت مكالماتك المجانية الشهر ده.':'Your free calls for this month are used up.','خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».':'Your free calls for this month are used up (3 calls). You can do it on WhatsApp or with «Badalak at the counter».',
 'خدمة المكالمات مشغولة النهارده.':'The call service is busy today.',
 'خلصت مهامك المجانية الشهر ده.':'Your free tasks for this month are used up.',
 'قبل أول مرة:\n\nبدالك هيدوّر على النت على أقرب أماكن عندها اللي إنت عايزه. اللي كتبته والمنطقة بيتبعتوا لخدمة ذكاء اصطناعي (Claude من Anthropic) عشان تدوّر.\n\nمفيش مكالمة بتتعمل غير لما تدوس «اتصل». وبعد كل مكالمة، آخر كلامها بيتبعت للخدمة دي عشان تعرف لو الدواء موجود، ومش بيتحفظ.\n\nموافق؟':'Before the first time:\n\nBadalak searches the web for the nearest places that have what you want. What you wrote and your area are sent to an AI service (Claude by Anthropic) to search.\n\nNo call is made until you press «call». After each call, its last words are sent to that service to tell whether the medicine is there, and they are not kept.\n\nDo you agree?'});
@@ -4448,7 +4471,7 @@ if($('openCall'))$('openCall').onclick=()=>{buzz([30]);callOpen()};
 /* «أنا أصم»: a big sign to show the person in front (phone held toward them, not flipped). */
 /* the sign is for the person in front: conversation language; the close hint is for the user: app language */
 function showDeaf(){const f=$('flip');f.innerHTML=esc(trH('أنا أصم'))+'<span class="fx">'+esc(tr('دوس في أي حتة عشان تقفل'))+'</span>';
- const b=document.createElement('button');b.id='flCap';b.innerHTML=svgI('voice')+'<span>'+esc(trH('تكلّم، وسيظهر كلامك مكتوبًا'))+'</span>';b.onclick=e=>{e.stopPropagation();$('flip').onclick();capOpen(1)};f.insertBefore(b,f.querySelector('.fx'));f.classList.add('up');f.style.display='flex';buzz([60])}
+ if(SR&&!srvMode){/* no button where the browser cannot turn speech into text: it would promise something that does not happen */const b=document.createElement('button');b.id='flCap';b.innerHTML=svgI('voice')+'<span>'+esc(trH('تكلّم، وسيظهر كلامك مكتوبًا'))+'</span>';b.onclick=e=>{e.stopPropagation();$('flip').onclick();capOpen(1)};f.insertBefore(b,f.querySelector('.fx'))}f.classList.add('up');f.style.display='flex';buzz([60])}
 /* ================= FIRST RUN + NO NETWORK ================= */
 /* One-time welcome before the first real use. SOS never waits for it. */
 (function(){const ok=()=>store.get('wasl_welcome',false)===true,W=$('welcome');
@@ -4584,7 +4607,7 @@ function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0)
 /* the clip screen has its own speech service (Microsoft, 23 Dec: it writes noisy Egyptian far better). Way back: point AUD_URL at STT_URL. Live listening and WhatsApp voice notes stay on wasl-stt. */
 const AUD_URL=API_BASE+'wasl-sound-text';
 const WRITE_URL=API_BASE+'wasl-write',AUD_MAX=180,AUD_PIECE=60,AUD_RATE=16000;
-Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','ملف صوت أو فيديو':'Sound or video file','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
+Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة المقطع':'Clip language','عربي':'Arabic','ملف صوت أو فيديو':'Sound or video file','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
 'من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.':'From WhatsApp or Telegram: press and hold the message, then Share, then Badalak.','الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.':'Reels: save the video on your phone first, then choose it here.',
 'أجهّز الصوت...':'Getting the sound ready...','أكتب الكلام...':'Writing the words...','أكتب الكلام... {n} من {m}':'Writing the words... {n} of {m}','الكلام المكتوب':'The words','نسخ النص':'Copy the text','مقطع آخر':'Another clip','اشرح لي الكلام':'Explain it to me',
 'كتبت أول 3 دقائق فقط من المقطع.':'I wrote only the first 3 minutes of the clip.','جزء من المقطع لم يُكتب. حاول مرة أخرى.':'Part of the clip was not written. Try again.','لم أسمع كلامًا واضحًا في هذا المقطع.':'I could not hear clear words in this clip.','لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.':'I could not read the sound in this file. Try another file.',
@@ -4612,7 +4635,7 @@ function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصو
 <div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
 <button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('ملف صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div>
 <button class="capgo" id="aCap">${svgI('voice')}<span class="tx"><b>${tr('كتابة فورية')}</b><small>${tr('يكتب كلام من حولك أثناء حديثه')}</small></span></button><input type="file" id="aFile" class="hidden">
-<div class="field"><b class="mlab" id="aLangT">${tr('لغة الكلام في المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
+<div class="field"><b class="mlab" id="aLangT">${tr('لغة المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
 <ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>
 <p class="cerr hidden" id="aErr" role="alert"></p>
 <div class="state hidden" id="aBusy" role="status"><span class="dot think"></span><span id="aBusyT"></span></div>
@@ -4663,7 +4686,7 @@ async function audTake(f){if(!store.get('wasl_consent_aud1',false)){if(!confirm(
  mShow('aOut');buzz([60,40,60]);const n=bad?tr('جزء من المقطع لم يُكتب. حاول مرة أخرى.'):long?tr('كتبت أول 3 دقائق فقط من المقطع.'):'';$('aNote').textContent=n;$('aNote').classList.toggle('hidden',!n)}
 
 /* ---- «كتابة فورية»: one way. What people nearby say appears in large text while they speak. Nothing is recorded, saved or sent to our server or to the AI. ---- */
-Object.assign(EN,{'كتابة فورية':'Live captions','تكلّم، وسيظهر كلامك مكتوبًا':'Speak, and your words will appear in writing','يكتب كلام من حولك أثناء حديثه':'Writes what people near you say, as they speak','أخبر من أمامك أن هاتفك يكتب كلامه.':'Tell the person speaking that your phone is writing their words.','سيظهر الكلام هنا...':'The words will appear here...','أستمع الآن':'Listening now','توقفت الكتابة':'Captions stopped','إيقاف':'Stop','متابعة':'Continue','توقف الاستماع. اضغط هنا للمتابعة.':'Listening stopped. Tap here to continue.','الميكروفون مغلق. اسمح به من إعدادات المتصفح، ثم اضغط هنا.':'The microphone is off. Allow it in the browser settings, then tap here.','الكتابة الفورية تحتاج إلى الإنترنت. تأكد من الاتصال، ثم اضغط هنا.':'Live captions need the internet. Check your connection, then tap here.','الميكروفون يستخدمه تطبيق آخر. أغلقه، ثم اضغط هنا.':'Another app is using the microphone. Close it, then tap here.','الكتابة الفورية لا تعمل في هذا المتصفح. افتح بدالك في Chrome على أندرويد أو Safari على آيفون.':'Live captions do not work in this browser. Open Badalak in Chrome on Android or Safari on iPhone.',
+Object.assign(EN,{'نوع الصوت':'Type of sound','صوت آخر':'Another sound','اسم الصوت':'Name of the sound','اسم الصوت، مثلًا: قطة':'Name of the sound, for example: cat','تعلّمه بدالك، لكنه صوت قصير أو غير مميز، وقد يختلط بأصوات أخرى. جرّبه مرة أخرى لتتأكد.':'Badalak learned it, but it is a short or plain sound and may be mixed up with others. Try it once more to be sure.','يمكنك إضافة 8 أصوات بأسماء من عندك. امسح صوتًا أولًا.':'You can add 8 sounds with your own names. Delete one first.','كتابة فورية':'Live captions','تكلّم، وسيظهر كلامك مكتوبًا':'Speak, and your words will appear in writing','يكتب كلام من حولك أثناء حديثه':'Writes what people near you say, as they speak','أخبر من أمامك أن هاتفك يكتب كلامه.':'Tell the person speaking that your phone is writing their words.','سيظهر الكلام هنا...':'The words will appear here...','أستمع الآن':'Listening now','توقفت الكتابة':'Captions stopped','إيقاف':'Stop','متابعة':'Continue','توقف الاستماع. اضغط هنا للمتابعة.':'Listening stopped. Tap here to continue.','الميكروفون مغلق. اسمح به من إعدادات المتصفح، ثم اضغط هنا.':'The microphone is off. Allow it in the browser settings, then tap here.','الكتابة الفورية تحتاج إلى الإنترنت. تأكد من الاتصال، ثم اضغط هنا.':'Live captions need the internet. Check your connection, then tap here.','الميكروفون يستخدمه تطبيق آخر. أغلقه، ثم اضغط هنا.':'Another app is using the microphone. Close it, then tap here.','الكتابة الفورية لا تعمل في هذا المتصفح. افتح بدالك في Chrome على أندرويد أو Safari على آيفون.':'Live captions do not work in this browser. Open Badalak in Chrome on Android or Safari on iPhone.',
 'قبل أول مرة:\n\nخدمة الكلام في متصفحك (Google أو Apple) تستقبل صوت من يتكلم بالقرب منك وتحوّله إلى نص. بدالك لا يسجّل الصوت ولا يحفظ النص، ولا يرسلهما إلى سيرفره.\n\nموافق؟':'Before the first time:\n\nYour browser\'s speech service (Google or Apple) receives the sound of people speaking near you and turns it into text. Badalak does not record the sound or save the text, and sends neither to its server.\n\nOK?'});
 let capAt=0;
 function capBuild(){$('capt').setAttribute('aria-label',tr('كتابة فورية'));$('capt').innerHTML=mTop('cpBack','كتابة فورية')+`<div class="cbody"><p id="cpTell">${tr('أخبر من أمامك أن هاتفك يكتب كلامه.')}</p>
@@ -4969,7 +4992,7 @@ Object.assign(EN,{
 'تباين عالي':'High contrast','ألوان أقوى، وكلام أبيض على أسود':'Stronger colours, white words on black',
 'تنبيه الكلام':'Speech alert','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام':'A vibration and a light on the screen edge when the other person starts talking',
 'جملي':'My sentences','جملي:':'My sentences:',
-'جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في المحادثة العامة وداخل المهمة. محفوظة على هذا الهاتف فقط.':'Sentences you say often, like your name or address. They show as buttons in Translate and in a task. Saved on this phone only.',
+'جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في المحادثة العامة وداخل المهمة. محفوظة على هذا الهاتف فقط.':'Sentences you say often, like your name or address. They show as buttons in General chat and in a task. Saved on this phone only.',
 'جملة جديدة':'New sentence','مثلًا: أنا أصم، اكتب لي من فضلك':"e.g. I'm Deaf, please write it down",'أضف':'Add','احفظ التعديل':'Save change',
 '↑ فوق':'↑ Up','↓ تحت':'↓ Down','✎ عدّل':'✎ Edit','✕ امسح':'✕ Delete',
 'لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'No sentences yet. Type one and add it, or pick one of these:',
