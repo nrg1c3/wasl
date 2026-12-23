@@ -266,3 +266,11 @@ telecom,رد بدالي على طول / رد لوحدك,ANSWER-ALONE,both,P2
 home,اتصال,CALL,both,P1
 home,وجهًا لوجه,FACE-TO-FACE,both,P1
 home,استقبال مكالمة,RECEIVE CALL,both,P1
+home,رسائل,MESSAGES,both,P1
+home,إجراء مكالمة,MAKE-CALL,both,P1
+messages,ترجمة الصوت إلى نص,SOUND-TO-TEXT,both,P1
+messages,اكتب لي رسالة,WRITE-MESSAGE,both,P1
+messages,اشرح لي رسالة,EXPLAIN-MESSAGE,both,P2
+messages,إيميل,EMAIL,both,P2
+messages,موعد,APPOINTMENT,both,P1
+messages,اعتذار,APOLOGY,both,P2
