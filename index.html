@@ -4425,9 +4425,12 @@ async function huntAfter(st,ok){const my=HU,C=CL;if(!my||!C)return;const p=my.pl
   /* st: yes | alt (another brand or strength) | no | later (call again) | unknown. Only «yes» stops the round. One more try if the answer did not come. */
   const ask=()=>postJSON(NEAR_URL,{act:'judge',what:my.what,hold:!!my.hold,state:st||'',summary,lines,ui:UI},25000).then(d=>{if(!d||d.ok===false)throw new Error('judge');return d});
   let d=null;try{d=await ask()}catch(e){await new Promise(r=>setTimeout(r,1500));if(HU===my)try{d=await ask()}catch(e2){}}
-  if(d){const v=d.st||d.has;p.st={yes:'yes',alt:'alt',no:d.alt?'alt':'no',later:'later'}[v]||'unk';d.summary=String(d.summary||'').replace(/[\s}"]+$/,'');p.line=[d.summary||'',p.st==='yes'&&d.price&&!(d.summary||'').includes(d.price)?d.price:''].filter(Boolean).join(' · ');p.held=!!d.held;p.alt=d.alt||'';p.when=d.when||''}
+  if(d){const v=d.st||d.has;p.st={yes:'yes',alt:'alt',no:d.alt?'alt':'no',later:'later'}[v]||'unk';d.summary=String(d.summary||'').replace(/<[^>]*>/g,'').replace(/[\s}"]+$/,'');p.line=[d.summary||'',p.st==='yes'&&d.price&&!(d.summary||'').includes(d.price)?d.price:''].filter(Boolean).join(' · ');p.held=!!d.held;p.alt=d.alt||'';p.when=d.when||''}
   else{p.st='unk';const w=lines.filter(l=>l.r==='callee').pop();p.line=(summary||(w&&w.t)||'').slice(0,160)}
-  if((p.st==='unk'||p.st==='later'&&!p.when)&&C.fin&&C.fin.cut){p.st='cut';p.line=tr('انقطع الاتصال قبل أن نعرف الجواب.')}}
+  /* the phone company reports a line that dropped in the middle as a normal end, so the reader of the call says it too (d.cut).
+     Not when Badalak itself said goodbye, and not when the user ended the call. */
+  const said=lines[lines.length-1],bye=!!said&&said.r!=='callee'&&/مع السلامة|سلام عليكم|bye/i.test(said.t),cut=!!(C.fin&&C.fin.cut)||!!(d&&d.cut&&!bye&&!C.mine);
+  if(cut&&(p.st==='unk'||p.st==='later'&&!p.when)){p.st='cut';p.line=d&&d.cut&&d.summary||tr('انقطع الاتصال قبل أن نعرف الجواب.');if(CL===C)callNow('cut')}}
  if(HU!==my)return;
  if(p.st==='yes'){my.found=my.i;my.stop=true}
  if(heard&&CL===C){btn();$('cSumH').textContent=huntSt(p.st);$('cSumT').innerHTML=`<span class="cbig">${nums(p.line)}</span>`;showBox('cSum')}
