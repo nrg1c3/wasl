@@ -37,6 +37,16 @@ function serve() {
   });
 }
 
+/* one section: an unexpected error is a failure of that section, never the end of the run. ONLY=<regex> runs matching sections only. */
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+async function sect(name, fn) {
+  if (ONLY && !ONLY.test(name)) return;
+  console.log('\n== ' + name);
+  try { await fn(); } catch (e) { fail(name, 'stopped: ' + e.message.split('\n')[0]); }
+}
+// the cards of «وجهًا لوجه» sit behind its door on the home screen (since 17 Dec 2026)
+const face = page => page.evaluate(() => homeGroup('face'));
+
 async function newPage(browser, viewport, base) {
   const ctx = await browser.newContext({ viewport, locale: 'ar-EG', serviceWorkers: 'block' });
   const page = await ctx.newPage();
@@ -65,7 +75,7 @@ async function pastWelcome(page) {
 
   for (const vp of PHONES) {
     const tag = `${vp.width}x${vp.height}`;
-    console.log(`\n== ${tag}`);
+    await sect('pages ' + tag, async () => {
     for (const pg of PAGES) {
       const where = `${tag} ${pg}`;
       const { ctx, page } = await newPage(browser, vp, base);
@@ -98,6 +108,9 @@ async function pastWelcome(page) {
       const { ctx, page } = await newPage(browser, vp, base);
       if (old) await page.addInitScript(v => { localStorage.setItem('wasl_pic', v); localStorage.setItem('wasl_welcome', 'true'); }, old);
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
+      const doors = await page.evaluate(() => { const H = Math.min(innerHeight, document.querySelector('.hnav').getBoundingClientRect().top) + 1; return [...document.querySelectorAll('#homeMain .hbig')].filter(b => b.getBoundingClientRect().bottom <= H).map(b => b.dataset.g).join(); });
+      doors === 'face,call,msg' ? pass(where, 'three doors in view: face to face, calls, messages') : fail(where, 'doors in view: ' + doors);
+      await face(page);
       const r = await page.evaluate(() => {
         const nav = document.querySelector('.hnav').getBoundingClientRect(), H = innerHeight;
         const vis = el => { const b = el.getBoundingClientRect(); return b.height >= 48 && b.top >= 0 && b.bottom <= Math.min(H, nav.top) + 1; };
@@ -113,10 +126,11 @@ async function pastWelcome(page) {
       if (page.errs.length) fail(where, 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }
+    });
   }
 
   // demo: the four-scene list, and the counter scene, with every outside request blocked
-  console.log('\n== demo (375x667, offline)');
+  await sect('demo (375x667, offline)', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.unroute('**/*');
@@ -152,9 +166,10 @@ async function pastWelcome(page) {
     if (page.errs.length) fail('demo', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // «قياس داخلي بس» (#43): a measure-only signer's takes never reach signs/clips or signs/index.json, even with --force
-  console.log('\n== signs_build: measure-only signer');
+  await sect('signs_build: measure-only signer', async () => {
   {
     const { execFileSync } = require('child_process'), os = require('os');
     const has = (c, f = '-version') => { try { execFileSync(c, [f], { stdio: 'ignore' }); return true; } catch (e) { return false; } };
@@ -200,15 +215,47 @@ async function pastWelcome(page) {
       hf === '16 15 16 32' ? pass('signs_templates', 'takes with hands in fewer than 16 of 32 frames are left out') : fail('signs_templates', 'hand frames: ' + hf);
     }
   }
+  });
+
+  // home arrangement (23 Dec 2026): «مكالمات» holds «مكالمة» (straight to the writing screen, four small examples) and
+  // «استقبال مكالمة» (the number card); the phone's back button goes up one step; ?trial=1 plays the recorded call from «مكالمة»
+  await sect('calls and messages from home', async () => {
+    for (const vp of PHONES) {
+      const tag = `${vp.width}x${vp.height}`;
+      const { ctx, page } = await newPage(browser, vp, base);
+      await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
+      const vis = s => page.isVisible(s), on = () => page.evaluate(() => document.querySelector('.screen.on').id);
+      const layout = () => page.evaluate(() => ({ hs: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('.screen.on button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 48).length }));
+      const good = l => l.hs <= 0 && !l.small;
+      await page.click('.hbig[data-g="call"]'); let l = await layout();
+      (await page.locator('#grpCall .hbig').count()) === 2 && good(l) ? pass(tag + ' calls', 'two doors: call, receive') : fail(tag + ' calls', JSON.stringify(l));
+      await page.click('.hbig[data-g="out"]'); await page.waitForTimeout(200); l = await layout();
+      await page.locator('.ci').nth(1).click(); const g = await page.inputValue('#cGoal');
+      (await on()) === 'call' && (await page.locator('.ci').count()) === 4 && /الدواء/.test(g) && good(l) ? pass(tag + ' calls', '«مكالمة» opens the writing screen; an example writes its sentence') : fail(tag + ' calls', JSON.stringify({ g, l }));
+      await page.click('#cBack'); (await vis('#grpCall')) ? pass(tag + ' calls', '«رجوع» goes back to «مكالمات»') : fail(tag + ' calls', '«رجوع» lost the group');
+      await page.click('.hbig[data-g="in"]'); l = await layout();
+      (await vis('#rxCard')) && good(l) ? pass(tag + ' calls', '«استقبال مكالمة»: the number card') : fail(tag + ' calls', 'receive: ' + JSON.stringify(l));
+      await page.goBack(); await page.waitForTimeout(200); const up = await vis('#grpCall');
+      await page.goBack(); await page.waitForTimeout(200);
+      up && (await vis('#homeMain')) ? pass(tag + ' calls', 'phone back: receive → calls → home') : fail(tag + ' calls', 'phone back');
+      await page.click('.hbig[data-g="msg"]'); await page.click('#grpMsg .hbig'); await page.waitForTimeout(200);
+      (await on()) === 'order' ? pass(tag + ' messages', 'the pharmacy WhatsApp order opens') : fail(tag + ' messages', 'on ' + await on());
+      await page.goto(base + 'index.html?trial=1'); await page.waitForTimeout(700); await page.evaluate(() => homeGroup('')); // the tab remembers the last group
+      await page.click('.hbig[data-g="call"]'); await page.click('.hbig[data-g="out"]'); await page.waitForTimeout(300);
+      (await on()) === 'trial' ? pass(tag + ' trial', 'the recorded call opens from «مكالمة»') : fail(tag + ' trial', 'on ' + await on());
+      if (page.errs.length) fail(tag + ' calls', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+      await ctx.close();
+    }
+  });
 
   // pharmacy from home (#40): straight to the pharmacy cards, no doctor / bills sections; «رجوع» goes home
-  console.log('\n== pharmacy from home');
+  await sect('pharmacy from home', async () => {
   for (const vp of PHONES) {
     const tag = `${vp.width}x${vp.height}`;
     const { ctx, page } = await newPage(browser, vp, base);
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
     const i = await page.evaluate(() => SIT.findIndex(x => x.ph));
-    await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
+    await face(page); await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
     const r = await page.evaluate(() => ({ on: document.getElementById('talk').classList.contains('on'), t: [...document.querySelectorAll('#pics button')].map(x => x.textContent),
       hs: document.documentElement.scrollWidth - innerWidth }));
     r.on && r.t.length === 15 && r.t.some(x => /روشتة/.test(x)) && /أقرب صيدلية/.test(r.t[3]) && !r.t.some(x => /دوّر على دواء/.test(x)) && /دواء بتاعي/.test(r.t[14]) && r.t.some(x => /قطرة للعين/.test(x)) ? pass(tag + ' pharmacy', '12 pharmacy cards + «أقرب صيدلية» + back + «➕ دواء بتاعي»') : fail(tag + ' pharmacy', `cards: ${r.t.join(' | ')}`);
@@ -235,17 +282,18 @@ async function pastWelcome(page) {
     if (page.errs.length) fail(tag + ' pharmacy', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // other places from home (#46): the 6th square opens the places grid with «رجوع»; a place's «رجوع» goes back to the grid,
   // the grid's goes home; telecom has its 6 cards; «فين المكان؟» is a card in the grid
-  console.log('\n== other places from home');
+  await sect('other places from home', async () => {
   for (const vp of PHONES) {
     const tag = `${vp.width}x${vp.height}`;
     const { ctx, page } = await newPage(browser, vp, base);
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
     const cards = () => page.evaluate(() => [...document.querySelectorAll('#pics button')].map(x => x.textContent));
     const i = await page.evaluate(() => SIT.findIndex(x => x.more));
-    await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
+    await face(page); await page.locator(`#sitGrid button[data-i="${i}"]`).click(); await page.waitForTimeout(400);
     let t = await cards();
     const on = await page.evaluate(() => document.getElementById('talk').classList.contains('on'));
     on && /رجوع/.test(t[0]) && t.some(x => /اتصالات/.test(x)) && t.some(x => /فين المكان/.test(x)) && t.some(x => /صيدلية/.test(x))
@@ -309,10 +357,11 @@ async function pastWelcome(page) {
     if (page.errs.length) fail(tag + ' places', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // «مكالمة (تجريبي)» with a fake server: the call connects, the other side speaks, then asks with 4 choices.
   // The question and every choice are on screen above the bottom bar, 48px+, no sideways scroll.
-  console.log('\n== call (trial), fake server');
+  await sect('call (trial), fake server', async () => {
   for (const vp of PHONES) {
     const tag = `${vp.width}x${vp.height}`;
     const { ctx, page } = await newPage(browser, vp, base);
@@ -342,9 +391,10 @@ async function pastWelcome(page) {
     if (page.errs.length) fail(tag + ' call', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // Gulf conversation (ar-SA): the quick replies in «ترجمة» are said in Gulf, each with its icon; the call trial note is Gulf
-  console.log('\n== Gulf screen (375x667)');
+  await sect('Gulf screen (375x667)', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.addInitScript(() => { localStorage.setItem('wasl_lang', '"ar-SA"'); localStorage.setItem('wasl_welcome', 'true'); });
@@ -352,14 +402,15 @@ async function pastWelcome(page) {
     const r = await page.evaluate(() => { openFreeScreen(); const t = [...document.querySelectorAll('#fSug button')].map(b => [b.textContent, b.querySelector('.ri use, .ri svg') ? 1 : 0]);
       callOpen(); return { t, note: document.querySelector('#call .cnote') ? document.querySelector('#call .cnote').textContent : '' }; });
     r.t.length === 4 && /شوي؟/.test(r.t[0][0]) && /تكتب لي/.test(r.t[2][0]) && r.t.every(x => x[1]) ? pass('gulf', 'quick replies in Gulf, each with an icon') : fail('gulf', 'replies: ' + JSON.stringify(r.t));
-    /للحين/.test(r.note) && !/لسه/.test(r.note) ? pass('gulf', 'call trial note in Gulf') : fail('gulf', 'call note: ' + r.note);
+    /لحين الربط/.test(r.note) && !/لسه|لحد/.test(r.note) ? pass('gulf', 'call note in simple Arabic') : fail('gulf', 'call note: ' + r.note);
     if (page.errs.length) fail('gulf', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // record.html «الناقص الأول» (#22): the default list puts what the library needs first: words nobody filmed (P1 first),
   // then words filmed by one person, then two; words this signer already has in the library are left out
-  console.log('\n== record: missing first');
+  await sect('record: missing first', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.goto(base + 'record.html#s=d3'); await page.waitForTimeout(1200);
@@ -386,10 +437,11 @@ async function pastWelcome(page) {
     if (page.errs.length) fail('record', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // «أدويتي» (#50): consent once, write a name, ask for it with box/strip; a box photo shows the read name to check and is
   // saved only on «احفظ»; a reply without «name» saves nothing (never «goal»); edit/delete; at most 10
-  console.log('\n== my medicines');
+  await sect('my medicines', async () => {
   for (const vp of PHONES) {
     const tag = `${vp.width}x${vp.height}`;
     const { ctx, page } = await newPage(browser, vp, base);
@@ -440,13 +492,14 @@ async function pastWelcome(page) {
     if (page.errs.length) fail(tag + ' meds', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // document cards: matched on the phone, big drawing with two 48px+ buttons, nothing sent
-  console.log('\n== document cards (375x667)');
+  await sect('document cards (375x667)', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
-    await page.locator('#toolGrid button[data-i="0"]').click(); await page.waitForTimeout(300); // «ترجمة»
+    await face(page); await page.locator('#toolGrid button[data-i="0"]').click(); await page.waitForTimeout(300); // «ترجمة»
     const r = await page.evaluate(() => { docAsk('هات البطاقة لو سمحت'); const b = document.getElementById('docPop');
       return { on: !b.classList.contains('hidden'), word: b.querySelector('.dw').textContent, btns: [...b.querySelectorAll('button')].map(x => x.getBoundingClientRect().height), hs: document.documentElement.scrollWidth - innerWidth }; });
     r.on && /البطاقة/.test(r.word) ? pass('docs', 'ID card shown') : fail('docs', 'no card for «هات البطاقة»');
@@ -459,9 +512,10 @@ async function pastWelcome(page) {
     if (page.errs.length) fail('docs', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // record.html (#74): a phone that gives a landscape 1920×1080 stream while standing upright → the take is saved upright (9:16)
-  console.log('\n== record: upright takes from a landscape camera');
+  await sect('record: upright takes from a landscape camera', async () => {
   {
     const cam = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
     for (const vp of PHONES) {
@@ -501,10 +555,11 @@ async function pastWelcome(page) {
     }
     await cam.close();
   }
+  });
 
   // «استقبل مكالمات (تجريبي)»: number → incoming call → the call screen («مكالمة جاية») → summary → «تمام» wipes the text.
   // wasl-listen / wasl-inbox / wasl-call are mocked with the contracts in the PR; no sound, so each step is checked to vibrate.
-  console.log('\n== receive calls (trial)');
+  await sect('receive calls (trial)', async () => {
   for (const vp of PHONES) for (const mode of ['ask', 'auto']) {
     const tag = `${vp.width}x${vp.height} ${mode}`;
     const ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' });
@@ -527,8 +582,7 @@ async function pastWelcome(page) {
     });
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); } catch (e) {} window.__vib = []; try { navigator.vibrate = p => { window.__vib.push(p); return true; }; } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(700);
-    const card = await page.evaluate(() => { const b = [...document.querySelectorAll('#toolGrid button')].find(x => /استقبل مكالمات/.test(x.textContent)); if (!b) return null; const h = b.getBoundingClientRect().height; b.click(); return { h, tag: /تجريبي/.test(b.textContent) }; });
-    card && card.h >= 48 && card.tag ? pass('receive', `${tag}: home card «استقبل مكالمات · تجريبي»`) : fail('receive', `${tag} card: ` + JSON.stringify(card));
+    await page.evaluate(() => rcvOpen()); // the full receiving screen (consent, ringing); the number card on the home side opens it the first time
     await page.waitForTimeout(250);
     const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
     cons === 7 ? pass('receive', `${tag}: first time: 7 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
@@ -546,10 +600,10 @@ async function pastWelcome(page) {
     const c = await page.evaluate(() => ({ title: document.getElementById('cTitle').textContent, auto: !document.getElementById('cAuto').classList.contains('hidden'),
       quick: document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length, opts: [...document.querySelectorAll('#cOpts button')].map(b => b.textContent),
       bubbles: document.querySelectorAll('#cLog .msg').length, open: document.getElementById('cLogBox').open, end: document.getElementById('cEnd').getBoundingClientRect().height, hs: document.documentElement.scrollWidth - innerWidth }));
-    /مكالمة جاية/.test(c.title) && /تجريبي/.test(c.title) && c.bubbles >= 1 && c.open && c.end >= 56 && c.hs <= 0
+    /مكالمة جاية/.test(c.title) && c.bubbles >= 1 && c.open && c.end >= 56 && c.hs <= 0
       ? pass('receive', `${tag}: «مكالمة جاية (تجريبي)»: live bubbles, big «إنهاء», no sideways scroll`) : fail('receive', `${tag} call: ` + JSON.stringify(c));
     if (mode === 'ask') {
-      c.opts.some(o => /هكتب بنفسي/.test(o)) && !c.quick ? pass('receive', `${tag}: question + options + «هكتب بنفسي»`) : fail('receive', `${tag} options: ` + JSON.stringify(c));
+      c.opts.some(o => /كتب بنفسي/.test(o)) && !c.quick ? pass('receive', `${tag}: question + options + «هكتب بنفسي»`) : fail('receive', `${tag} options: ` + JSON.stringify(c));
       await page.evaluate(() => [...document.querySelectorAll('#cOpts button')].find(b => /أيوه/.test(b.textContent)).click()); await page.waitForTimeout(1800);
       const q = await page.evaluate(() => document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length);
       q === 5 ? pass('receive', `${tag}: 5 ready-answer cards after the question`) : fail('receive', `${tag} ready cards: ${q}`);
@@ -567,9 +621,9 @@ async function pastWelcome(page) {
     const sm = await page.evaluate(() => ({ sum: !document.getElementById('cSum').classList.contains('hidden'), txt: document.getElementById('cSumT').textContent, btn: document.getElementById('cHome').textContent }));
     sm.sum && /الطلب جاهز/.test(sm.txt) && /تمام/.test(sm.btn) ? pass('receive', `${tag}: summary + «تمام»`) : fail('receive', `${tag} summary: ` + JSON.stringify(sm));
     await page.click('#cHome'); await page.waitForTimeout(300);
-    const back = await page.evaluate(() => ({ waiting: document.getElementById('rcv').classList.contains('on') && !document.getElementById('rOn').classList.contains('hidden'), log: document.getElementById('cLog').children.length, tasks: (JSON.parse(localStorage.getItem('wasl_tasks') || '[]') || []).length }));
+    const back = await page.evaluate(() => ({ waiting: !document.getElementById('grpIn').classList.contains('hidden') && document.getElementById('rxSw').getAttribute('aria-checked') === 'true', log: document.getElementById('cLog').children.length, tasks: (JSON.parse(localStorage.getItem('wasl_tasks') || '[]') || []).length }));
     back.tasks === 0 ? pass('receive', `${tag}: nothing from the incoming call kept in «مهامي» (wasl_tasks)`) : fail('receive', `${tag} kept ${back.tasks} task(s) from an incoming call`);
-    await page.click('#rStop'); await page.waitForTimeout(300);
+    await page.click('#rxSw'); await page.waitForTimeout(300); // after a call the user is on the number card
     back.waiting && !back.log && sent.listen.some(x => x.op === 'off') ? pass('receive', `${tag}: «تمام» wipes the text, back to waiting; «إيقاف» → op:off`) : fail('receive', `${tag} after: ` + JSON.stringify({ back, ops: sent.listen.map(x => x.op) }));
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
@@ -651,9 +705,10 @@ async function pastWelcome(page) {
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // «أقرب صيدلية»: a picture card in the pharmacy cards that opens a Google Maps search in a new tab; nothing about the user in the link
-  console.log('\n== nearest pharmacy');
+  await sect('nearest pharmacy', async () => {
   for (const vp of PHONES) {
     const ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [], hits = [];
     page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/net::|ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(m.text()); });
@@ -662,7 +717,7 @@ async function pastWelcome(page) {
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); } catch (e) {} window.__open = []; window.open = (...a) => { window.__open.push(a); return null; };
       const g = navigator.geolocation; if (g) g.getCurrentPosition = g.watchPosition = () => { window.__geo = 1; }; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
-    await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(400);
+    await face(page); await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(400);
     const c = await page.evaluate(() => { const b = document.querySelector('#pics .pic.pmap'); if (!b) return null; const r = b.getBoundingClientRect();
       return { t: b.textContent.trim(), svg: !!b.querySelector('i svg'), w: r.width, h: r.height, top: r.top, bottom: r.bottom, vh: innerHeight, sw: document.documentElement.scrollWidth, cw: innerWidth }; });
     c && c.t === 'أقرب صيدلية' && c.svg && c.w >= 48 && c.h >= 48 && c.bottom <= c.vh && c.top > c.vh / 3 && c.sw <= c.cw
@@ -686,15 +741,16 @@ async function pastWelcome(page) {
     const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'en-US', serviceWorkers: 'block' }); const page = await ctx.newPage();
     await page.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
     await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_ui', '"en"'); } catch (e) {} window.__open = []; window.open = (...a) => { window.__open.push(a); return null; }; });
-    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(300);
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await face(page); await page.click('#sitGrid button[data-i="0"]'); await page.waitForTimeout(300);
     const t = await page.locator('#pics .pic.pmap').textContent(); await page.click('#pics .pic.pmap'); const u = await page.evaluate(() => window.__open[0] && window.__open[0][0]);
     t.trim() === 'Nearest pharmacy' && /query=pharmacy%20near%20me$/.test(u || '') ? pass('nearest pharmacy', 'English: «Nearest pharmacy» → «pharmacy near me»') : fail('nearest pharmacy', 'English: ' + JSON.stringify({ t, u }));
     await ctx.close();
   }
+  });
 
   // «دوّر على دواء» with a fake server: 3 places; the 2nd has it, so the 3rd is never called. Then a monthly call limit on the
   // 2nd call stops the whole run with its reason. Padding on the screen, 48px+ buttons, no sideways scroll.
-  console.log('\n== find a medicine (hunt), fake server');
+  await sect('find a medicine (hunt), fake server', async () => {
   for (const run of ['found', 'limit']) {
     const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
     page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.accept());
@@ -735,9 +791,10 @@ async function pastWelcome(page) {
     if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // ending a call: «إنهاء» waits for the server's final state (12 s at most); the caller hanging up closes the screen by itself
-  console.log('\n== call end');
+  await sect('call end', async () => {
   {
     const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
     page.on('pageerror', e => errs.push(e.message));
@@ -789,10 +846,11 @@ async function pastWelcome(page) {
     if (errs.length) fail('call end', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   // the last words reach the server a few seconds after the line closes: state 'ended' + more:true → the screen waits, the new lines
   // appear, and the summary opens with the whole call; then op:end tells the server the phone has it (held:true), once.
-  console.log('\n== call: the last words after the line closes');
+  await sect('call: the last words after the line closes', async () => {
   await Promise.all([...PHONES.map(vp => ['outgoing', vp]), ['incoming', PHONES[0]], ['stuck', PHONES[0]], ['old server', PHONES[0]]].map(async ([run, vp]) => {
     const tag = `${vp.width}x${vp.height} ${run}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = [];
     page.on('pageerror', e => errs.push(e.message));
@@ -839,9 +897,10 @@ async function pastWelcome(page) {
     if (errs.length) fail('last words', tag + ' page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }));
+  });
 
   // the smart service (Claude on the server) is down, e.g. its key expired: say so plainly, not «النت ضعيف» / «الصورة مش واضحة»
-  console.log('\n== smart service down');
+  await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.unroute('**/*');
@@ -865,6 +924,7 @@ async function pastWelcome(page) {
     if (page.errs.length) fail('ai down', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+  });
 
   await browser.close(); srv.close();
   console.log(failures ? `\n${failures} problem(s) found.` : '\nAll good.');
