@@ -122,12 +122,24 @@ details.guide summary::after{content:'＋';margin-inline-start:auto;font-size:22
 </head>
 <body>
 
+<!-- ============ lock ============ -->
+<div id="lock">
+<header><div class="brand"><div><b>صفحة فريق بَدالَك</b><small>محتاجة كود</small></div></div></header>
+<main><section class="card">
+<h2>اكتب كود الفريق</h2>
+<label class="f">الكود<input type="text" id="lockIn" dir="ltr" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<p class="err hidden" id="lockErr" role="alert"></p>
+<button class="go" type="button" id="lockGo">افتح الصفحة</button>
+<p class="note">الكود بيتكتب مرة واحدة على كل موبايل. تسجيلاتك محفوظة على الموبايل، ومش بتتأثر بالكود.</p>
+</section></main>
+</div>
+
 <!-- ============ setup ============ -->
-<div id="setup">
+<div id="setup" class="hidden">
 <header>
 <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>تصوير مكتبة الإشارات</small></div></div>
 <h1>تصوير إشارات لغة الإشارة المصرية</h1>
-<p>الفيديوهات بتتحفظ على الموبايل ده بس، لحد ما تحمّلها وتبعتها لمحمد.</p>
+<p>الفيديوهات بتتحفظ على الموبايل ده بس، لحد ما تحمّلها وتبعتها لفريق بَدالَك.</p>
 </header>
 <main>
 <section class="card" id="whoCard">
@@ -167,13 +179,12 @@ details.guide summary::after{content:'＋';margin-inline-start:auto;font-size:22
 <p class="note" id="expMsg"></p>
 <div class="parts" id="parts"></div>
 <button class="btn warn" type="button" id="freeBtn">امسح اللي اتحمّل من الموبايل</button>
-<p class="note">امسح بس بعد ما محمد يقولك إن الملفات وصلته.</p>
+<p class="note">امسح بس بعد ما فريق بَدالَك يقولك إن الملفات وصلت.</p>
 </section>
 
 <section class="card" id="revCard">
-<h2>ابعت لأ. ميادة تراجع</h2>
-<p class="note">بيتبعت آخر أخدة «تمام» لكل إشارة من كل شخص. أ. ميادة بتفتح لينك على موبايلها وتقول صح ولا تتعاد.</p>
-<label class="f">كود الفريق<input type="text" id="revCode" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="الكود اللي معاك من محمد"></label>
+<h2>ابعت لخبيرة الإشارة تراجع</h2>
+<p class="note">بيتبعت آخر أخدة «تمام» لكل إشارة من كل شخص. الخبيرة بتفتح لينك على موبايلها، وتكتب كود الفريق، وتقول صح ولا تتعاد.</p>
 <button class="btn dark" type="button" id="revSend">ابعت للمراجعة</button>
 <p class="note" id="revMsg"></p>
 <div class="hidden" id="revLinkBox" style="display:flex;flex-direction:column;gap:8px">
@@ -223,11 +234,11 @@ details.guide summary::after{content:'＋';margin-inline-start:auto;font-size:22
 <li>2 لـ 3 أشخاص، منهم <b>واحد أصم على الأقل</b> لغته الأولى الإشارة المصرية.</li>
 <li>كل شخص يوافق على التصوير الأول من زرار «الموافقة على التصوير».</li>
 </ul>
-<h3>إزاي تبعت الفيديوهات لمحمد</h3>
+<h3>إزاي تبعت الفيديوهات لفريق بَدالَك</h3>
 <ul>
 <li>في آخر كل يوم تصوير: دوس «حمّل الكل». هيطلع ملف ZIP أو أكتر (كل ملف حوالي 20 ميجا)، فيه الفيديوهات وملف الموافقة.</li>
-<li>دوس «شارك» جنب كل ملف وابعته لمحمد على واتساب <b>كمستند</b> (مش كفيديو، عشان الجودة ما تقلّش)، أو ارفعه على Google Drive وابعتله الرابط.</li>
-<li>لما محمد يقول إنه وصل: دوس «امسح اللي اتحمّل» عشان تفضّي مساحة.</li>
+<li>دوس «شارك» جنب كل ملف وابعته للفريق على واتساب <b>كمستند</b> (مش كفيديو، عشان الجودة ما تقلّش)، أو ارفعه على Google Drive وابعتله الرابط.</li>
+<li>لما الفريق يقول إنه وصل: دوس «امسح اللي اتحمّل» عشان تفضّي مساحة.</li>
 <li>ما تمسحش بيانات المتصفح، وما تفتحش الصفحة في التصفح المتخفي: الفيديوهات محفوظة جوه المتصفح.</li>
 </ul>
 </details>
@@ -324,8 +335,9 @@ const listsNow=()=>isMeasure()?[MLIST,...LISTS]:LISTS;
 function fixList(){if(isMeasure()){if(!S.userList&&S.list==='NEED')S.list='LIBM'}else if(S.list==='LIBM')S.list='NEED'}
 const LNAME=k=>([MLIST,...LISTS].find(l=>l[0]===k)||[k,k])[1];
 /* internal ids stay in file names only; the screen shows names */
-/* [id, name, what they do]. Ids are in clip file names: never change them. First names only (the repo is public). */
-const PEOPLE=[['d1','رحمة','صمّاء، بتعمل الإشارة'],['d2','محمد','أصم، بيعمل الإشارة'],['f2','إسراء','سامعة، بتقرا الكلمة'],['f1','أ. ميادة','خبيرة الإشارة']];
+/* [id, name, what they do]. Ids are in clip file names: never change them. The names are not in this file (the repo is
+   public): the server sends them after the team code, and the phone keeps them for days without a network. */
+let PEOPLE=[];
 /* not filming this round: kept in PEOPLE (names of old clips), hidden from «مين بيصوّر» */
 const HIDE=new Set(['f1','f2']);
 let EXTRA=[];
@@ -413,7 +425,7 @@ async function storage(){
  const m=$('meter'),w=$('stWarn');m.className='meter';w.className='alert hidden';
  if(quota){const used=Math.min(1,(quota-free)/quota);m.firstElementChild.style.width=Math.max(2,used*100)+'%';
   if(free<150e6){m.classList.add('full');w.className='alert full';w.textContent='⛔ المساحة خلصت تقريباً. حمّل الملفات وابعتها، وبعدين امسح اللي اتحمّل قبل ما تكمّل.'}
-  else if(free<500e6){m.classList.add('low');w.className='alert low';w.textContent='⚠️ المساحة قرّبت تخلص. حمّل الملفات دلوقتي، وامسح اللي اتحمّل بعد ما محمد يأكد إنه وصله.'}}
+  else if(free<500e6){m.classList.add('low');w.className='alert low';w.textContent='⚠️ المساحة قرّبت تخلص. حمّل الملفات دلوقتي، وامسح اللي اتحمّل بعد ما الفريق يأكد إنه وصل.'}}
  else m.firstElementChild.style.width='0';
  const freeable=S.takes.filter(t=>t.exported&&!t.freed);
  $('freeBtn').disabled=!freeable.length;$('freeBtn').textContent=freeable.length?`امسح اللي اتحمّل من الموبايل (${freeable.length} أخدة، ${mb(freeable.reduce((a,t)=>a+t.size,0))})`:'امسح اللي اتحمّل من الموبايل';
@@ -422,7 +434,7 @@ async function storage(){
 
 /* ---------- setup screen ---------- */
 function drawSetup(){
- if(HIDE.has(S.signer)){S.signer=PEOPLE[0][0];S.picked=false;ls.set('wasl_rec_signer',S.signer)}
+ if(HIDE.has(S.signer)){S.signer=(PEOPLE[0]||['d1'])[0];S.picked=false;ls.set('wasl_rec_signer',S.signer)}
  chips($('codes'),signerItems(),S.signer,v=>{pickSigner(v);$('codeIn').value='';drawSetup()});
  const c=S.consent[S.signer];$('cStat').classList.toggle('okay',!!c);
  const other=nameOff(S.signer);if(other)$('cStat').classList.remove('okay');
@@ -600,17 +612,16 @@ function drawSearch(){const q=normAr($('sIn').value.trim()),box=$('sres');box.in
 
 /* ---------- send for review (Wasl - Sign Review on the NRG server) ---------- */
 const REV_API='https://api.nrg-egypt.com/webhook/wasl-review';
-async function revCall(body){const r=await fetch(REV_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({k:'wasl-nrg-2026'},body))});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||j.why||('http '+r.status));return j}
+async function revCall(body){const r=await fetch(REV_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({k:'wasl-nrg-2026'},body))});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j.error==='blocked'&&j.why)||j.error||('http '+r.status));return j}
 const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob)});
-const REV_ERR={code:'الكود غلط. اتأكد منه مع محمد.',closed:'اللينك ده اتقفل. دوس «ابدأ لينك جديد».',file:'فيديو منهم كبير أو بايظ.','code-tries':'محاولات كتير بكود غلط. جرّب بكره.',rate:'استنى شوية وجرّب تاني.',blocked:'السيرفر رفض الطلب.'};
+const REV_ERR={code:'الكود اتغيّر. افتح الصفحة من جديد واكتب الكود الجديد. تسجيلاتك محفوظة.',closed:'اللينك ده اتقفل. دوس «ابدأ لينك جديد».',file:'فيديو منهم كبير أو بايظ.','code-tries':'محاولات كتير بكود غلط. جرّب بكره.',rate:'استنى شوية وجرّب تاني.',blocked:'السيرفر رفض الطلب.'};
 function revLinkUrl(b){return 'https://badalak.nrg-egypt.com/review.html#'+b}
-function drawRev(){const b=ls.get('wasl_rev_batch','');$('revCode').value=$('revCode').value||ls.get('wasl_rev_code','');
+function drawRev(){const b=ls.get('wasl_rev_batch','');
  const box=$('revLinkBox');box.classList.toggle('hidden',!b);if(!b)return;const u=revLinkUrl(b);$('revLink').value=u;
- $('revWa').href='https://wa.me/?text='+encodeURIComponent('أهلاً أ. ميادة، دي إشارات بَدالَك للمراجعة. افتحي اللينك وقولي على كل إشارة صح ولا تتعاد:\n'+u)}
+ $('revWa').href='https://wa.me/?text='+encodeURIComponent('أهلاً، دي إشارات بَدالَك للمراجعة. افتحي اللينك، واكتبي كود الفريق، وقولي على كل إشارة صح ولا تتعاد:\n'+u)}
 function revPending(b){const best={};S.takes.filter(t=>t.status==='ok'&&!t.freed).forEach(t=>{const k=t.id+'__'+t.signer;if(!best[k]||t.take>best[k].take)best[k]=t});
  return Object.values(best).filter(t=>t.rev!==b)}
-$('revSend').onclick=async()=>{const code=$('revCode').value.trim();if(!code){$('revCode').focus();return toast('اكتب كود الفريق الأول')}
- ls.set('wasl_rev_code',code);const btn=$('revSend'),msg=$('revMsg');btn.disabled=true;
+$('revSend').onclick=async()=>{const code=ls.get(LOCK_KEY,'');const btn=$('revSend'),msg=$('revMsg');btn.disabled=true;
  try{let b=ls.get('wasl_rev_batch','');
   if(!b){msg.textContent='بنعمل لينك مراجعة...';const j=await revCall({action:'new',code,title:'إشارات بَدالَك'});b=j.batch;ls.set('wasl_rev_batch',b);drawRev()}
   const list=revPending(b);if(!list.length){msg.textContent='مفيش تسجيلات «تمام» جديدة تتبعت.';return}
@@ -619,7 +630,7 @@ $('revSend').onclick=async()=>{const code=$('revCode').value.trim();if(!code){$(
    const blob=await getBlob(t.name);if(!blob){n++;continue}
    await revCall({action:'up',code,b,sign_id:t.id,meaning:(byId[t.id]||{}).ar||t.id,who:pname(t.signer),take:t.take,mime:t.mime||blob.type,data:await b64(blob)});
    t.rev=b;await saveMeta(t);n++}
-  msg.textContent=`✓ اتبعت ${n}. ابعت اللينك لأ. ميادة.`;
+  msg.textContent=`✓ اتبعت ${n}. ابعت اللينك لخبيرة الإشارة.`;
  }catch(e){msg.textContent='ما اتبعتش: '+(REV_ERR[e.message]||'فيه مشكلة في النت أو السيرفر. جرّب تاني.')}
  finally{btn.disabled=false}};
 $('revCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('revLink').value);toast('اتنسخ')}catch(e){$('revLink').select()}};
@@ -667,20 +678,39 @@ function drawParts(){const box=$('parts');box.innerHTML='';S.parts.forEach((p,i)
  if(navigator.canShare&&(()=>{try{return navigator.canShare({files:[f]})}catch(e){return false}})())d.appendChild(el('button',{type:'button',class:'btn',on:{click:async()=>{try{await navigator.share({files:[f],title:p.name,text:'تسجيلات إشارات بَدالَك'});await markExported(p)}catch(e){}}}},'↗ شارك (واتساب / درايف)'));
  box.appendChild(d)})}
 $('expAll').onclick=()=>exportZips(false);$('expNew').onclick=()=>exportZips(true);
-$('freeBtn').onclick=async()=>{const b=$('freeBtn');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='متأكد إن محمد استلم الملفات؟ دوس تاني للمسح';setTimeout(()=>{delete b.dataset.sure;storage()},5000);return}
+$('freeBtn').onclick=async()=>{const b=$('freeBtn');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='متأكد إن الفريق استلم الملفات؟ دوس تاني للمسح';setTimeout(()=>{delete b.dataset.sure;storage()},5000);return}
  delete b.dataset.sure;const fr=S.takes.filter(t=>t.exported&&!t.freed);
  await tx(['meta','blobs'],'readwrite',([a,bl])=>{fr.forEach(t=>{t.freed=true;a.put(t,t.name);bl.delete(t.name)})});
  S.parts.forEach(p=>URL.revokeObjectURL(p.url));S.parts=[];drawParts();$('expMsg').textContent='';toast(`اتمسحت ${fr.length} أخدة من الموبايل`);drawSetup()};
 
+/* ---------- lock: nothing of the team (names, lists, takes) is drawn before the server accepts the team code ----------
+   The code is checked on the server only. A phone that opened before still opens with no network, so filming never stops. */
+const LOCK_KEY='wasl_rev_code',LOCK_TEAM='wasl_rec_team';
+const digits=t=>String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+const LOCK_ERR={code:'الكود غلط. راجعه مع فريق بَدالَك.','code-tries':'محاولات كتير بكود غلط. جرّب بكره.',rate:'استنى شوية وجرّب تاني.'};
+let opened=false;
+function openWith(people){if(opened)return;opened=true;PEOPLE=(people||[]).filter(p=>Array.isArray(p)&&p.length===3);$('lock').classList.add('hidden');$('setup').classList.remove('hidden');init()}
+async function unlock(code,typed){
+ const e=$('lockErr'),b=$('lockGo');e.classList.add('hidden');b.disabled=true;
+ try{const j=await revCall({action:'team',code});if(!Array.isArray(j.people))throw new Error('old');ls.set(LOCK_KEY,code);ls.set(LOCK_TEAM,j.people);openWith(j.people)}
+ catch(x){const m=x.message;
+  if(m==='code'&&!typed){ls.set(LOCK_KEY,'');ls.set(LOCK_TEAM,null)}
+  const kept=ls.get(LOCK_TEAM,null);if(m!=='code'&&!typed&&kept)return openWith(kept);
+  e.textContent=m==='code'&&!typed?'الكود اتغيّر. اكتب الكود الجديد.':LOCK_ERR[m]||'مش قادرين نوصل للسيرفر. اتأكد من النت وجرّب تاني.';e.classList.remove('hidden')}
+ finally{b.disabled=false}}
+$('lockGo').onclick=()=>{const c=digits($('lockIn').value);if(!c)return $('lockIn').focus();unlock(c,true)};
+$('lockIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockGo').click()});
+{const c=ls.get(LOCK_KEY,'');if(c)unlock(c,false)}
+
 /* ---------- start ---------- */
-(async function init(){
+async function init(){
  EXTRA=ls.get('wasl_rec_people',[])||[];{const h=/[#&]s=([a-z]\d{1,2})/i.exec(location.hash);S.signer=(h&&decodeURIComponent(h[1]))||ls.get('wasl_rec_signer','d1');S.picked=false}S.list=ls.get('wasl_rec_list','NEED');S.pos=ls.get('wasl_rec_pos',{})||{};S.cam=ls.get('wasl_rec_cam','environment');S.dur=Math.min(6,Math.max(3,+ls.get('wasl_rec_dur',4)||4));
  if(![MLIST,...LISTS].some(l=>l[0]===S.list))S.list='NEED';
  try{await loadAll()}catch(e){$('sErr').textContent='المتصفح ده مش بيحفظ الفيديوهات (ممكن يكون تصفح متخفي). افتح الصفحة في Chrome أو Safari العادي.';$('sErr').classList.remove('hidden')}
  try{await loadVocab();await loadLib()}catch(e){$('sErr').textContent='قايمة الإشارات ما اتحمّلتش. اتأكد من النت وافتح الصفحة تاني.';$('sErr').classList.remove('hidden')}
  drawSetup();drawRev();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-})();
+}
 </script>
 </body>
 </html>
