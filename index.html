@@ -325,6 +325,8 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .hdoors .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:190px;border-radius:28px;padding:16px 18px 18px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
 .hdoors .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}.hdoors .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
 .hdoors .hbg{position:absolute;inset-inline-end:-10px;bottom:-34px;width:160px;height:160px;opacity:.16;pointer-events:none}.hdoors .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
+/* three doors: lower, side by side with the icon, so the third is not under «طوارئ» */
+.hdoors.d3{gap:10px}.hdoors.d3 .hbig{min-height:124px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.hdoors.d3 .hbig .si{position:static;flex-shrink:0}.hdoors.d3 .hbig b{font-size:27px}.hdoors.d3 .hbig small{font-size:15.5px}@media (max-height:700px){.hdoors.d3 .hbig{min-height:92px}}
 .hdoors .tx{position:relative}.hdoors .hbig b{font-size:32px;line-height:1.25}.hdoors .hbig small{font-size:17px;opacity:.95}
 @media (max-height:700px){#homeMain .hbig:nth-child(2),#homeMain .hbig:nth-child(3){min-height:124px}#homeMain .hbig:nth-child(2) b,#homeMain .hbig:nth-child(3) b{font-size:23px}#homeMain .hbig:nth-child(2) small,#homeMain .hbig:nth-child(3) small{font-size:13.5px}
  .hdoors{gap:10px}.hdoors .hbig{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.hdoors .hbig .si{position:static;width:46px;height:46px}.hdoors .hbig .si svg{width:26px;height:26px}.hdoors .hbig b{font-size:26px}.hdoors .hbig small{font-size:15px}}
@@ -538,7 +540,9 @@ html.en:not(.tr) body{visibility:hidden}
 .simbadge{font-size:13px;font-weight:800;background:#FFF1C2;color:#5C4300;border:1px solid #D9B84A;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .cerr{margin:0;color:#B3261E;font-weight:700;font-size:15px;line-height:1.5}
 .crecent{display:flex;flex-wrap:wrap;gap:8px}.crecent .chip{direction:ltr}
-.chunt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E1EFF1;color:#14505C;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15px}.chunt.hidden{display:none}.chunt button{min-height:48px;border-radius:12px;padding:0 12px;font-weight:800}
+.chunt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E1EFF1;color:#14505C;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15px}.chunt.hidden{display:none}
+/* moving on to the next pharmacy: big and clear, for users who read a little */
+.chunt.next{flex-direction:column;align-items:stretch;gap:10px;background:#1F6F80;color:#fff;padding:16px 14px;text-align:center;font-size:clamp(22px,6.4vw,28px);line-height:1.35}.chunt.next small{display:block;font-size:clamp(17px,4.8vw,20px);font-weight:700;opacity:.92;margin-top:4px}.chunt.next button{background:#fff;color:#14505C;border:0}.chunt button{min-height:48px;border-radius:12px;padding:0 12px;font-weight:800}
 .hplaces{display:flex;flex-direction:column;gap:8px}.hplace{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid #D6E4E7;border-radius:14px;padding:10px 12px}.hplace.now{border-color:#1F6F80;background:#F1F8F9}.hplace b{font-size:17px}.hplace small{font-size:14px;color:#3D4B4F}.hst{font-weight:800;font-size:16px;margin-top:4px}.hline{font-size:15px;line-height:1.6}
 .hhold{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;min-height:48px}.hhold input{width:26px;height:26px}
 .cheard{background:#000;color:#ffd7b0;border-radius:16px;padding:10px 14px;min-height:92px;flex-shrink:0}
@@ -1991,7 +1995,7 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','عايز أروح مشوار، وأعرف الأجرة كام':'أبي أروح مشوار، وأعرف الأجرة كم','عايز أروح: ':'أبي أروح: ','عايز في البنك: ':'أبي في البنك: ','عايز أفتح حساب في البنك':'أبي أفتح حساب في البنك','عايز أستفسر عن الكارت أو الحساب بتاعي':'أبي أستفسر عن البطاقة أو الحساب حقي','عايز أسحب فلوس من حسابي':'أبي أسحب فلوس من حسابي','عايز أودع فلوس في حسابي':'أبي أودع فلوس في حسابي','عايز أصرف أو أودع شيك':'أبي أصرف أو أودع شيك','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
-Object.assign(EN,{'إجراء مكالمة':'Make a call','لهجة بدالك':'Badalak speaks','رسائل':'Messages','استقبال مكالمة':'Receive a call','بدالك يتصل ويتكلم عنك':'Badalak calls and speaks for you','دواء':'Medicine','طلب':'Order','مواعيد':'Hours',
+Object.assign(EN,{'ابحث عن دواء':'Find a medicine','بدالك يتصل بالصيدليات حتى يجده':'Badalak calls pharmacies until it finds it','إجراء مكالمة':'Make a call','لهجة بدالك':'Badalak speaks','رسائل':'Messages','استقبال مكالمة':'Receive a call','بدالك يتصل ويتكلم عنك':'Badalak calls and speaks for you','دواء':'Medicine','طلب':'Order','مواعيد':'Hours',
 'أريد حجز كشف عند الطبيب':'I want to book a visit with the doctor','أريد أن أسأل إن كان هذا الدواء متوفرًا: ':'I want to ask if they have this medicine: ','أريد أن أسأل عن طلب: ':'I want to ask about an order: ','أريد معرفة مواعيد العمل':'I want to know the opening hours',
 'اترك التطبيق مفتوحًا لتصلك المكالمات.':'Keep the app open so calls can reach you.','فهمت':'Got it','رسالة واتساب للصيدلية':'WhatsApp message to the pharmacy'});
 Object.assign(EN,{'مكالمات':'Calls','بدالك يتصل ويرد عنك':'Badalak calls and answers for you','رقمك على بدالك':'Your Badalak number','بدالك يرد عنك':'Badalak answers for you','اتصل بـ':'Call','رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح':'A test number until a phone company joins · keep the app open'});
@@ -3766,7 +3770,7 @@ const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c[0]
 const HNV=['#1F3D4B','#13262F','rgba(19,38,47,.45)'],HTL=['#2A9AAA','#1C6F7C','rgba(28,111,124,.45)'],HGR=['#3BA776','#23835A','rgba(35,131,90,.45)'],HOR=['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],HPU=['#8C7BD8','#6553B8','rgba(101,83,184,.45)'];
 const gHead=t=>`<div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr(t)}</b></div>`;
 $('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',HOR,'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',HNV,'مكالمات','بدالك يتصل ويرد عنك')+hBig('msg','msg',HGR,'رسائل','الصوت إلى نص، واكتب لي رسالة')+`</div>`+
- `<div class="hgrp hidden" id="grpCall">${gHead('مكالمات')}<div class="hdoors">`+hBig('out','phone',HNV,'إجراء مكالمة','بدالك يتصل ويتكلم عنك')+hBig('in','phonein',HTL,'استقبال مكالمة','بدالك يرد عنك')+`</div></div>`+
+ `<div class="hgrp hidden" id="grpCall">${gHead('مكالمات')}<div class="hdoors${huntOn()?' d3':''}">`+hBig('out','phone',HNV,'إجراء مكالمة','بدالك يتصل ويتكلم عنك')+hBig('in','phonein',HTL,'استقبال مكالمة','بدالك يرد عنك')+(huntOn()?hBig('hunt','pill',HGR,'ابحث عن دواء','بدالك يتصل بالصيدليات حتى يجده'):'')+`</div></div>`+
  `<div class="hgrp hidden" id="grpMsg">${gHead('رسائل')}<div class="hdoors">`+hBig('aud','voice',HPU,'ترجمة الصوت إلى نص','رسالة صوتية أو فيديو قصير')+hBig('wrt','pen',HGR,'اكتب لي رسالة','واتساب أو إيميل، وأشرح لك أي رسالة')+`</div></div>`+
  `<div class="hgrp hidden" id="grpIn">${gHead('استقبال مكالمة')}`+
  `<div class="rxcard" id="rxCard"><b class="rxct">${tr('رقمك على بدالك')}</b><bdi dir="ltr" class="rxcn" id="rxCN">+1 ••• ••• ••••</bdi>`+
@@ -3780,7 +3784,7 @@ const HGRP={call:'grpCall',in:'grpIn',msg:'grpMsg',face:'grpFace'};
 function homeGroup(g){g=HGRP[g]?g:'';try{sessionStorage.setItem('wasl_grp',g)}catch(e){}$('homeMain').classList.toggle('hidden',!!g);for(const k in HGRP)$(HGRP[k]).classList.toggle('hidden',k!==g);$('hWave').classList.toggle('hidden',!!g);if(g==='in'&&window.rxSync)rxSync();const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
 /* one step back: «استقبال مكالمة» goes back to «مكالمات», everything else to the home doors */
 function homeUp(){homeGroup($('grpIn').classList.contains('hidden')?'':'call')}
-const HDO={out:placeCall,aud:()=>audOpen(),wrt:()=>wrOpen()};
+const HDO={hunt:()=>huntOpen(),out:placeCall,aud:()=>audOpen(),wrt:()=>wrOpen()};
 $('picHome').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(HDO[g])HDO[g]();else homeGroup(g)}));
 $('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);homeUp()});
 function startSit(g){drawPics(null);taskPhoto=null;$('goal').value=g;$('startTask').click()}
@@ -3946,7 +3950,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <p class="cus">🇺🇸 ${tr('رقم أمريكي')}</p>
 <div class="cheard" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
-<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div></div>
+<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
 <div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button></div>
@@ -4038,7 +4042,7 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  if(lw){$('cSaidT').innerHTML=nums(lw.t);$('cSaid').classList.remove('hidden')}
  if(d.summary)CL.summary=d.summary;
  const p=d.pending,key=p?JSON.stringify(p):'';
- if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
+ if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;clearInterval(CL.autoT);$('cAutoN').classList.add('hidden');$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
   if(p&&p.ok){$('cOkT').innerHTML=nums(p.say);$('cOk').classList.remove('hidden');buzz([200,100,200]);showBox('cOk')}
   else if(p&&p.type){$('cType').classList.remove('hidden');$('cIn').placeholder=p.q||tr('اكتب اللي عايز بدالك يقوله');$('cIn').focus();showBox('cType')}
   else if(p){$('cQ').textContent=p.q||tr('تختار إيه؟');const opts=(p.o&&p.o.length?p.o.slice():[tr('أيوه'),tr('لأ')]);
@@ -4048,7 +4052,7 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
     if(/اكتب|هكتب|أكتب|بنفسي/.test(c)||/\btype\b|\bwrite\b|myself/i.test(c)){CL.typeFor='';$('cDecide').classList.add('hidden');$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType');return}
     callReply('decision',c)});
    if(p.k&&p.k.length)drawCards('cCards',p.k);
-   $('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide')}}
+   $('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide');huntAuto(key)}}
  $('call').classList.toggle('asking',!!p&&!CL.ending);
  if(CL.incoming&&!CL.auto&&!CL.ending)$('cQuick').classList.toggle('hidden',!!p); // a question on screen: its own answers; the ready cards come back after
  const st=d.state||'';
@@ -4103,7 +4107,7 @@ async function callEnd(){if(!CL||CL.over){CL=null;show('home');return}
    Nothing about the run is kept on the server; the list and the results stay on this phone. Every word goes through tr(). */
 const NEAR_URL=API_BASE+'wasl-near';
 let HU=null,CALL_WHY='';
-const HUNT_ST={wait:'⏸ لسه',calling:'📞 بدالك بيتصل دلوقتي…',yes:'✅ موجود',no:'❌ مش عندهم',unk:'❔ ما عرفناش أكيد',noans:'📵 ما ردّوش',skip:'⏭ ما اتصلناش'};
+const HUNT_ST={wait:'⏸ لسه',calling:'📞 بدالك بيتصل دلوقتي…',yes:'✅ موجود',no:'❌ مش عندهم',alt:'🔁 عندهم بديل',later:'⏰ طلبوا الاتصال لاحقًا',unk:'❔ ما عرفناش أكيد',noans:'📵 ما ردّوش',skip:'⏭ ما اتصلناش'};
 Object.assign(EN,{
 'إنت فين؟ (المنطقة)':'Where are you? (area)',
 'اكتب اسم الدواء أو الحاجة اللي عايزها.':'Write the name of the medicine or thing you want.',
@@ -4113,7 +4117,6 @@ Object.assign(EN,{
 'بفكر في الرد...':'Reading the answer...',
 'بيدوّر...':'Searching...',
 'دوّر تاني':'Search again',
-'ابحث عن دواء':'Find a medicine',
 'غالباً قافل':'Probably closed',
 'فاتح دلوقتي':'Open now',
 'كمّل':'Continue',
@@ -4138,6 +4141,17 @@ Object.assign(EN,{
 'مش واضح إنت عايز إيه. اكتب اسم الدواء بس.':'It is not clear what you want. Write just the medicine name.',
 '⏭ ما اتصلناش':'⏭ Not called',
 '⏸ لسه':'⏸ Not yet',
+'🔁 عندهم بديل':'🔁 They have something else',
+'⏰ طلبوا الاتصال لاحقًا':'⏰ They asked us to call later',
+'إذا لم تختر، يكمل بدالك وحده بعد {n} ثوانٍ.':'If you do not choose, Badalak goes on by itself in {n} seconds.',
+'لم يحجزوه لك. اتصل بهم إذا أردته.':'They are not keeping it for you. Call them if you want it.',
+'بدالك يتصل بالصيدلية التالية':'Badalak is calling the next pharmacy',
+'ردوا على المكالمة ولم يقولوا شيئًا.':'They picked up and said nothing.',
+'هذه تجربة، ولم نتصل بالصيدلية فعلًا.':'This is a simulation. We did not really call the pharmacy.',
+'انتهت المكالمات الحقيقية المتاحة اليوم. أكمل غدًا.':'The real calls for today are used up. Continue tomorrow.',
+'لم نجد الدواء نفسه. قالوا إن عندهم:':'We did not find this medicine. They said they have:',
+'اسأل طبيبك أو الصيدلي قبل أن تأخذ دواءً آخر.':'Ask your doctor or the pharmacist before you take a different medicine.',
+'يمكنك الاتصال بهم لاحقًا:':'You can call them later:',
 '✅ موجود':'✅ They have it',
 '❌ مش عندهم':'❌ They don\'t have it',
 '❔ ما عرفناش أكيد':'❔ Not sure',
@@ -4157,6 +4171,7 @@ function huntBuild(){$('hunt').innerHTML=`<div class="top"><button class="back" 
 <button class="btn or startbig" id="hFind">${tr('🔎 دوّر')}</button>
 </div>
 <div id="hList" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+<div class="chunt next hidden" id="hNext" role="status"></div>
 <p class="lead" id="hHead"></p>
 <div id="hPlaces" class="hplaces"></div>
 <label class="hhold"><input type="checkbox" id="hHold" checked> ${tr('لو موجود، يحجزهولي على اسمي')}</label>
@@ -4191,26 +4206,47 @@ async function huntFind(){const what=$('hWhat').value.trim(),area=$('hArea').val
   callErr('hErr',tr((e&&W[e.why])||(aiDown(e)?AI_DOWN:'النت ضعيف. جرّب تاني.')))}
  finally{$('hFind').disabled=false;$('hFind').textContent=tr('🔎 دوّر')}}
 function huntDraw(){if(!HU)return;$('hHead').textContent=tr('لقيت {n} أماكن لـ «{w}»:',{n:HU.places.length,w:HU.what});
- $('hPlaces').innerHTML=HU.places.map((p,i)=>`<div class="hplace${HU.run&&i===HU.i&&p.st==='calling'?' now':''}"><b>${i+1}. ${esc(p.place||tr('مكان'))}</b>${p.area?`<small>${esc(p.area)}</small>`:''}<small><bdi dir="ltr">${esc(p.phone)}</bdi>${p.open==='yes'?' · '+tr('فاتح دلوقتي'):p.open==='no'?' · '+tr('غالباً قافل'):''}</small><span class="hst">${tr(HUNT_ST[p.st]||HUNT_ST.wait)}</span>${p.line?`<span class="hline">${nums(p.line)}</span>`:''}</div>`).join('')}
+ $('hPlaces').innerHTML=HU.places.map((p,i)=>`<div class="hplace${HU.run&&i===HU.i&&p.st==='calling'?' now':''}"><b>${i+1}. ${esc(p.place||tr('مكان'))}</b>${p.area?`<small>${esc(p.area)}</small>`:''}<small><bdi dir="ltr">${esc(p.phone)}</bdi>${p.open==='yes'?' · '+tr('فاتح دلوقتي'):p.open==='no'?' · '+tr('غالباً قافل'):''}</small><span class="hst">${tr(HUNT_ST[p.st]||HUNT_ST.wait)}${p.sim?` <span class="simbadge">${tr('محاكاة')}</span>`:''}</span>${p.line?`<span class="hline">${nums(p.line)}</span>`:''}</div>`).join('')}
 function huntRun(){if(!HU||HU.run)return;HU.hold=$('hHold').checked;HU.run=true;HU.stop=false;HU.i=0;
  $('hGo').classList.add('hidden');$('hStop').classList.remove('hidden');$('hHold').disabled=true;huntNext()}
-function huntGoal(){const p=profile(),nm=String(p.name||'').slice(0,30);
- if(UI==='en')return ('Ask whether they have '+HU.what+' now, and its price.'+(HU.hold?' If they have it, ask them to keep it aside under the name '+(nm||'the customer')+' and until when.':'')+' This is only a question: do not order or pay. If they do not have it, thank them and end the call.').slice(0,300);
- return ('اسأل عندهم '+HU.what+' دلوقتي ولا لأ، وبكام.'+(HU.hold?' لو عندهم، اطلب يحجزوه على اسم '+(nm||'صاحب الطلب')+' واسأل لحد إمتى.':'')+' دي مكالمة سؤال بس: ما تطلبش ولا تدفع. لو مش عندهم اشكرهم واقفل.').slice(0,300)}
+/* what Badalak is asked to do in each call. The server keeps 300 characters, so a long name is cut here, never the rules at the end.
+   The words «الصيدلية» and «دواء» make the simulator answer as a pharmacy; «يشيلوه» (keep it) instead of «يحجزوه», which it takes for a doctor's booking.
+   A different medicine or «call later» must not stop the round: Badalak takes the details, thanks them and hangs up; the user decides after the calls. */
+function huntGoal(){const p=profile(),nm=String(p.name||'').trim().slice(0,20),W=t=>HU.what.slice(0,Math.max(20,300-t.length));
+ if(UI==='en'){const n=nm||'the customer',t='Ask the pharmacy about the medicine '+'\n'+': in stock now, and the price?'+(HU.hold?' If they have the same name and strength, ask to keep it aside for '+n+', until when.':'')+' Do not order or pay. Another strength, another medicine, or call later: agree to nothing, note it, thank them and hang up.';return t.replace('\n',W(t))}
+ const n=nm||'صاحب الطلب',t='اسأل الصيدلية عن دواء '+'\n'+': موجود دلوقتي وبكام؟'+(HU.hold?' لو موجود بنفس الاسم والتركيز، اطلب يشيلوه باسم '+n+' واعرف لحد إمتى.':'')+' مكالمة سؤال بس: ما تطلبش ولا تدفع. لو عندهم تركيز تاني أو بديل أو قالوا كلمونا بعدين، ما توافقش على حاجة: اعرف اسمه وسعره وقول هنبلّغ، واشكرهم واقفل.';
+ return t.replace('\n',W(t))}
 async function huntNext(){if(!HU)return;
  if(HU.stop){HU.places.forEach(p=>{if(p.st==='wait')p.st='skip'});return huntDone()}
  const p=HU.places[HU.i];if(!p)return huntDone();
- p.st='calling';huntDraw();
+ p.st='calling';$('hNext').classList.add('hidden');huntDraw();
  callOpen(huntGoal());$('cNum').value=p.phone;huntBanner();CALL_WHY='';
  await callStart();
  if(!HU)return;
- if(CL&&!CL.over&&CL.to){HU.cid=CL.cid;huntBanner();return} // the call runs; callFinish -> huntAfter
+ if(CL&&!CL.over&&CL.to){
+  /* past the daily limit the server answers with the simulator. After a real call that would put made-up answers next to real ones: stop and say why */
+  if(CL.mode==='sim'&&HU.live){const c=CL;c.over=true;clearTimeout(c.timer);postJSON(CALL_URL,{op:'end',cid:c.cid},8000).catch(()=>{});CL=null;p.st='wait';HU.stop=true;HU.why=tr('انتهت المكالمات الحقيقية المتاحة اليوم. أكمل غدًا.');show('hunt');return huntNext()}
+  if(CL.mode==='live')HU.live=true;
+  HU.cid=CL.cid;huntBanner();return} // the call runs; callFinish -> huntAfter
  // the call did not start: a limit stops the whole run, anything else skips this place
  const W={calls:'خلصت مكالماتك المجانية الشهر ده.',daily:'خدمة المكالمات مشغولة النهارده.',quota:'خلصت مهامك المجانية الشهر ده.',consent:'',net:''};
  if(CALL_WHY==='calls'||CALL_WHY==='daily'||CALL_WHY==='quota'||CALL_WHY==='consent'){p.st='wait';HU.stop=true;HU.why=W[CALL_WHY]?tr(W[CALL_WHY]):'';show('hunt');return huntNext()}
  p.st='skip';p.line='';HU.i++;show('hunt');huntDraw();setTimeout(huntNext,800)}
 function huntBanner(){const b=$('cHunt');if(!b)return;const on=!!(HU&&HU.run);b.classList.toggle('hidden',!on);
- if(on){$('cHuntT').textContent='🔎 '+tr('مكان {i} من {n}: {p}',{i:HU.i+1,n:HU.places.length,p:(HU.places[HU.i]||{}).place||''});$('cHuntStop').onclick=()=>{huntStop()}}}
+ const next=on&&HU.i>0&&!HU.stop;b.classList.toggle('next',next);
+ if(on){const t=huntPos();
+  if(next)$('cHuntT').innerHTML='📞 '+esc(tr('بدالك يتصل بالصيدلية التالية'))+'<small>'+esc(t)+'</small>';else $('cHuntT').textContent='🔎 '+t;
+  $('cHuntStop').onclick=()=>{huntStop()}}}
+/* in a round the assistant may still stop to ask (another medicine, a price, a time) and it waits, silent, until someone answers.
+   The user can choose; after 10 seconds with no choice Badalak says there is no decision now, and goodbye. So the round
+   goes on alone. It never says «keep it» here: in the trials that made the assistant keep another strength for the user. */
+const HUNT_ASK=10;
+function huntAuto(key){const my=CL;if(!HU||!HU.run||!my||HU.cid!==my.cid)return;let n=HUNT_ASK;const e=$('cAutoN'),draw=()=>{e.textContent='⏳ '+tr('إذا لم تختر، يكمل بدالك وحده بعد {n} ثوانٍ.',{n})};
+ draw();e.classList.remove('hidden');
+ my.autoT=setInterval(()=>{if(CL!==my||my.over||my.ending||my.pendKey!==key||$('cDecide').classList.contains('hidden')){clearInterval(my.autoT);return} // answered, or the user is typing
+  if(--n>0)return draw();clearInterval(my.autoT);e.classList.add('hidden');
+  callReply('decision',LANG==='en-US'?'Thank you. Nothing to keep aside and no decision now, we will call back later. Goodbye':'شكرًا، مفيش حجز ولا قرار دلوقتي، وهنكلمكم بعدين. مع السلامة')},1000)}
+function huntPos(){return tr('مكان {i} من {n}: {p}',{i:HU.i+1,n:HU.places.length,p:(HU.places[HU.i]||{}).place||''})}
 function huntStop(){if(!HU)return;HU.stop=true;clearTimeout(HU.waitT);buzz([60]);
  if(CL&&!CL.over&&HU.cid&&CL.cid===HU.cid){callEnd();return} // its end goes through huntAfter, which stops
  if(!HU.run){HU=null;show('home');return}
@@ -4218,19 +4254,31 @@ function huntStop(){if(!HU)return;HU.stop=true;clearTimeout(HU.waitT);buzz([60])
 async function huntAfter(st,ok){const my=HU;if(!my)return;const p=my.places[my.i];if(!p)return;
  const lines=(CL&&CL.lines||[]).slice(-40).map(l=>({r:l.r,t:l.t})),summary=(CL&&CL.summary)||'',heard=lines.some(l=>l.r==='callee');
  $('cHome').textContent=tr('كمّل');
- if(!heard&&st&&st!=='ended'){p.st='noans';p.line=''}
- else{p.line=tr('بفكر في الرد...');try{const d=await postJSON(NEAR_URL,{act:'judge',what:my.what,hold:!!my.hold,state:st||'',summary,lines,ui:UI},25000);
-   p.st=d&&d.has==='yes'?'yes':d&&d.has==='no'?'no':'unk';p.line=[d&&d.summary||'',d&&d.price&&!(d.summary||'').includes(d.price)?d.price:''].filter(Boolean).join(' · ');p.held=!!(d&&d.held)}
-  catch(e){p.st='unk';p.line=summary.slice(0,160)}}
+ p.sim=!!(CL&&CL.mode==='sim');
+ if(!heard){p.st=st&&st!=='ended'?'noans':'unk';p.line=st==='ended'?tr('ردوا على المكالمة ولم يقولوا شيئًا.'):''}
+ else{p.line=tr('بفكر في الرد...');huntDraw();
+  /* st: yes | alt (another brand or strength) | no | later (call again) | unknown. Only «yes» stops the round. One more try if the answer did not come. */
+  const ask=()=>postJSON(NEAR_URL,{act:'judge',what:my.what,hold:!!my.hold,state:st||'',summary,lines,ui:UI},25000).then(d=>{if(!d||d.ok===false)throw new Error('judge');return d});
+  let d=null;try{d=await ask()}catch(e){await new Promise(r=>setTimeout(r,1500));if(HU===my)try{d=await ask()}catch(e2){}}
+  if(d){const v=d.st||d.has;p.st={yes:'yes',alt:'alt',no:d.alt?'alt':'no',later:'later'}[v]||'unk';p.line=[d.summary||'',p.st==='yes'&&d.price&&!(d.summary||'').includes(d.price)?d.price:''].filter(Boolean).join(' · ');p.held=!!d.held;p.alt=d.alt||'';p.when=d.when||''}
+  else{p.st='unk';const w=lines.filter(l=>l.r==='callee').pop();p.line=(summary||(w&&w.t)||'').slice(0,160)}}
  if(HU!==my)return;
  if(p.st==='yes'){my.found=my.i;my.stop=true}
  my.i++;my.cid='';huntDraw();
  my.waitT=setTimeout(huntResume,p.st==='yes'?2500:3500)}
-function huntResume(){if(!HU)return;clearTimeout(HU.waitT);CL=null;const b=$('cHunt');if(b)b.classList.add('hidden');show('hunt');huntNext()}
-function huntDone(){if(!HU)return;HU.run=false;$('hStop').classList.add('hidden');$('hHold').disabled=false;const b=$('cHunt');if(b)b.classList.add('hidden');huntDraw();
+/* back to the list: the answer of the place that just closed and, big, that the next one is being called; then the call */
+function huntResume(){if(!HU)return;const my=HU;clearTimeout(my.waitT);CL=null;const b=$('cHunt');if(b)b.classList.add('hidden');show('hunt');
+ if(my.stop||!my.places[my.i])return huntNext();
+ $('hNext').innerHTML='<span>📞 '+esc(tr('بدالك يتصل بالصيدلية التالية'))+'<small>'+esc(huntPos())+'</small></span>';$('hNext').classList.remove('hidden');huntDraw();showBox('hNext');buzz([80,60,80]);
+ my.waitT=setTimeout(()=>{if(HU===my)huntNext()},2600)}
+function huntDone(){if(!HU)return;HU.run=false;$('hNext').classList.add('hidden');$('hStop').classList.add('hidden');$('hHold').disabled=false;const b=$('cHunt');if(b)b.classList.add('hidden');huntDraw();
  const f=HU.found!=null?HU.places[HU.found]:null;
  $('hSumH').textContent=f?tr('✅ لقيته عند {p}',{p:f.place||''}):tr('مالقيناهوش في الأماكن دي');
- $('hSumT').innerHTML=f?nums([f.line,f.held?tr('وحجزوهولك.'):''].filter(Boolean).join(' ')):esc(HU.why||tr('ممكن تدوّر تاني بمنطقة تانية.'));
+ const L=st=>HU.places.filter(p=>p.st===st),li=(p,t)=>`<span class="csl"><b>${esc(p.place||tr('مكان'))}:</b> ${nums(t)}</span>`,alts=f?[]:L('alt'),later=f?[]:L('later');
+ $('hSumT').innerHTML=(f?nums([f.line,f.held?(/حجز|حتفظ|keep|aside/.test(f.line)?'':tr('وحجزوهولك.')):HU.hold?tr('لم يحجزوه لك. اتصل بهم إذا أردته.'):''].filter(Boolean).join(' ')):HU.why?esc(HU.why):alts.length||later.length?'':esc(tr('ممكن تدوّر تاني بمنطقة تانية.')))
+  +(alts.length?`<span class="csl">${esc(tr('لم نجد الدواء نفسه. قالوا إن عندهم:'))}</span>`+alts.map(p=>li(p,p.alt||p.line)).join('')+`<span class="csl">⚠️ ${esc(tr('اسأل طبيبك أو الصيدلي قبل أن تأخذ دواءً آخر.'))}</span>`:'')
+  +(later.length?`<span class="csl">${esc(tr('يمكنك الاتصال بهم لاحقًا:'))}</span>`+later.map(p=>li(p,p.when||p.phone)).join(''):'')
+  +(HU.places.some(p=>p.sim)?`<span class="csl"><span class="simbadge">${tr('محاكاة')}</span> ${esc(tr('هذه تجربة، ولم نتصل بالصيدلية فعلًا.'))}</span>`:'');
  $('hSum').classList.remove('hidden');show('hunt');buzz(f?[200,100,200]:[300]);showBox('hSum')}
 
 function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(st))st=CL.tail;CL.over=true;clearTimeout(CL.timer);clearTimeout(CL.endT);clearTimeout(CL.tailT);$('cEnd').disabled=false;if($('cTailN'))$('cTailN').remove();

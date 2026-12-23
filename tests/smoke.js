@@ -785,6 +785,36 @@ async function pastWelcome(page) {
   }
   });
 
+  // «ابحث عن دواء»: another strength is not «found» and the round goes on; a question nobody answers is closed after 10 seconds without
+  // agreeing to anything; when the real calls of the day run out the round stops, and no made-up answer is shown as a pharmacy's answer.
+  await sect('hunt: goes on alone', async () => {
+    const ctx = await browser.newContext({ viewport: PHONES[1], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
+    page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.accept());
+    const S = { goals: [], judges: 0, replies: [], ended: 0 };
+    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = (o, st) => r.fulfill({ status: st || 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-near/.test(u)) { if (b.act === 'near') return J({ ok: true, task: { what: 'كونكور 5' }, places: [1, 2, 3].map(i => ({ place: 'صيدلية ' + i, area: 'المقطم', phone: '+2022500000' + i, open: 'unknown' })) });
+        S.judges++; return J({ ok: true, st: 'alt', has: 'no', held: false, price: '', alt: 'كونكور 10 بسعر 110 جنيه', summary: 'عندهم كونكور 10 فقط.' }); }
+      if (/wasl-call-start/.test(u)) { S.goals.push(b.goal); return J({ cid: 'a' + S.goals.length, mode: S.goals.length < 3 ? 'live' : 'sim', state: 'ringing' }); }
+      if (/wasl-call\b/.test(u)) { const L = [{ r: 'callee', t: 'عندي كونكور 10 بس، أحجزه؟' }];
+        if (b.op === 'reply') S.replies.push(b.text); if (b.op === 'end' && b.cid === 'a3') S.ended++;
+        return J(b.cid === 'a2' && !S.replies.length ? { state: 'asking', mode: 'live', lines: L, pending: { q: 'عندهم كونكور 10. أحجزه؟', o: ['نعم', 'لا'] } } : { state: 'ended', mode: 'live', lines: L }); }
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call3', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} });
+    await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
+    await page.evaluate(() => huntOpen()); await page.fill('#hWhat', 'كونكور 5'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace'); await page.click('#hGo');
+    await page.waitForSelector('#hSum:not(.hidden)', { timeout: 50000 }).catch(() => {});
+    const v = await page.evaluate(() => ({ h: hSumH.textContent, t: hSumT.innerText, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent) }));
+    /بديل/.test(v.st[0]) && /كونكور 10/.test(v.t) && !/وجدته/.test(v.h) ? pass('hunt', 'another strength: named, not «found», next place called') : fail('hunt', 'alt: ' + JSON.stringify(v));
+    S.replies.length === 1 && !/شيل|باسم/.test(S.replies[0]) ? pass('hunt', 'a question with no answer: goodbye after 10 s, nothing agreed') : fail('hunt', 'auto reply: ' + JSON.stringify(S.replies));
+    S.goals.length === 3 && S.judges === 2 && S.ended === 1 && /⏭/.test(v.st[2]) && /الحقيقية/.test(v.t) ? pass('hunt', 'real calls used up: stops, the simulator is not shown as a pharmacy') : fail('hunt', 'cap: ' + JSON.stringify({ S, v }));
+    S.goals.every(g => g.length <= 300 && /صيدلية/.test(g) && !/حجز|موعد|ميعاد/.test(g)) ? pass('hunt', 'call goal fits the server (300) and names the pharmacy') : fail('hunt', 'goal: ' + S.goals[0]);
+    if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  });
+
   // «دوّر على دواء» with a fake server: 3 places; the 2nd has it, so the 3rd is never called. Then a monthly call limit on the
   // 2nd call stops the whole run with its reason. Padding on the screen, 48px+ buttons, no sideways scroll.
   await sect('find a medicine (hunt), fake server', async () => {
@@ -815,7 +845,7 @@ async function pastWelcome(page) {
       return { pad: parseFloat(cs.paddingLeft), hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48).length }; });
     await page.fill('#hWhat', 'بانادول إكسترا'); await page.fill('#hArea', 'المقطم'); await page.click('#hFind'); await page.waitForTimeout(800);
     const n = await page.evaluate(() => document.querySelectorAll('#hPlaces .hplace').length);
-    await page.click('#hGo'); await page.waitForTimeout(run === 'found' ? 16000 : 9000);
+    await page.click('#hGo'); await page.waitForSelector('#hSum:not(.hidden)', { timeout: 40000 }).catch(() => {}); await page.waitForTimeout(300);
     const v = await page.evaluate(() => ({ sum: document.getElementById('hSumH').textContent, txt: document.getElementById('hSumT').textContent, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent), on: document.getElementById('hunt').classList.contains('on') }));
     if (run === 'found') {
       look.pad >= 12 && !look.hs && !look.small ? pass('hunt', 'screen has padding, 48px+ buttons, no sideways scroll') : fail('hunt', 'layout: ' + JSON.stringify(look));
