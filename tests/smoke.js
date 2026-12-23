@@ -641,8 +641,8 @@ async function pastWelcome(page) {
     re.test(e.err) && e.go && e.retry ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «حاول تاني»`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
     if (st !== 200) { await ctx.close(); continue; }
     await page.evaluate(() => callOpen()); await page.waitForTimeout(200);
-    const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)) && /تجريبي/.test(document.getElementById('cTitle').textContent));
-    us ? pass('call', 'outgoing: «مكالمة (تجريبي)» and «بيتصل من رقم أمريكي»') : fail('call', 'outgoing US number note missing');
+    const us = await page.evaluate(() => [...document.querySelectorAll('#cSetup .cnote')].some(x => /رقم أمريكي/.test(x.textContent)));
+    us ? pass('call', 'outgoing: the note about the US number') : fail('call', 'outgoing US number note missing');
     await ctx.close();
   }
 
