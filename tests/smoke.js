@@ -1064,7 +1064,7 @@ async function pastWelcome(page) {
     const dir = await page.evaluate(() => document.documentElement.dir + ' ' + document.documentElement.lang);
     dir === 'ltr en' ? pass('feedback en', 'left to right') : fail('feedback en', dir);
     await page.click('#go');
-    /WhatsApp number/.test(await page.innerText('#err')) ? pass('feedback en', 'error in English') : fail('feedback en', 'error text');
+    /mobile number/.test(await page.innerText('#err')) ? pass('feedback en', 'error in English') : fail('feedback en', 'error text');
     await page.fill('#phone', '01012345678');
     await page.click('[data-k=help] button[data-v="4"]');
     await page.click('[data-k=done] button >> text=All of them');
@@ -1092,15 +1092,21 @@ async function pastWelcome(page) {
       const txt = await page.evaluate(() => { document.getElementById('lang').remove(); return document.title + '\n' + document.body.innerText + '\n' + [...document.querySelectorAll('option')].map(o => o.textContent).join('\n'); });
       if (en) { const left = txt.split('\n').filter(l => /[\u0621-\u064A]/.test(l)); left.length ? fail(tag, 'still Arabic: ' + left.join(' | ')) : pass(tag, 'no Arabic left'); }
       /\b100\b|شهر|month/i.test(txt) ? fail(tag, 'a number of testers or a trial length') : pass(tag, 'no number of testers, no trial length');
+      /أحيانًا، |محمد شراء|Mohamed wants|sometimes, /.test(txt) || await page.locator('[data-k=sign] button').count() !== 3 || await page.locator('[data-k=q1],#source').count() ? fail(tag, 'an old question is left') : pass(tag, 'three sign-language choices, one short question');
       const go = async (re, what) => { await page.click('#go'); re.test(await page.innerText('#err')) ? pass(tag, 'asks for ' + what) : fail(tag, what + ': ' + await page.innerText('#err')); };
       await go(en ? /name/ : /اسمك/, 'the name'); await page.fill('#name', 'Test');
-      await page.fill('#phone', '123'); await go(en ? /WhatsApp/ : /واتساب/, 'a right number'); await page.fill('#phone', '01012345678');
+      await page.fill('#phone', '123'); await go(en ? /mobile number/ : /رقم الهاتف/, 'a right number'); await page.fill('#phone', '01012345678');
       await go(en ? /governorate/ : /المحافظة/, 'the governorate'); await page.selectOption('#gov', 'القاهرة');
-      for (const [k, v] of [['hearing', 'أصم'], ['sign', 'لغتي الأولى'], ['device', 'أندرويد'], ['q1', 'ph'], ['q2', 'na'], ['helper', 'أهلي'], ['need', 'كل يوم'], ['tripHard', '4'], ['voiceHard', '5'], ['net', 'دايماً'], ['wa', 'أيوه'], ['free', 'أيوه']]) await page.click(`[data-k=${k}] button[data-v="${v}"]`);
+      for (const [k, v] of [['hearing', 'أصم'], ['sign', 'لغتي الأولى'], ['device', 'أندرويد'], ['q2', 'na'], ['helper', 'أهلي'], ['need', 'كل يوم'], ['tripHard', '4'], ['net', 'دايماً'], ['wa', 'أيوه'], ['free', 'أيوه']]) await page.click(`[data-k=${k}] button[data-v="${v}"]`);
+      const vq = () => page.isVisible('#voiceQ'), hear = v => page.click(`[data-k=hearing] button[data-v="${v}"]`);
+      const deaf = await vq(); await hear('ضعيف سمع'); const hoh = await vq();
+      await go(en ? /Your life now/ : /حياتك الآن/, 'the calls question when hard of hearing');
+      await page.click('[data-k=voiceHard] button[data-v="5"]'); await hear('أصم'); const back = await vq(), left = await page.locator('[data-k=voiceHard] .on').count();
+      !deaf && hoh && !back && !left ? pass(tag, 'calls question: hard of hearing only, and it follows the choice') : fail(tag, JSON.stringify([deaf, hoh, back, left]));
       await go(/18/, 'the age box'); await page.check('#adult'); await go(en ? /agree/ : /موافقتك/, 'consent');
       n ? fail(tag, 'sent before consent') : pass(tag, 'nothing sent before consent');
       await page.check('#consent'); await page.click('#go'); await page.waitForSelector('#done:not(.hidden)');
-      const want = { k: 'wasl-nrg-2026', name: 'Test', phone: '01012345678', gov: 'القاهرة', hearing: 'أصم', sign: 'لغتي الأولى', device: 'أندرويد', q1: 'ph', q2: 'na', source: '', helper: ['أهلي'], need: 'كل يوم', tripHard: 4, voiceHard: 5, net: 'دايماً', wa: 'أيوه', free: 'أيوه', adult: true, consent: true, lang: en ? 'en' : 'ar' };
+      const want = { k: 'wasl-nrg-2026', name: 'Test', phone: '01012345678', gov: 'القاهرة', hearing: 'أصم', sign: 'لغتي الأولى', device: 'أندرويد', q2: 'na', source: '', helper: ['أهلي'], need: 'كل يوم', tripHard: 4, voiceHard: '', net: 'دايماً', wa: 'أيوه', free: 'أيوه', adult: true, consent: true, lang: en ? 'en' : 'ar' };
       n === 1 && JSON.stringify(sent) === JSON.stringify(want) ? pass(tag, 'one sign-up sent, with the values the server knows') : fail(tag, JSON.stringify(sent));
       page.errs.length ? fail(tag, page.errs.join(' | ')) : pass(tag, 'no errors');
       await ctx.close();

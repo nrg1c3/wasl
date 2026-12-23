@@ -70,16 +70,16 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
 <section class="card">
 <h2>بياناتك</h2>
 <label class="f">الاسم<input id="name" autocomplete="name" maxlength="60" required></label>
-<label class="f">رقم واتساب<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
+<label class="f">رقم الهاتف المحمول<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
 <label class="f">المحافظة<select id="gov" required><option value="">اختر</option></select></label>
 <div><p class="q">أنت:</p><div class="chips" data-k="hearing"><button type="button" data-v="أصم">أصم</button><button type="button" data-v="ضعيف سمع">ضعيف السمع</button></div></div>
-<div><p class="q">لغة الإشارة:</p><div class="chips" data-k="sign"><button type="button" data-v="لغتي الأولى">لغتي الأولى</button><button type="button" data-v="بستخدمها أحياناً">أستخدمها أحيانًا</button><button type="button" data-v="لأ">لا</button></div></div>
+<div><p class="q">لغة الإشارة:</p><div class="chips" data-k="sign"><button type="button" data-v="لغتي الأولى">لغتي الأساسية</button><button type="button" data-v="بستخدمها أحياناً">أعرفها وأستخدمها قليلًا</button><button type="button" data-v="لأ">لا أعرفها</button></div></div>
 <div><p class="q">هاتفك:</p><div class="chips" data-k="device"><button type="button" data-v="أندرويد">أندرويد</button><button type="button" data-v="آيفون">آيفون</button></div></div>
 </section>
 
 <section class="card">
-<h2>سؤالان قصيران</h2>
-<div><p class="q">يريد محمد شراء دواء للصداع. إلى أين يذهب؟</p><div class="chips" data-k="q1"><button type="button" data-v="rs">المطعم</button><button type="button" data-v="ph">الصيدلية</button><button type="button" data-v="bk">البنك</button></div></div>
+<h2>سؤال قصير</h2>
+<p class="note" style="font-size:16px">يساعدنا هذا السؤال على تجهيز بدالك بما يناسبك. ليس اختبارًا، وأي إجابة مقبولة.</p>
 <div><p class="q">قال الصيدلي: «الدواء غير متوفر الآن». ماذا يقصد؟</p><div class="chips" data-k="q2"><button type="button" data-v="ok">الدواء موجود</button><button type="button" data-v="na">الدواء غير موجود الآن</button><button type="button" data-v="ex">الدواء غالٍ</button></div></div>
 </section>
 
@@ -88,17 +88,16 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
 <div><p class="q">من يساعدك عندما تحتاج إلى التحدث مع شخص سامع؟ (اختر كل ما ينطبق)</p><div class="chips" data-k="helper" data-multi><button type="button" data-v="أهلي">أهلي</button><button type="button" data-v="صحابي">أصدقائي</button><button type="button" data-v="مترجم إشارة">مترجم لغة إشارة</button><button type="button" data-v="بكتب على ورقة">أكتب على ورقة</button><button type="button" data-v="بستغنى عن المشوار">ألغي المشوار</button></div></div>
 <div><p class="q">كم مرة تحتاج إلى هذه المساعدة؟</p><div class="chips" data-k="need"><button type="button" data-v="كل يوم">كل يوم</button><button type="button" data-v="كام مرة في الأسبوع">عدة مرات في الأسبوع</button><button type="button" data-v="نادراً">نادرًا</button></div></div>
 <div><p class="q">ما مدى صعوبة المشاوير عليك، مثل الصيدلية والتاكسي؟</p><div class="chips scale" data-k="tripHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
-<div><p class="q">ما مدى صعوبة المكالمات والرسائل الصوتية عليك؟</p><div class="chips scale" data-k="voiceHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
+<div id="voiceQ" class="hidden"><p class="q">ما مدى صعوبة المكالمات والرسائل الصوتية عليك؟</p><div class="chips scale" data-k="voiceHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
 <div><p class="q">الإنترنت على هاتفك:</p><div class="chips" data-k="net"><button type="button" data-v="دايماً">يعمل دائمًا</button><button type="button" data-v="أحياناً">أحيانًا</button><button type="button" data-v="واي فاي بس">واي فاي فقط</button></div></div>
 <div><p class="q">هل تستخدم واتساب كل يوم؟</p><div class="chips" data-k="wa"><button type="button" data-v="أيوه">نعم</button><button type="button" data-v="لأ">لا</button></div></div>
 <div><p class="q">هل لديك وقت لتجربة بدالك وإخبارنا برأيك؟</p><div class="chips" data-k="free"><button type="button" data-v="أيوه">نعم</button><button type="button" data-v="لأ">لا</button></div></div>
 </section>
 
 <section class="card">
-<label class="f">كيف عرفت بدالك؟ (اسم المجموعة أو الصفحة)<input id="source" maxlength="80"></label>
 <label class="check"><input type="checkbox" id="adult">عمري 18 سنة أو أكثر.</label>
-<label class="check"><input type="checkbox" id="consent">أوافق على المشاركة في التجربة، وأن يتواصل معي فريق بدالك على واتساب. أستطيع الانسحاب في أي وقت.</label>
-<p class="note">نحفظ إجاباتك في جدول على Google لا يفتحه إلا فريق بدالك، ونستخدمها لهذه التجربة فقط. لحذفها، راسلنا على واتساب. <a href="privacy.html" style="display:block;width:max-content;padding:13px 0">سياسة الخصوصية</a></p>
+<label class="check"><input type="checkbox" id="consent">أوافق على المشاركة في التجربة، وأن يتواصل معي فريق بدالك على واتساب أو برسالة نصية. أستطيع الانسحاب في أي وقت.</label>
+<p class="note">نحفظ إجاباتك في جدول على Google لا يفتحه إلا فريق بدالك، ونستخدمها لهذه التجربة فقط. لحذفها، راسلنا على واتساب أو بالإيميل. <a href="privacy.html" style="display:block;width:max-content;padding:13px 0">سياسة الخصوصية</a></p>
 <p class="err hidden" id="err"></p>
 <button class="go" id="go" type="submit">أرسل التسجيل</button>
 </section>
@@ -107,7 +106,7 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
 <section class="card done hidden" id="done">
 <div class="big">✅</div>
 <h2>تم التسجيل، شكرًا لك</h2>
-<p class="note" style="font-size:16px">سنراجع التسجيلات. إذا اخترناك للتجربة، نرسل إليك الرابط وطريقة التثبيت على واتساب.</p>
+<p class="note" style="font-size:16px">سنراجع التسجيلات. إذا اخترناك للتجربة، نرسل إليك الرابط وطريقة التثبيت على واتساب أو برسالة نصية.</p>
 </section>
 </main>
 <script>
@@ -132,24 +131,22 @@ const EN_J={"بَدالَك":"Badalak",
 "القرار لك دائمًا. لا نحتفظ بأي تسجيل صوتي، ولا نبيع بياناتك.":"You always decide. We keep no sound recordings, and we do not sell your data.",
 "بياناتك":"Your details",
 "الاسم":"Your name",
-"رقم واتساب":"Your WhatsApp number (Egyptian)",
+"رقم الهاتف المحمول":"Mobile number (Egyptian)",
 "المحافظة":"Governorate",
 "اختر":"Choose",
 "أنت:":"You are:",
 "أصم":"Deaf",
 "ضعيف السمع":"Hard of hearing",
 "لغة الإشارة:":"Sign language:",
-"لغتي الأولى":"My first language",
-"أستخدمها أحيانًا":"I use it sometimes",
+"لغتي الأساسية":"My main language",
+"أعرفها وأستخدمها قليلًا":"I know it and use it a little",
 "لا":"No",
 "هاتفك:":"Your phone:",
 "أندرويد":"Android",
 "آيفون":"iPhone",
-"سؤالان قصيران":"Two short questions",
-"يريد محمد شراء دواء للصداع. إلى أين يذهب؟":"Mohamed wants to buy medicine for a headache. Where does he go?",
-"المطعم":"The restaurant",
-"الصيدلية":"The pharmacy",
-"البنك":"The bank",
+"سؤال قصير":"One short question",
+"يساعدنا هذا السؤال على تجهيز بدالك بما يناسبك. ليس اختبارًا، وأي إجابة مقبولة.":"This question helps us set up Badalak for you. It is not a test, and any answer is fine.",
+"لا أعرفها":"I do not know it",
 "قال الصيدلي: «الدواء غير متوفر الآن». ماذا يقصد؟":"The pharmacist said: \"The medicine is not available now.\" What does it mean?",
 "الدواء موجود":"They have the medicine",
 "الدواء غير موجود الآن":"They do not have the medicine now",
@@ -179,19 +176,18 @@ const EN_J={"بَدالَك":"Badalak",
 "هل تستخدم واتساب كل يوم؟":"Do you use WhatsApp every day?",
 "نعم":"Yes",
 "هل لديك وقت لتجربة بدالك وإخبارنا برأيك؟":"Do you have time to try Badalak and tell us what you think?",
-"كيف عرفت بدالك؟ (اسم المجموعة أو الصفحة)":"How did you hear about Badalak? (Name of the group or page)",
 "عمري 18 سنة أو أكثر.":"I am 18 or older.",
-"أوافق على المشاركة في التجربة، وأن يتواصل معي فريق بدالك على واتساب. أستطيع الانسحاب في أي وقت.":"I agree to take part in the trial, and that the Badalak team contacts me on WhatsApp. I can leave at any time.",
-"نحفظ إجاباتك في جدول على Google لا يفتحه إلا فريق بدالك، ونستخدمها لهذه التجربة فقط. لحذفها، راسلنا على واتساب.":"We keep your answers in a Google sheet that only the Badalak team can open, and use them only for this trial. To delete them, message us on WhatsApp.",
+"أوافق على المشاركة في التجربة، وأن يتواصل معي فريق بدالك على واتساب أو برسالة نصية. أستطيع الانسحاب في أي وقت.":"I agree to take part in the trial, and that the Badalak team contacts me on WhatsApp or by text message. I can leave at any time.",
+"نحفظ إجاباتك في جدول على Google لا يفتحه إلا فريق بدالك، ونستخدمها لهذه التجربة فقط. لحذفها، راسلنا على واتساب أو بالإيميل.":"We keep your answers in a Google sheet that only the Badalak team can open, and use them only for this trial. To delete them, message us on WhatsApp or by email.",
 "سياسة الخصوصية":"Privacy policy",
 "أرسل التسجيل":"Sign me up",
 "تم التسجيل، شكرًا لك":"You are signed up. Thank you!",
-"سنراجع التسجيلات. إذا اخترناك للتجربة، نرسل إليك الرابط وطريقة التثبيت على واتساب.":"We will go through the sign-ups. If we choose you for the trial, we send you the link and how to install it on WhatsApp.",
+"سنراجع التسجيلات. إذا اخترناك للتجربة، نرسل إليك الرابط وطريقة التثبيت على واتساب أو برسالة نصية.":"We will go through the sign-ups. If we choose you for the trial, we send you the link and how to install it, on WhatsApp or by text message.",
 "اكتب اسمك.":"Write your name.",
-"رقم الواتساب غير صحيح. اكتبه هكذا: 01012345678":"The WhatsApp number is not right. Write it like 01012345678",
+"رقم الهاتف غير صحيح. اكتبه هكذا: 01012345678":"The mobile number is not right. Write it like 01012345678",
 "اختر المحافظة.":"Choose your governorate.",
 "اختر: أصم أو ضعيف السمع، ونوع هاتفك.":"Choose Deaf or hard of hearing, and your phone.",
-"أجب عن السؤالين القصيرين.":"Answer the two short questions.",
+"أجب عن السؤال القصير.":"Answer the short question.",
 "أجب عن أسئلة «حياتك الآن».":"Answer the questions in \"Your life now\".",
 "هذه التجربة لمن عمره 18 سنة أو أكثر.":"This trial is for people aged 18 or older.",
 "نحتاج إلى موافقتك على المشاركة.":"We need you to agree to take part.",
@@ -235,20 +231,23 @@ function draw(){let u=null;try{u=JSON.parse(localStorage.getItem('wasl_ui'))}cat
  TX.forEach(([x,raw,a])=>{x.data=raw.replace(a,()=>t(a))});say('');document.title=t('جرّب بدالك');
  const a=$('lang');a.textContent=EN?'العربية':'English';a.href=EN?'#ar':'#en';a.lang=EN?'ar':'en';
  document.querySelectorAll('a[href^="privacy.html"]').forEach(p=>p.href=EN?'privacy.html#en':'privacy.html#ar')}
+/* calls and voice notes: asked only of hard-of-hearing people; the page follows when the choice changes, and a hidden answer is dropped */
+const HOH=()=>pick.hearing==='ضعيف سمع';
+document.querySelector('[data-k=hearing]').addEventListener('click',()=>{const h=HOH();$('voiceQ').classList.toggle('hidden',!h);if(!h){delete pick.voiceHard;$('voiceQ').querySelectorAll('.on').forEach(b=>b.classList.remove('on'))}});
 const say=t=>{$('err').textContent=t;$('err').classList.toggle('hidden',!t);if(t)$('err').scrollIntoView({block:'center',behavior:'smooth'})};
 $('f').onsubmit=async e=>{e.preventDefault();say('');
  const name=$('name').value.trim(),phone=$('phone').value.trim();
  const digits=phone.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(0020|20)(?=1\d{9}$)/,'0').replace(/^(?=1\d{9}$)/,'0');
  if(!name)return say(t('اكتب اسمك.'));
- if(!/^01[0125]\d{8}$/.test(digits))return say(t('رقم الواتساب غير صحيح. اكتبه هكذا: 01012345678'));
+ if(!/^01[0125]\d{8}$/.test(digits))return say(t('رقم الهاتف غير صحيح. اكتبه هكذا: 01012345678'));
  if(!$('gov').value)return say(t('اختر المحافظة.'));
  if(!pick.hearing||!pick.device)return say(t('اختر: أصم أو ضعيف السمع، ونوع هاتفك.'));
- if(!pick.q1||!pick.q2)return say(t('أجب عن السؤالين القصيرين.'));
- if(!pick.need||!pick.tripHard||!pick.voiceHard||!pick.net||!pick.wa||!pick.free)return say(t('أجب عن أسئلة «حياتك الآن».'));
+ if(!pick.q2)return say(t('أجب عن السؤال القصير.'));
+ if(!pick.need||!pick.tripHard||(HOH()&&!pick.voiceHard)||!pick.net||!pick.wa||!pick.free)return say(t('أجب عن أسئلة «حياتك الآن».'));
  if(!$('adult').checked)return say(t('هذه التجربة لمن عمره 18 سنة أو أكثر.'));
  if(!$('consent').checked)return say(t('نحتاج إلى موافقتك على المشاركة.'));
  $('go').disabled=true;$('go').textContent=t('جارٍ الإرسال...');
- try{const r=await fetch(URL_JOIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',name,phone:digits,gov:$('gov').value,hearing:pick.hearing,sign:pick.sign||'',device:pick.device,q1:pick.q1,q2:pick.q2,source:$('source').value.trim(),helper:pick.helper||[],need:pick.need,tripHard:+pick.tripHard,voiceHard:+pick.voiceHard,net:pick.net,wa:pick.wa,free:pick.free,adult:true,consent:true,lang:EN?'en':'ar'})});
+ try{const r=await fetch(URL_JOIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',name,phone:digits,gov:$('gov').value,hearing:pick.hearing,sign:pick.sign||'',device:pick.device,q2:pick.q2,source:'',helper:pick.helper||[],need:pick.need,tripHard:+pick.tripHard,voiceHard:HOH()?+pick.voiceHard:'',net:pick.net,wa:pick.wa,free:pick.free,adult:true,consent:true,lang:EN?'en':'ar'})});
   const d=await r.json().catch(()=>({}));
   if(r.ok&&d.ok){$('f').classList.add('hidden');$('about').classList.add('hidden');$('done').classList.remove('hidden');scrollTo(0,0);try{localStorage.setItem('wasl_joined','1');localStorage.setItem('wasl_phone',digits)}catch(e){}return}
   say(t(d.why==='rate'?'تسجيلات كثيرة من المكان نفسه. حاول بعد قليل.':'حدثت مشكلة. حاول مرة أخرى بعد دقيقة.'))}

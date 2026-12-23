@@ -57,7 +57,7 @@ textarea{min-height:84px;border:1px solid var(--line);border-radius:12px;padding
 <main>
 <form id="f" novalidate>
 <section class="card">
-<label class="f">رقم واتساب اللي سجّلت بيه<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
+<label class="f">رقم الموبايل اللي سجّلت بيه<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
 <div><p class="q">إحنا في:</p><div class="chips" data-k="week"><button type="button" data-v="الأسبوع الأول">الأسبوع الأول</button><button type="button" data-v="الأسبوع التاني">الأسبوع التاني</button><button type="button" data-v="آخر التجربة">آخر التجربة</button></div></div>
 <div><p class="q">استخدمت إيه في بَدالَك؟ (اختار كل اللي ينطبق)</p><div class="chips" data-k="used" data-multi><button type="button" data-v="اتكلم بدالي">اتكلم بدالي</button><button type="button" data-v="ترجمة">ترجمة</button><button type="button" data-v="طلب دوا">طلب دواء</button><button type="button" data-v="الرسايل الصوتية">الرسايل الصوتية</button><button type="button" data-v="طوارئ">طوارئ</button><button type="button" data-v="تنبيهات الأصوات">تنبيهات الأصوات</button><button type="button" data-v="إشارات">إشارات</button></div></div>
 </section>
@@ -108,7 +108,7 @@ try{const ph=localStorage.getItem('wasl_phone');if(ph)$('phone').value=ph}catch(
 const EN_FB={
 'بَدالَك':'Badalak','بدالك… سمعك وصوتك':'Badalak… your ears and your voice','رأيك في بَدالَك':'What do you think of Badalak?',
 'دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.':'It takes only two minutes. Your honest opinion, even a bad one, makes the app better.',
-'رقم واتساب اللي سجّلت بيه':'The WhatsApp number you signed up with','إحنا في:':'You are now in:','الأسبوع الأول':'The first week','الأسبوع التاني':'The second week','آخر التجربة':'The end of the trial',
+'رقم الموبايل اللي سجّلت بيه':'The mobile number you signed up with','إحنا في:':'You are now in:','الأسبوع الأول':'The first week','الأسبوع التاني':'The second week','آخر التجربة':'The end of the trial',
 'استخدمت إيه في بَدالَك؟ (اختار كل اللي ينطبق)':'What did you use in Badalak? (Choose all that apply)','اتكلم بدالي':'Speak for me','ترجمة':'General chat','طلب دواء':'Order medicine','الرسايل الصوتية':'Voice notes','طوارئ':'Emergency','تنبيهات الأصوات':'Sound alerts','إشارات':'Signs',
 'بَدالَك فادك؟':'Did Badalak help you?','بَدالَك فادك قد إيه؟':'How much did Badalak help you?','خالص':'Not at all','شوية':'A little','متوسط':'So-so','كتير':'A lot','جداً':'Very much',
 'المهام اللي جربتها خلصت؟':'Did the tasks you tried get done?','كلها':'All of them','بعضها':'Some of them','ولا واحدة':'None of them','استخدامه كان سهل؟':'How easy was it to use?',
@@ -120,7 +120,7 @@ const EN_FB={
 'حصلك موقف مع بَدالَك؟':'Do you have a story with Badalak?','احكيه في سطرين':'Tell it in two lines','مثلاً: طلبت الدواء لوحدي من غير ما أكلم أخويا':'For example: I ordered my medicine on my own',
 'ينفع نحكي قصتك في عرض المشروع؟':'May we tell your story when we present the project?','أيوه باسمي':'Yes, with my name','أيوه من غير اسمي':'Yes, without my name','ينفع نعمل معاك فيديو قصير بلغة الإشارة؟':'May we film a short sign language video with you?',
 'ابعت رأيي':'Send my feedback','رأيك بيتحفظ عند فريق بَدالَك للتجربة بس.':'The Badalak team keeps your feedback for this trial only.','سياسة الخصوصية':'Privacy policy','وصلنا رأيك، شكراً':'We got your feedback. Thank you!','كل رأي بيتقري، وبنصلّح اللي ما اشتغلش.':'We read every answer, and we fix what did not work.',
-'اكتب رقم الواتساب اللي سجّلت بيه، زي 01012345678':'Write the WhatsApp number you signed up with, like 01012345678','قولنا بَدالَك فادك قد إيه.':'Tell us how much Badalak helped you.','بيتبعت...':'Sending...','رقم الواتساب مش مظبوط.':'The WhatsApp number is not right.','حصلت مشكلة. جرّب تاني بعد دقيقة.':'Something went wrong. Try again in a minute.','النت ضعيف. جرّب تاني.':'The internet is weak. Try again.'};
+'اكتب رقم الموبايل اللي سجّلت بيه، زي 01012345678':'Write the mobile number you signed up with, like 01012345678','قولنا بَدالَك فادك قد إيه.':'Tell us how much Badalak helped you.','بيتبعت...':'Sending...','رقم الموبايل مش مظبوط.':'The mobile number is not right.','حصلت مشكلة. جرّب تاني بعد دقيقة.':'Something went wrong. Try again in a minute.','النت ضعيف. جرّب تاني.':'The internet is weak. Try again.'};
 /* one question reads differently with the same short answers: «سهل؟» */
 const EASY={'خالص':'Not easy','شوية':'A little','متوسط':'So-so','كتير':'Easy','جداً':'Very easy'};
 let EN=false;const t=x=>EN&&EN_FB[x]||x;const TX=[];
@@ -136,13 +136,13 @@ const n=k=>{const v=Q.get(k);return v!==null&&/^\d{1,3}$/.test(v)?+v:undefined};
 const dev=/iphone|ipad|ipod/i.test(navigator.userAgent)?'آيفون':/android/i.test(navigator.userAgent)?'أندرويد':'';
 $('f').onsubmit=async e=>{e.preventDefault();say('');
  const digits=$('phone').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(0020|20)(?=1\d{9}$)/,'0').replace(/^(?=1\d{9}$)/,'0');
- if(!/^01[0125]\d{8}$/.test(digits))return say(t('اكتب رقم الواتساب اللي سجّلت بيه، زي 01012345678'));
+ if(!/^01[0125]\d{8}$/.test(digits))return say(t('اكتب رقم الموبايل اللي سجّلت بيه، زي 01012345678'));
  if(!pick.help)return say(t('قولنا بَدالَك فادك قد إيه.'));
  $('go').disabled=true;$('go').textContent=t('بيتبعت...');
  const body={k:'wasl-nrg-2026',phone:digits,week:pick.week||'',used:pick.used||[],help:+pick.help,done:pick.done||'',easy:pick.easy?+pick.easy:'',tripHard:pick.tripHard?+pick.tripHard:'',voiceHard:pick.voiceHard?+pick.voiceHard:'',keep:pick.keep||'',nps:pick.nps!==undefined?+pick.nps:'',issues:pick.issues||[],issueText:$('issueText').value.trim(),best:$('best').value.trim(),story:$('story').value.trim(),storyOk:pick.storyOk||'',video:pick.video||'',appTasks:n('t'),appUp:n('u'),appDown:n('d'),device:dev};
  try{const r=await fetch(URL_FB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
   if(r.ok&&d.ok){$('f').classList.add('hidden');$('done').classList.remove('hidden');scrollTo(0,0);try{localStorage.setItem('wasl_phone',digits)}catch(e){}return}
-  say(t(d.why==='phone'?'رقم الواتساب مش مظبوط.':'حصلت مشكلة. جرّب تاني بعد دقيقة.'))}
+  say(t(d.why==='phone'?'رقم الموبايل مش مظبوط.':'حصلت مشكلة. جرّب تاني بعد دقيقة.'))}
  catch(e){say(t('النت ضعيف. جرّب تاني.'))}
  $('go').disabled=false;$('go').textContent=t('ابعت رأيي')};
 addEventListener('hashchange',draw);draw();
