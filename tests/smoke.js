@@ -265,7 +265,7 @@ async function pastWelcome(page) {
       page.on('dialog', d => d.accept());
       await page.addInitScript(() => { window.__open = []; window.open = u => { window.__open.push(u); return null; }; });
       const J = (r, o) => r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
-      await page.route(/wasl-stt/, r => { sent.push(JSON.parse(r.request().postData())); return J(r, { text: 'جملة ' + sent.length + (sent.length === 1 ? ' ترجمة نانسي قنقر' : '') }); });
+      await page.route(/wasl-sound-text/, r => { sent.push(JSON.parse(r.request().postData())); return J(r, { text: 'جملة ' + sent.length + (sent.length === 1 ? ' ترجمة نانسي قنقر' : '') }); });
       await page.route(/wasl-write/, r => { const b = JSON.parse(r.request().postData()); sent.push(b); return J(r, b.op === 'explain' ? { explain: 'فاتورة بمبلغ 420 جنيهًا.', todo: 'ادفع حتى يوم 28.', warn: '' } : { subject: '', text: 'أرجو تأجيل الموعد.', note: '', warn: 'انتبه' }); });
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
       const said = async f => { sent.length = 0; await page.setInputFiles('#aFile', f); await page.waitForFunction(() => document.getElementById('aBusy').classList.contains('hidden') && document.getElementById('aText').textContent, null, { timeout: 25000 }); return page.textContent('#aText'); };
