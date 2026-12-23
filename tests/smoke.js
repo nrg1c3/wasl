@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.csv': 'text/csv', '.txt': 'text/plain', '.xml': 'application/xml' };
-const PAGES = ['index.html', 'index.html?go=sos', 'index.html?go=order', 'index.html?go=free', 'counter.html?demo',
+const PAGES = ['index.html', 'index.html?go=sos', 'index.html?go=order', 'index.html?go=free', 'counter.html?demo', 'counter.html?demo=bill',
   'join.html', 'feedback.html', 'privacy.html', 'record.html', 'review.html', 'sponsor.html', 'site/index.html'];
 const PHONES = [{ width: 375, height: 667 }, { width: 390, height: 844 }];
 const MOCK = { ok: true, left: 3, limit: 30, t: 'test' };
@@ -190,6 +190,48 @@ async function pastWelcome(page) {
     sum ? pass('counter demo', 'errand summary shown') : fail('counter demo', 'no errand summary at the end');
     if (page.errs.length) fail('demo', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
+  }
+  });
+
+  // counter: scan the branch code with the camera, or show my code. Both phones talk to one made-up server; the camera is a drawn code.
+  await sect('counter: scan the branch code', async () => {
+  for (const lang of ['ar', 'en']) {
+    const W = lang + ' counter', KEY = 'ab'.repeat(12), Q = lang === 'en' ? '&l=en-US' : '', CODE = 'https://badalak.nrg-egypt.com/counter.html?p=test-place';
+    let row = null;
+    const J = (r, x, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(x) });
+    const state = b => ({ ok: true, joined: row.joined, ended: row.ended, lang: row.lang, place: row.place, n: row.msgs.length, msgs: row.msgs.slice(b.since || 0) });
+    const server = r => { const b = r.request().postDataJSON() || {};
+      if (b.a === 'watch') return b.st !== 'test-place.' + KEY ? J(r, { error: 'key' }, 403) : J(r, row && !row.joined ? { ok: true, sid: row.sid, k2: row.k2, lang: row.lang } : { ok: true, none: true });
+      if (b.a === 'open') { row = { sid: 'a'.repeat(12), k2: 'c'.repeat(24), msgs: [], joined: false, ended: false, lang: b.lang, place: b.place }; return J(r, { ok: true, sid: row.sid, k2: row.k2 }); }
+      if (b.a === 'join') row.joined = true; if (b.a === 'end') row.ended = true; if (b.a === 'send') row.msgs.push({ s: b.side, t: b.t });
+      return J(r, state(b)); };
+    const a = await newPage(browser, PHONES[0], base), s = await newPage(browser, { width: 1280, height: 720 }, base);
+    for (const x of [a, s]) { await x.page.route(/webhook\/wasl-counter/, server); await x.page.addInitScript(() => { try { localStorage.setItem('wasl_consent_counter2', '1'); } catch (e) {} }); }
+    await a.page.addInitScript(() => { // the camera: whatever is in window.__code, drawn as a QR
+      const c = document.createElement('canvas'); c.width = c.height = 640; const x = c.getContext('2d');
+      setInterval(() => { x.fillStyle = '#eee'; x.fillRect(0, 0, 640, 640); if (window.__code && window.waslQr) { const d = window.waslQr(window.__code), n = +d.match(/viewBox="0 0 (\d+)/)[1], u = Math.floor(460 / n), o = (640 - u * n) / 2; x.fillStyle = '#111'; for (const m of d.matchAll(/M(\d+) (\d+)h1/g)) x.fillRect(o + m[1] * u, o + m[2] * u, u, u); } }, 100);
+      navigator.mediaDevices.getUserMedia = async () => { if (window.__deny) throw Object.assign(new Error('x'), { name: 'NotAllowedError' }); return c.captureStream(15); };
+    });
+    await s.page.goto(base + 'counter.html?st=test-place.' + KEY); await s.page.click('#stArm'); await s.page.waitForTimeout(300);
+    await s.page.locator('#stQr svg').isVisible() ? pass(W, 'the demo branch shows its customer code') : fail(W, 'no customer code on the demo branch page');
+    await a.page.goto(base + 'counter.html?' + Q); await a.page.waitForTimeout(500);
+    await a.page.locator('#scanBtn').isVisible() && await a.page.locator('#codeBtn').isVisible() && !row ? pass(W, 'two choices: scan first, my code second') : fail(W, 'the two choices are missing');
+    await a.page.evaluate(() => { window.__deny = 1; }); await a.page.click('#scanBtn'); await a.page.waitForTimeout(300);
+    await a.page.locator('#scAgain').isVisible() ? pass(W, 'camera refused: message and «try again»') : fail(W, 'nothing shown when the camera is refused');
+    await a.page.evaluate(() => { window.__deny = 0; window.__code = 'https://example.com/counter.html?p=test-place'; }); await a.page.click('#scAgain');
+    await a.page.waitForSelector('#scMsg.bad', { timeout: 6000 }).then(() => pass(W, 'another code is refused'), () => fail(W, 'another code was not refused'));
+    a.page.url().startsWith(base + 'counter.html') && !row ? pass(W, 'the page did not follow it') : fail(W, 'the page moved: ' + a.page.url());
+    await a.page.evaluate(c => { window.__code = c; }, CODE);
+    await a.page.waitForSelector('#reqGrid button', { state: 'visible', timeout: 8000 }).then(() => pass(W, 'the branch code opens the bill pictures'), () => fail(W, 'the branch code did not open'));
+    await s.page.waitForSelector('#vChat:not(.hidden)', { timeout: 8000 }).then(() => pass(W, 'the branch phone joins by itself'), () => fail(W, 'the branch phone did not join'));
+    await a.page.waitForSelector('#vChat:not(.hidden)', { timeout: 6000 });
+    const o = await a.page.evaluate(() => ({ n: [...document.querySelectorAll('#vChat #reqGrid button')].filter(b => b.offsetHeight >= 48).length, h: document.documentElement.scrollWidth - innerWidth, ar: /[\u0600-\u06FF]/.test(document.querySelector('main').innerText) }));
+    o.n === 6 && o.h <= 0 ? pass(W, 'the six pictures stay until one is picked') : fail(W, JSON.stringify(o));
+    if (lang === 'en') o.ar ? fail(W, 'Arabic left on the English screen') : pass(W, 'no Arabic left');
+    await a.page.locator('#reqGrid button').first().click(); await a.page.waitForTimeout(2500);
+    /bill|فاتورة/.test(await s.page.locator('#chat').innerText()) ? pass(W, 'the request reached the staff') : fail(W, 'the request did not reach the staff');
+    const er = a.page.errs.concat(s.page.errs); if (er.length) fail(W, 'console errors: ' + er.join(' | ').slice(0, 300));
+    await a.ctx.close(); await s.ctx.close();
   }
   });
 
