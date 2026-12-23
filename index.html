@@ -465,7 +465,9 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 #trial .trcard .trbars{margin:0;margin-inline-start:auto;margin-inline-end:4px;height:30px;gap:5px}#trial .trcard .trbars i{width:4px;height:calc(var(--h) * .7)}
 .trfoot{display:flex;gap:12px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom));flex-shrink:0}
 .trfoot button{min-height:54px;border:0;border-radius:999px;font:800 18px Cairo,sans-serif;padding:0 26px;flex:1;max-width:240px}
-.trfoot .trend{background:#E0362C;color:#fff;flex:0 1 220px}.trfoot .trdone{background:#13262F;color:#fff}.trfoot .tragain{background:#F2F4F5;color:var(--ink)}
+.trfoot .trend{background:#E0362C;color:#fff;flex:0 1 220px}.trfoot .trstop{background:#13262F;color:#fff;flex:0 1 220px;display:flex;align-items:center;justify-content:center;gap:8px}.trfoot .trstop svg{width:24px;height:24px}
+#trial:not([data-now=live]) .trbars{visibility:hidden}/* the sound wave only while someone is on the line */
+.trfoot .trdone{background:#13262F;color:#fff}.trfoot .tragain{background:#F2F4F5;color:var(--ink)}
 /* profile switch */
 .psw{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:start;color:var(--ink);min-height:56px}
 .psw .si{width:48px;height:48px;border-radius:14px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}.psw .si svg{width:28px;height:28px;stroke:var(--ord)}
@@ -5118,6 +5120,8 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  const msg=(who,t)=>`<div class="trmsg ${who}" role="status"><em>${esc(T_(who==='me'?'بدالك قال':'الصيدلية بتقول'))}</em>${esc(T_(t))}</div>`;
  const note=t=>`<div class="trwait" id="trWait" role="status">${LOAD}<span>${esc(T_(t))}</span></div>`;
  const dropNote=()=>{const w=$('trWait');if(w)w.remove()};
+ // the call is over and the next pharmacy is about to be called: nothing to hang up, so the button stops the search (same words as «دوّر على دواء»)
+ function footNext(){$('trFoot').innerHTML=`<button class="trstop" id="trStop">${svgI('hand')}${esc(T_('وقّف الدور'))}</button>`;$('trStop').onclick=back}
  function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('جرّب تاني'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
   if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
  function back(){stop();show('home');homeGroup('call')}
@@ -5128,7 +5132,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  // same bar as a real call, in the dashed yellow look and with the words «تجربة مسجّلة»: no count, so it never passes for a live call
  const now=(n,t)=>{$('trial').classList.add('sim');nowBar($('trial'),$('trNow'),n,T_(t),T_('تجربة مسجّلة'))};
  async function pharmacy(name,answer,r){
-  card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));now('ring','يرنّ الآن');
+  card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));now('ring','يرنّ الآن');foot(false);
   await wait(1600,r);dropNote();now('live','مكالمة جارية');
   add(msg('me',L1));await say(L1,r);live(r);
   await wait(2600,r); // the pharmacist listens a few seconds before answering
@@ -5137,7 +5141,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
   try{
    await pharmacy('صيدلية النور',NO,r);
    add(msg('me',L2));await say(L2,r);live(r);
-   $('trCard').classList.remove('live');now('over','انتهت المكالمة');add(note('بيتصل بصيدلية الشفاء...'));await wait(2600,r);
+   $('trCard').classList.remove('live');now('over','انتهت المكالمة');footNext();add(note('بيتصل بصيدلية الشفاء...'));await wait(2600,r);
    await pharmacy('صيدلية الشفاء',YES,r);
    $('trCard').classList.remove('live');now('over','انتهت المكالمة');
    add(`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div>`);
