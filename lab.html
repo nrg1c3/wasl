@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar"><meta charset="utf-8"><meta name="robots" content="noindex"><title>lab</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#E9E4DA;font-family:Cairo,Tahoma,sans-serif;color:#13262F}#row{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:12px 10px 4px}
-figure{margin:0}figcaption{font-size:19px;font-weight:800;text-align:center;height:34px}iframe{border:0;border-radius:22px;background:#F6F3EE;box-shadow:0 0 0 7px #13262F;display:block}pre{font-size:11px;direction:ltr;margin:8px}</style>
+figure{margin:0}figcaption{font-size:19px;font-weight:800;text-align:center;height:40px;line-height:34px}iframe{border:0;border-radius:22px;background:#F6F3EE;box-shadow:0 0 0 7px #13262F;display:block}pre{font-size:11px;direction:ltr;margin:8px}</style>
 <div id="row"></div><pre id="res"></pre>
 <script src="fakeserver.js"></script>
 <script>
@@ -36,7 +36,7 @@ function check(){for(const k in SH){const w=SH[k].contentWindow,d=w.document;con
   await say(T('الفاتورة 350 جنيه. كاش ولا فيزا؟','The bill is 350 pounds. Cash or card?'));
   // second customer: the branch phone is busy with the first, so join by hand
   LAB.frame.c=CODE;c.document.getElementById('scanBtn').click();await wait(c,'vQr');const r=LAB.srv.rows[LAB.srv.rows.length-1];r.joined=true;await wait(c,'vChat');
-  LAB.frame.b='';LAB.show=1;await sleep(800);
+  b.jsQR=()=>null;b.BarcodeDetector=undefined;LAB.frame.b=CODE;await sleep(900);
  }
  if(S==='staff'){
   const a=await frame('a',T('شاشة الموظف: في انتظار العميل','Staff screen: waiting for a customer'),ST,860,820);a.document.getElementById('stArm').click();await sleep(500);
