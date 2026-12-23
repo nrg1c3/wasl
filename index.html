@@ -4509,8 +4509,10 @@ function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0)
      in pieces of about a minute cut at the quietest point, and never more than 3 minutes. The file itself never leaves the phone.
    «اكتب لي رسالة»: wasl-write {op:'write', kind:'wa'|'email', want, text?, prev?} -> {subject, text, note, warn};
      {op:'explain', text} -> {explain, todo, warn}. The user copies the text or opens it in WhatsApp / mail and sends it himself. ===== */
+/* the clip screen has its own speech service (Microsoft, 23 Dec: it writes noisy Egyptian far better). Way back: point AUD_URL at STT_URL. Live listening and WhatsApp voice notes stay on wasl-stt. */
+const AUD_URL=API_BASE+'wasl-sound-text';
 const WRITE_URL=API_BASE+'wasl-write',AUD_MAX=180,AUD_PIECE=60,AUD_RATE=16000;
-Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','اختر المقطع':'Choose the clip','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
+Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','صوت أو فيديو':'Sound or video','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
 'من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.':'From WhatsApp or Telegram: press and hold the message, then Share, then Badalak.','الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.':'Reels: save the video on your phone first, then choose it here.',
 'أجهّز الصوت...':'Getting the sound ready...','أكتب الكلام...':'Writing the words...','أكتب الكلام... {n} من {m}':'Writing the words... {n} of {m}','الكلام المكتوب':'The words','نسخ النص':'Copy the text','مقطع آخر':'Another clip','اشرح لي الكلام':'Explain it to me',
 'كتبت أول 3 دقائق فقط من المقطع.':'I wrote only the first 3 minutes of the clip.','جزء من المقطع لم يُكتب. حاول مرة أخرى.':'Part of the clip was not written. Try again.','لم أسمع كلامًا واضحًا في هذا المقطع.':'I could not hear clear words in this clip.','لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.':'I could not read the sound in this file. Try another file.',
@@ -4530,23 +4532,27 @@ const mWhy=e=>{const w=(e&&(e.why||(e.data&&e.data.why)))||'';return/device|dail
 
 /* ---- «ترجمة الصوت إلى نص» ---- */
 let audRun=0;
+IC.film='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';IC.wave='<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>';
+/* one kind at a time: asked for sound and video together, Android opens its files list with only some of the videos; asked for video alone it opens the gallery */
+function audPick(kinds){buzz([30]);$('aFile').accept=kinds;$('aFile').click()}
 function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصوت إلى نص'));
  $('audio').innerHTML=mTop('aBack','ترجمة الصوت إلى نص')+`<div class="cbody">
 <div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
-<button class="cambtn" id="aPick"><span aria-hidden="true">${svgI('voice')}</span>${tr('اختر المقطع')}</button><input type="file" id="aFile" accept="audio/*,video/*,.ogg,.opus,.m4a,.amr" class="hidden">
+<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div><input type="file" id="aFile" class="hidden">
 <div class="field"><b class="mlab" id="aLangT">${tr('لغة الكلام في المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
 <ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>
 <p class="cerr hidden" id="aErr" role="alert"></p>
 <div class="state hidden" id="aBusy" role="status"><span class="dot think"></span><span id="aBusyT"></span></div>
-<div id="aOut" class="mcol hidden"><b class="mlab">${tr('الكلام المكتوب')}</b><p class="mbig" id="aText" aria-live="polite"></p><p class="cnote hidden" id="aNote"></p>
+<div id="aOut" class="mcol hidden"><b class="mlab">${tr('الكلام المكتوب')}</b><p class="mbig" id="aText" aria-live="polite"></p><p class="cnote" id="aAuto">${tr('هذا النص مكتوب آليًا وقد يحتوي على أخطاء.')}</p><p class="cnote hidden" id="aNote"></p>
 <div class="mrow">${mBtn('aCopy','doc','نسخ النص')}${mBtn('aExp','talk','اشرح لي الكلام')}</div>${mBtn('aNew','voice','مقطع آخر','or')}</div></div>`;
  const lang=()=>{const l=store.get('wasl_aud_lang',UI==='en'?'en':'ar');$('aLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));return l};lang();
  $('aLang').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);store.set('wasl_aud_lang',b.dataset.l);lang()});
- $('aBack').onclick=()=>{audRun++;show('home')};$('aPick').onclick=()=>{buzz([30]);$('aFile').click()};
+ $('aBack').onclick=()=>{audRun++;show('home')};$('aPick').onclick=()=>{buzz([30]);const h=$('aKind').classList.toggle('hidden');$('aPick').setAttribute('aria-expanded',String(!h))};
+ $('aVid').onclick=()=>audPick('video/*');$('aSnd').onclick=()=>audPick('audio/*,.ogg,.opus,.m4a,.amr');
  $('aFile').onchange=()=>{const f=$('aFile').files[0];$('aFile').value='';if(f)audTake(f)};
  $('aCopy').onclick=()=>mCopy($('aCopy'),$('aText').textContent);$('aNew').onclick=()=>{buzz([30]);audOpen()};
  $('aExp').onclick=()=>{buzz([30]);wrOpen({explain:$('aText').textContent})}}
-function audOpen(){if(!$('aSet'))audBuild();audRun++;mShow('aSet');mHide('aOut','aBusy','aErr','aNote');show('audio')}
+function audOpen(){if(!$('aSet'))audBuild();audRun++;mShow('aSet');mHide('aOut','aBusy','aErr','aNote','aKind');$('aPick').setAttribute('aria-expanded','false');show('audio')}
 function audFail(t){mHide('aBusy');mShow('aSet','aErr');$('aErr').textContent=t;buzz([200])}
 /* how long the clip is, from the phone's own player; 0 when the phone cannot tell */
 function audLen(f){return new Promise(ok=>{const v=document.createElement(/^video/.test(f.type)?'video':'audio'),u=URL.createObjectURL(f);let done=false;const fin=x=>{if(done)return;done=true;URL.revokeObjectURL(u);v.removeAttribute('src');ok(isFinite(x)&&x>0?x:0)};v.preload='metadata';v.onloadedmetadata=()=>fin(v.duration);v.onerror=()=>fin(0);setTimeout(()=>fin(0),6000);v.src=u})}
@@ -4562,25 +4568,25 @@ function audPieces(pcm){const out=[],P=AUD_PIECE*AUD_RATE,W=AUD_RATE/10,S=4*AUD_
 function audWav(x){const v=new DataView(new ArrayBuffer(44+x.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+x.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,AUD_RATE,true);v.setUint32(28,AUD_RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,x.length*2,true);
  for(let i=0;i<x.length;i++){const s=Math.max(-1,Math.min(1,x[i]));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}return new Blob([v],{type:'audio/wav'})}
-/* when a piece ends in silence the speech service adds a subtitle credit nobody said («ترجمة نانسي قنقر», seen in the 3 minute test, 23 Dec): take it off the end */
-const audClean=t=>String(t||'').replace(/[\s.،]*(ترجمة\s+)?نانسي\s+قنقر[\s.]*$/,'').replace(/[\s.،]*(ا?شتركوا في القناة|شكرًا? للمشاهدة|thanks for watching)[\s.!]*$/i,'').trim();
+/* the words stay exactly as the service wrote them; only the subtitle credit that a speech service once made up («ترجمة نانسي قنقر») is taken off the end */
+const audClean=t=>String(t||'').replace(/[\s.،]*(ترجمة\s+)?نانسي\s+قنقر[\s.]*$/,'').trim();
 async function audTake(f){if(!store.get('wasl_consent_aud1',false)){if(!confirm(tr('قبل أول مقطع:\n\nصوت المقطع يُرسل إلى سيرفر بدالك وخدمة تقنية شريكة لتحويله إلى نص. الفيديو نفسه يبقى على هاتفك، ونرسل صوته فقط. لا نحفظ الصوت ولا النص.\n\nموافق؟')))return;store.set('wasl_consent_aud1',true)}
  const my=++audRun,mine=()=>my===audRun;mHide('aSet','aOut','aErr','aNote');mShow('aBusy');$('aBusyT').textContent=tr('أجهّز الصوت...');$('aText').textContent='';
  const lang=store.get('wasl_aud_lang',UI==='en'?'en':'ar'),video=/^video/.test(f.type)||/\.(mp4|mov|3gp|webm|mkv)$/i.test(f.name||'');
  const sec=await audLen(f);if(!mine())return;
  if(sec>600||f.size>150e6){audFail(tr('هذا المقطع طويل. اختر مقطعًا أقل من 10 دقائق.'));return}
  let parts=null,long=false;
- // a short voice note: send the file itself (small, as before). Anything else: take the sound out on the phone
- if(!video&&f.size<1.2e6&&sec>0&&sec<=90)parts=[f];
+ // a short voice note in a kind the service reads: send the file itself. Anything else: take the sound out on the phone
+ if(!video&&f.size<1.2e6&&sec>0&&sec<=90&&/ogg|opus|mpeg|mp3|wav|flac/i.test(f.type||f.name||''))parts=[f];
  else try{const d=await audPcm(f);long=d.long;parts=audPieces(d.pcm).map(audWav)}catch(e){if(!video&&f.size<3e6&&(!sec||sec<=AUD_MAX))parts=[f]}
  if(!mine())return;if(!parts){audFail(tr('لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.'));return}
  let text='',bad=0,why=null;
  for(let i=0;i<parts.length;i++){$('aBusyT').textContent=parts.length>1?tr('أكتب الكلام... {n} من {m}',{n:i+1,m:parts.length}):tr('أكتب الكلام...');
-  let d=null;for(let t=0;t<2&&!d;t++){try{d=await postJSON(STT_URL,{audio:await b64(parts[i]),mime:parts[i].type||'audio/ogg',lang},75000);if(d.error){why=d;d=null}}catch(e){why=e;if(mWhy(e))break}if(!mine())return}
+  let d=null;for(let t=0;t<2&&!d;t++){try{d=await postJSON(AUD_URL,{audio:await b64(parts[i]),mime:parts[i].type||'audio/ogg',lang},75000);if(d.error){why=d;d=null}}catch(e){why=e;if(mWhy(e))break}if(!mine())return}
   if(!d){bad++;if(mWhy(why))break;continue}
   const said=audClean(d.text);if(said){text+=(text?' ':'')+said;$('aText').textContent=text;mShow('aOut')}}
  mHide('aBusy');
- if(!text){audFail(bad?(mWhy(why)?tr('وصلت إلى حد المقاطع اليوم. حاول غدًا.'):tr('النت ضعيف. جرّب تاني.')):tr('لم أسمع كلامًا واضحًا في هذا المقطع.'));mHide('aOut');return}
+ if(!text){audFail(bad?(mWhy(why)?tr('وصلت إلى حد المقاطع اليوم. حاول غدًا.'):why&&(why.error||why.status>=500)?tr('خدمة الكتابة لا ترد الآن. حاول بعد قليل.'):tr('النت ضعيف. جرّب تاني.')):tr('لم أسمع كلامًا واضحًا في هذا المقطع.'));mHide('aOut');return}
  mShow('aOut');buzz([60,40,60]);const n=bad?tr('جزء من المقطع لم يُكتب. حاول مرة أخرى.'):long?tr('كتبت أول 3 دقائق فقط من المقطع.'):'';$('aNote').textContent=n;$('aNote').classList.toggle('hidden',!n)}
 
 /* ---- «اكتب لي رسالة» ---- */
