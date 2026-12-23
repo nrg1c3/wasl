@@ -64,6 +64,27 @@ async function newPage(browser, viewport, base) {
   return { ctx, page };
 }
 
+// record.html and review.html are locked: names, lists and clips come from the server only with the team code. The test server
+// below knows one made-up code and made-up names; `log` keeps every request.
+const TEAM_CODE = '40718263', TEAM = [['d1', 'أول', 'أصم'], ['d2', 'ثاني', 'أصم'], ['f1', 'خبيرة', 'خبيرة الإشارة']];
+async function teamServer(page, o = {}) {
+  const log = [];
+  await page.route(/webhook\/wasl-review(-file)?($|\?)/, r => {
+    const b = r.request().postDataJSON() || {}, file = /wasl-review-file/.test(r.request().url()); log.push(Object.assign({ file, method: r.request().method() }, b));
+    const J = (x, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(x) });
+    if (o.down && o.down()) return r.abort();
+    if (String(b.code || '') !== (o.code ? o.code() : TEAM_CODE)) return J({ error: 'code' }, 403);
+    if (file) return r.fulfill({ status: 200, contentType: 'video/mp4', body: Buffer.from('clip') });
+    if (b.action === 'team') return J({ ok: true, people: TEAM });
+    if (b.action === 'list') return J({ ok: true, title: 't', items: [{ r: 1, sign: 'HELLO', meaning: 'أهلاً', who: 'أول', take: 1, v: '', n: '' }, { r: 2, sign: 'WATER', meaning: 'مياه', who: 'ثاني', take: 1, v: '', n: '' }] });
+    if (b.action === 'save') return J({ ok: true, counts: { ok: 1, redo: 0, notes: 0 } });
+    if (b.action === 'new') return J({ ok: true, batch: 'a'.repeat(24) });
+    return J({ ok: true, r: 1 });
+  });
+  return log;
+}
+const knownPhone = page => page.addInitScript(c => { try { localStorage.setItem('wasl_rev_code', JSON.stringify(c)); } catch (e) {} }, TEAM_CODE);
+
 // first run: the welcome card has one start button (#48: one interface for everyone)
 async function pastWelcome(page) {
   const b = page.locator('#wOk');
@@ -447,11 +468,66 @@ async function pastWelcome(page) {
   }
   });
 
+  // the two team pages are locked for real: no names in the files, nothing asked for or shown before the server accepts the code,
+  // the phone's own takes stay, and a phone that opened before still opens without a network
+  await sect('record + review: team code', async () => {
+  {
+    const src = ['record.html', 'review.html'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    /let PEOPLE=\[\];/.test(src[0]) && !/\[['"][df]\d['"],\s*['"][^'"]*[\u0600-\u06FF]/.test(src[0]) ? pass('team code', 'no team names in the page file') : fail('team code', 'names in record.html');
+    for (const vp of PHONES) {
+      const tag = `${vp.width}x${vp.height}`;
+      let code = TEAM_CODE, down = false;
+      const { ctx, page } = await newPage(browser, vp, base); const log = await teamServer(page, { code: () => code, down: () => down });
+      const asked = []; page.on('request', r => { if (/signs\//.test(r.url())) asked.push(r.url()); });
+      const see = () => page.evaluate(() => ({ lock: !document.getElementById('lock').classList.contains('hidden'), setup: !document.getElementById('setup').classList.contains('hidden'),
+        names: /أول|ثاني/.test(document.getElementById('codes').textContent), lists: document.querySelectorAll('#lists button').length, err: document.getElementById('lockErr').classList.contains('hidden') ? '' : document.getElementById('lockErr').textContent,
+        hs: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('#lock button,#lock input')].filter(b => b.offsetParent && b.offsetHeight < 48).length }));
+      await page.goto(base + 'record.html'); await page.waitForTimeout(600);
+      let r = await see();
+      r.lock && !r.setup && !r.names && !r.lists && !log.length && !asked.length && r.hs <= 0 && !r.small ? pass('team code', `${tag}: record.html without a code: only the code box, nothing asked for`) : fail('team code', `${tag} locked: ` + JSON.stringify({ r, log, asked }));
+      // a take filmed before the lock came
+      await page.evaluate(async () => { await putTake({ name: 'HELLO__d1__1.webm', id: 'HELLO', signer: 'd1', take: 1, status: 'ok', size: 5, at: '2026-12-01' }, new Blob(['12345'])); });
+      await page.fill('#lockIn', '99999999'); await page.click('#lockGo'); await page.waitForTimeout(300); r = await see();
+      r.lock && !r.names && !r.lists && /غلط/.test(r.err) ? pass('team code', `${tag}: wrong code stays locked and says so`) : fail('team code', `${tag} wrong: ` + JSON.stringify(r));
+      await page.fill('#lockIn', '٤٠٧١٨٢٦٣'); await page.click('#lockGo'); await page.waitForTimeout(900); r = await see();
+      const kept = await page.evaluate(async () => ({ n: S.takes.length, size: ((await getBlob('HELLO__d1__1.webm')) || {}).size }));
+      !r.lock && r.setup && r.names && r.lists >= 5 && kept.n === 1 && kept.size === 5 ? pass('team code', `${tag}: right code (Arabic digits too) opens it, the old take is still there`) : fail('team code', `${tag} open: ` + JSON.stringify({ r, kept }));
+      await page.reload(); await page.waitForTimeout(700); r = await see();
+      !r.lock && r.names ? pass('team code', `${tag}: the same phone opens by itself next time`) : fail('team code', `${tag} again: ` + JSON.stringify(r));
+      down = true; await page.reload(); await page.waitForTimeout(700); r = await see();
+      !r.lock && r.names ? pass('team code', `${tag}: no network: the phone that opened before still opens`) : fail('team code', `${tag} offline: ` + JSON.stringify(r));
+      down = false; code = '11112222'; await page.reload(); await page.waitForTimeout(700); r = await see();
+      const after = await page.evaluate(async () => ({ team: localStorage.getItem('wasl_rec_team'), n: (await getAll('meta')).length }));
+      r.lock && !r.names && /اتغيّر/.test(r.err) && after.team === 'null' && after.n === 1 ? pass('team code', `${tag}: code changed on the server: locked again, takes kept`) : fail('team code', `${tag} changed: ` + JSON.stringify({ r, after }));
+      if (page.errs.length) fail('team code', 'record console errors: ' + page.errs.join(' | ').slice(0, 300));
+      await ctx.close();
+      // the expert's link
+      const q = await newPage(browser, vp, base), qlog = await teamServer(q.page, { code: () => code });
+      await q.page.addInitScript(() => localStorage.setItem('wasl_review_' + 'b'.repeat(24), JSON.stringify({ dec: { 2: { v: 'redo', n: 'x' } }, i: 0 })));
+      await q.page.goto(base + 'review.html#' + 'b'.repeat(24)); await q.page.waitForTimeout(500);
+      const vis = () => q.page.evaluate(() => ({ lock: !document.getElementById('lock').classList.contains('hidden'), app: !document.getElementById('app').classList.contains('hidden'), word: document.getElementById('meaning').textContent,
+        err: document.getElementById('lockErr').textContent, done: document.getElementById('done').textContent, hs: document.documentElement.scrollWidth - innerWidth }));
+      let w = await vis();
+      w.lock && !w.app && !w.word && !qlog.length && w.hs <= 0 ? pass('team code', `${tag}: review link without a code: only the code box, nothing asked for`) : fail('team code', `${tag} review locked: ` + JSON.stringify({ w, qlog }));
+      await q.page.fill('#lockIn', '99999999'); await q.page.click('#lockGo'); await q.page.waitForTimeout(300); w = await vis();
+      w.lock && !w.app && !w.word && /غلط/.test(w.err) ? pass('team code', `${tag}: review: wrong code stays locked`) : fail('team code', `${tag} review wrong: ` + JSON.stringify(w));
+      await q.page.fill('#lockIn', code); await q.page.click('#lockGo'); await q.page.waitForTimeout(600); w = await vis();
+      const clips = qlog.filter(x => x.file);
+      w.app && w.word === 'أهلاً' && /1/.test(w.done) && clips.length && clips.every(x => x.method === 'POST' && x.code === code) ? pass('team code', `${tag}: right code: signs, clips with the code, and the review she had started`) : fail('team code', `${tag} review open: ` + JSON.stringify({ w, clips }));
+      await q.page.click('#send'); await q.page.waitForTimeout(300);
+      const sv = qlog.find(x => x.action === 'save');
+      sv && sv.code === code && sv.verdicts.length === 1 && sv.verdicts[0].v === 'redo' ? pass('team code', `${tag}: review is sent with the code`) : fail('team code', `${tag} save: ` + JSON.stringify(sv));
+      if (q.page.errs.length) fail('team code', 'review console errors: ' + q.page.errs.join(' | ').slice(0, 300));
+      await q.ctx.close();
+    }
+  }
+  });
+
   // record.html «الناقص الأول» (#22): the default list puts what the library needs first: words nobody filmed (P1 first),
   // then words filmed by one person, then two; words this signer already has in the library are left out
   await sect('record: missing first', async () => {
   {
-    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    const { ctx, page } = await newPage(browser, PHONES[0], base); await teamServer(page); await knownPhone(page);
     await page.goto(base + 'record.html#s=d3'); await page.waitForTimeout(1200);
     const r = await page.evaluate(() => { const L = listOf('NEED'), n = L.map(v => libN(v.id)), rank = { P1: 0, P2: 1, P3: 2 };
       const sorted = n.every((x, i) => !i || n[i - 1] <= x) && L.every((v, i) => !i || n[i - 1] < n[i] || rank[L[i - 1].pri] <= rank[v.pri]);
@@ -563,6 +639,7 @@ async function pastWelcome(page) {
       page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
       await page.addInitScript(() => { const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
         navigator.mediaDevices.getUserMedia = () => g({ audio: false, video: { width: { exact: 1920 }, height: { exact: 1080 } } }); });
+      await teamServer(page); await knownPhone(page);
       await page.goto(base + 'record.html#s=d3'); await page.waitForTimeout(1000);
       await page.evaluate(async () => { S.consent.d3 = { signer: 'd3', name: 'test', purpose: 'library', uses: { app: true, training: true }, date: Date.now() }; S.dur = 3; await openStudio(); });
       await page.waitForTimeout(1200);
