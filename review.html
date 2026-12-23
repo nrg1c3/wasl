@@ -49,6 +49,9 @@ textarea{width:100%;min-height:72px;border:1px solid var(--line);border-radius:1
 .big{font-size:20px;font-weight:800;margin:0;line-height:1.5}
 details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 14px}
 summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;cursor:pointer}
+#lock .send{flex:none}
+.lk{font-weight:700;font-size:16px;display:flex;flex-direction:column;gap:6px}.lk input{min-height:56px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:700 22px Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);width:100%}.lk input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lkErr{margin:0;color:var(--bad);font-weight:700;font-size:16px}
 details ul{margin:0 0 10px;padding-inline-start:22px;font-size:16px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
@@ -58,8 +61,13 @@ details ul{margin:0 0 10px;padding-inline-start:22px;font-size:16px;line-height:
 <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>مراجعة إشارات المكتبة</small></div></div>
 </header>
 <main>
+<div class="card hidden" id="lock"><p class="big">اكتبي كود الفريق</p>
+<label class="lk">الكود<input type="text" id="lockIn" dir="ltr" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<p class="lkErr hidden" id="lockErr" role="alert"></p>
+<button type="button" class="send" id="lockGo">افتحي المراجعة</button>
+<p class="note">الكود بيتكتب مرة واحدة على الموبايل ده. مراجعتك اللي بدأتيها محفوظة.</p></div>
 <div class="card" id="loading"><p class="big">لحظة، بنجيب الإشارات...</p></div>
-<div class="card hidden" id="fail"><p class="big" id="failTxt"></p><p class="note">لو محتاجة لينك جديد، كلّمي محمد.</p></div>
+<div class="card hidden" id="fail"><p class="big" id="failTxt"></p><p class="note">لو محتاجة لينك جديد، كلّمي فريق بَدالَك.</p></div>
 
 <div id="app" class="hidden" style="display:flex;flex-direction:column;gap:12px">
 <details id="how"><summary>إزاي أراجع؟ (دوسي هنا)</summary>
@@ -92,8 +100,10 @@ const API='https://api.nrg-egypt.com/webhook/wasl-review', FILE='https://api.nrg
 const $=id=>document.getElementById(id);
 const B=(location.hash||'').replace('#','').trim();
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* the team code: checked on the server for the list, for every clip and for saving; without it nothing is sent to this page */
+const LOCK_KEY='wasl_rev_code';let CODE=ls.get(LOCK_KEY,'')||'';
 const S={items:[],i:0,dec:{},urls:{},loading:{},sent:''};
-async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({k:'wasl-nrg-2026',b:B},body))});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('http '+r.status));return j}
+async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({k:'wasl-nrg-2026',b:B,code:CODE},body))});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j.error==='blocked'&&j.why)||j.error||('http '+r.status));return j}
 function fail(t){$('loading').classList.add('hidden');$('app').classList.add('hidden');$('bar').classList.add('hidden');$('fail').classList.remove('hidden');$('failTxt').textContent=t}
 const KEY='wasl_review_'+B;
 function save(){ls.set(KEY,{dec:S.dec,i:S.i})}
@@ -101,7 +111,7 @@ function save(){ls.set(KEY,{dec:S.dec,i:S.i})}
 function clipUrl(it){
  if(S.urls[it.r])return Promise.resolve(S.urls[it.r]);
  if(S.loading[it.r])return S.loading[it.r];
- return S.loading[it.r]=fetch(FILE+'?b='+encodeURIComponent(B)+'&r='+it.r).then(r=>{if(!r.ok)throw new Error('clip');return r.blob()}).then(bl=>{const u=URL.createObjectURL(bl);S.urls[it.r]=u;return u}).finally(()=>{delete S.loading[it.r]})}
+ return S.loading[it.r]=fetch(FILE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',b:B,r:it.r,code:CODE})}).then(r=>{if(!r.ok)throw new Error('clip');return r.blob()}).then(bl=>{const u=URL.createObjectURL(bl);S.urls[it.r]=u;return u}).finally(()=>{delete S.loading[it.r]})}
 
 async function show(i){
  S.i=Math.max(0,Math.min(S.items.length-1,i));save();
@@ -139,19 +149,29 @@ $('send').onclick=async()=>{
  try{const j=await call({action:'save',verdicts});const c=j.counts||{};
   const left=S.items.length-S.items.filter(it=>(S.dec[it.r]||{}).v).length;
   $('barMsg').textContent='✓ وصلت'+(left?(' · فاضل '+left):' · شكراً!');}
- catch(e){$('barMsg').textContent=e.message==='closed'?'اللينك اتقفل.':'ما اتبعتتش. جرّبي تاني.'}
+ catch(e){$('barMsg').textContent=e.message==='closed'?'اللينك اتقفل.':e.message==='code'?'الكود اتغيّر. افتحي اللينك من جديد، ومراجعتك محفوظة.':'ما اتبعتتش. جرّبي تاني.'}
  finally{btn.disabled=false}};
 
-(async function init(){
+const digits=t=>String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+function askCode(t){$('loading').classList.add('hidden');$('lock').classList.remove('hidden');$('lockErr').textContent=t||'';$('lockErr').classList.toggle('hidden',!t);$('lockIn').focus()}
+$('lockGo').onclick=()=>{const c=digits($('lockIn').value);if(!c)return $('lockIn').focus();CODE=c;$('lock').classList.add('hidden');$('loading').classList.remove('hidden');init(true)};
+$('lockIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockGo').click()});
+async function init(typed){
  if(!/^[a-z0-9]{20,40}$/.test(B))return fail('اللينك ده ناقص أو غلط.');
- try{const j=await call({action:'list'});S.items=j.items||[];}
- catch(e){return fail(e.message==='closed'?'المراجعة دي خلصت واللينك اتقفل. شكراً!':e.message==='link'?'اللينك ده مش موجود.':'مش قادرين نوصل للسيرفر. اتأكدي من النت وافتحي اللينك تاني.')}
+ if(!CODE)return askCode();
+ try{const j=await call({action:'list'});ls.set(LOCK_KEY,CODE);S.items=j.items||[];}
+ catch(e){const m=e.message;
+  if(m==='code'){CODE='';ls.set(LOCK_KEY,'');return askCode(typed?'الكود غلط. راجعيه مع فريق بَدالَك.':'الكود اتغيّر. اكتبي الكود الجديد.')}
+  if(m==='code-tries')return fail('محاولات كتير بكود غلط. جرّبي بكره.');
+  if(m==='closed'||m==='link')ls.set(LOCK_KEY,CODE);
+  return fail(m==='closed'?'المراجعة دي خلصت واللينك اتقفل. شكراً!':m==='link'?'اللينك ده مش موجود.':'مش قادرين نوصل للسيرفر. اتأكدي من النت وافتحي اللينك تاني.')}
  if(!S.items.length)return fail('لسه مفيش إشارات اتبعتت للمراجعة.');
  const st=ls.get(KEY,{})||{};S.dec=st.dec||{};
  S.items.forEach(it=>{if(it.v&&!S.dec[it.r])S.dec[it.r]={v:it.v,n:it.n||''}});
  $('loading').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');
  show(Number.isInteger(st.i)?st.i:0);
-})();
+}
+init(false);
 </script>
 </body>
 </html>

@@ -44,7 +44,7 @@
 | `index.html` | التطبيق كله في ملف واحد (HTML + CSS + JS، حوالي 400KB) |
 | `counter.html` | «بدالك على الكاونتر» (تحت) |
 | `sponsor.html` | صفحة الراعي: أرقام المصالح في فروعه، من `wasl-sponsor-stats`. اللينك `sponsor.html#s=<sponsor>.<key>` |
-| `record.html` / `review.html` | تصوير كليبات الإشارة / مراجعة الخبير |
+| `record.html` / `review.html` | تصوير كليبات الإشارة / مراجعة الخبير. مقفولين بكود الفريق: السيرفر بيتأكد من الكود (`wasl-review`) ويبعت الأسماء والقوايم والكليبات بعده. ممنوع أسماء ناس أو الكود في الملفات |
 | `join.html` / `feedback.html` | التسجيل في التجربة / التقييم |
 | `privacy.html` | الخصوصية — أي ميزة جديدة لازم تتضاف هنا |
 | `site/index.html` | صفحة التعريف (landing) |
@@ -86,7 +86,7 @@
 (لازم يفضل فيه `k`، والـtoken `t` بيتضاف تلقائي من الـfetch wrapper في `index.html`).
 
 `API_BASE = https://api.nrg-egypt.com/webhook/` (سطر واحد في `index.html`):
-`wasl-register` · `wasl-agent` · `wasl-replies` · `wasl-tts` · `wasl-stt` · `wasl-vision` ·
+`wasl-register` · `wasl-agent` · `wasl-replies` · `wasl-tts` · `wasl-stt` · `wasl-sound-text` («ترجمة الصوت إلى نص» بس، Microsoft) · `wasl-vision` ·
 `wasl-quota` · `wasl-say-report` · `wasl-refine` · `wasl-sign` · `wasl-wa` · `wasl-call-start` · `wasl-call`
 
 وفي الصفحات التانية: `wasl-counter` (counter.html) · `wasl-review` و`wasl-review-file`
