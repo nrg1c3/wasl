@@ -302,31 +302,34 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #homeMain{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #homeMain .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:182px;border-radius:28px;padding:16px 18px 18px;
  background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
-#homeMain .hbig:first-child{grid-column:1/-1;min-height:196px;border-radius:30px}
 #homeMain .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}
 #homeMain .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
 #homeMain .hbig .hbg{position:absolute;inset-inline-end:-28px;bottom:-34px;width:150px;height:150px;opacity:.16;pointer-events:none}
-#homeMain .hbig:first-child .hbg{width:190px;height:190px;inset-inline-end:-6px;bottom:-40px}
 #homeMain .hbig .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
 #homeMain .hbig .tx{position:relative}
-#homeMain .hbig b{font-size:24px;line-height:1.25}#homeMain .hbig:first-child b{font-size:34px}
-#homeMain .hbig small{font-size:15px;opacity:.92}#homeMain .hbig:first-child small{font-size:17px}
+#homeMain .hbig b{font-size:24px;line-height:1.25}
+#homeMain .hbig small{font-size:15px;opacity:.92}
 #home #sosBtn{background:#E0332A!important;border-radius:999px;min-height:70px;box-shadow:0 -10px 0 #fff,0 10px 22px -8px rgba(224,51,42,.55)}
 #home #sosBtn .ic{background:#fff;border-radius:50%}#home #sosBtn .ic svg{stroke:#E0332A}
 #home #sosBtn b{font-size:28px}
 #home .hnav{background:#fff;border-top:1px solid #EDEFF0;padding-top:6px}
 #home .hnav button{background:none;font-size:15px;font-weight:800;min-height:62px}
-@media (max-height:780px){.hbars{height:46px;gap:7px}.hbars i{height:calc(var(--h)*.72)}.hwave b{font-size:20px}.hwave small{font-size:13.5px}#homeMain{gap:10px}#homeMain .hbig{min-height:150px}#homeMain .hbig:first-child{min-height:160px}#homeMain .hbig:first-child b{font-size:30px}#homeMain .hbig .si{width:46px;height:46px}#homeMain .hbig .si svg{width:26px;height:26px}}
+@media (max-height:780px){.hbars{height:46px;gap:7px}.hbars i{height:calc(var(--h)*.72)}.hwave b{font-size:20px}.hwave small{font-size:13.5px}#homeMain{gap:10px}#homeMain .hbig{min-height:150px}#homeMain .hbig .si{width:46px;height:46px}#homeMain .hbig .si svg{width:26px;height:26px}}
 @media (max-height:780px){#homeMain .hsg{min-height:52px}.hslog span{font-size:15px}}
-@media (max-height:700px){.hwave{display:none}#homeMain .hsg{min-height:48px;font-size:17px}.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig:first-child{min-height:136px}#homeMain .hbig b{font-size:21px}#homeMain .hbig:first-child b{font-size:27px}#homeMain .hbig small{font-size:13.5px}}
+@media (max-height:700px){.hwave{display:none}#homeMain .hsg{min-height:48px;font-size:17px}.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig b{font-size:21px}#homeMain .hbig small{font-size:13.5px}}
 /* «مكالمات» and «رسائل» side by side; inside them, wide doors in the same look */
-#homeMain .hbig:nth-child(2),#homeMain .hbig:nth-child(3){grid-column:auto;min-height:170px}#homeMain .hbig:nth-child(2) b,#homeMain .hbig:nth-child(3) b{font-size:28px}#homeMain .hbig:nth-child(2) small,#homeMain .hbig:nth-child(3) small{font-size:14.5px}
+/* home (23 Dec): «بدالك على الكاونتر» first and larger, the other three equal under it */
+#homeMain{grid-template-columns:repeat(3,minmax(0,1fr))}
+#homeMain .hbig{min-height:176px;padding:12px 10px 14px;border-radius:24px}#homeMain .hbig .si{top:12px;inset-inline-start:12px;width:48px;height:48px}#homeMain .hbig b{font-size:17.5px;line-height:1.25}html[dir=ltr] #homeMain .hbig:not([data-g="shop"]) b{font-size:15px;white-space:nowrap}#homeMain .hbig small{font-size:13.5px;line-height:1.4}#homeMain .hbig .hbg{width:104px;height:104px}
+#homeMain .hbig[data-g="shop"]{grid-column:1/-1;min-height:190px;border-radius:30px;padding:16px 18px 18px}#homeMain .hbig[data-g="shop"] .si{top:16px;inset-inline-start:16px;width:58px;height:58px}#homeMain .hbig[data-g="shop"] b{font-size:29px}#homeMain .hbig[data-g="shop"] small{font-size:17px}#homeMain .hbig[data-g="shop"] .hbg{width:180px;height:180px;inset-inline-end:-6px;bottom:-40px}
+@media (max-height:780px){#homeMain .hbig{min-height:156px}#homeMain .hbig .si{width:42px;height:42px}#homeMain .hbig[data-g="shop"]{min-height:156px}#homeMain .hbig[data-g="shop"] b{font-size:26px}}
+@media (max-height:700px){#homeMain .hbig{min-height:138px;padding:10px 10px 10px}#homeMain .hbig .si{top:9px;width:36px;height:36px}#homeMain .hbig .si svg{width:21px;height:21px}#homeMain .hbig b{font-size:17.5px}#homeMain .hbig small{font-size:13px;line-height:1.35}#homeMain .hbig[data-g="shop"]{min-height:128px;padding:12px 16px 14px}#homeMain .hbig[data-g="shop"] .si{top:12px;width:44px;height:44px}#homeMain .hbig[data-g="shop"] b{font-size:24px}#homeMain .hbig[data-g="shop"] small{font-size:16px}}
 .hdoors{display:flex;flex-direction:column;gap:14px}
 .hdoors .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:190px;border-radius:28px;padding:16px 18px 18px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
 .hdoors .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}.hdoors .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
 .hdoors .hbg{position:absolute;inset-inline-end:-10px;bottom:-34px;width:160px;height:160px;opacity:.16;pointer-events:none}.hdoors .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
 .hdoors .tx{position:relative}.hdoors .hbig b{font-size:32px;line-height:1.25}.hdoors .hbig small{font-size:17px;opacity:.95}
-@media (max-height:700px){#homeMain .hbig:nth-child(2),#homeMain .hbig:nth-child(3){min-height:124px}#homeMain .hbig:nth-child(2) b,#homeMain .hbig:nth-child(3) b{font-size:23px}#homeMain .hbig:nth-child(2) small,#homeMain .hbig:nth-child(3) small{font-size:13.5px}
+@media (max-height:700px){
  .hdoors{gap:10px}.hdoors .hbig{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.hdoors .hbig .si{position:static;width:46px;height:46px}.hdoors .hbig .si svg{width:26px;height:26px}.hdoors .hbig b{font-size:26px}.hdoors .hbig small{font-size:15px}}
 .rxtip{border-radius:24px;background:#FBE6D4;color:#13262F;padding:18px;display:flex;flex-direction:column;gap:12px}.rxtip.hidden{display:none}.rxtip b{font-size:21px;line-height:1.5}.rxtip button{min-height:54px;border:0;border-radius:18px;background:#13262F;color:#fff;font:800 19px Cairo,sans-serif}
 @media (max-height:700px){#grpIn{gap:8px}.rxtip{flex-direction:row;align-items:center;padding:8px 14px;border-radius:20px}.rxtip b{flex:1;font-size:16px;line-height:1.4}.rxtip button{min-height:48px;font-size:17px;padding:0 18px}#grpIn .rxcard{gap:8px;padding:12px 16px}}
@@ -359,6 +362,14 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .ci svg{width:27px;height:27px;stroke:#13262F;stroke-width:1.9}.ci:active{background:var(--orl)}
 #cSetup .cdial{display:flex;align-items:center;gap:10px}.cdial b{font-size:16px;white-space:nowrap}.cdial .seg{flex:1;grid-template-columns:repeat(3,1fr);gap:0;background:#F2F4F5;border-radius:24px;padding:3px}.cdial .seg button{border:0;border-radius:21px;background:transparent;color:var(--ink);min-height:48px;padding:0 4px;font-size:15px}.cdial .seg button[aria-pressed="true"]{background:#13262F;color:#fff}
 #cGo{display:flex;align-items:center;justify-content:center;gap:10px}#cGo svg{width:28px;height:28px;stroke:#fff}
+/* «كتابة فورية» */
+.capgo{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:22px;background:#13262F;color:#fff;padding:10px 16px;text-align:start}.capgo svg{width:32px;height:32px;stroke:#fff;flex-shrink:0}.capgo .tx{display:flex;flex-direction:column}.capgo b{font-size:20px}.capgo small{font-size:14.5px;font-weight:600;line-height:1.4;color:#DCE6E9}
+#capt{background:#fff}#capt .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#capt .top .back{background:#F2F4F5;color:var(--ink)}
+#capt .cbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px}
+#cpTell{margin:0;background:#FFF4DB;color:#5C4300;border-radius:14px;padding:8px 12px;font-size:15.5px;font-weight:700;line-height:1.5}
+#cpBox{flex:1;min-height:0;overflow-y:auto;background:#F2F4F5;border-radius:22px;padding:16px;font-size:clamp(27px,8vw,36px);font-weight:700;line-height:1.55;color:#13262F;overflow-wrap:anywhere}#cpBox p{margin:0 0 14px}#cpNow{color:#A8430F}#cpHold{color:#5B6770;font-size:22px;font-weight:600}
+#cpSt{display:flex;align-items:center;gap:8px;min-height:26px;font-size:16px;font-weight:700;color:#4A5962}#cpSt button{border:0;background:none;padding:0;min-height:48px;font:inherit;color:#8F2E08;text-decoration:underline;text-align:start}
+#cpStop{min-height:66px;font-size:23px;background:#C5281C;color:#fff;border:0;border-radius:22px;font-weight:800;width:100%}#capt .mrow .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-size:18px;padding:0 10px}#capt .mrow .btn svg{width:22px;height:22px;flex-shrink:0}#capt .mrow.hidden{display:none}
 /* «رسائل» screens: the same white look as the call screen */
 #audio,#write{background:#fff}#audio .top,#write .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#audio .top .back,#write .top .back{background:#F2F4F5;color:var(--ink)}
 #audio .cbody,#write .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
@@ -383,8 +394,13 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #sitGrid .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
 #sitGrid button:nth-child(1){--g1:#2A9AAA;--g2:#1C6F7C}#sitGrid button:nth-child(2){--g1:#3BA776;--g2:#23835A}#sitGrid button:nth-child(3){--g1:#F2B23E;--g2:#C27A12}
 #sitGrid button:nth-child(4){--g1:#2E4D5E;--g2:#13262F}#sitGrid button:nth-child(5){--g1:#F07B3F;--g2:#D94F1C}#sitGrid button:nth-child(6){--g1:#8C7BD8;--g2:#6553B8}
-#toolGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#toolGrid button{background:#F2F4F5!important;color:var(--ink)!important;box-shadow:none!important;border-radius:22px!important;min-height:96px!important;font-size:15px!important}
-#toolGrid .si{width:44px!important;height:44px!important;border-radius:50%!important;background:#13262F!important}#toolGrid .si svg{width:24px!important;height:24px!important;stroke:#fff!important}
+/* «محادثة عامة» across the top, «أنا أصم» with its line across the bottom (23 Dec) */
+.fwide{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:24px;min-height:76px;padding:10px 16px;text-align:start;font-weight:800;color:#fff;background:linear-gradient(135deg,#2E4D5E,#13262F);box-shadow:0 10px 20px -10px #13262F;flex-shrink:0}.fwide .si{width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}.fwide .si svg{width:27px;height:27px;stroke:#13262F}.fwide .tx{display:flex;flex-direction:column;min-width:0}.fwide b{font-size:22px;line-height:1.3}.fwide small{font-size:14.5px;font-weight:600;line-height:1.4;opacity:.92}
+.fwide.lt{background:#F2F4F5;color:var(--ink);box-shadow:none}.fwide.lt .si{background:#13262F}.fwide.lt .si svg{stroke:#fff}.fwide.lt b{font-size:19px}.fwide.lt small{color:#4A5962;opacity:1}
+@media (max-height:900px){.fwide{min-height:66px;padding:8px 14px}#sitGrid button{min-height:100px!important;padding:10px 14px 10px!important}#sitGrid .si{top:10px;width:42px!important;height:42px!important}}
+/* short phones: icon beside the name, so all six places still show with no scroll */
+@media (max-height:700px){.fwide{min-height:56px;padding:6px 14px;border-radius:20px}.fwide .si{width:40px;height:40px}.fwide b{font-size:19px}.fwide.lt b{font-size:18px}.fwide small{font-size:13.5px}}
+@media (max-height:780px){#sitGrid{gap:9px!important}#sitGrid button{min-height:74px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:8px 12px!important;font-size:18px!important}#sitGrid .si{position:static;width:38px!important;height:38px!important;flex-shrink:0}}
 #home .ghead .hback{background:#F2F4F5;color:var(--ink)}#home .ghead b{font-size:24px}@media(max-width:380px){#home .ghead b{font-size:20px}}
 /* «مكالمات»: the number card on top (receiving calls lives here now, no separate home square) */
 .rxcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,#2A9AAA,#1C6F7C);box-shadow:0 10px 22px -10px #1C6F7C}
@@ -515,6 +531,7 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 #task.asking .decide .opts button{min-height:56px;font-size:19px;padding:6px 12px}
 #task.asking .decide .ri{width:34px;height:34px}#task.asking #tOk .opts button{min-height:80px}
 #free .row .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;font-size:14px}
+#flCap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;width:100%;max-width:420px;margin-top:10px;border:0;border-radius:24px;background:#13262F;color:#fff;font-size:23px;font-weight:800;padding:10px 16px}#flCap svg{width:30px;height:30px;stroke:#fff;flex-shrink:0}
 #flip.up{transform:none;flex-direction:column;gap:18px}#flip small{display:block;font-size:26px;font-weight:700;line-height:1.5}#flip .fx{position:absolute;bottom:24px;font-size:16px;font-weight:700;color:#5B6870}
 /* app language: English pages are left to right; hide the page until it is translated (never more than 1.5 s) */
 html.en:not(.tr) body{visibility:hidden}
@@ -691,6 +708,9 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 @keyframes albar{0%,100%{height:6px}50%{height:26px}}
 #alerts #alStatus{font-size:24px;line-height:1.35}#alerts #alHeard{color:#BFD3D8!important;font-size:16px}
 #alerts #alToggle{min-height:60px;border-radius:16px;font-size:21px;margin-top:4px}
+/* the chosen sound sits on its own full line and wraps, so its name is never cut (23 Dec: «جرس الباب وطرق الباب» was cut in half a row) */
+.lrn{display:flex;flex-direction:column;gap:10px}.lrnv{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;border-radius:18px;background:#F2F4F5;border:1px solid #D9DEE1;color:var(--ink);padding:8px 16px}.lrnv b{flex:1;min-width:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere}.lrnv i{font-style:normal;font-size:18px;color:#4A5962}.lrnv select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.lrnv:focus-within{outline:3px solid var(--or);outline-offset:2px}
+#lrnList .row>span{overflow-wrap:anywhere}
 #alGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #alGroups .algc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:108px;padding:12px 4px 10px;border:2px solid var(--line);border-radius:18px;background:#fff;font:700 14px/1.35 Cairo,Tahoma,sans-serif;color:var(--ink);text-align:center}
 #alGroups .algc .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;line-height:1;background:#EEF1F2;filter:grayscale(1);opacity:.7}
@@ -767,7 +787,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <nav class="hnav" aria-label="باقي التطبيق">
 <button id="openMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>بياناتي</button>
 <button id="openTasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>مهامي</button>
-<button id="openAlerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>التنبيهات</button>
+<button id="openAlerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>أصوات حولي</button>
 </nav>
 </section>
 
@@ -956,6 +976,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <section id="call" class="screen" aria-label="مكالمة"></section>
 <section id="audio" class="screen" aria-label="ترجمة الصوت إلى نص"></section>
 <section id="write" class="screen" aria-label="اكتب لي رسالة"></section>
+<section id="capt" class="screen" aria-label="كتابة فورية"></section>
 <section id="hunt" class="screen" aria-label="ابحث عن دواء"></section>
 <section id="rcv" class="screen" aria-label="استقبل مكالمات"></section>
 <section id="trial" class="screen" aria-label="مكالمة تجربة"></section>
@@ -1000,7 +1021,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </div>
 <div class="card"><b>نبّهني لما أسمع</b><div class="chips" id="alGroups"></div></div>
 <div class="card"><b>🎓 علّم بدالك صوت من بيتك</b><span class="note">لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.</span>
-<div class="row"><select id="lrnG" aria-label="الصوت"></select><button class="btn" id="lrnGo">سجّل</button></div><p id="lrnMsg" class="note"></p><div id="lrnList"></div></div>
+<div class="lrn"><span class="lrnv"><b id="lrnV" aria-hidden="true"></b><i aria-hidden="true">▾</i><select id="lrnG" aria-label="الصوت"></select></span><button class="btn" id="lrnGo">سجّل</button></div><p id="lrnMsg" class="note"></p><div id="lrnList"></div></div>
 <div class="card"><b>آخر التنبيهات</b><div id="alLog" class="log"><div class="empty">لسه مفيش تنبيهات.</div></div></div>
 <p class="note">خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.</p>
 </div>
@@ -1096,7 +1117,7 @@ const EN={
 'باقي التطبيق':'More',
 'بياناتي':'My info',
 'مهامي':'My tasks',
-'التنبيهات':'Alerts',
+'أصوات حولي':'Sounds',
 '→ رجوع':'← Back',
 // ---- talk screen
 'ماذا تريد؟':'What do you want?',
@@ -1402,8 +1423,8 @@ const EN={
 'دوس "ابدأ" وسيب الموبايل في مكان واضح.':'Tap "Start" and leave the phone in an open place.',
 'ابدأ':'Start','وقف':'Stop',
 'نبّهني لما أسمع':'Alert me when I hear',
-'🎓 علّم بدالك صوت من بيتك':'🎓 Teach Badalak a sound from your home',
-'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'If your doorbell or phone is not recognised, teach it to Badalak once: choose the sound, tap "Record", and play the sound next to the phone.',
+'🎓 علّم بدالك صوت من بيتك':'🎓 Teach Badalak a sound around you',
+'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'If Badalak does not recognise a sound you need, teach it to Badalak once: choose the sound, tap "Record", and play the sound next to the phone.',
 'الصوت':'Sound',
 'سجّل':'Record',
 'آخر التنبيهات':'Latest alerts',
@@ -1413,7 +1434,7 @@ const EN={
 'جرس الباب':'Doorbell','جرس الباب وطرق الباب':'Doorbell and knocking','الطفل يبكي':'The baby is crying','بكاء طفل':'Baby crying','إنذار حريق!':'Fire alarm!','إنذار حريق ودخان':'Fire and smoke alarm','يوجد إنذار أو صفارة':'An alarm or siren','إنذار وصفارة':'Alarm and siren','الهاتف يرن':'The phone is ringing','التليفون':'Phone','المنبه يرن':'The alarm clock is ringing','المنبه':'Alarm clock','شخص يصرخ أو ينادي':'Someone is shouting or calling','صراخ ونداء':'Shouting and screaming','شيء انكسر':'Something broke','كسر زجاج':'Breaking glass','ماء مفتوح أو يغلي':'Water is running or boiling','الماء والغلاية':'Water and kettle','بوق سيارة':'A car horn','بوق السيارة':'Car horn','كلب ينبح':'A dog is barking','نباح كلب':'Dog barking',
 'بيجهّز...':'Getting ready...',
 'بيحمّل موديل الأصوات، ثواني.':'Loading the sound model, a few seconds.',
-'بسمع البيت بدالك...':'Listening to your home for you...',
+'بسمع البيت بدالك...':'Listening around you...',
 'مفيش أصوات مهمة دلوقتي.':'No important sounds now.',
 'ما اشتغلش':'Didn\'t start',
 'اسمح بالمايك من إعدادات المتصفح.':'Allow the microphone in the browser settings.',
@@ -1571,7 +1592,7 @@ const EN={
 'سيب التطبيق مفتوح والشاشة صاحية.':'Keep the app open and the screen on.','لو فتحت حاجة تانية، الاستقبال بيقف.':'If you open something else, receiving stops.','الاستقبال وقف لما خرجت من التطبيق.':'Receiving stopped when you left the app.','ابدأ تاني':'Start again',
 'بنقفل المكالمة...':'Ending the call...',
 'مكالمة':'Call','مكالمة جاية':'Incoming call','المكالمة على رقم أمريكي.':'The call is on a US number.','▶ جرّب من غير صيدلية حقيقية':'▶ Try it without a real pharmacy','صيدلية الشفاء':'El Shefa Pharmacy','اتصال':'Call (Badalak calls)','وجهًا لوجه':'Face to face','استقبال مكالمة':'Receive a call','بدالك يتصل عنك':'Badalak calls for you','صيدلية، كاشير، طبيب، أي مكان':'Pharmacy, cashier, doctor, any place','بدالك يرد عنك':'Badalak answers for you','موعد طبيب':'Book a doctor','اتصال بالبنك':'Call the bank','عايز أسأل البنك عن حاجة':'I want to ask the bank something','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','الملخص ده على موبايلك بس.':'This summary stays on your phone only.',
-'بدالك على الكاونتر':'Badalak at the counter',
+'بدالك على الكاونتر':'Badalak at the counter','يكتب لك الكلام، وترد عليه':'See the words and reply','بطاقة تُريها لمن أمامك ليعرف أنك أصم':'A card to show people that you are Deaf','اعرض الكود للموظف وتواصل كتابةً':'Show staff the code, chat in text',
 'مكالمة: {g}':'Call: {g}',
 'بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.':'For now Badalak can only call numbers in Egypt, the UAE, Saudi Arabia, the UK and the US.',
 'بدالك بيفكر في الرد...':'Badalak is thinking of a reply...',
@@ -2168,8 +2189,8 @@ const AR={
 'ضيف أرقام أهلك في بياناتي الأول':'أضف أرقام أهلك في بياناتي أولًا',
 'ضيف رقم طوارئ واحد على الأقل في بياناتي.':'أضف رقم طوارئ واحدًا على الأقل في بياناتي.',
 'دوس "ابدأ" وسيب الموبايل في مكان واضح.':'اضغط "ابدأ" واترك الهاتف في مكان واضح.',
-'🎓 علّم بدالك صوت من بيتك':'🎓 علّم بدالك صوتًا من بيتك',
-'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'إذا لم يتعرف بدالك على جرس بيتك أو هاتفك، علّمه مرة واحدة: اختر الصوت، واضغط "سجّل"، وشغّل الصوت بجانب الهاتف.',
+'🎓 علّم بدالك صوت من بيتك':'🎓 علّم بدالك صوتًا من حولك',
+'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'إذا لم يتعرف بدالك على صوت يهمك، علّمه مرة واحدة: اختر الصوت، واضغط "سجّل"، وشغّل الصوت بجانب الهاتف.',
 'لسه مفيش تنبيهات.':'لا توجد تنبيهات بعد.',
 'خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.':'اترك هذه الصفحة مفتوحة. بدالك يحاول إبقاء الشاشة مضيئة ليستمر في السماع. التعرف على الأصوات يتم على الهاتف نفسه، ولا يُرسل أي صوت إلى الخارج.',
 'التليفون':'الهاتف',
@@ -2366,7 +2387,7 @@ const AR={
 '📍 مكانك اتحدد (دقة حوالي {m} متر)':'📍 تحدد مكانك (بدقة حوالي {m} متر)',
 'لـ{x}، ومعاها مكانك':'إلى {x}، ومعها مكانك',
 'تمام، شُفت':'تمام، رأيته',
-'بسمع البيت بدالك...':'أسمع البيت بدلًا منك...',
+'بسمع البيت بدالك...':'أستمع إلى ما حولك...',
 'ما اشتغلش':'لم يعمل',
 'اسمح بالمايك من إعدادات المتصفح.':'اسمح بالميكروفون من إعدادات المتصفح.',
 'بسمع: {x} ({p}%)':'أسمع: {x} ({p}%)',
@@ -2814,7 +2835,7 @@ function startListening(){if(DEMO)return;
  me.onstart=()=>{if(rec!==me)return;recLive=true;recStartAt=Date.now();onListenState&&onListenState('listening')};
  me.onresult=e=>{if(rec!==me)return;const fins=[];let int='';
   for(let i=0;i<e.results.length;i++){const r=e.results[i],t=(r[0]&&r[0].transcript||'').trim();if(!t)continue;
-   if(r.isFinal){const cf=r[0]&&r[0].confidence;if(cf>0&&cf<0.45)window.heardUnsure=true;const p=fins[fins.length-1];if(p&&t.startsWith(p))fins[fins.length-1]=t;else if(!(p&&p.startsWith(t)))fins.push(t)}else int=t}
+   if(r.isFinal){const cf=r[0]&&r[0].confidence;if(cf>0&&cf<0.45)window.heardUnsure=true;const p=fins[fins.length-1];if(p&&t.startsWith(p))fins[fins.length-1]=t;else if(!(p&&p.startsWith(t)))fins.push(t)}else int=capOn&&int&&!t.startsWith(int)?int+' '+t:t}
   const fin=fins.join(' ');let delta=fin.startsWith(sent)?fin.slice(sent.length).trim():(sent.includes(fin)?'':fin);
   if(fin.length>=sent.length)sent=fin;pend=int;me._pend=int;if(int||delta){if(Date.now()-lastVoiceAt>=4000&&typeof speechAlert==='function')speechAlert();lastVoiceAt=Date.now()}
   if(delta.length>1){recFails=0;const h=onHeard;h&&h(delta)}
@@ -2836,7 +2857,9 @@ function startListening(){if(DEMO)return;
    translation work as before. Nothing is stored. It is only listening: it does not count as a task. */
 const LIVE_STT_URL=API_BASE+'wasl-stt';
 let srvMode=!SR,srv=null,srvQ=Promise.resolve(),srvFails=0;
-function srvCan(){return !!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext))}
+/* «كتابة فورية» listens with the browser only: the server path is paid and shows words after each sentence, not during it. Turning it on is the owner's decision. */
+let capOn=false;const CAP_SRV=false;
+function srvCan(){return !(capOn&&!CAP_SRV)&&!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext))}
 function srvMime(){for(const m of ['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm','audio/aac']){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ''}
 function toSrv(me){srvMode=true;if(rec===me){rec=null;recLive=false}try{me.abort()}catch(e){}clearTimeout(restartT);if(wantListen&&!player)startListening()}
 function srvB64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(blob)})}
@@ -3528,7 +3551,7 @@ $('openAlerts').onclick=()=>{show('alerts');drawGroups();drawAlLog();drawLearn()
 function alertsShortcut(){$('openAlerts').click();const id=new URLSearchParams(location.search).get('play'),g=id&&GROUPS.find(x=>x.id===id);if(!g)return;
  $('alRing').classList.add('on');$('alIcon').textContent='👂';$('alToggle').textContent=tr('وقف');setAl('بسمع البيت بدالك...','مفيش أصوات مهمة دلوقتي.');
  const t=$('alToggle'),o=t.onclick;let tm=setTimeout(()=>fireAlert(g,0.92),4000);t.onclick=()=>{clearTimeout(tm);t.onclick=o;stopAlerts()}}
-function drawLearn(){$('lrnG').innerHTML=GROUPS.map(g=>`<option value="${g.id}">${g.icon} ${esc(g.chip)}</option>`).join('');
+function drawLearn(){$('lrnG').innerHTML=GROUPS.map(g=>`<option value="${g.id}">${g.icon} ${esc(g.chip)}</option>`).join('');const lv=()=>{const o=$('lrnG').selectedOptions[0];$('lrnV').textContent=o?o.text:''};$('lrnG').onchange=lv;lv();
  $('lrnList').innerHTML=alSamples.map((sm,k)=>{const g=GROUPS.find(x=>x.id===sm.g)||{icon:'🔔',chip:sm.g};return`<div class="row" style="align-items:center"><span>${g.icon} ${esc(tr('{x} · صوت متعلّم',{x:g.chip}))}</span><button class="btn ghost" data-k="${k}" style="min-height:40px;flex:0 0 auto">${tr('امسح')}</button></div>`}).join('');
  $('lrnList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{alSamples.splice(+b.dataset.k,1);store.set('wasl_snd_samples',alSamples);drawLearn()})}
 $('lrnGo').onclick=async()=>{const g=$('lrnG').value;if(!alOn){await startAlerts();if(!alOn)return}
@@ -3779,17 +3802,19 @@ const SIT=[
  {k:'basket',l:'كاشير',c:'#B8431A',t:'#FBE6D4',cash:1},
  {k:'places',l:'أماكن أخرى',c:'#8F4612',t:'#F6E6D8',more:1}];
 /* «وجهًا لوجه»: the person is in front of you (the cards above + these). «اتصال»: Badalak phones for you. */
-const TOOLS=[{k:'chat',l:'محادثة عامة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
+const TOOLS={fChat:()=>openFreeScreen(),fDeaf:showDeaf};
+const fWide=(id,k,l,sub,c)=>`<button class="fwide${c||''}" id="${id}"><span class="si">${svgI(k)}</span><span class="tx"><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
+const openShop=()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')};
 /* home doors (Mohamed's yes to the pictures, 23 Dec 2026): «وجهًا لوجه», «مكالمات» (call out / receive), «رسائل». In trial mode «مكالمة» plays the recorded call. */
 const placeCall=()=>window.TRIAL&&window.trialOpen?trialOpen():callOpen();
-/* labels in the app language */{SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l))}
+/* labels in the app language */{SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)})}
 const welcomed=()=>store.get('wasl_welcome',false)===true;
 const gated=fn=>()=>{buzz([30]);if(!welcomed()){$('welcome').classList.remove('hidden');return}fn()};
 const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||'transparent'}"${x.tag?` aria-label="${esc(x.l+' ('+tr(x.tag)+')')}"`:''}><span class="hbg" aria-hidden="true">${svgI(x.k)}</span><span class="si">${svgI(x.k)}</span>${esc(x.l)}${x.tag?`<small class="tag" aria-hidden="true">${esc(tr(x.tag))}</small>`:''}</button>`;
 const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c[0]};--h1:${c[0]};--h2:${c[1]};--hs:${c[2]}"><span class="hbg" aria-hidden="true">${svgI(k)}</span><span class="si">${svgI(k)}</span><span class="tx"><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
 const HNV=['#1F3D4B','#13262F','rgba(19,38,47,.45)'],HTL=['#2A9AAA','#1C6F7C','rgba(28,111,124,.45)'],HGR=['#3BA776','#23835A','rgba(35,131,90,.45)'],HOR=['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],HPU=['#8C7BD8','#6553B8','rgba(101,83,184,.45)'];
 const gHead=t=>`<div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr(t)}</b></div>`;
-$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',HOR,'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',HNV,'مكالمات','بدالك يتصل ويرد عنك')+hBig('msg','msg',HGR,'رسائل','الصوت إلى نص، واكتب لي رسالة')+`</div>`+
+$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('shop','qr',HTL,'بدالك على الكاونتر','اعرض الكود للموظف وتواصل كتابةً')+hBig('face','deaf',HOR,'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',HNV,'مكالمات','بدالك يتصل ويرد عنك')+hBig('msg','msg',HGR,'رسائل','الصوت إلى نص، واكتب لي رسالة')+`</div>`+
  `<div class="hgrp hidden" id="grpCall">${gHead('مكالمات')}<div class="hdoors">`+hBig('out','phone',HNV,'إجراء مكالمة','بدالك يتصل ويتكلم عنك')+hBig('in','phonein',HTL,'استقبال مكالمة','بدالك يرد عنك')+`</div></div>`+
  `<div class="hgrp hidden" id="grpMsg">${gHead('رسائل')}<div class="hdoors">`+hBig('aud','voice',HPU,'ترجمة الصوت إلى نص','رسالة صوتية أو فيديو قصير')+hBig('wrt','pen',HGR,'اكتب لي رسالة','واتساب أو إيميل، وأشرح لك أي رسالة')+`</div></div>`+
  `<div class="hgrp hidden" id="grpIn">${gHead('استقبال مكالمة')}`+
@@ -3798,19 +3823,19 @@ $('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',HOR,
  `<div class="rxmd" role="group" aria-label="${esc(tr('مين يرد؟'))}"><button data-m="ask">${tr('اسألني قبل ما ترد')}</button><button data-m="auto">${tr('رد بدالي على طول')}</button></div>`+
  `<p class="rxnt">${tr('رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح')}</p><p class="rxer hidden" id="rxEr" role="alert"></p></div>`+
  `<div class="rxtip hidden" id="rxTip" role="status"><b>${tr('اترك التطبيق مفتوحًا لتصلك المكالمات.')}</b><button id="rxTipOk">${tr('فهمت')}</button></div></div>`+
- `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('وجهًا لوجه')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div><div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('وجهًا لوجه'))}">${SIT.map(sitBtn).join('')}</div>`+
- `<div class="sit tools" id="toolGrid">${TOOLS.map(sitBtn).join('')}</div></div>`;
+ `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('وجهًا لوجه')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div>`+fWide('fChat','chat','محادثة عامة','يكتب لك الكلام، وترد عليه')+`<div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('وجهًا لوجه'))}">${SIT.map(sitBtn).join('')}</div>`+
+ fWide('fDeaf','deaf','أنا أصم','بطاقة تُريها لمن أمامك ليعرف أنك أصم',' lt')+`</div>`;
 const HGRP={call:'grpCall',in:'grpIn',msg:'grpMsg',face:'grpFace'};
 function homeGroup(g){g=HGRP[g]?g:'';try{sessionStorage.setItem('wasl_grp',g)}catch(e){}$('homeMain').classList.toggle('hidden',!!g);for(const k in HGRP)$(HGRP[k]).classList.toggle('hidden',k!==g);$('hWave').classList.toggle('hidden',!!g);if(g==='in'&&window.rxSync)rxSync();const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
 /* one step back: «استقبال مكالمة» goes back to «مكالمات», everything else to the home doors */
 function homeUp(){homeGroup($('grpIn').classList.contains('hidden')?'':'call')}
-const HDO={out:placeCall,aud:()=>audOpen(),wrt:()=>wrOpen()};
+const HDO={shop:openShop,out:placeCall,aud:()=>audOpen(),wrt:()=>wrOpen()};
 $('picHome').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(HDO[g])HDO[g]();else homeGroup(g)}));
 $('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);homeUp()});
 function startSit(g){drawPics(null);taskPhoto=null;$('goal').value=g;$('startTask').click()}
 function typeGoal(pre){drawPics(null);taskPhoto=null;$('goal').value=pre||'';show('talk');quotaGet();const dt=$('goal').closest('details');if(dt)dt.open=true;setTimeout(()=>{const g=$('goal');g.focus();g.setSelectionRange(g.value.length,g.value.length)},60)}
 $('sitGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>{const x=SIT[+b.dataset.i];if(x.ph)openPharm();else if(x.doc)openDoctor();else if(x.taxi)openTaxi();else if(x.bank)openBank();else if(x.cash)openCashier();else if(x.more)openPlaces();else startSit(x.g)}));
-$('toolGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>TOOLS[+b.dataset.i].go()));
+for(const k in TOOLS)$(k).onclick=gated(TOOLS[k]);
 $('picWrite').onclick=gated(()=>typeGoal(''));
 /* ---------- Android back (his pick): back always returns to the home screen; on home it asks before leaving Badalak.
    A spare history entry catches the back press, so the installed app no longer closes at once. ---------- */
@@ -4422,7 +4447,8 @@ if($('openCall'))$('openCall').onclick=()=>{buzz([30]);callOpen()};
 /* «بدالك على الكاونتر» lives in «وجهًا لوجه» only, not inside the pharmacy screen */ if($('openCounter'))$('openCounter').onclick=()=>{buzz([30]);location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')};
 /* «أنا أصم»: a big sign to show the person in front (phone held toward them, not flipped). */
 /* the sign is for the person in front: conversation language; the close hint is for the user: app language */
-function showDeaf(){const f=$('flip');f.innerHTML=esc(trH('أنا أصم'))+'<small>'+esc(trH('من فضلك اكتبلي، أو شاورلي'))+'</small><span class="fx">'+esc(tr('دوس في أي حتة عشان تقفل'))+'</span>';f.classList.add('up');f.style.display='flex';buzz([60])}
+function showDeaf(){const f=$('flip');f.innerHTML=esc(trH('أنا أصم'))+'<small>'+esc(trH('من فضلك اكتبلي، أو شاورلي'))+'</small><span class="fx">'+esc(tr('دوس في أي حتة عشان تقفل'))+'</span>';
+ const b=document.createElement('button');b.id='flCap';b.innerHTML=svgI('voice')+'<span>'+esc(trH('تكلّم، وسأكتب كلامك'))+'</span>';b.onclick=e=>{e.stopPropagation();$('flip').onclick();capOpen(1)};f.insertBefore(b,f.querySelector('.fx'));f.classList.add('up');f.style.display='flex';buzz([60])}
 /* ================= FIRST RUN + NO NETWORK ================= */
 /* One-time welcome before the first real use. SOS never waits for it. */
 (function(){const ok=()=>store.get('wasl_welcome',false)===true,W=$('welcome');
@@ -4558,7 +4584,7 @@ function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0)
 /* the clip screen has its own speech service (Microsoft, 23 Dec: it writes noisy Egyptian far better). Way back: point AUD_URL at STT_URL. Live listening and WhatsApp voice notes stay on wasl-stt. */
 const AUD_URL=API_BASE+'wasl-sound-text';
 const WRITE_URL=API_BASE+'wasl-write',AUD_MAX=180,AUD_PIECE=60,AUD_RATE=16000;
-Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','صوت أو فيديو':'Sound or video','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
+Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','ملف صوت أو فيديو':'Sound or video file','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
 'من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.':'From WhatsApp or Telegram: press and hold the message, then Share, then Badalak.','الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.':'Reels: save the video on your phone first, then choose it here.',
 'أجهّز الصوت...':'Getting the sound ready...','أكتب الكلام...':'Writing the words...','أكتب الكلام... {n} من {m}':'Writing the words... {n} of {m}','الكلام المكتوب':'The words','نسخ النص':'Copy the text','مقطع آخر':'Another clip','اشرح لي الكلام':'Explain it to me',
 'كتبت أول 3 دقائق فقط من المقطع.':'I wrote only the first 3 minutes of the clip.','جزء من المقطع لم يُكتب. حاول مرة أخرى.':'Part of the clip was not written. Try again.','لم أسمع كلامًا واضحًا في هذا المقطع.':'I could not hear clear words in this clip.','لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.':'I could not read the sound in this file. Try another file.',
@@ -4584,7 +4610,8 @@ function audPick(kinds){buzz([30]);$('aFile').accept=kinds;$('aFile').click()}
 function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصوت إلى نص'));
  $('audio').innerHTML=mTop('aBack','ترجمة الصوت إلى نص')+`<div class="cbody">
 <div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
-<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div><input type="file" id="aFile" class="hidden">
+<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('ملف صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div>
+<button class="capgo" id="aCap">${svgI('voice')}<span class="tx"><b>${tr('كتابة فورية')}</b><small>${tr('يكتب كلام من حولك أثناء حديثه')}</small></span></button><input type="file" id="aFile" class="hidden">
 <div class="field"><b class="mlab" id="aLangT">${tr('لغة الكلام في المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
 <ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>
 <p class="cerr hidden" id="aErr" role="alert"></p>
@@ -4594,7 +4621,7 @@ function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصو
  const lang=()=>{const l=store.get('wasl_aud_lang',UI==='en'?'en':'ar');$('aLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));return l};lang();
  $('aLang').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);store.set('wasl_aud_lang',b.dataset.l);lang()});
  $('aBack').onclick=()=>{audRun++;show('home')};$('aPick').onclick=()=>{buzz([30]);const h=$('aKind').classList.toggle('hidden');$('aPick').setAttribute('aria-expanded',String(!h))};
- $('aVid').onclick=()=>audPick('video/*');$('aSnd').onclick=()=>audPick('audio/*,.ogg,.opus,.m4a,.amr');
+ $('aCap').onclick=()=>capOpen();$('aVid').onclick=()=>audPick('video/*');$('aSnd').onclick=()=>audPick('audio/*,.ogg,.opus,.m4a,.amr');
  $('aFile').onchange=()=>{const f=$('aFile').files[0];$('aFile').value='';if(f)audTake(f)};
  $('aCopy').onclick=()=>mCopy($('aCopy'),$('aText').textContent);$('aNew').onclick=()=>{buzz([30]);audOpen()};
  $('aExp').onclick=()=>{buzz([30]);wrOpen({explain:$('aText').textContent})}}
@@ -4634,6 +4661,32 @@ async function audTake(f){if(!store.get('wasl_consent_aud1',false)){if(!confirm(
  mHide('aBusy');
  if(!text){audFail(bad?(mWhy(why)?tr('وصلت إلى حد المقاطع اليوم. حاول غدًا.'):why&&(why.error||why.status>=500)?tr('خدمة الكتابة لا ترد الآن. حاول بعد قليل.'):tr('النت ضعيف. جرّب تاني.')):tr('لم أسمع كلامًا واضحًا في هذا المقطع.'));mHide('aOut');return}
  mShow('aOut');buzz([60,40,60]);const n=bad?tr('جزء من المقطع لم يُكتب. حاول مرة أخرى.'):long?tr('كتبت أول 3 دقائق فقط من المقطع.'):'';$('aNote').textContent=n;$('aNote').classList.toggle('hidden',!n)}
+
+/* ---- «كتابة فورية»: one way. What people nearby say appears in large text while they speak. Nothing is recorded, saved or sent to our server or to the AI. ---- */
+Object.assign(EN,{'كتابة فورية':'Live captions','يكتب كلام من حولك أثناء حديثه':'Writes what people near you say, as they speak','أخبر من أمامك أن هاتفك يكتب كلامه.':'Tell the person speaking that your phone is writing their words.','سيظهر الكلام هنا...':'The words will appear here...','أستمع الآن':'Listening now','توقفت الكتابة':'Captions stopped','إيقاف':'Stop','متابعة':'Continue','توقف الاستماع. اضغط هنا للمتابعة.':'Listening stopped. Tap here to continue.','الميكروفون مغلق. اسمح به من إعدادات المتصفح، ثم اضغط هنا.':'The microphone is off. Allow it in the browser settings, then tap here.','الكتابة الفورية تحتاج إلى الإنترنت. تأكد من الاتصال، ثم اضغط هنا.':'Live captions need the internet. Check your connection, then tap here.','الميكروفون يستخدمه تطبيق آخر. أغلقه، ثم اضغط هنا.':'Another app is using the microphone. Close it, then tap here.','الكتابة الفورية لا تعمل في هذا المتصفح. افتح بدالك في Chrome على أندرويد أو Safari على آيفون.':'Live captions do not work in this browser. Open Badalak in Chrome on Android or Safari on iPhone.',
+'قبل أول مرة:\n\nخدمة الكلام في متصفحك (Google أو Apple) تستقبل صوت من يتكلم بالقرب منك وتحوّله إلى نص. بدالك لا يسجّل الصوت ولا يحفظ النص، ولا يرسلهما إلى سيرفره.\n\nموافق؟':'Before the first time:\n\nYour browser\'s speech service (Google or Apple) receives the sound of people speaking near you and turns it into text. Badalak does not record the sound or save the text, and sends neither to its server.\n\nOK?'});
+let capAt=0;
+function capBuild(){$('capt').setAttribute('aria-label',tr('كتابة فورية'));$('capt').innerHTML=mTop('cpBack','كتابة فورية')+`<div class="cbody"><p id="cpTell">${tr('أخبر من أمامك أن هاتفك يكتب كلامه.')}</p>
+<div id="cpBox" tabindex="0" aria-live="polite"><div id="cpText"></div><span id="cpNow"></span><span id="cpHold">${tr('سيظهر الكلام هنا...')}</span></div>
+<div id="cpSt" role="status"></div><button id="cpStop">${tr('إيقاف')}</button><div class="mrow hidden" id="cpEnd">${mBtn('cpGo','voice','متابعة','or')}${mBtn('cpCopy','doc','نسخ النص')}</div></div>`;
+ $('cpBack').onclick=()=>{capStop();show('home')};$('cpStop').onclick=()=>{buzz([30]);capStop()};$('cpGo').onclick=()=>{buzz([30]);capGo()};
+ $('cpCopy').onclick=()=>mCopy($('cpCopy'),[...$('cpText').children].map(p=>p.textContent).join('\n'))}
+/* keeps to the last line, unless the person scrolled up to read again */
+function capEnd(fn){const b=$('cpBox'),low=b.scrollHeight-b.scrollTop-b.clientHeight<90;fn();$('cpHold').classList.toggle('hidden',!!($('cpText').textContent||$('cpNow').textContent));if(low)b.scrollTop=b.scrollHeight}
+/* a pause of 4 seconds starts a new paragraph */
+function capAdd(t){capEnd(()=>{$('cpNow').textContent='';const n=Date.now();let p=$('cpText').lastElementChild;if(!p||n-capAt>4000){p=document.createElement('p');$('cpText').appendChild(p)}p.textContent+=(p.textContent?' ':'')+t;capAt=n})}
+function capNow(t){capEnd(()=>{$('cpNow').textContent=t==='…'?'':t;if(t)capAt=Math.max(capAt,Date.now()-3900)})}
+function capSt(s){const say=s==='listening'?'أستمع الآن':'';if(say){$('cpSt').innerHTML='<span class="dot"></span>'+esc(tr(say));return}
+ const no=s==='nosr'||(s==='blocked'&&lastRecErr==='service-not-allowed'),t=no?'الكتابة الفورية لا تعمل في هذا المتصفح. افتح بدالك في Chrome على أندرويد أو Safari على آيفون.':s==='blocked'?'الميكروفون مغلق. اسمح به من إعدادات المتصفح، ثم اضغط هنا.':s==='network'?'الكتابة الفورية تحتاج إلى الإنترنت. تأكد من الاتصال، ثم اضغط هنا.':s==='audio-capture'?'الميكروفون يستخدمه تطبيق آخر. أغلقه، ثم اضغط هنا.':LISTEN_WHY[s]&&s==='language-not-supported'?LISTEN_WHY[s]:'توقف الاستماع. اضغط هنا للمتابعة.';
+ $('cpSt').innerHTML=no?`<span>${esc(tr(t))}</span>`:`<button>${esc(tr(t))}</button>`;const b=$('cpSt').querySelector('button');if(b)b.onclick=()=>{buzz([30]);capGo()};buzz([200])}
+async function capGo(){if(alOn){stopAlerts(true);drawAlChip()}mShow('cpStop');mHide('cpEnd');$('cpSt').textContent='';capOn=true;lastRecErr='';
+ if(!SR||srvMode){capSt('nosr');mHide('cpStop');return}
+ const ok=await micOk();if(!capOn)return;if(ok!==true){capSt(/NotAllowed|Security/.test(ok)?'blocked':'audio-capture');return}
+ onHeard=capAdd;onInterim=capNow;onListenState=capSt;haltListening();recFails=0;startListening()}
+function capStop(){if(!capOn)return;haltListening();capOn=false;onHeard=onInterim=onListenState=null;const n=$('cpNow').textContent;if(n)capAdd(n);$('cpSt').textContent=tr('توقفت الكتابة');mHide('cpStop');mShow('cpEnd');$('cpCopy').disabled=!$('cpText').textContent}
+function capOpen(){buzz([30]);if(!$('cpBox'))capBuild();
+ if(!store.get('wasl_consent2',false)&&!store.get('wasl_consent_cap',false)){if(!confirm(tr('قبل أول مرة:\n\nخدمة الكلام في متصفحك (Google أو Apple) تستقبل صوت من يتكلم بالقرب منك وتحوّله إلى نص. بدالك لا يسجّل الصوت ولا يحفظ النص، ولا يرسلهما إلى سيرفره.\n\nموافق؟')))return;store.set('wasl_consent_cap',true)}
+ freeOn=false;haltListening();$('cpText').innerHTML='';$('cpNow').textContent='';$('cpHold').classList.remove('hidden');capAt=0;show('capt');capGo()}
 
 /* ---- «اكتب لي رسالة» ---- */
 let wrKind='wa',wrReply='',wrRun=0;

@@ -124,7 +124,7 @@ async function pastWelcome(page) {
     }
 
     // one home for everyone (#48): the 6 situations, the tools (counter included) and the emergency button all show without
-    // scrolling, above the bottom bar; «التنبيهات» is in the bottom bar with its icon; a user who once chose «بقرا كويس»
+    // scrolling, above the bottom bar; «أصوات حولي» is in the bottom bar with its icon; a user who once chose «بقرا كويس»
     // (wasl_pic=false) gets the same home
     for (const old of [null, 'false']) {
       const where = `${tag} home${old ? ' (old wasl_pic=false)' : ''}`;
@@ -132,22 +132,22 @@ async function pastWelcome(page) {
       if (old) await page.addInitScript(v => { localStorage.setItem('wasl_pic', v); localStorage.setItem('wasl_welcome', 'true'); }, old);
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
       const doors = await page.evaluate(() => { const H = Math.min(innerHeight, document.querySelector('.hnav').getBoundingClientRect().top) + 1; return [...document.querySelectorAll('#homeMain .hbig')].filter(b => b.getBoundingClientRect().bottom <= H).map(b => b.dataset.g).join(); });
-      doors === 'face,call,msg' ? pass(where, 'three doors in view: face to face, calls, messages') : fail(where, 'doors in view: ' + doors);
+      doors === 'shop,face,call,msg' ? pass(where, 'four doors in view: the counter first, then face to face, calls, messages') : fail(where, 'doors in view: ' + doors);
       await face(page);
       const r = await page.evaluate(() => {
         const nav = document.querySelector('.hnav').getBoundingClientRect(), H = innerHeight;
         const vis = el => { const b = el.getBoundingClientRect(); return b.height >= 48 && b.top >= 0 && b.bottom <= Math.min(H, nav.top) + 1; };
         const al = document.getElementById('openAlerts'), ab = al.getBoundingClientRect();
         return { pm: !document.getElementById('bigTalk') && !document.getElementById('openFree'), picSw: !!document.getElementById('picSw'),
-          sit: [...document.querySelectorAll('#sitGrid button')].filter(vis).length, tools: [...document.querySelectorAll('#toolGrid button')].filter(vis).length,
-          toolsAll: document.querySelectorAll('#toolGrid button').length, sos: vis(document.getElementById('sosBtn')),
-          alerts: ab.height >= 48 && ab.bottom <= H + 1 && !!al.querySelector('svg') && /التنبيهات/.test(al.textContent), scroll: document.scrollingElement.scrollTop };
+          sit: [...document.querySelectorAll('#sitGrid button')].filter(vis).length, tools: ['fChat', 'fDeaf'].filter(i => vis(document.getElementById(i))).length,
+          toolsAll: 2, top: vis(document.getElementById('fChat')), noShop: !document.querySelector('#grpFace [data-g="shop"]') && document.querySelector('#homeMain .hbig').dataset.g === 'shop', sos: vis(document.getElementById('sosBtn')),
+          alerts: ab.height >= 48 && ab.bottom <= H + 1 && !!al.querySelector('svg') && /أصوات حولي/.test(al.textContent), scroll: document.scrollingElement.scrollTop };
       });
       r.pm && !r.picSw ? pass(where, 'one interface (no picture-mode switch, no old home buttons)') : fail(where, `old buttons gone=${r.pm} picSw=${r.picSw}`);
       // since 17 Dec the cards sit under the title of «وجهًا لوجه»: on the smallest phone the tools need a scroll, and must then come out above the red button
-      const down = await page.evaluate(async () => { const b = [...document.querySelectorAll('#toolGrid button')], box = document.querySelector('#home .hbody') || document.scrollingElement; box.scrollTop = 1e5; await new Promise(o => setTimeout(o, 150)); const y = document.getElementById('sosBtn').getBoundingClientRect().top; const ok = b.length === 3 && b.every(x => x.getBoundingClientRect().bottom <= y + 1); box.scrollTop = 0; return ok; });
-      r.sit === 6 && (r.tools === r.toolsAll || down) && r.sos ? pass(where, `6 situations + emergency in view; ${r.toolsAll} tools ${r.tools === r.toolsAll ? 'in view' : 'after a scroll'}`) : fail(where, `visible: ${r.sit} situations, ${r.tools}/${r.toolsAll} tools, emergency ${r.sos}`);
-      r.alerts ? pass(where, '«التنبيهات» in the bottom bar with its icon') : fail(where, '«التنبيهات» not visible in the bottom bar');
+      const down = await page.evaluate(async () => { const b = [document.getElementById('fChat'), document.getElementById('fDeaf')], box = document.querySelector('#home .hbody') || document.scrollingElement; box.scrollTop = 1e5; await new Promise(o => setTimeout(o, 150)); const y = document.getElementById('sosBtn').getBoundingClientRect().top; const ok = b[1].getBoundingClientRect().bottom <= y + 1; box.scrollTop = 0; return ok; });
+      r.sit === 6 && r.top && r.noShop && (r.tools === r.toolsAll || down) && r.sos ? pass(where, `6 situations + emergency in view; ${r.toolsAll} tools ${r.tools === r.toolsAll ? 'in view' : 'after a scroll'}`) : fail(where, `visible: ${r.sit} situations, ${r.tools}/${r.toolsAll} tools, emergency ${r.sos}`);
+      r.alerts ? pass(where, '«أصوات حولي» in the bottom bar with its icon') : fail(where, '«أصوات حولي» not visible in the bottom bar');
       if (page.errs.length) fail(where, 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }
@@ -292,7 +292,7 @@ async function pastWelcome(page) {
       const said = async f => { sent.length = 0; await page.setInputFiles('#aFile', f); await page.waitForFunction(() => document.getElementById('aBusy').classList.contains('hidden') && document.getElementById('aText').textContent, null, { timeout: 25000 }); return page.textContent('#aText'); };
       await page.evaluate(() => audOpen());
       const kinds = await page.evaluate(() => { const f = document.getElementById('aFile'), got = []; f.click = () => got.push(f.accept); document.getElementById('aPick').click(); const mic = document.querySelector('#aPick svg'); document.getElementById('aVid').click(); document.getElementById('aSnd').click(); delete f.click; return { got, mic: !!mic, t: document.getElementById('aPick').textContent }; });
-      kinds.t === 'صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«صوت أو فيديو», no mic mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
+      kinds.t === 'ملف صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«ملف صوت أو فيديو», no mic mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
       let t = await said(wav(20)); t === 'جملة 1' && sent.length === 1 && sent[0].lang === 'ar' ? pass(tag + ' sound', 'short clip: one request; the made-up subtitle credit is taken off') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length }));
       t = await said(wav(200)); const over = await page.isVisible('#aNote');
       sent.length === 3 && sent.every(x => x.mime === 'audio/wav' && x.audio.length < 2.9e6) && over ? pass(tag + ' sound', '200 s clip: three pieces, and says only the first 3 minutes were written') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length, over }));
@@ -302,6 +302,10 @@ async function pastWelcome(page) {
       const b = sent[0] || {}, warn = await page.isVisible('#wWarn'), before = await page.evaluate(() => window.__open.length); await page.click('#wOpen');
       const o = await page.evaluate(() => window.__open);
       b.op === 'write' && b.kind === 'wa' && !!b.text && warn && before === 0 && o.length === 1 && o[0].startsWith('https://wa.me/?text=') ? pass(tag + ' write', 'reply written, warning shown, WhatsApp opens only on the tap') : fail(tag + ' write', JSON.stringify({ b, warn, before, o }));
+      // «كتابة فورية»: words show while they are spoken, a break in listening loses nothing, nothing is sent to our server
+      await page.evaluate(() => { store.set('wasl_consent_cap', true); micOk = async () => true; capOpen(); }); await page.waitForTimeout(300);
+      const cap = await page.evaluate(() => { const o = {}; if (!capOn) return { on: false }; capSt('listening'); capNow('أهلًا'); o.live = document.getElementById('cpNow').textContent; capAdd('أهلًا وسهلًا'); capNow('الموعد'); capStop(); o.t = document.getElementById('cpText').textContent; o.srv = srvCan; o.on = true; o.off = !capOn && !wantListen; capOn = true; o.srv = srvCan(); capOn = false; return o; });
+      cap.on && cap.live === 'أهلًا' && cap.t === 'أهلًا وسهلًا الموعد' && cap.off && cap.srv === false ? pass(tag + ' captions', 'words show while spoken, kept after stop, no server path') : fail(tag + ' captions', JSON.stringify(cap));
       if (page.errs.length) fail(tag + ' messages', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }
@@ -614,7 +618,7 @@ async function pastWelcome(page) {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
-    await face(page); await page.locator('#toolGrid button[data-i="0"]').click(); await page.waitForTimeout(300); // «ترجمة»
+    await face(page); await page.locator('#fChat').click(); await page.waitForTimeout(300); // «ترجمة»
     const r = await page.evaluate(() => { docAsk('هات البطاقة لو سمحت'); const b = document.getElementById('docPop');
       return { on: !b.classList.contains('hidden'), word: b.querySelector('.dw').textContent, btns: [...b.querySelectorAll('button')].map(x => x.getBoundingClientRect().height), hs: document.documentElement.scrollWidth - innerWidth }; });
     r.on && /البطاقة/.test(r.word) ? pass('docs', 'ID card shown') : fail('docs', 'no card for «هات البطاقة»');
