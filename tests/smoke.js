@@ -750,7 +750,7 @@ async function pastWelcome(page) {
       if (/wasl-call\b/.test(u) && !/start/.test(u)) { S.ops.push(b.op);
         const L = [{ r: 'callee', t: 'ألو، أنا من الصيدلية.' }, { r: 'wasl', t: 'أهلاً، أنا مساعد آلي.' }];
         if (b.op === 'end') { if (!S.never) S.endAt = Date.now() + 2500; return J({ state: 'ending', lines: L }); }
-        if (S.endAt && Date.now() > S.endAt) return J({ state: 'ended', lines: [] });
+        if ((S.endAt && Date.now() > S.endAt) || (b.cid === 'c1' && !S.inbox)) return J({ state: 'ended', lines: [] });
         return J({ state: 'active', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
@@ -789,6 +789,56 @@ async function pastWelcome(page) {
     if (errs.length) fail('call end', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
+
+  // the last words reach the server a few seconds after the line closes: state 'ended' + more:true → the screen waits, the new lines
+  // appear, and the summary opens with the whole call; then op:end tells the server the phone has it (held:true), once.
+  console.log('\n== call: the last words after the line closes');
+  await Promise.all([...PHONES.map(vp => ['outgoing', vp]), ['incoming', PHONES[0]], ['stuck', PHONES[0]], ['old server', PHONES[0]]].map(async ([run, vp]) => {
+    const tag = `${vp.width}x${vp.height} ${run}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const S = { ops: [], closed: false, polls: 0, inbox: 'c5', t0: 0 };
+    const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود إن شاء الله وسعره 100 جنيه.' }, { r: 'user', t: 'نعم اشتري منهم' }];
+    const END = [{ r: 'wasl', t: 'صاحب الموبايل موافق على السعر. عندكم توصيل؟' }, { r: 'callee', t: 'تمام.' }, { r: 'wasl', t: 'العنوان 5 شارع النصر، الدور التاني.' }, { r: 'callee', t: 'شكراً، مع السلامة.' }];
+    await page.route('**/*', r => { const u = r.request().url(), J = o => r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-call-start/.test(u)) return J({ cid: 'c5', mode: 'live' });
+      if (/wasl-listen/.test(u)) return J({ ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 });
+      if (/wasl-inbox/.test(u)) return J(S.inbox ? { cid: S.inbox, state: 'active' } : { cid: '', state: 'waiting' });
+      if (/wasl-call\b/.test(u)) { S.ops.push(b.op);
+        if (!S.closed) return J({ state: 'active', lines: L });
+        if (run === 'old server') return J({ state: 'ended', lines: [] });
+        if (run === 'incoming' && !S.polls++) return J({ state: 'active', lines: L }); // the server is still closing the call
+        if (b.op === 'end') return J({ state: 'ended', lines: [], held: false, more: false });
+        if (run === 'stuck') return J({ state: 'ended', lines: L, held: true, more: true });
+        S.t0 = S.t0 || Date.now(); const n = Math.min(4, Math.floor((Date.now() - S.t0) / 1300));
+        return J({ state: 'ended', lines: L.concat(END.slice(0, n)), held: true, more: n < 4 }); }
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3', 'wasl_consent_rx1'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    if (run === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
+    else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
+    await page.waitForTimeout(2200); S.closed = true; if (run === 'incoming') S.inbox = '';
+    const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent, sumT: document.getElementById('cSumT').textContent,
+      log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
+      task: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').map(t => t.summary).join('\n') }));
+    await page.waitForTimeout(run === 'incoming' ? 3300 : 2600); const a = await view();
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tail-${tag.replace(/ /g, '-')}.png` });
+    await page.waitForTimeout(run === 'stuck' ? 20000 : run === 'old server' ? 500 : 7500); const m = await view();
+    if (run === 'stuck') await page.waitForTimeout(6000);
+    const z = run === 'stuck' ? await view() : m, ends = S.ops.filter(o => o === 'end').length;
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/done-${tag.replace(/ /g, '-')}.png` });
+    if (run === 'old server') a.sum && a.log.length === 3 && !ends ? pass('last words', `${tag}: no «more» → closes at once with what is on screen, as before`) : fail('last words', tag + ': ' + JSON.stringify({ a, ops: S.ops }));
+    else if (run === 'stuck') !m.sum && z.sum && z.log.length === 3 && ends === 1 ? pass('last words', `${tag}: the last words never come → closes after 25 s with what is on screen`) : fail('last words', tag + ': ' + JSON.stringify({ m, z, ops: S.ops }));
+    else {
+      !a.sum && /بيجيب آخر الكلام/.test(a.st) && !a.foot && a.hs <= 0 ? pass('last words', `${tag}: line closed → «بيجيب آخر الكلام...», no summary yet, no buttons`) : fail('last words', tag + ' wait: ' + JSON.stringify(a));
+      z.sum && /المكالمة خلصت/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && /مع السلامة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
+        ? pass('last words', `${tag}: «ملخّص المكالمة» has all 7 lines to «مع السلامة», then op:end once`) : fail('last words', tag + ' end: ' + JSON.stringify({ z, ops: S.ops }));
+    }
+    if (errs.length) fail('last words', tag + ' page errors: ' + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }));
 
   // the smart service (Claude on the server) is down, e.g. its key expired: say so plainly, not «النت ضعيف» / «الصورة مش واضحة»
   console.log('\n== smart service down');
