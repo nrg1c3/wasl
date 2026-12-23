@@ -270,6 +270,8 @@ async function pastWelcome(page) {
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
       const said = async f => { sent.length = 0; await page.setInputFiles('#aFile', f); await page.waitForFunction(() => document.getElementById('aBusy').classList.contains('hidden') && document.getElementById('aText').textContent, null, { timeout: 25000 }); return page.textContent('#aText'); };
       await page.evaluate(() => audOpen());
+      const kinds = await page.evaluate(() => { const f = document.getElementById('aFile'), got = []; f.click = () => got.push(f.accept); document.getElementById('aPick').click(); const mic = document.querySelector('#aPick svg'); document.getElementById('aVid').click(); document.getElementById('aSnd').click(); delete f.click; return { got, mic: !!mic, t: document.getElementById('aPick').textContent }; });
+      kinds.t === 'صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«صوت أو فيديو», no mic mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
       let t = await said(wav(20)); t === 'جملة 1' && sent.length === 1 && sent[0].lang === 'ar' ? pass(tag + ' sound', 'short clip: one request; the made-up subtitle credit is taken off') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length }));
       t = await said(wav(200)); const over = await page.isVisible('#aNote');
       sent.length === 3 && sent.every(x => x.mime === 'audio/wav' && x.audio.length < 2.9e6) && over ? pass(tag + ' sound', '200 s clip: three pieces, and says only the first 3 minutes were written') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length, over }));

@@ -4512,7 +4512,7 @@ function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0)
 /* the clip screen has its own speech service (Microsoft, 23 Dec: it writes noisy Egyptian far better). Way back: point AUD_URL at STT_URL. Live listening and WhatsApp voice notes stay on wasl-stt. */
 const AUD_URL=API_BASE+'wasl-sound-text';
 const WRITE_URL=API_BASE+'wasl-write',AUD_MAX=180,AUD_PIECE=60,AUD_RATE=16000;
-Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','اختر المقطع':'Choose the clip','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
+Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','صوت أو فيديو':'Sound or video','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
 'من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.':'From WhatsApp or Telegram: press and hold the message, then Share, then Badalak.','الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.':'Reels: save the video on your phone first, then choose it here.',
 'أجهّز الصوت...':'Getting the sound ready...','أكتب الكلام...':'Writing the words...','أكتب الكلام... {n} من {m}':'Writing the words... {n} of {m}','الكلام المكتوب':'The words','نسخ النص':'Copy the text','مقطع آخر':'Another clip','اشرح لي الكلام':'Explain it to me',
 'كتبت أول 3 دقائق فقط من المقطع.':'I wrote only the first 3 minutes of the clip.','جزء من المقطع لم يُكتب. حاول مرة أخرى.':'Part of the clip was not written. Try again.','لم أسمع كلامًا واضحًا في هذا المقطع.':'I could not hear clear words in this clip.','لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.':'I could not read the sound in this file. Try another file.',
@@ -4532,10 +4532,13 @@ const mWhy=e=>{const w=(e&&(e.why||(e.data&&e.data.why)))||'';return/device|dail
 
 /* ---- «ترجمة الصوت إلى نص» ---- */
 let audRun=0;
+IC.wave='<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>';
+/* one kind at a time: asked for sound and video together, Android opens its files list with only some of the videos; asked for video alone it opens the gallery */
+function audPick(kinds){buzz([30]);$('aFile').accept=kinds;$('aFile').click()}
 function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصوت إلى نص'));
  $('audio').innerHTML=mTop('aBack','ترجمة الصوت إلى نص')+`<div class="cbody">
 <div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
-<button class="cambtn" id="aPick"><span aria-hidden="true">${svgI('voice')}</span>${tr('اختر المقطع')}</button><input type="file" id="aFile" accept="audio/*,video/*,.ogg,.opus,.m4a,.amr" class="hidden">
+<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','play','فيديو')}${mBtn('aSnd','wave','صوت')}</div><input type="file" id="aFile" class="hidden">
 <div class="field"><b class="mlab" id="aLangT">${tr('لغة الكلام في المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
 <ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>
 <p class="cerr hidden" id="aErr" role="alert"></p>
@@ -4544,11 +4547,12 @@ function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصو
 <div class="mrow">${mBtn('aCopy','doc','نسخ النص')}${mBtn('aExp','talk','اشرح لي الكلام')}</div>${mBtn('aNew','voice','مقطع آخر','or')}</div></div>`;
  const lang=()=>{const l=store.get('wasl_aud_lang',UI==='en'?'en':'ar');$('aLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));return l};lang();
  $('aLang').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);store.set('wasl_aud_lang',b.dataset.l);lang()});
- $('aBack').onclick=()=>{audRun++;show('home')};$('aPick').onclick=()=>{buzz([30]);$('aFile').click()};
+ $('aBack').onclick=()=>{audRun++;show('home')};$('aPick').onclick=()=>{buzz([30]);const h=$('aKind').classList.toggle('hidden');$('aPick').setAttribute('aria-expanded',String(!h))};
+ $('aVid').onclick=()=>audPick('video/*');$('aSnd').onclick=()=>audPick('audio/*,.ogg,.opus,.m4a,.amr');
  $('aFile').onchange=()=>{const f=$('aFile').files[0];$('aFile').value='';if(f)audTake(f)};
  $('aCopy').onclick=()=>mCopy($('aCopy'),$('aText').textContent);$('aNew').onclick=()=>{buzz([30]);audOpen()};
  $('aExp').onclick=()=>{buzz([30]);wrOpen({explain:$('aText').textContent})}}
-function audOpen(){if(!$('aSet'))audBuild();audRun++;mShow('aSet');mHide('aOut','aBusy','aErr','aNote');show('audio')}
+function audOpen(){if(!$('aSet'))audBuild();audRun++;mShow('aSet');mHide('aOut','aBusy','aErr','aNote','aKind');$('aPick').setAttribute('aria-expanded','false');show('audio')}
 function audFail(t){mHide('aBusy');mShow('aSet','aErr');$('aErr').textContent=t;buzz([200])}
 /* how long the clip is, from the phone's own player; 0 when the phone cannot tell */
 function audLen(f){return new Promise(ok=>{const v=document.createElement(/^video/.test(f.type)?'video':'audio'),u=URL.createObjectURL(f);let done=false;const fin=x=>{if(done)return;done=true;URL.revokeObjectURL(u);v.removeAttribute('src');ok(isFinite(x)&&x>0?x:0)};v.preload='metadata';v.onloadedmetadata=()=>fin(v.duration);v.onerror=()=>fin(0);setTimeout(()=>fin(0),6000);v.src=u})}
