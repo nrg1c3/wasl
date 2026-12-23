@@ -4050,7 +4050,7 @@ async function callPoll(){if(!CL||CL.over)return;const my=CL;
 /* the bar on top. n: ring | live | over | lost ('' = no call). The words of an ending never mix: «انتهت المكالمة» only for a call that
    was answered; no answer, busy, failed, cut and cancelled each say their own. The count starts with the first state after ringing. */
 const NOW_LOST={noanswer:'لم يردّ أحد',busy:'الخط مشغول',failed:'لم تتم المكالمة',canceled:'أُلغيت المكالمة',cut:'انقطع الخط',before:'أُلغيت قبل الرد'};
-Object.assign(EN,{'تجربة مسجّلة':'Recorded trial','يرنّ الآن':'Ringing','في انتظار الرد':'Waiting for an answer','مكالمة جارية':'Call in progress','نُنهي المكالمة...':'Ending the call...','انتهت المكالمة':'Call ended','المدة {t}':'Duration {t}','نجلب آخر الكلام...':'Getting the last words...','لم يردّ أحد':'No answer','الخط مشغول':'Line busy','لم تتم المكالمة':'Call failed','أُلغيت المكالمة':'Call cancelled','انقطع الخط':'Line cut','أُلغيت قبل الرد':'Cancelled before an answer','واردة':'Incoming'});
+Object.assign(EN,{'تجربة مسجّلة':'Recorded trial','أعد التجربة':'Replay the demo','يرنّ الآن':'Ringing','في انتظار الرد':'Waiting for an answer','مكالمة جارية':'Call in progress','نُنهي المكالمة...':'Ending the call...','انتهت المكالمة':'Call ended','المدة {t}':'Duration {t}','نجلب آخر الكلام...':'Getting the last words...','لم يردّ أحد':'No answer','الخط مشغول':'Line busy','لم تتم المكالمة':'Call failed','أُلغيت المكالمة':'Call cancelled','انقطع الخط':'Line cut','أُلغيت قبل الرد':'Cancelled before an answer','واردة':'Incoming'});
 const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function nowBar(scr,box,n,title,sub,t){if(!n){delete scr.dataset.now;box.classList.add('hidden');box.dataset.k='';return}
  const k=[n,title,sub].join('|');scr.dataset.now=n;
@@ -5122,7 +5122,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  const dropNote=()=>{const w=$('trWait');if(w)w.remove()};
  // the call is over and the next pharmacy is about to be called: nothing to hang up, so the button stops the search (same words as «دوّر على دواء»)
  function footNext(){$('trFoot').innerHTML=`<button class="trstop" id="trStop">${svgI('hand')}${esc(T_('وقّف الدور'))}</button>`;$('trStop').onclick=back}
- function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('جرّب تاني'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
+ function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('أعد التجربة'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
   if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
  function back(){stop();show('home');homeGroup('call')}
  // the pharmacy's reply in sign language under its words (library clips, no server); the medicine name is written, never signed
