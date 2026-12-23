@@ -341,7 +341,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .cnow .ci2{position:relative;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(255,255,255,.2)}.cnow .ci2 svg{width:22px;height:22px}
 .cnow .cw{flex:1;min-width:0}.cnow b{display:block;font-size:19px;font-weight:800;line-height:1.3;white-space:nowrap}.cnow small{display:block;font-size:13.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnow .ct{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 auto}
-.screen[data-now=ring] .top{background:#FBE6D4!important;color:#13262F!important}.screen[data-now=ring] .cnow .ci2{background:#8F4612;color:#fff;animation:rxshake .5s ease-in-out infinite alternate}
+.screen[data-now=ring] .top{background:#FFA64D!important;color:#13262F!important}.screen[data-now=ring] .cnow .ci2{background:#fff;color:#13262F;animation:rxshake .5s ease-in-out infinite alternate}
 .screen[data-now=live] .top{background:#1F7A4D!important;color:#fff!important}
 .screen[data-now=live] .cnow b::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin-inline-end:7px;animation:rxpulse 1.2s ease-in-out infinite}
 .screen[data-now=over] .top{background:#46545C!important;color:#fff!important}.screen[data-now=over] .cnow .ci2 svg{transform:rotate(135deg)}
@@ -353,10 +353,41 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #call[data-now=ring] .state:not(.net),#call[data-now=over] .state,#call[data-now=lost] .state{display:none}
 #call[data-now=ring] .cheard,#call[data-now=ring] #cLogBox,#call[data-now=ring] #cSg{display:none}
 .cring{display:none;flex-direction:column;align-items:center;gap:22px;padding:44px 0 20px;text-align:center}#call[data-now=ring] .cring{display:flex}
-.cring .cr1{width:112px;height:112px;border-radius:50%;background:#8F4612;color:#fff;display:flex;align-items:center;justify-content:center;animation:cring 1.5s ease-out infinite}.cring svg{width:54px;height:54px;animation:rxshake .5s ease-in-out infinite alternate}
+.cring .cr1{width:112px;height:112px;border-radius:50%;background:#FFA64D;color:#13262F;display:flex;align-items:center;justify-content:center;animation:cring 1.5s ease-out infinite}.cring svg{width:54px;height:54px;animation:rxshake .5s ease-in-out infinite alternate}
 .cring b{font-size:26px;font-weight:800;color:var(--ink)}.cring small{font-size:18px;font-weight:700;color:var(--mute)}
-@keyframes cring{from{box-shadow:0 0 0 0 rgba(217,122,43,.55)}to{box-shadow:0 0 0 38px rgba(217,122,43,0)}}
-@media (prefers-reduced-motion:reduce){.cnow .ci2,.cnow b::before,.cring .cr1,.cring svg{animation:none!important}.cring .cr1{box-shadow:0 0 0 14px #FBE6D4}}
+@keyframes cring{from{box-shadow:0 0 0 0 rgba(255,166,77,.6)}to{box-shadow:0 0 0 38px rgba(255,166,77,0)}}
+/* the call looks like a phone's own call screen (Mohamed, 23 Dec 2026): dark from dialling to the end, who we call big on top, round buttons at the bottom.
+   Once someone answers, the written words keep the biggest place on the screen. */
+#call[data-now]{background:linear-gradient(#1E3A47,#13262F 55%)}#call[data-now] .top{box-shadow:none}
+#call[data-now=ring]:not(.sim) .top{background:transparent!important;color:#fff!important}#call[data-now=ring] .top .back{background:rgba(255,255,255,.14);color:#fff}#call[data-now=ring]:not(.sim) .cnow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cring{color:#fff;padding:8px 0 0;gap:10px}.cring .crn{font-size:clamp(30px,9vw,38px);font-weight:800;line-height:1.3;color:#fff;overflow-wrap:anywhere}.cring .crn.num{font-size:clamp(27px,8vw,34px);font-weight:700}.cring .cr2{font-size:19px;font-weight:600;color:#BFD3D8}.cring .cr2:empty{display:none}
+.cring .crs{display:inline-flex;align-items:center;gap:9px;font-size:20px;font-weight:700;color:#fff}.cring .crs::before{content:'';width:13px;height:13px;border-radius:50%;background:#FFA64D;animation:rxpulse 1.1s ease-in-out infinite}
+.cring .cr1{width:140px;height:140px;margin:min(9vh,76px) 0 0;background:#2C4B59;color:#fff;font-size:62px;font-weight:800}.cring svg{width:70px;height:70px;animation:none}.cring svg:has(g){width:96px;height:96px}
+#call[data-now] .state{color:#D5E2E6}#call[data-now] .cheard{background:rgba(0,0,0,.38);color:#fff}#call[data-now] .cheard small{color:#BFD3D8}#call[data-now] .csaid{background:rgba(255,255,255,.1);color:#fff}#call[data-now] #cLogBox{background:none;border:0;color:#fff}#call[data-now] #cLogBox summary{color:#D5E2E6}#call[data-now] .msg.w{background:rgba(255,255,255,.1);color:#fff}#call[data-now] .msg.h{background:#fff;border-color:#fff;color:#13262F}
+#call[data-now] .tfoot{background:none;border:0;justify-content:space-evenly}#call[data-now] .tfoot button{flex:1 1 0;min-width:0;line-height:1.25;min-height:104px;background:none!important;border:0;color:#fff!important;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px}
+#call[data-now] .tfoot button>svg,#call[data-now] .tfoot button>span{box-sizing:border-box;width:68px;height:68px;padding:19px;border-radius:50%;background:rgba(255,255,255,.16);stroke:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+#call[data-now] .tfoot .end>svg{background:#E0362C;transform:rotate(135deg)}
+#call.asking[data-now] .tfoot button{min-height:66px;font-size:13px;gap:3px}#call.asking[data-now] .tfoot button>svg,#call.asking[data-now] .tfoot button>span{width:42px;height:42px;padding:11px;font-size:19px}
+#call[data-now=ring] #cSign,#call[data-now=ring] #cWrite{display:none}#call[data-now=ring] .tfoot .end>svg{width:78px;height:78px;padding:22px}
+#call.miss .cring{display:flex}#call.miss:not(.sim) .top{background:transparent!important;color:#fff!important}#call.miss .top .back{background:rgba(255,255,255,.14);color:#fff}#call.miss:not(.sim) .cnow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#call.miss #cSum,#call.miss #cLogBox,#call.miss .cheard,#call.miss .csaid{display:none}#call.miss .crs{color:#FF9A8C;font-size:26px;font-weight:800}#call.miss .crs::before{display:none}.crs i{width:34px;height:34px;border-radius:50%;background:#E0362C;color:#fff;display:flex;align-items:center;justify-content:center}.crs i svg{width:20px;height:20px}
+.cring .crh{font-size:17px;font-weight:600;color:#D5E2E6;line-height:1.6}.cring .crh:empty{display:none}#call.miss .cr1{animation:none;box-shadow:none;margin-top:min(6vh,48px)}
+.cact{display:none}#call.fin .cact{display:flex;flex-direction:column;gap:10px;position:sticky;bottom:-14px;margin:auto -16px -14px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#13262F 14px)}#call.fin #cLive,#call.fin #cBody{flex:1}
+#call.fin #cAgain{background:#1F7A4D;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;font-size:21px}#call.fin #cAgain.hidden{display:none}#cAgain svg{width:26px;height:26px}#call.fin #cHome{background:#fff;color:#13262F;border:0}#call.fin #cHome.ghost{background:rgba(255,255,255,.14);color:#fff}
+#call.fin .cheard,#call.fin .csaid{display:none}#call.fin .summary{border-width:0;gap:6px}#cSumT .cbig{display:block;font-size:calc(clamp(22px,6.6vw,27px)*min(var(--fz),1.2));font-weight:800;line-height:1.55}
+.csw::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:#1F7A4D;margin-inline-end:8px;animation:rxpulse 1.1s ease-in-out infinite}.cl2,.cl3{display:none}#call.fin .cl1,#call.fin #cLogBox[open] .cl2{display:none}#call.fin .cl2,#call.fin #cLogBox[open] .cl3{display:inline}#call.fin #cLogBox:has(#cLog:empty){display:none}
+#call.fin #cLogBox{padding:0}#call.fin #cLog{margin-top:12px}#call.fin #cLogBox.bare #cLog{margin-top:0}#call.fin #cLogBox.bare summary{display:none!important}#call.fin #cLogBox summary{min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid rgba(255,255,255,.45);border-radius:16px;color:#fff;font-size:18px;font-weight:700;list-style:none}#call.fin #cLogBox summary::after{content:'';width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}#call.fin #cLogBox[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+/* the judges' trial: the same screens, with its yellow dashed bar and orange strip kept, so a recording never passes for a live call */
+#trial[data-now]{background:linear-gradient(#1E3A47,#13262F 55%)}#trial[data-now] .cring{display:flex}#trial[data-now=ring] .trcard,#trial.fin .trcard{display:none}
+#trial[data-now] .trcard{background:#2C4B59;box-shadow:0 6px 14px rgba(0,0,0,.35)}#trial[data-now] .trmsg.me{background:rgba(255,255,255,.12);color:#fff}#trial[data-now] .trmsg.me em{color:#FFB38A}#trial[data-now] .trmsg.ph{background:#fff}
+#trial[data-now] .trfoot .trend{flex:0 0 auto;min-width:130px;background:none;color:#fff;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px}#trial[data-now] .trend svg{box-sizing:border-box;width:64px;height:64px;padding:18px;border-radius:50%;background:#E0362C;transform:rotate(135deg)}
+#trial[data-now] .trstop{background:rgba(255,255,255,.16)}#trial[data-now] .trdone{background:#fff;color:#13262F}#trial[data-now] .tragain{background:rgba(255,255,255,.14);color:#fff}
+#trial.fin .trok{padding:20px 18px}#trial.fin .trok b{font-size:clamp(22px,6.6vw,27px);line-height:1.4}#trial.fin .trok small{font-size:17px;line-height:1.5}
+.trall h3{margin:14px 0 6px;font-size:16px;font-weight:800;color:#fff}.trall .trmsg{margin-bottom:8px;animation:none}.trall summary{min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid rgba(255,255,255,.45);border-radius:16px;color:#fff;font-size:18px;font-weight:700;list-style:none;cursor:pointer}.trall summary::-webkit-details-marker,#cLogBox summary::-webkit-details-marker{display:none}
+.trall summary::after{content:'';width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}.trall[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.trall .cl2,.trall[open] .cl3{display:inline}.trall[open] .cl2{display:none}
+@media (max-height:690px){#trial[data-now] .trfoot{padding:6px 18px calc(8px + env(safe-area-inset-bottom))}#trial[data-now] .trfoot .trend{flex-direction:row;gap:10px;font-size:17px}#trial[data-now] .trend svg{width:52px;height:52px;padding:14px}}
+@media (max-width:350px){#call[data-now][data-now] .tfoot button{font-size:12px;padding:4px 0}#trial .trcard .trbars{display:none}}
+@media (prefers-reduced-motion:reduce){.csw::before,.cring .crs::before,.cnow .ci2,.cnow b::before,.cring .cr1,.cring svg{animation:none!important}.cring .cr1{box-shadow:0 0 0 14px #FFE3C4}}
 #call{background:#fff}#call .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#call .top .back{background:#F2F4F5;color:var(--ink)}
 #cSetup .field label{font-size:18px;font-weight:800;color:var(--ink)}#cSetup .field input,#cSetup .field textarea{background:#F2F4F5;border-color:#D9DEE1;border-radius:16px;font-size:18px}#cSetup .field input:focus,#cSetup .field textarea:focus{border-color:var(--or)}
 #cSetup .cnote{background:none;color:#5B6770;padding:0;font-size:14px;text-align:center}
@@ -1567,7 +1598,7 @@ const EN={
 'المكالمة اتقفلت':'The call has ended',
 'المكالمة اتلغت.':'The call was cancelled.',
 'المكالمة خلصت · بدالك بيقفل الخط':'The call is done · Badalak is hanging up',
-'المكالمة خلصت.':'The call is over.','الخط اتقطع.':'The line was cut.','المكالمة اتقفلت قبل أي كلام.':'The call ended before anyone spoke.',
+'المكالمة خلصت.':'The call is over.','الخط اتقطع.':'The call disconnected.','المكالمة اتقفلت قبل أي كلام.':'The call ended before anyone spoke.',
 'المكالمة شغالة · بدالك بيسمع':'On the call · Badalak is listening',
 'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.':'The call did not go through. Check the number and try again.',
 'المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي':'The call is not recorded, and Badalak tells the other person that it is an AI assistant',
@@ -1584,7 +1615,7 @@ const EN={
 'عايز أسأل لو الدواء ده موجود: ':'I want to ask if they have this medicine: ',
 'عايز أعرف مواعيد الشغل':'I want to know the opening hours',
 'عايز بدالك يقول إيه؟':'What should Badalak say?',
-'قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟':'Before your first call:\n\nBadalak will call this number and first say that it is an AI assistant speaking for you.\n\nThe words pass through the telecom company and its voice assistant so they can be spoken and written down. The assistant gets only your name and the goal of the call, and asks you before using anything else.\n\nThe call is not recorded. The words are deleted from our side and theirs within two minutes after the call. If an error happens, we keep them for 7 days to fix it.\n\nDo you agree?',
+'قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nوبعد المكالمة كلامها المكتوب بيروح لخدمة ذكاء اصطناعي شريكة تكتب لك ملخص قصير، وممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟':'Before your first call:\n\nBadalak will call this number and first say that it is an AI assistant speaking for you.\n\nThe words pass through the telecom company and its voice assistant so they can be spoken and written down. The assistant gets only your name and the goal of the call, and asks you before using anything else.\n\nThe call is not recorded. The words are deleted from our side and theirs within two minutes after the call. If an error happens, we keep them for 7 days to fix it.\n\nAfter the call, its written words go to a partner AI service that writes you a short summary, and may stay there for up to 30 days. We keep the summary on your phone.\n\nDo you agree?',
 'المكالمة خلصت · بيجيب آخر الكلام...':'The call ended · getting the last words...',
 'ملخّص المكالمة':'Call summary',
 'مثلاً: عايز أحجز كشف عند دكتور العظام بكرة':'For example: I want to book a visit with the orthopedic doctor tomorrow',
@@ -1594,7 +1625,7 @@ const EN={
 'اسألني قبل ما ترد':'Ask me before answering','رد بدالي على طول':'Answer for me right away','مكالمة (تجريبي) برقم أمريكي.':'Call (trial) on a US number.','حاول تاني':'Try again','الاستقبال مقفول دلوقتي. جرّب بعدين.':'Receiving is closed right now. Try later.','الاستقبال خلص.':'Receiving ended.',
 'سيب التطبيق مفتوح والشاشة صاحية.':'Keep the app open and the screen on.','لو فتحت حاجة تانية، الاستقبال بيقف.':'If you open something else, receiving stops.','الاستقبال وقف لما خرجت من التطبيق.':'Receiving stopped when you left the app.','ابدأ تاني':'Start again',
 'بنقفل المكالمة...':'Ending the call...',
-'مكالمة':'Call','مكالمة جاية':'Incoming call','المكالمة على رقم أمريكي.':'The call is on a US number.','▶ جرّب من غير صيدلية حقيقية':'▶ Try it without a real pharmacy','صيدلية الشفاء':'El Shefa Pharmacy','اتصال':'Call (Badalak calls)','وجهًا لوجه':'Face to face','استقبال مكالمة':'Receive a call','بدالك يتصل عنك':'Badalak calls for you','صيدلية، كاشير، طبيب، أي مكان':'Pharmacy, cashier, doctor, any place','بدالك يرد عنك':'Badalak answers for you','موعد طبيب':'Book a doctor','اتصال بالبنك':'Call the bank','عايز أسأل البنك عن حاجة':'I want to ask the bank something','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','الملخص ده على موبايلك بس.':'This summary stays on your phone only.',
+'مكالمة':'Call','مكالمة جاية':'Incoming call','المكالمة على رقم أمريكي.':'The call is on a US number.','▶ جرّب من غير صيدلية حقيقية':'▶ Try it without a real pharmacy','صيدلية الشفاء':'El Shefa Pharmacy','اتصال':'Call (Badalak calls)','وجهًا لوجه':'Face to face','استقبال مكالمة':'Receive a call','بدالك يتصل عنك':'Badalak calls for you','صيدلية، كاشير، طبيب، أي مكان':'Pharmacy, cashier, doctor, any place','بدالك يرد عنك':'Badalak answers for you','موعد طبيب':'Book a doctor','اتصال بالبنك':'Call the bank','عايز أسأل البنك عن حاجة':'I want to ask the bank something','مكالمة (تجريبي)':'Call (trial)','تجريبي':'Trial','محاكاة':'Simulation','المكالمات لسه تجريبية.':'Calls are still a trial.','آخر كلام في المكالمة:':'The last words of the call:','بنحفظ الملخص ده على موبايلك.':'We keep this summary on your phone.',
 'بدالك على الكاونتر':'Badalak at the counter','يكتب لك الكلام، وترد عليه':'See the words and reply','بطاقة تُريها لمن أمامك ليعرف أنك أصم':'A card to show people that you are Deaf','اعرض الكود للموظف وتواصل كتابةً':'Show staff the code, chat in text',
 'مكالمة: {g}':'Call: {g}',
 'بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.':'For now Badalak can only call numbers in Egypt, the UAE, Saudi Arabia, the UK and the US.',
@@ -2002,13 +2033,13 @@ const GU={
 "ببعت ردك...": "أرسل ردك...",
 "مقدرتش أبعت. جرّب تاني.": "ما قدرت أرسل. جرّب مرة ثانية.",
 "تنهي المكالمة؟": "تبي تنهي المكالمة؟",
-"المكالمة خلصت.": "خلصت المكالمة.","الخط اتقطع.": "انقطع الخط.","المكالمة اتقفلت قبل أي كلام.": "انقفلت المكالمة قبل أي كلام.",
+"المكالمة خلصت.": "خلصت المكالمة.","الخط اتقطع.": "انقطع الاتصال.","المكالمة اتقفلت قبل أي كلام.": "انقفلت المكالمة قبل أي كلام.",
 "محدش رد على المكالمة.": "ما أحد رد على المكالمة.",
 "المكالمة اتلغت.": "المكالمة انلغت.",
 "الخط اتقفل عشان الرد اتأخر، وبدالك قالهم إننا هنكلمهم تاني.": "الخط تسكّر لأن الرد تأخر، وبدالك قال لهم إننا بنكلمهم مرة ثانية.",
 "✓ المكالمة خلصت": "✓ خلصت المكالمة",
 "المكالمة اتقفلت": "تسكّرت المكالمة",
-"قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟": "قبل أول مكالمة:\n\nبدالك بيتصل بهالرقم، ويقول في البداية إنه مساعد بالذكاء الاصطناعي يتكلم بالنيابة عنك.\n\nالكلام يمر على شركة الاتصالات ومساعدها الصوتي عشان ينقال وينكتب. المساعد ياخذ اسمك وهدف المكالمة بس، وأي شي ثاني يسألك قبل.\n\nالمكالمة ما تتسجّل. الكلام ينمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكثير، ولو صار خطأ نحتفظ فيه 7 أيام عشان نصلحه.\n\nموافق؟",
+"قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nوبعد المكالمة كلامها المكتوب بيروح لخدمة ذكاء اصطناعي شريكة تكتب لك ملخص قصير، وممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟": "قبل أول مكالمة:\n\nبدالك بيتصل بهالرقم، ويقول في البداية إنه مساعد بالذكاء الاصطناعي يتكلم بالنيابة عنك.\n\nالكلام يمر على شركة الاتصالات ومساعدها الصوتي عشان ينقال وينكتب. المساعد ياخذ اسمك وهدف المكالمة بس، وأي شي ثاني يسألك قبل.\n\nالمكالمة ما تتسجّل. الكلام ينمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكثير، ولو صار خطأ نحتفظ فيه 7 أيام عشان نصلحه.\n\nوبعد المكالمة كلامها المكتوب يروح لخدمة ذكاء اصطناعي شريكة تكتب لك ملخص قصير، وممكن يبقى عندها 30 يوم بالكثير. الملخص نحفظه على جوالك.\n\nموافق؟",
 "اتعلمتها ✓ جرّبها دلوقتي": "تعلّمتها ✓ جرّبها الحين",
 "اعمل الإشارة دلوقتي ({k} من 3)": "سوّ الإشارة الحين ({k} من 3)",
 "الإشارات القديمة محتاجة تتسجّل تاني بالطريقة الجديدة.": "الإشارات القديمة تحتاج تتسجّل مرة ثانية بالطريقة الجديدة.",
@@ -2250,7 +2281,7 @@ const AR={
 'بيرن... مستني حد يرد':'يرن... في انتظار الرد',
 'بيقفل المكالمة...':'يغلق المكالمة...',
 'خدمة المكالمات مشغولة النهارده. جرّب بكرة.':'خدمة المكالمات مشغولة اليوم. حاول غدًا.',
-'قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟':'قبل أول مكالمة:\n\nسيتصل بدالك بهذا الرقم، ويقول في البداية إنه مساعد بالذكاء الاصطناعي يتكلم نيابةً عنك.\n\nالكلام يمر على شركة الاتصالات ومساعدها الصوتي ليُقال ويُكتب. المساعد يأخذ اسمك وهدف المكالمة فقط، وأي شيء آخر يسألك عنه أولًا.\n\nالمكالمة لا تُسجَّل. يُمسح الكلام من عندنا ومن عندهم بعد المكالمة بدقيقتين على الأكثر، وإذا حدث خطأ نحتفظ به 7 أيام لنصلحه.\n\nموافق؟',
+'قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nوبعد المكالمة كلامها المكتوب بيروح لخدمة ذكاء اصطناعي شريكة تكتب لك ملخص قصير، وممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟':'قبل أول مكالمة:\n\nسيتصل بدالك بهذا الرقم، ويقول في البداية إنه مساعد بالذكاء الاصطناعي يتكلم نيابةً عنك.\n\nالكلام يمر على شركة الاتصالات ومساعدها الصوتي ليُقال ويُكتب. المساعد يأخذ اسمك وهدف المكالمة فقط، وأي شيء آخر يسألك عنه أولًا.\n\nالمكالمة لا تُسجَّل. يُمسح الكلام من عندنا ومن عندهم بعد المكالمة بدقيقتين على الأكثر، وإذا حدث خطأ نحتفظ به 7 أيام لنصلحه.\n\nبعد المكالمة يُرسَل كلامها المكتوب إلى خدمة ذكاء اصطناعي شريكة لتكتب لك ملخصًا قصيرًا، وقد يبقى عندها 30 يومًا على الأكثر. ونحفظ الملخص على هاتفك.\n\nموافق؟',
 'المكالمة خلصت · بيجيب آخر الكلام...':'انتهت المكالمة · يجلب آخر الكلام...',
 'مقدرتش أبعت. جرّب تاني.':'لم أستطع الإرسال. حاول مرة أخرى.',
 'بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'الاستقبال على رقم أمريكي لحين الربط مع شركة الاتصالات.',
@@ -2277,7 +2308,7 @@ const AR={
 'ابدأ تاني':'ابدأ مرة أخرى',
 'بنقفل المكالمة...':'نغلق المكالمة...',
 'المكالمات لسه تجريبية.':'المكالمات ما زالت تجريبية.',
-'الملخص ده على موبايلك بس.':'هذا الملخص على هاتفك فقط.',
+'بنحفظ الملخص ده على موبايلك.':'نحفظ هذا الملخص على هاتفك.',
 'بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.':'بدالك يتصل الآن بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا فقط.',
 'بدالك بيفكر في الرد...':'بدالك يفكر في الرد...',
 'بدالك محتاج قرارك · الطرف التاني مستني':'بدالك يحتاج قرارك · الطرف الآخر ينتظر',
@@ -2421,7 +2452,7 @@ const AR={
 'ببعت ردك...':'أرسل ردك...',
 'تنهي المكالمة؟':'هل تنهي المكالمة؟',
 'المكالمة خلصت.':'انتهت المكالمة.',
-'الخط اتقطع.':'انقطع الخط.',
+'الخط اتقطع.':'انقطع الاتصال.',
 'المكالمة اتقفلت قبل أي كلام.':'أُغلقت المكالمة قبل أي كلام.',
 'محدش رد على المكالمة.':'لم يرد أحد على المكالمة.',
 'المكالمة اتلغت.':'أُلغيت المكالمة.',
@@ -3768,6 +3799,7 @@ if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='fi
    pictures that start a task in one tap, heard words and picture cards are bigger, answers are big buttons with an icon.
    SOS is never hidden. No medicine is ever suggested: the pharmacy picture asks for a photo or the name. */
 const IC={
+ pharm:'<g transform="scale(.5)" stroke-width="2.6"><path d="M7 18h21c0 7-4.300 10.500-10.500 10.500S7 25 7 18z"/><path d="M17.500 28.500v6M17.500 41v3M9.500 44.500h16"/><path d="M28 40c-7 1-17.500 0-17.500-4.500 0-1.900 1.600-3 3.600-3.600M21 31.300C32 29.500 40.500 24 40.500 15.500 40.500 11.500 38.500 9 35.500 8"/><path d="M35.500 8c-3-2.500-8-3.200-11-.8 1.500 3 7 3.800 11 .8z" fill="currentColor"/><path d="M21 8.800l-3.200 2.400"/></g>', // the pharmacy sign, cup and snake (Mohamed, 23 Dec 2026): on a call the capsule was read as a pin
  pill:'<path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
  basket:'<path d="M4 9h16l-1.6 10.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z"/><path d="M8.5 9l3.5-5 3.5 5"/><path d="M10 13v3.5M14 13v3.5"/>',
  steth:'<path d="M6 3H5v6a4 4 0 0 0 8 0V3h-1"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>',
@@ -3799,6 +3831,7 @@ const IC={
  flip:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 7h4M10 11h4"/>',
  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
  phonein:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M21 3l-6 6M15 4v5h5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'};
 const svgI=(k,cls)=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.talk}</svg>`;
 /* an icon for an answer button, picked from its words */
@@ -3985,7 +4018,7 @@ function openPharm(){try{sessionStorage.setItem('wasl_open','pharm')}catch(e){}d
    assistant says first that it is an AI assistant speaking for a Deaf person, speaks for the user and writes down the other side.
    The app polls the call as text every 1.5 s («lines» comes complete each time) and shows questions (q + 2-4 options) like a task.
    While calls are closed to the public the server runs a simulator: the screen shows «محاكاة». One call = one task. Nothing is
-   recorded; the text is wiped on the server (and at Telnyx) once the phone has it, two minutes after the end at most; the end summary stays on the phone only. Every word on this screen goes through tr(). */
+   recorded; the text is wiped on the server (and at Telnyx) once the phone has it, two minutes after the end at most; the end summary is kept on the phone (the AI service that writes it may hold the words for up to 30 days, so never say «only»). Every word on this screen goes through tr(). */
 const CALL_START_URL=API_BASE+'wasl-call-start',CALL_URL=API_BASE+'wasl-call';
 const CALL_CC={EG:'+20',AE:'+971',SA:'+966',GB:'+44',US:'+1'};
 const CALL_FINAL=['ended','failed','timeout','noanswer','busy','canceled'];
@@ -4015,19 +4048,19 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="chunt hidden" id="cHunt" role="status"><span id="cHuntT"></span><button id="cHuntStop">✋ ${tr('وقّف الدور')}</button></div>
 <div class="cauto hidden" id="cAuto" role="status"><span><span aria-hidden="true">🤖</span> ${tr('المساعد بيرد لوحده')}</span><button id="cTake"><span aria-hidden="true">✋</span> ${tr('أنا أكمل')}</button></div>
 <div class="state"><span class="dot think" id="cDot"></span><span id="cState">${tr('بيتصل...')}</span></div>
-<p class="cus">🇺🇸 ${tr('رقم أمريكي')}</p>
-<div class="cring" aria-hidden="true"><span class="cr1">${svgI('phone')}</span><span><b>${tr('يرنّ الآن')}</b><br><small>${tr('في انتظار الرد')}</small></span></div>
+<div class="cring" aria-hidden="true"><span class="crn" id="cRN"></span><span class="cr2" id="cR2" dir="ltr"></span><span class="crs" id="cRS">${tr('جارٍ الاتصال...')}</span><span class="crh" id="cRH"></span><span class="cr1" id="cRA"></span></div>
 <div class="cheard" id="cHeardB" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
 <div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
 <div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button></div>
-<div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
-<details class="typebox" id="cLogBox"><summary>${tr('ملخّص المكالمة')}</summary><div class="log" id="cLog"></div></details>
+<div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p></div>
+<details class="typebox" id="cLogBox"><summary><span class="cl1">${tr('نص المكالمة')}</span><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary><div class="log" id="cLog"></div></details>
+<div class="cact"><button class="btn hidden" id="cAgain">${svgI('phone')}<span>${tr('اتصل مرة أخرى')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
 </div>
 </div>
-<div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('x')}${tr('إنهاء المكالمة')}</button></div>`;
+<div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('phone')}${tr('إنهاء المكالمة')}</button></div>`;
  /* four small examples under the text box (no wide cards, line icons): a press writes the sentence, the user finishes it */
  const IDEAS=[['steth','حجز كشف','أريد حجز كشف عند الطبيب'],['pill','دواء','أريد أن أسأل إن كان هذا الدواء متوفرًا: '],['box','طلب','أريد أن أسأل عن طلب: '],['clock','مواعيد','أريد معرفة مواعيد العمل']];
  { const n=$('cSetup').querySelector('.cnote');n.textContent=tr('بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.') } // words only, no flag (its markup line stays: the contact-picker PR edits the line under it)
@@ -4040,6 +4073,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home');if(dialectNew)location.replace(location.pathname)};
  $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
+ $('cAgain').onclick=callAgain;
  $('cWrite').onclick=()=>{$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
  $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';callReply('typed',full)};
  $('cIn').onkeydown=e=>{if(e.key==='Enter')$('cSend').click()};
@@ -4067,23 +4101,23 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;callNow('');const g=
 function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(HU&&HU.run&&HU.places&&HU.places[HU.i])w=String(HU.places[HU.i].place||'').trim().slice(0,40);
  if(!w&&CL&&CL.incoming){L.textContent=tr('المتصل يقول');return}
- if(!w&&CL&&CL.to)w=CL.to;
+ if(!w&&CL&&CL.name)w=CL.name;if(!w&&CL&&CL.to)w=CL.to;
  if(!w){L.textContent=tr('الطرف الآخر يقول');return}
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
- L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(w)+'</bdi>':esc(w))}
+ L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(telShow(w))+'</bdi>':esc(w))}
 async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
  if(goal.length<3){callErr('cGoalErr',tr('اكتب عايز بدالك يقول إيه في المكالمة.'));bad=true}
  if(bad){buzz([200]);return}
  CALL_WHY='';const q=await quotaGet(4000);if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
- if(!store.get('wasl_consent_call3',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
- if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call3',true)}
+ if(!store.get('wasl_consent_call4',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
+ if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nوبعد المكالمة كلامها المكتوب بيروح لخدمة ذكاء اصطناعي شريكة تكتب لك ملخص قصير، وممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call4',true)}
  $('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...');callErr('cErr','');
  try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(),agender:vg()},30000);
   if(!d||!d.cid)throw new Error('no call');
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
-  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;
+  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
@@ -4097,23 +4131,39 @@ async function callPoll(){if(!CL||CL.over)return;const my=CL;
  if(CL&&!CL.over&&my===CL){clearTimeout(CL.timer);CL.timer=setTimeout(callPoll,1500)}}
 /* the bar on top. n: ring | live | over | lost ('' = no call). The words of an ending never mix: «انتهت المكالمة» only for a call that
    was answered; no answer, busy, failed, cut and cancelled each say their own. The count starts with the first state after ringing. */
-const NOW_LOST={noanswer:'لم يردّ أحد',busy:'الخط مشغول',failed:'لم تتم المكالمة',canceled:'أُلغيت المكالمة',cut:'انقطع الخط',before:'أُلغيت قبل الرد'};
-Object.assign(EN,{'تجربة مسجّلة':'Recorded trial','أعد التجربة':'Replay the demo','يرنّ الآن':'Ringing','في انتظار الرد':'Waiting for an answer','مكالمة جارية':'Call in progress','نُنهي المكالمة...':'Ending the call...','انتهت المكالمة':'Call ended','المدة {t}':'Duration {t}','نجلب آخر الكلام...':'Getting the last words...','لم يردّ أحد':'No answer','الخط مشغول':'Line busy','لم تتم المكالمة':'Call failed','أُلغيت المكالمة':'Call cancelled','انقطع الخط':'Line cut','أُلغيت قبل الرد':'Cancelled before an answer','واردة':'Incoming'});
+const NOW_LOST={noanswer:'لم يردّ أحد',busy:'الخط مشغول',failed:'لم تتم المكالمة',canceled:'أُلغيت المكالمة',cut:'انقطع الاتصال',before:'أُلغيت قبل الرد'};
+Object.assign(EN,{'جارٍ الاتصال...':'Calling...','تجربة مسجّلة':'Recorded trial','أعد التجربة':'Replay the demo','يرنّ الآن':'Ringing','في انتظار الرد':'Waiting for an answer','مكالمة جارية':'Call in progress','نُنهي المكالمة...':'Ending the call...','انتهت المكالمة':'Call ended','المدة {t}':'Duration {t}','نجلب آخر الكلام...':'Getting the last words...','لم يردّ أحد':'No answer','الخط مشغول':'Line busy','لم تتم المكالمة':'Call failed','أُلغيت المكالمة':'Call cancelled','انقطع الاتصال':'Call disconnected','أُلغيت قبل الرد':'Cancelled before an answer','واردة':'Incoming'});
 const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function nowBar(scr,box,n,title,sub,t){if(!n){delete scr.dataset.now;box.classList.add('hidden');box.dataset.k='';return}
  const k=[n,title,sub].join('|');scr.dataset.now=n;
- if(box.dataset.k!==k){box.dataset.k=k;box.classList.remove('hidden');box.innerHTML=`<span class="ci2">${svgI(n==='lost'?'x':'phone')}</span><span class="cw" role="status"><b>${esc(title)}</b>${sub?`<small>${nums(sub)}</small>`:''}</span><bdi class="ct" dir="ltr" aria-hidden="true"></bdi>`}
- box.querySelector('.ct').textContent=t||''}
-function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL;if(!C||!st){nowBar(s,box,'');s.classList.remove('sim');clearInterval(callNow.t);return}
+ if(box.dataset.k!==k){box.dataset.k=k;box.classList.remove('hidden');box.innerHTML=`<span class="ci2">${svgI(n==='lost'?'x':'phone')}</span><span class="cw" role="status"><b>${telBdi(title)}</b>${sub?`<small>${/^[\d+ ]{8,}$/.test(sub)?telBdi(sub):nums(sub)}</small>`:''}</span><bdi class="ct" dir="ltr" aria-hidden="true"></bdi>`}
+ box.querySelector('.ct').textContent=t||'';barFit(box)}
+/* a long number or name in the bar gets smaller until it fits, then the round icon gives it its place (small phones, big fonts) */
+function barFit(box){const b=box.querySelector('b'),i=box.querySelector('.ci2'),w=box.clientWidth+'|'+box.dataset.k+'|'+box.querySelector('.ct').textContent.length;if(!b||!box.clientWidth||box._w===w)return;box._w=w;i.style.display='';b.style.fontSize='';b.style.whiteSpace='';const over=()=>b.scrollWidth>b.clientWidth;
+ let f=19;while(over()&&f>15)b.style.fontSize=--f+'px';if(over()){i.style.display='none';f=19;b.style.fontSize='';while(over()&&f>14)b.style.fontSize=--f+'px'}if(over())b.style.whiteSpace='normal'}
+/* who the call is with: the pharmacy's name in «دوّر على دواء», or the name the user gave the number; '' = show the number */
+function callName(){if(HU&&HU.run&&HU.places&&HU.places[HU.i])return String(HU.places[HU.i].place||'').trim().slice(0,40);return CL&&CL.name||''}
+/* nobody spoke: the screen stays like the dialling one, with the number and why, in words, an icon and red (Mohamed, 23 Dec 2026) */
+const MISS={noanswer:['لم يتم الرد','يمكنك المحاولة مرة أخرى بعد قليل.'],busy:['الخط مشغول','يمكنك المحاولة مرة أخرى بعد قليل.'],failed:['لم تتم المكالمة','تأكد من الرقم ثم حاول مرة أخرى.'],canceled:['أُلغيت المكالمة',''],before:['أُلغيت قبل الرد',''],quiet:['انتهت قبل أي كلام','يمكنك المحاولة مرة أخرى.'],cut:['انقطع الاتصال قبل الرد','يمكنك المحاولة مرة أخرى.']};
+Object.assign(EN,{'لم يتم الرد':'No answer','يمكنك المحاولة مرة أخرى بعد قليل.':'You can try again in a little while.','تأكد من الرقم ثم حاول مرة أخرى.':'Check the number, then try again.','انقطع الاتصال قبل الرد':'Disconnected before an answer','يمكنك المحاولة مرة أخرى.':'You can try again.','اتصل مرة أخرى':'Call again','عرض المكالمة كاملة':'Show the full call','إخفاء المكالمة':'Hide the call','انقطع الاتصال قبل نهاية المكالمة':'Disconnected before the call was finished','انتهت قبل أي كلام':'Ended before anyone spoke','هذا كل ما قيل قبل انقطاع الاتصال:':'This is everything said before the call disconnected:','هذه المكالمة كاملة:':'This is the full call:','بعد {t}':'After {t}','نحفظ هذا الكلام على هاتفك.':'We keep these words on your phone.'});
+const telBdi=t=>/^[\d+ ]{8,}$/.test(t)?'<bdi dir="ltr">'+esc(t)+'</bdi>':esc(t); // a spaced number keeps its order inside Arabic
+function telShow(n){n=String(n||'');const m=n.match(/^\+20(1\d)(\d{4})(\d{4})$/);return m?'0'+m[1]+' '+m[2]+' '+m[3]:n}
+function callHead(C,nm){const n=$('cRN');n.innerHTML=nm?esc(nm):C.to?'<bdi dir="ltr">'+esc(telShow(C.to))+'</bdi>':esc(tr('واردة'));n.classList.toggle('num',!nm&&!!C.to);$('cR2').textContent=nm&&C.to?telShow(C.to):'';$('cRA').innerHTML=HU&&HU.run?svgI('pharm'):nm?esc([...nm.replace(/^(د\.|dr\.?)\s*/i,'')][0]||''):svgI('user')}
+function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL;s.classList.remove('miss','fin');if(!C||!st){nowBar(s,box,'');s.classList.remove('sim');clearInterval(callNow.t);return}
  const sim=C.mode==='sim',secs=()=>(Date.now()-C.liveAt)/1000;s.classList.toggle('sim',sim);
- if(st==='ringing'){nowBar(s,box,'ring',tr('يرنّ الآن'),tr('في انتظار الرد'));return}
+ const nm=callName();
+ if(st==='ringing'){callHead(C,nm);$('cRS').textContent=tr('جارٍ الاتصال...');$('cRH').textContent='';nowBar(s,box,'ring',tr('جارٍ الاتصال...'),nm||telShow(C.to));return}
  if(!CALL_FINAL.includes(st)&&st!=='closed'&&st!=='cut'){if(!C.liveAt)C.liveAt=Date.now();
-  const w=HU&&HU.run&&HU.places&&HU.places[HU.i]?String(HU.places[HU.i].place||''):C.incoming?tr('واردة'):C.to||'';
-  const draw=()=>{if(CL!==C||C.over||C.tail){clearInterval(callNow.t);return}nowBar(s,box,'live',tr(C.ending?'نُنهي المكالمة...':'مكالمة جارية'),w,sim?'':mmss(secs()))};
+  const w=nm||(C.incoming?tr('واردة'):telShow(C.to));
+  const draw=()=>{if(CL!==C||C.over||C.tail){clearInterval(callNow.t);return}nowBar(s,box,'live',C.ending?tr('نُنهي المكالمة...'):w,C.ending?w:tr('مكالمة جارية'),sim?'':mmss(secs()))};
   clearInterval(callNow.t);callNow.t=setInterval(draw,1000);draw();return}
  clearInterval(callNow.t);if(C.liveAt&&!C.dur)C.dur=secs();if(d&&d.duration)C.dur=d.duration;
  if(C.liveAt&&(st==='ended'||st==='closed'||st==='timeout'))nowBar(s,box,'over',tr('انتهت المكالمة'),C.tail&&!C.over?tr('نجلب آخر الكلام...'):sim?'':tr('المدة {t}',{t:mmss(C.dur||0)}));
- else nowBar(s,box,'lost',tr(NOW_LOST[st==='ended'||st==='closed'?'before':st==='timeout'?'cut':st]||NOW_LOST.cut),'')}
+ else if(C.liveAt||C.lines.length)nowBar(s,box,'lost',tr(st==='canceled'?NOW_LOST.canceled:NOW_LOST.cut),C.dur?tr('بعد {t}',{t:mmss(C.dur)}):'');
+ else{const m=MISS[st==='ended'||st==='closed'?(C.mine?'before':'quiet'):st==='timeout'?'cut':st]||MISS.cut;callHead(C,nm);$('cRS').innerHTML='<i>'+svgI('x')+'</i>'+esc(tr(m[0]));$('cRH').textContent=tr(m[1]);nowBar(s,box,'lost',tr(m[0]),nm||telShow(C.to));s.classList.add('miss')}
+ if(C.over)s.classList.add('fin')}
+/* «اتصل مرة أخرى»: the same number and the same request, through the normal start (its checks, limits and consent) */
+function callAgain(){const C=CL;if(!C||!C.over||C.incoming||!C.to)return;buzz([30]);const to=C.to,goal=C.goal;callOpen();$('cNum').value=to;$('cGoal').value=goal;callStart()}
 function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textContent=text}
 function callLog(l){const d=document.createElement('div');d.className='msg '+(l.r==='callee'?'h':l.r==='wasl'?'w':'u');
  d.innerHTML='<b>'+tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت')+'</b>'+nums(l.t);$('cLog').appendChild(d)}
@@ -4183,7 +4233,7 @@ async function callEnd(){if(!CL||CL.over){CL=null;show('home');return}
  if(CL.tail){callFinish(CL.tail);return} // the line is closed already: don't wait for the last words
  if(CL.ending)return;
  if(!CL.summary&&!confirm(tr('تنهي المكالمة؟')))return;
- const my=CL;my.ending=true;if(my.liveAt)callNow('ending');$('cEnd').disabled=true;['cDecide','cOk','cType','cQuick','cAuto'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');
+ const my=CL;my.ending=my.mine=true;if(my.liveAt)callNow('ending');$('cEnd').disabled=true;['cDecide','cOk','cType','cQuick','cAuto'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');
  callState('think',tr('بنقفل المكالمة...'));buzz([60]);
  my.endT=setTimeout(()=>{if(CL===my&&!my.over)callFinish('closed')},12000);
  try{const d=await postJSON(CALL_URL,{op:'end',cid:my.cid},12000);if(CL===my)callDraw(d)}catch(e){}
@@ -4327,6 +4377,23 @@ function huntDone(){if(!HU)return;HU.run=false;$('hStop').classList.add('hidden'
  $('hSumT').innerHTML=f?nums([f.line,f.held?tr('وحجزوهولك.'):''].filter(Boolean).join(' ')):esc(HU.why||tr('ممكن تدوّر تاني بمنطقة تانية.'));
  $('hSum').classList.remove('hidden');show('hunt');buzz(f?[200,100,200]:[300]);showBox('hSum')}
 
+/* the end page: the result on top, large, and the whole call one press away, so nothing is said twice (Mohamed, 23 Dec 2026).
+   With no summary the call itself is shown, open. */
+function callSumDraw(wait){const C=CL,F=C.fin,had=C.lines.length>0;
+ $('cSumT').innerHTML=(C.summary?`<span class="cbig">${nums(C.summary)}</span>`:'')+(wait?`<span class="csl csw" role="status">${tr('نكتب لك ملخصًا قصيرًا...')}</span>`:'')+(F.why&&!F.cut?`<span class="csl">${nums(F.why)}</span>`:'')+(!C.summary&&had?`<span class="csl">${tr(F.cut?'هذا كل ما قيل قبل انقطاع الاتصال:':'هذه المكالمة كاملة:')}</span>`:'')+(had&&!wait?`<small class="csl">${tr(F.hunt?'في «دوّر على دواء» آخر كلام المكالمة بيتبعت عشان نعرف الدواء موجود، ومش بيتحفظ.':C.incoming?'لن نحفظ هذا الكلام.':C.summary?'بنحفظ الملخص ده على موبايلك.':'نحفظ هذا الكلام على هاتفك.')}</small>`:'');
+ $('cLogBox').classList.toggle('bare',!C.summary)}
+/* a short summary of a real call (Mohamed, 23 Dec 2026): the phone sends the call's words once, after the end, to «wasl-call-summary»
+   (our server, then Claude) and gets one or two sentences back. The server keeps nothing. Too short, slow (9 s), blocked, or a number
+   that was not in the call: no summary, no error, the whole call stays on screen as it is. */
+const SUM_URL=API_BASE+'wasl-call-summary';
+Object.assign(EN,{'نكتب لك ملخصًا قصيرًا...':'Writing a short summary...','لن نحفظ هذا الكلام.':'We will not keep these words.','نكتب لك ملخصًا قصيرًا بعد المكالمة.':'We write you a short summary after the call.','كلامها المكتوب يذهب إلى خدمة ذكاء اصطناعي شريكة، وقد يبقى عندها 30 يومًا على الأكثر. لا نحفظ الملخص.':'Its written words go to a partner AI service and may stay there for up to 30 days. We do not keep the summary.','نص المكالمة':'Call transcript'});
+async function callSummary(task){const C=CL,F=C.fin;if(C.summary||C.mode==='sim'||F.hunt||C.lines.filter(l=>l.r==='callee').map(l=>l.t).join(' ').trim().split(/\s+/).length<2)return;
+ let touched=false;const box=$('cBody'),t=()=>{touched=true},EV=['touchmove','wheel','keydown'];EV.forEach(e=>box.addEventListener(e,t,{passive:true}));callSumDraw(true); // the screen scrolls by itself too, so only the user's own moves count
+ let out='';try{const d=await postJSON(SUM_URL,{lines:C.lines.slice(-40).map(l=>({r:l.r,t:l.t})),goal:C.incoming?'':C.goal||'',state:F.st,ui:UI},9000);out=d&&d.ok?String(d.summary||'').trim().slice(0,400):''}catch(e){}
+ EV.forEach(e=>box.removeEventListener(e,t));if(CL!==C)return; // the user left the page; «مهامي» keeps the last words, as before
+ C.summary=out;callSumDraw();if(!out)return;
+ if(!touched)$('cLogBox').open=false; // reading the words already: don't pull them away
+ buzz([60]);if(task){const a=store.get('wasl_tasks',[]),x=a.find(y=>y.id===task);if(x){x.summary=(out+'\n'+x.summary).slice(0,1200);store.set('wasl_tasks',a)}}}
 function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(st))st=CL.tail;CL.over=true;clearTimeout(CL.timer);clearTimeout(CL.endT);clearTimeout(CL.tailT);$('cEnd').disabled=false;if($('cTailN'))$('cTailN').remove();
  // the phone has the whole call: the server wipes its text now (it does so by itself within two minutes)
  if(CL.held)postJSON(CALL_URL,{op:'end',cid:CL.cid},8000).catch(()=>{});
@@ -4335,16 +4402,18 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  // «✓ done» only when the call really ended; a cut, a timeout or no answer says why, above the last words
  const ended=st==='ended'||(!st&&!!CL.summary),ok=ended&&(!!CL.summary||had);
  // the reason never contradicts the title: a lost call (no state) «اتقطع»; an ended call with no words «اتقفلت قبل أي كلام»
- const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut),msg=[why,CL.summary||''].filter(Boolean).join('\n');
- $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):tr('المكالمة اتقفلت');
- $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr(HU&&HU.run&&HU.cid&&HU.cid===CL.cid?'في «دوّر على دواء» آخر كلام المكالمة بيتبعت عشان نعرف الدواء موجود، ومش بيتحفظ.':'الملخص ده على موبايلك بس.')}</small>`:'');
+ const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut);
+ const spoke=!!CL.liveAt||had,again=!CL.incoming&&!!CL.to&&!(HU&&HU.run)&&!(st==='ended'&&spoke);
+ $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):spoke&&st!=='closed'&&st!=='ended'&&st!=='timeout'?tr('انقطع الاتصال قبل نهاية المكالمة'):tr('المكالمة اتقفلت');
+ CL.fin={why,cut:spoke&&!ended&&st!=='closed'&&st!=='timeout',st:st||'',hunt:!!(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)};callSumDraw();
+ $('cAgain').classList.toggle('hidden',!again);$('cHome').classList.toggle('ghost',again);
  ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
- callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
+ $('cLogBox').open=!CL.summary;callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
  const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+l.t)].filter(Boolean).join('\n').slice(0,1200);
  if(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)huntAfter(st,ok);
- if(CL.incoming)return; // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
- const t=store.get('wasl_tasks',[]);t.push({id:Date.now(),local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30))}
+ if(CL.incoming){callSummary(0);return} // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
+ const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));callSummary(id)}
 /* ================= «استقبل مكالمات (تجريبي)»: calls TO the Deaf user =================
    Badalak gives the user a (US, until a phone company joins) number for 30 minutes. Whoever dials it is answered by the
    assistant, who says first that it is an automatic assistant; the user reads the caller's words and answers with cards, a
@@ -4360,7 +4429,7 @@ function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقب�
  const row=(ic,t,sm)=>`<li><span class="rxi" aria-hidden="true">${ic}</span><span>${esc(tr(t))}${sm?`<small class="rxsm">${esc(tr(sm))}</small>`:''}</span></li>`;
  s.innerHTML=`<div class="top"><button class="back" id="rBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('استقبل مكالمات')}</b><span style="width:70px"></span></div>
 <div class="cbody" id="rBody">
-<div id="rConsent" class="hidden rxcol"><p class="lead">${tr('قبل أول مرة:')}</p><ul class="rxlist">${row('🇺🇸','المكالمة على رقم أمريكي.')}${row('📞','التطبيق بيرد بالنيابة عنك.')}${row('🤖','المتصل بيتقاله إنه مساعد آلي.')}${row('💬','كلامه بيظهر لك مكتوب.')}${row('🎙️','من غير تسجيل صوت.')}${row('🧹','النص بيتمسح بعد المكالمة بدقيقتين بالكتير.')}${row('📱','سيب التطبيق مفتوح والشاشة صاحية.','لو فتحت حاجة تانية، الاستقبال بيقف.')}</ul>
+<div id="rConsent" class="hidden rxcol"><p class="lead">${tr('قبل أول مرة:')}</p><ul class="rxlist">${row('🇺🇸','المكالمة على رقم أمريكي.')}${row('📞','التطبيق بيرد بالنيابة عنك.')}${row('🤖','المتصل بيتقاله إنه مساعد آلي.')}${row('💬','كلامه بيظهر لك مكتوب.')}${row('🎙️','من غير تسجيل صوت.')}${row('🧹','النص بيتمسح بعد المكالمة بدقيقتين بالكتير.')}${row('📝','نكتب لك ملخصًا قصيرًا بعد المكالمة.','كلامها المكتوب يذهب إلى خدمة ذكاء اصطناعي شريكة، وقد يبقى عندها 30 يومًا على الأكثر. لا نحفظ الملخص.')}${row('📱','سيب التطبيق مفتوح والشاشة صاحية.','لو فتحت حاجة تانية، الاستقبال بيقف.')}</ul>
 <p class="cnote">${tr('لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.')}</p>
 <div class="rxtwo"><button class="btn or" id="rAgree"><span aria-hidden="true">✅</span> ${tr('موافق')}</button><button class="btn" id="rNo"><span aria-hidden="true">↩</span> ${tr('لأ')}</button></div></div>
 <div id="rSetup" class="hidden rxcol"><p class="cnote">🇺🇸 ${tr('بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.')}</p>
@@ -4382,7 +4451,7 @@ function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقب�
 <button class="btn or startbig" id="rSee"><span aria-hidden="true">👀</span> ${tr('شوف')}</button></div>
 </div>`;
  $('rBack').onclick=()=>{rcvStop(true);show('home')};
- $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx1',true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('in');$('rxSw').click();return}rcvPane('rSetup')};
+ $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx2',true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('in');$('rxSw').click();return}rcvPane('rSetup')};
  $('rNo').onclick=()=>{buzz([30]);window.rxFromCard=false;show('home')};
  s.querySelectorAll('.rxmode').forEach(b=>b.onclick=()=>{buzz([30]);s.querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x===b));store.set('wasl_rx_mode',b.dataset.m)});
  $('rGo').onclick=rcvStart;$('rStop').onclick=()=>{buzz([30]);rcvStop(true);rcvPane('rSetup')};
@@ -4393,11 +4462,11 @@ function rcvPane(id){['rConsent','rSetup','rOn','rRing'].forEach(x=>$(x).classLi
  if(id==='rSetup'){const m=store.get('wasl_rx_mode','ask');$('rcv').querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x.dataset.m===m));rcvFail('');$('rGo').disabled=false}}
 function rcvOpen(){if(!$('rSetup'))rcvBuild();show('rcv');
  if(RX&&RX.on){rcvPane(RX.cid?'rRing':'rOn');return}
- rcvPane(store.get('wasl_consent_rx1',false)?'rSetup':'rConsent');$('rLeft').classList.add('hidden');rcvLeftNotice();quotaGet()}
+ rcvPane(store.get('wasl_consent_rx2',false)?'rSetup':'rConsent');$('rLeft').classList.add('hidden');rcvLeftNotice();quotaGet()}
 /* receiving stopped by itself when the user left the app (pagehide / reload): say so once, with «ابدأ تاني» */
 function rcvLeftNotice(){const at=store.get('wasl_rx_left',0);if(!at)return;store.set('wasl_rx_left',0);
  if(typeof at!=='number'||Date.now()-at>36e5)return; // only a recent stop (within an hour) is worth telling (review #86)
- if(!store.get('wasl_consent_rx1',false))return;rcvPane('rSetup');$('rLeft').classList.remove('hidden');buzz([200])}
+ if(!store.get('wasl_consent_rx2',false))return;rcvPane('rSetup');$('rLeft').classList.remove('hidden');buzz([200])}
 function rcvErrText(e){const w=(e&&(e.why||(e.data&&e.data.why)))||'';if(RX_WHY[w])return tr(RX_WHY[w]);
  if(e&&e.status===429)return tr('الاستقبال مقفول دلوقتي. جرّب بعدين.');if(e&&e.status===404)return tr('الاستقبال خلص.');return tr('النت ضعيف. جرّب تاني.')}
 /* an error in the start pane: one short sentence + «حاول تاني» */
@@ -4449,7 +4518,7 @@ window.rxSync=rxSync;
 if($('rxSw')){$('rxTipOk').onclick=()=>{buzz([30]);store.set('wasl_rx_tip',true);$('rxTip').classList.add('hidden')};
  $('rxSw').onclick=gated(async()=>{$('rxEr').classList.add('hidden');
   if(RX&&RX.on){rcvStop(true);rxSync();return}
-  if(!store.get('wasl_consent_rx1',false)){window.rxFromCard=true;rcvOpen();return}
+  if(!store.get('wasl_consent_rx2',false)){window.rxFromCard=true;rcvOpen();return}
   if(!$('rSetup'))rcvBuild();$('rxSw').disabled=true;await rcvStart();$('rxSw').disabled=false;
   if(!(RX&&RX.on)){const t=($('rErr')&&$('rErr').textContent)||tr('النت ضعيف. جرّب تاني.');$('rxEr').textContent=t;$('rxEr').classList.remove('hidden')}
   else if(!store.get('wasl_rx_tip',false)){$('rxTip').classList.remove('hidden');$('rxTip').scrollIntoView({block:'center'})}
@@ -4464,7 +4533,7 @@ function callIncoming(cid,mode){if(!$('cSetup'))callBuild();
  $('cEnd').disabled=false;CL={cid,mode:'live',goal:'',to:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,incoming:true,auto:mode==='auto',opened:false};
  callNow('');$('cTitle').textContent=tr('مكالمة جاية');$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
- $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;
+ $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;$('cAgain').classList.add('hidden');
  callState('think',tr('بيرد على المكالمة...'));show('call');buzz([150,80,150]);CL.timer=setTimeout(callPoll,300)}
 if($('openCall'))$('openCall').onclick=()=>{buzz([30]);callOpen()};
 /* «بدالك على الكاونتر» lives in «وجهًا لوجه» only, not inside the pharmacy screen */ if($('openCounter'))$('openCounter').onclick=()=>{buzz([30]);location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')};
@@ -5198,13 +5267,14 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
    let o=over();if(o>0){const h=st.offsetHeight-o;if(h>=170)w(h);else{box.classList.add('side');w(175);o=over();if(o>0)w(175-o)}}} // a short phone: the words sit beside the picture
   const end=l.scrollHeight;while(from>0&&end-top(A[from-1])+P<=H)from--;
   const y=top(A[from]);l.style.minHeight=Math.ceil(y+H-2*P)+'px';s.scrollTop=y}
- function add(html){$('trList').insertAdjacentHTML('beforeend',html);rest()}
+ const said=[]; // the words of both calls, for «عرض المكالمة كاملة»
+ function add(html){if(/^<div class="trmsg/.test(html))said.push(html);$('trList').insertAdjacentHTML('beforeend',html);rest()}
  const msg=(who,t)=>`<div class="trmsg ${who}" role="status"><em>${esc(T_(who==='me'?'بدالك قال':'الصيدلية بتقول'))}</em>${esc(T_(t))}</div>`;
  const note=t=>`<div class="trwait" id="trWait" role="status">${LOAD}<span>${esc(T_(t))}</span></div>`;
  const dropNote=()=>{const w=$('trWait');if(w)w.remove()};
  // the call is over and the next pharmacy is about to be called: nothing to hang up, so the button stops the search (same words as «دوّر على دواء»)
  function footNext(){$('trFoot').innerHTML=`<button class="trstop" id="trStop">${svgI('hand')}${esc(T_('وقّف الدور'))}</button>`;$('trStop').onclick=back}
- function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('أعد التجربة'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
+ function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('أعد التجربة'))}</button>`:`<button class="trend" id="trEnd">${svgI('phone')}${esc(T_('إنهاء المكالمة'))}</button>`;
   if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
  function back(){stop();show('home');homeGroup('call')}
  // the pharmacy's reply in sign language under its words (library clips, no server); the medicine name is written, never signed
@@ -5214,19 +5284,20 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  // same bar as a real call, in the dashed yellow look and with the words «تجربة مسجّلة»: no count, so it never passes for a live call
  const now=(n,t)=>{$('trial').classList.add('sim');nowBar($('trial'),$('trNow'),n,T_(t),T_('تجربة مسجّلة'))};
  async function pharmacy(name,answer,r){
-  card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));now('ring','يرنّ الآن');foot(false);
-  await wait(1600,r);dropNote();now('live','مكالمة جارية');
+  said.push(`<h3>${esc(T_(name))}</h3>`);card(name);$('trCard').classList.add('live');now('ring','جارٍ الاتصال...');foot(false);
+  $('trList').innerHTML=`<div class="cring" role="status"><span class="crn">${esc(T_(name))}</span><span class="crs">${esc(T_('جارٍ الاتصال...'))}</span><span class="cr1">${svgI('pharm')}</span></div>`;$('trList').style.minHeight='';$('trBody').scrollTop=0;
+  await wait(2600,r);$('trList').innerHTML='';now('live','مكالمة جارية');
   add(msg('me',L1));await say(L1,r);live(r);
   await wait(2600,r); // the pharmacist listens a few seconds before answering
   add(msg('ph',answer));await signs(answer===NO?['SORRY','MEDICINE',{w:T_('بنادول إكسترا'),type:'med'},'NOT-AVAILABLE']:['YES','NOW','DELIVERY','ADDRESS'],r);await wait(1200,r)}
- async function play(){stop();const r=run;foot(false);
+ async function play(){stop();const r=run;said.length=0;$('trial').classList.remove('fin');foot(false);
   try{
    await pharmacy('صيدلية النور',NO,r);
    add(msg('me',L2));await say(L2,r);live(r);
    $('trCard').classList.remove('live');now('over','انتهت المكالمة');footNext();add(note('بيتصل بصيدلية الشفاء...'));await wait(2600,r);
    await pharmacy('صيدلية الشفاء',YES,r);
    $('trCard').classList.remove('live');now('over','انتهت المكالمة');
-   add(`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div>`);
+   $('trial').classList.add('fin');$('trList').innerHTML=`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div><details class="trall"><summary><span class="cl2">${esc(T_('عرض المكالمة كاملة'))}</span><span class="cl3">${esc(T_('إخفاء المكالمة'))}</span></summary><div>${said.join('')}</div></details>`;$('trList').style.minHeight='';$('trBody').scrollTop=0;
    foot(true);buzz([60,40,60])}catch(e){}}
  window.trialOpen=function(){const s=$('trial');
   s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><div class="cnow hidden" id="trNow"></div><b style="font-size:18px">${esc(T_('مكالمة تجربة'))}</b><span class="trsp" style="width:70px"></span></div>${bar()}<div class="trcard" id="trCard"></div><div id="trBody"><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;

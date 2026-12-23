@@ -711,7 +711,7 @@ async function pastWelcome(page) {
     await page.evaluate(() => rcvOpen()); // the full receiving screen (consent, ringing); the number card on the home side opens it the first time
     await page.waitForTimeout(250);
     const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
-    cons === 7 ? pass('receive', `${tag}: first time: 7 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
+    cons === 8 ? pass('receive', `${tag}: first time: 8 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
     await page.click('#rAgree'); await page.click(mode === 'ask' ? '#rAsk' : '#rAuto'); await page.click('#rGo'); await page.waitForTimeout(600);
     const on = sent.listen.find(x => x.op === 'on');
     const num = await page.evaluate(() => { const e = document.getElementById('rNum'); return { t: e.textContent, ltr: e.tagName === 'BDI' && e.getAttribute('dir') === 'ltr', clock: document.getElementById('rClock').textContent,
@@ -761,7 +761,7 @@ async function pastWelcome(page) {
       if (/wasl-listen/.test(u)) return r.fulfill({ status: st, headers: H, contentType: 'application/json', body: JSON.stringify({ error: 'blocked', why }) });
       if (/api\.nrg-egypt\.com/.test(u)) return r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(MOCK) });
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(500);
     const e = await page.evaluate(() => ({ err: document.getElementById('rErr').textContent, go: !document.getElementById('rGo').disabled, retry: !document.getElementById('rRetry').classList.contains('hidden') && document.getElementById('rRetry').getBoundingClientRect().height >= 48 }));
     re.test(e.err) && e.go && e.retry ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «حاول تاني»`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
@@ -782,7 +782,7 @@ async function pastWelcome(page) {
       if (/wasl-inbox/.test(u)) return J(inboxOff ? { cid: '', state: 'off' } : { cid: '', state: 'waiting' });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
     const tagNum = await page.evaluate(() => /تجريبي/.test(document.getElementById('rxCard').textContent) && /اسألني قبل الرد/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
     await page.click('#rGo'); await page.waitForTimeout(500);
@@ -809,7 +809,7 @@ async function pastWelcome(page) {
       if (/wasl-inbox/.test(u)) return J({ cid: '', state: 'waiting' });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
     await page.click('#rGo'); await page.waitForTimeout(500);
     const keep = await page.evaluate(() => { const k = document.querySelector('#rOn .rxkeep'); return { t: k ? k.textContent : '', n: document.querySelectorAll('#rOn .rxkeep').length, hs: document.documentElement.scrollWidth - innerWidth }; });
@@ -894,7 +894,7 @@ async function pastWelcome(page) {
       if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدواء.' } : { state: 'live', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call3', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
     // testers only: ?hunt turns the card on (and keeps it on), so it is card 4 of the pharmacy cards
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
@@ -937,7 +937,7 @@ async function pastWelcome(page) {
         return J({ state: 'active', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent,
       endOff: document.getElementById('cEnd').disabled, foot: !document.getElementById('cFoot').classList.contains('hidden') }));
@@ -979,27 +979,64 @@ async function pastWelcome(page) {
   const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم.' }];
   const RING = { state: 'ringing', lines: [] }, ON = { state: 'active', lines: L };
   const RUNS = [ // [name, server states in order (the last one repeats), mode, expected bar, expected words, count on the bar]
-    ['ringing', [RING], 'live', 'ring', /^يرنّ الآن/, /^$/], ['live', [RING, ON], 'live', 'live', /^مكالمة جارية/, /^00:0\d$/],
-    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/],
-    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يردّ أحد$/, /^$/], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول$/, /^$/],
-    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة$/, /^$/], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^أُلغيت قبل الرد$/, /^$/],
-    ['simulator', [ON], 'sim', 'live', /^مكالمة جارية/, /^$/]];
+    ['ringing', [RING], 'live', 'ring', /^جارٍ الاتصال\.\.\.010 0123 4567$/, /^$/, { btn: ['cEnd'], big: '010 0123 4567' }], ['live', [RING, ON], 'live', 'live', /^010 0123 4567مكالمة جارية$/, /^00:0\d$/, { btn: ['cSign', 'cWrite', 'cEnd'] }],
+    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/, { btn: ['cHome'], open: true, sum: /هذه المكالمة كاملة/ }],
+    ['ended with a summary', [RING, ON, { state: 'ended', lines: L, summary: 'الدواء موجود.', duration: 84 }], 'live', 'over', /^انتهت المكالمة/, /^$/, { btn: ['cHome'], open: false, sum: /الدواء موجود/ }],
+    ['disconnected', [RING, ON, { state: 'failed', lines: L, duration: 41 }], 'live', 'lost', /^انقطع الاتصال.*00:41/, /^$/, { btn: ['cAgain', 'cHome'], open: true, sum: /هذا كل ما قيل قبل انقطاع الاتصال/ }],
+    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يتم الرد/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }],
+    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^انتهت قبل أي كلام/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }],
+    ['simulator', [ON], 'sim', 'live', /^010 0123 4567مكالمة جارية$/, /^$/, {}]];
   await Promise.all(RUNS.flatMap(run => PHONES.map(async vp => {
-    const [name, seq, mode, want, words, count] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
+    const [name, seq, mode, want, words, count, X] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
     page.on('pageerror', e => errs.push(e.message));
     await page.route('**/*', r => { const u = r.request().url(), J = o => r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
       if (u.startsWith(base)) return r.continue();
       if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...seq[Math.min(i++, seq.length - 1)] });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call4'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); await page.waitForTimeout(5200);
-    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, hs: document.documentElement.scrollWidth - innerWidth }; });
+    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: getComputedStyle(n).position === 'absolute' ? 0 : n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, btn: ['cSign', 'cWrite', 'cEnd', 'cAgain', 'cHome'].filter(id => document.getElementById(id).offsetHeight >= 48), big: document.getElementById('cRN').offsetHeight ? document.getElementById('cRN').textContent : '', open: document.getElementById('cLogBox').open, sum: document.getElementById('cSum').offsetHeight ? document.getElementById('cSumT').textContent : '', hs: document.documentElement.scrollWidth - innerWidth }; });
     v.now === want && words.test(v.words) && count.test(v.count) && v.sim === (mode === 'sim') && v.badge === (mode === 'sim') && v.clip <= 0 && v.hs <= 0 && !errs.length
+      && (!X.btn || v.btn.join() === X.btn.join()) && v.big === (X.big || '') && (X.open == null || v.open === X.open) && (!X.sum || X.sum.test(v.sum))
       ? pass('call state', `${tag}: ${v.now} «${v.words}» ${v.count}`) : fail('call state', tag + ': ' + JSON.stringify({ v, errs }));
+    // «اتصل مرة أخرى» calls the same number with the same request
+    if (name === 'busy') { const q = page.waitForRequest(r => /wasl-call-start/.test(r.url()), { timeout: 6000 }).then(r => JSON.parse(r.postData())).catch(() => ({})); await page.click('#cAgain'); const b = await q;
+      b.to === '+201001234567' && b.goal === 'عايز الدواء ده' ? pass('call state', `${tag}: «اتصل مرة أخرى» → same number, same request`) : fail('call state', tag + ' again: ' + JSON.stringify(b)); }
     await ctx.close();
   })));
+  });
+
+  // after a real call the phone asks once for one or two sentences; anything else (too short, slow, blocked, simulator) leaves the whole call on screen
+  await sect('call: short summary', async () => {
+  const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم وسعره 60 جنيه.' }], NOTE = 'الدواء موجود، وسعره 60 جنيهًا.', EN_NOTE = 'The medicine is available. It costs 60 pounds.';
+  const RUNS = [['summary', { ok: true, summary: NOTE }, 1], ['english', { ok: true, summary: EN_NOTE }, 1], ['blocked', { ok: false, why: 'rate' }, 1], ['not there', null, 1], ['slow', 'slow', 1], ['too short', { ok: true, summary: NOTE }, 0], ['simulator', { ok: true, summary: NOTE }, 0], ['incoming', { ok: true, summary: NOTE }, 1]];
+  for (let g = 0; g < RUNS.length; g += 4) await Promise.all(RUNS.slice(g, g + 4).map(async ([name, ans, want]) => {
+    const vp = PHONES[0], ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = [], asked = []; let i = 0, inbox = 'c5';
+    page.on('pageerror', e => errs.push(e.message));
+    const lines = name === 'too short' ? [L[0], { r: 'callee', t: 'ألو' }] : L, mode = name === 'simulator' ? 'sim' : 'live';
+    await page.route('**/*', async r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = o => r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      if (/wasl-call-summary/.test(u)) { asked.push(JSON.parse(r.request().postData())); if (ans === null) return r.fulfill({ status: 404, headers: H, body: '{}' }); if (ans === 'slow') return new Promise(() => {}); await new Promise(x => setTimeout(x, 1500)); return J(ans).catch(() => {}); }
+      if (/wasl-listen/.test(u)) return J({ ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 });
+      if (/wasl-inbox/.test(u)) return J({ cid: inbox, state: 'active' });
+      if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...(i++ < 2 ? { state: 'active', lines } : { state: 'ended', lines, duration: 84 }) });
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(en => { try { ['wasl_welcome', 'wasl_consent_call4', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); if (en) { localStorage.setItem('wasl_ui', '"en"'); localStorage.setItem('wasl_lang', '"en-US"'); } } catch (e) {} window.confirm = () => true; }, name === 'english');
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    if (name === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
+    else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
+    await page.waitForSelector('#cSumT:not(:empty)', { state: 'visible', timeout: 15000 });
+    const view = () => page.evaluate(() => ({ big: (document.querySelector('#cSumT .cbig') || {}).textContent || '', wait: !!document.querySelector('#cSumT .csw'), txt: document.getElementById('cSumT').textContent, open: document.getElementById('cLogBox').open, log: document.querySelectorAll('#cLog .msg').length, err: document.getElementById('toast') && document.getElementById('toast').offsetHeight ? document.getElementById('toast').textContent : '', tasks: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').map(t => t.summary) }));
+    const a = await view(); await page.waitForTimeout(name === 'slow' ? 10000 : 2600); const z = await view(), ok = ans && ans.ok && want, note = ok ? ans.summary : '';
+    asked.length === want && a.wait === !!(want && ans !== null) && a.open && a.log === 2 && !z.wait && z.big === note && z.open === !ok && z.log === 2 && !errs.length && !/خطأ|error/i.test(z.txt + z.err)
+      && (!want || (asked[0].lines.length === 2 && asked[0].ui === (name === 'english' ? 'en' : 'ar') && asked[0].k && (name === 'incoming' ? !asked[0].goal : !!asked[0].goal)))
+      && (name === 'incoming' ? !z.tasks.length && /لن نحفظ/.test(z.txt) : z.tasks.length === 1 && z.tasks[0].startsWith(note) && (!ok || /على هاتفك|on your phone/.test(z.txt)))
+      ? pass('call summary', `${name}: ${ok ? 'large on top, the whole call folded behind its button' : want ? 'no summary, the whole call stays, no error' : 'nothing is sent'}`) : fail('call summary', name + ': ' + JSON.stringify({ asked, a, z, errs }));
+    await ctx.close();
+  }));
   });
 
   // the last words reach the server a few seconds after the line closes: state 'ended' + more:true → the screen waits, the new lines
@@ -1027,13 +1064,13 @@ async function pastWelcome(page) {
         return J({ state: 'ended', lines: L.concat(END.slice(0, n)), held: true, more: n < 4 }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3', 'wasl_consent_rx1'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call4', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     if (run === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
     else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
     await page.waitForTimeout(2200); S.closed = true; if (run === 'incoming') S.inbox = '';
     const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent, sumT: document.getElementById('cSumT').textContent,
-      log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
+      open: document.getElementById('cLogBox').open, log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
       task: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').map(t => t.summary).join('\n') }));
     await page.waitForTimeout(run === 'incoming' ? 3300 : 2600); const a = await view();
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tail-${tag.replace(/ /g, '-')}.png` });
@@ -1045,8 +1082,8 @@ async function pastWelcome(page) {
     else if (run === 'stuck') !m.sum && z.sum && z.log.length === 3 && ends === 1 ? pass('last words', `${tag}: the last words never come → closes after 25 s with what is on screen`) : fail('last words', tag + ': ' + JSON.stringify({ m, z, ops: S.ops }));
     else {
       !a.sum && /يجلب آخر الكلام/.test(a.st) && !a.foot && a.hs <= 0 ? pass('last words', `${tag}: line closed → «بيجيب آخر الكلام...», no summary yet, no buttons`) : fail('last words', tag + ' wait: ' + JSON.stringify(a));
-      z.sum && /انتهت المكالمة/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && /مع السلامة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
-        ? pass('last words', `${tag}: «ملخّص المكالمة» has all 7 lines to «مع السلامة», then op:end once`) : fail('last words', tag + ' end: ' + JSON.stringify({ z, ops: S.ops }));
+      z.sum && /انتهت المكالمة/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && z.open && /هذه المكالمة كاملة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
+        ? pass('last words', `${tag}: «نص المكالمة» has all 7 lines to «مع السلامة», then op:end once`) : fail('last words', tag + ' end: ' + JSON.stringify({ z, ops: S.ops }));
     }
     if (errs.length) fail('last words', tag + ' page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
