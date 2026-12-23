@@ -18,7 +18,7 @@
 
 ## المطلوب على n8n لو محمد وافق: «Wasl - Near» بس
 - `Judge Prompt` و`Judge Parse`: الكود الجديد من نسخة التجربة «Badalak trial - medicine search» (الدالتين `ask` و`verdict`)، مع `b = $('Guard').first().json.body`.
-- `Judge Ask`: الموديل `claude-sonnet-5-5`، وtimeout 10 ثواني، ومحاولتين.
+- `Judge Ask`: الموديل `claude-sonnet-5-5`، و`max_tokens` 2000، والرد بشكل JSON ثابت (`output_config.format`)، وtimeout 10 ثواني، ومحاولتين (التطبيق بيستنى 25 ثانية). السبب: مع 500 ورد حر، إجابتين من 8 وصلوا مقطوعين والتطبيق ما قراهمش.
 - الرد بيزيد عليه `st` (yes | alt | no | later | unknown) و`when` و`item`. و`has` فاضل زي ما هو، فالتطبيق القديم يفضل شغال، والتطبيق الجديد شغال مع السيرفر القديم.
 
 ## اللي مش متغطي
