@@ -27,7 +27,7 @@ questions,إمتى؟,WHEN,both,P1
 questions,إيه؟,WHAT,both,P1
 questions,مين؟,WHO,both,P2
 questions,ليه؟,WHY,both,P3
-questions,كام؟,HOW-MANY/HOW-MUCH,both,P1
+questions,كام؟ / كم؟,HOW-MANY/HOW-MUCH,both,P1
 pharmacy,صيدلية,PHARMACY,both,P1
 pharmacy,دواء,MEDICINE,both,P1
 pharmacy,دوايا / أدويتي,MY-MEDICINE,both,P2
@@ -121,7 +121,7 @@ shop,ده / دي,THIS,both,P1
 shop,غالي,EXPENSIVE,both,P2
 shop,أرخص,CHEAPER,both,P2
 shop,كيس,BAG,both,P3
-shop,واحد تاني / حاجة تانية,ANOTHER,both,P2
+shop,واحد تاني / حاجة تانية / شيء آخر,ANOTHER,both,P2
 shop,مقاس,SIZE,both,P3
 shop,محل,SHOP,both,P2
 shop,أبدّل / أرجّع,EXCHANGE,both,P2
@@ -222,7 +222,7 @@ bank,خدمة العملاء,CUSTOMER-SERVICE,both,P1
 bank,كشف حساب,STATEMENT,both,P2
 bank,قرض,LOAN,both,P2
 telecom,شحن رصيد,TOP-UP,both,P1
-telecom,باقة نت,DATA-BUNDLE,both,P1
+telecom,باقة نت / باقة إنترنت,DATA-BUNDLE,both,P1
 telecom,خط / شريحة,SIM,both,P1
 telecom,فاتورة,BILL,both,P1
 telecom,كهربا,ELECTRICITY,both,P1
