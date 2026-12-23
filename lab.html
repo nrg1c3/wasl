@@ -1,0 +1,60 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><meta name="robots" content="noindex"><title>lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#E9E4DA;font-family:Cairo,Tahoma,sans-serif;color:#13262F}#row{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:12px 10px 4px}
+figure{margin:0}figcaption{font-size:19px;font-weight:800;text-align:center;height:40px;line-height:34px}iframe{border:0;border-radius:22px;background:#F6F3EE;box-shadow:0 0 0 7px #13262F;display:block}pre{font-size:11px;direction:ltr;margin:8px}</style>
+<div id="row"></div><pre id="res"></pre>
+<script src="fakeserver.js"></script>
+<script>
+const qs=new URLSearchParams(location.search),en=qs.get('l')==='en',S=qs.get('s')||'cust',sm=qs.has('small'),W=sm?375:390,H=sm?667:844,KEY='ab'.repeat(12);
+document.documentElement.dir=en?'ltr':'rtl';
+const CODE='https://badalak.nrg-egypt.com/counter.html?p=test-place',SH={};
+const LAB=window.LAB={srv:makeServer({'test-place':KEY}),noDetector:!qs.has('detector'),log:x=>{document.getElementById('res').textContent+=x+'\n'},frame:{},
+ camera(n){const m=LAB.frame[n];if(m==='deny')return Promise.reject(Object.assign(new Error('x'),{name:'NotAllowedError'}));
+  const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d');const draw=()=>{const code=LAB.frame[n];const g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#C9BBA5');g.addColorStop(1,'#8E7A60');x.fillStyle=g;x.fillRect(0,0,1280,720);x.fillStyle='#7A6750';x.fillRect(0,560,1280,160);
+   if(!code)return;x.save();x.translate(640,350);x.rotate(-.04);x.fillStyle='#1E3A47';x.beginPath();x.roundRect(-215,-270,430,560,26);x.fill();x.fillStyle='#fff';x.font='800 44px Cairo,Tahoma';x.textAlign='center';x.fillText(en?'Badalak':'بدالك',0,-205);x.beginPath();x.roundRect(-170,-180,340,340,18);x.fill();
+   const d=window.waslQr2(code),nn=+d.match(/viewBox="0 0 (\d+)/)[1],u=320/nn;x.fillStyle='#000';for(const q of d.matchAll(/M(\d+) (\d+)h1/g))x.fillRect(-160+q[1]*u,-160+q[2]*u,u+.4,u+.4);
+   x.fillStyle='#fff';x.font='600 30px Cairo,Tahoma';x.fillText(en?'Scan me':'امسح الكود',0,220);x.restore()};draw();setInterval(draw,120);return Promise.resolve(c.captureStream(15))}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function frame(id,cap,url,w,h){const f=document.createElement('figure');f.innerHTML='<figcaption></figcaption>';f.firstChild.textContent=cap;const i=document.createElement('iframe');i.name=id;i.width=w||W;i.height=h||H;i.allow='camera';i.src=url;f.appendChild(i);document.getElementById('row').appendChild(f);return new Promise(r=>i.onload=()=>{SH[id]=i;window.waslQr2=i.contentWindow.waslQr;r(i.contentWindow)})}
+const Q='counter.html?'+(en?'l=en-US':'l=ar-EG'),ST='counter.html?st=test-place.'+KEY+(en?'&l=en-US':'');
+const T=(a,e)=>en?e:a;
+async function pick(w,n){const b=()=>w.document.querySelectorAll('#reqGrid button')[n];for(let i=0;i<60&&(!b()||!b().offsetHeight);i++)await sleep(100);b().click()}
+async function wait(w,id){for(let i=0;i<120&&w.document.getElementById(id).classList.contains('hidden');i++)await sleep(100)}
+function check(){for(const k in SH){const w=SH[k].contentWindow,d=w.document;const small=[...d.querySelectorAll('button,a')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&b.height<47.5&&!e.classList.contains('say')}).map(e=>e.id||e.textContent.slice(0,12));
+ const cut=[...d.querySelectorAll('button,p,small,b,span')].filter(e=>e.offsetWidth&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline').map(e=>e.id||e.textContent.slice(0,14));
+ LAB.log(k+' view='+[...d.querySelectorAll('main>section')].filter(e=>!e.classList.contains('hidden')).map(e=>e.id)+' over='+(d.documentElement.scrollWidth-w.innerWidth)+' height='+d.documentElement.scrollHeight+'/'+w.innerHeight+' small=['+small+'] cut=['+cut+'] msg='+d.getElementById('scMsg').textContent+(en?' arabicLeft='+(d.querySelector('main').innerText+d.querySelector('header').innerText).split('\n').filter(x=>/[\u0600-\u06FF]/.test(x)).join('|'):''))}LAB.log('DONE')}
+(async()=>{
+ if(S==='cust'){
+  await frame('a',T('1. يختار: يمسح كود الفرع','1. Choose: scan the branch code'),Q);
+  const b=await frame('b',T('2. الكاميرا تقرأ الكود','2. The camera reads the code'),Q);
+  const c=await frame('c',T('3. يختار الفاتورة بالصورة','3. Pick the bill by picture'),Q);
+  const d=await frame('d',T('4. كلام الموظف مكتوب','4. The staff’s words in text'),Q);
+  LAB.frame.b='';b.document.getElementById('scanBtn').click(); // no code yet: still looking
+  const st=await frame('z','staff',ST,300,300);SH.z.parentNode.style.display='none';delete SH.z;st.document.getElementById('stArm').click();
+  LAB.frame.d=CODE;d.document.getElementById('scanBtn').click();await pick(d,0);await wait(st,'vChat');await sleep(2500);
+  const say=async x=>{st.document.getElementById('typeIn').value=x;st.document.getElementById('sendBtn').click();await sleep(2400)};
+  await say(T('الفاتورة 350 جنيه. كاش ولا فيزا؟','The bill is 350 pounds. Cash or card?'));
+  // second customer: the branch phone is busy with the first, so join by hand
+  LAB.frame.c=CODE;c.document.getElementById('scanBtn').click();await wait(c,'vQr');const r=LAB.srv.rows[LAB.srv.rows.length-1];r.joined=true;await wait(c,'vChat');
+  b.jsQR=()=>null;b.BarcodeDetector=undefined;LAB.frame.b=CODE;await sleep(900);
+ }
+ if(S==='staff'){
+  const a=await frame('a',T('شاشة الموظف: في انتظار العميل','Staff screen: waiting for a customer'),ST,860,820);a.document.getElementById('stArm').click();await sleep(500);
+  a.document.title='x';clearInterval; const srv=LAB.srv;const srv2=makeServer({'test-place':KEY});LAB.srv=srv2;
+  const s=await frame('b',T('شاشة الموظف: وصل طلب العميل','Staff screen: the request arrived'),ST,860,820);
+  const c=await frame('c','cust',Q,300,300);SH.c.parentNode.style.display='none';delete SH.c;LAB.frame.c=CODE;
+  const f0=a.eval('ST.timer');a.clearInterval(f0);s.document.getElementById('stArm').click();c.document.getElementById('scanBtn').click();await pick(c,0);await wait(s,'vChat');await sleep(2800);
+ }
+ if(S==='wait'){
+  const Q2=l=>'counter.html?p=test-place&l='+l,O=[];
+  for(const[k,l,cap]of[['a','ar-EG','عربي: قبل دخول الموظف'],['b','ar-EG','عربي: بعد دخول الموظف'],['c','en-US','إنجليزي: قبل دخول الموظف'],['d','en-US','إنجليزي: بعد دخول الموظف']]){
+   const w=await frame(k,cap,Q2(l));await pick(w,0);await sleep(700);if(k==='b'||k==='d')LAB.srv.rows[LAB.srv.rows.length-1].joined=true}
+  await sleep(2800)}
+ if(S==='err'){
+  const a=await frame('a',T('كود ليس من بدالك','Not a Badalak code'),Q),b=await frame('b',T('الكاميرا مغلقة','Camera refused'),Q),c=await frame('c',T('كود الموظف','Staff code'),Q),d=await frame('d',T('أعرض كودي للموظف','Show my code'),Q);
+  LAB.frame.a='https://example.com/menu';LAB.frame.b='deny';LAB.frame.c='https://badalak.nrg-egypt.com/counter.html?st=test-place.'+'0'.repeat(24);
+  a.document.getElementById('scanBtn').click();b.document.getElementById('scanBtn').click();c.document.getElementById('scanBtn').click();d.document.getElementById('codeBtn').click();
+  for(let i=0;i<100&&!(a.document.getElementById('scMsg').className==='bad'&&c.document.getElementById('scMsg').className==='bad');i++)await sleep(100);await sleep(500);
+ }
+ check()})().catch(e=>LAB.log('FAIL '+e.stack));
+</script>
