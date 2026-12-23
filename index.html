@@ -379,7 +379,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #audio .seg,#write .seg{gap:0;background:#F2F4F5;border-radius:26px;padding:4px}#audio .seg button,#write .seg button{border:0;border-radius:22px;background:transparent;min-height:48px;font-size:17px;color:var(--ink)}#audio .seg button[aria-pressed="true"],#write .seg button[aria-pressed="true"]{background:#13262F;color:#fff}
 #write textarea,#write .field input{background:#F2F4F5;border:1px solid #D9DEE1;border-radius:16px;font-size:18px}#write textarea:focus,#write .field input:focus{border-color:var(--or)}
 #write .mbox{font-size:20px;line-height:1.7}.mbig{margin:0;font-size:clamp(20px,5.6vw,24px);line-height:1.75;font-weight:600;background:#F2F4F5;border-radius:20px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-#audio .cambtn svg{width:30px;height:30px;stroke:#7A3A0E}#audio .cambtn span{display:flex}.mhow{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.6;color:#5B6770}
+#audio .cambtn svg{width:30px;height:30px;stroke:#7A3A0E;flex-shrink:0}#aPick{font-size:18px;line-height:1.35;padding:8px 12px}#aPick svg{width:26px;height:26px}#audio .cambtn span{display:flex}.mhow{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.6;color:#5B6770}
 #audio .cnote,#write .cnote{background:none;color:#5B6770;padding:0;font-size:14.5px;text-align:center}#audio #aNote,#write #wNote{background:#FFF4DB;color:#5C4300;padding:10px 12px;font-size:16px}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}#audio .mcol .btn,#write .mcol .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-size:16.5px;padding:0 10px}#audio .mcol .btn svg,#write .mcol .btn svg{width:22px;height:22px;flex-shrink:0}#audio .mcol .btn.startbig,#write .mcol .btn.startbig{min-height:64px;font-size:22px}.mgo svg{stroke:#fff;width:26px!important;height:26px!important}
 .wwarn{margin:0;background:#FDE8E6;color:#8E1B13;border:2px solid #E0332A;border-radius:18px;padding:12px 14px;font-weight:800;font-size:17px;line-height:1.6}.wwarn.hidden{display:none}
@@ -1433,7 +1433,7 @@ const EN={
 'آخر التنبيهات':'Latest alerts',
 'لسه مفيش تنبيهات.':'No alerts yet.',
 'خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.':'Keep this page open. Badalak tries to keep the screen on so it keeps listening. Sounds are recognised on the phone itself, and no sound is sent out.',
-'تمام، شُفت':'OK, I saw it',
+'تمام، شُفت':'OK',
 'جرس الباب':'Doorbell','جرس الباب وطرق الباب':'Doorbell and knocking','الطفل يبكي':'The baby is crying','بكاء طفل':'Baby crying','إنذار حريق!':'Fire alarm!','إنذار حريق ودخان':'Fire and smoke alarm','يوجد إنذار أو صفارة':'An alarm or siren','إنذار وصفارة':'Alarm and siren','الهاتف يرن':'The phone is ringing','التليفون':'Phone','المنبه يرن':'The alarm clock is ringing','المنبه':'Alarm clock','شخص يصرخ أو ينادي':'Someone is shouting or calling','صراخ ونداء':'Shouting and screaming','شيء انكسر':'Something broke','كسر زجاج':'Breaking glass','ماء مفتوح أو يغلي':'Water is running or boiling','الماء والغلاية':'Water and kettle','بوق سيارة':'A car horn','بوق السيارة':'Car horn','كلب ينبح':'A dog is barking','نباح كلب':'Dog barking',
 'بيجهّز...':'Getting ready...',
 'بيحمّل موديل الأصوات، ثواني.':'Loading the sound model, a few seconds.',
@@ -2389,7 +2389,7 @@ const AR={
 'كهربا':'كهرباء',
 '📍 مكانك اتحدد (دقة حوالي {m} متر)':'📍 تحدد مكانك (بدقة حوالي {m} متر)',
 'لـ{x}، ومعاها مكانك':'إلى {x}، ومعها مكانك',
-'تمام، شُفت':'تمام، رأيته',
+'تمام، شُفت':'حسنًا',
 'بسمع البيت بدالك...':'أستمع إلى ما حولك...',
 'ما اشتغلش':'لم يعمل',
 'اسمح بالمايك من إعدادات المتصفح.':'اسمح بالميكروفون من إعدادات المتصفح.',
@@ -2741,7 +2741,7 @@ async function readPhoto(f){if(!f)return;const my=++readSeq;
 $('readCancel').onclick=()=>{readSeq++;$('readOv').style.display='none'};
 $('talkBack').onclick=()=>{if(window.qtyBack&&$('pics').offsetParent)return window.qtyBack();const pc=window.picsCur||{};const c=pc.cat;if(c&&!pc.home&&$('pics').offsetParent){if(c._up)return drawPics(c._up,c._upHome);return drawPics(null,gridFromHome)}show('home')};
 $('openMe').onclick=()=>{loadMe();$('coNote').textContent='';show('me');quotaGet()};$('meBack').onclick=()=>show('home');
-$('openTasks').onclick=()=>{drawTasks();try{const d=statsData();$('fbLink').href='feedback.html?t='+d.done+'&u='+d.up+'&d='+(d.rated-d.up)}catch(e){}show('mytasks')};$('tasksBack').onclick=()=>show('home');
+$('openTasks').onclick=()=>{drawTasks();try{const d=statsData();$('fbLink').href='feedback.html?t='+d.done+'&u='+d.up+'&d='+(d.rated-d.up)+(UI==='en'?'#en':'')}catch(e){}show('mytasks')};$('tasksBack').onclick=()=>show('home');
 $('alChip').onclick=()=>$('openAlerts').click();
 function drawAlChip(){$('alChip').classList.toggle('on',!!alOn);$('alChipT').textContent=alOn?tr('تنبيهات الأصوات شغالة'):tr('تنبيهات الأصوات مقفولة · شغّلها')}
 
@@ -4607,7 +4607,7 @@ function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0)
 /* the clip screen has its own speech service (Microsoft, 23 Dec: it writes noisy Egyptian far better). Way back: point AUD_URL at STT_URL. Live listening and WhatsApp voice notes stay on wasl-stt. */
 const AUD_URL=API_BASE+'wasl-sound-text';
 const WRITE_URL=API_BASE+'wasl-write',AUD_MAX=180,AUD_PIECE=60,AUD_RATE=16000;
-Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة المقطع':'Clip language','عربي':'Arabic','ملف صوت أو فيديو':'Sound or video file','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
+Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','هذا النص مكتوب آليًا وقد يحتوي على أخطاء.':'This text is written automatically and may contain mistakes.','خدمة الكتابة لا ترد الآن. حاول بعد قليل.':'The writing service is not answering now. Try again in a little while.','لغة المقطع':'Clip language','عربي':'Arabic','ارفع ملف صوت أو فيديو':'Upload a sound or video file','فيديو':'Video','صوت':'Sound','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
 'من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.':'From WhatsApp or Telegram: press and hold the message, then Share, then Badalak.','الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.':'Reels: save the video on your phone first, then choose it here.',
 'أجهّز الصوت...':'Getting the sound ready...','أكتب الكلام...':'Writing the words...','أكتب الكلام... {n} من {m}':'Writing the words... {n} of {m}','الكلام المكتوب':'The words','نسخ النص':'Copy the text','مقطع آخر':'Another clip','اشرح لي الكلام':'Explain it to me',
 'كتبت أول 3 دقائق فقط من المقطع.':'I wrote only the first 3 minutes of the clip.','جزء من المقطع لم يُكتب. حاول مرة أخرى.':'Part of the clip was not written. Try again.','لم أسمع كلامًا واضحًا في هذا المقطع.':'I could not hear clear words in this clip.','لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.':'I could not read the sound in this file. Try another file.',
@@ -4627,13 +4627,13 @@ const mWhy=e=>{const w=(e&&(e.why||(e.data&&e.data.why)))||'';return/device|dail
 
 /* ---- «ترجمة الصوت إلى نص» ---- */
 let audRun=0;
-IC.film='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';IC.wave='<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>';
+IC.clip='<path d="M21 11.5l-8.6 8.6a5.6 5.6 0 0 1-7.9-7.9l8.9-8.9a3.7 3.7 0 0 1 5.3 5.3l-8.9 8.9a1.9 1.9 0 0 1-2.7-2.7l8-8"/>';IC.film='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';IC.wave='<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>';
 /* one kind at a time: asked for sound and video together, Android opens its files list with only some of the videos; asked for video alone it opens the gallery */
 function audPick(kinds){buzz([30]);$('aFile').accept=kinds;$('aFile').click()}
 function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصوت إلى نص'));
  $('audio').innerHTML=mTop('aBack','ترجمة الصوت إلى نص')+`<div class="cbody">
 <div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
-<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('ملف صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div>
+<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${svgI('clip')}<b>${tr('ارفع ملف صوت أو فيديو')}</b></button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div>
 <button class="capgo" id="aCap">${svgI('voice')}<span class="tx"><b>${tr('كتابة فورية')}</b><small>${tr('يكتب كلام من حولك أثناء حديثه')}</small></span></button><input type="file" id="aFile" class="hidden">
 <div class="field"><b class="mlab" id="aLangT">${tr('لغة المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
 <ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>

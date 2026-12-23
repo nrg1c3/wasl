@@ -291,8 +291,8 @@ async function pastWelcome(page) {
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
       const said = async f => { sent.length = 0; await page.setInputFiles('#aFile', f); await page.waitForFunction(() => document.getElementById('aBusy').classList.contains('hidden') && document.getElementById('aText').textContent, null, { timeout: 25000 }); return page.textContent('#aText'); };
       await page.evaluate(() => audOpen());
-      const kinds = await page.evaluate(() => { const f = document.getElementById('aFile'), got = []; f.click = () => got.push(f.accept); document.getElementById('aPick').click(); const mic = document.querySelector('#aPick svg'); document.getElementById('aVid').click(); document.getElementById('aSnd').click(); delete f.click; return { got, mic: !!mic, t: document.getElementById('aPick').textContent }; });
-      kinds.t === 'ملف صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«ملف صوت أو فيديو», no mic mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
+      const kinds = await page.evaluate(() => { const f = document.getElementById('aFile'), got = []; f.click = () => got.push(f.accept); document.getElementById('aPick').click(); const mic = !document.querySelector('#aPick svg path[d^="M21 11.5"]'); document.getElementById('aVid').click(); document.getElementById('aSnd').click(); delete f.click; return { got, mic: !!mic, t: document.getElementById('aPick').textContent }; });
+      kinds.t === 'ارفع ملف صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«ارفع ملف صوت أو فيديو», paperclip mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
       let t = await said(wav(20)); t === 'جملة 1' && sent.length === 1 && sent[0].lang === 'ar' ? pass(tag + ' sound', 'short clip: one request; the made-up subtitle credit is taken off') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length }));
       t = await said(wav(200)); const over = await page.isVisible('#aNote');
       sent.length === 3 && sent.every(x => x.mime === 'audio/wav' && x.audio.length < 2.9e6) && over ? pass(tag + ' sound', '200 s clip: three pieces, and says only the first 3 minutes were written') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length, over }));
@@ -1054,6 +1054,59 @@ async function pastWelcome(page) {
   });
 
   // the smart service (Claude on the server) is down, e.g. its key expired: say so plainly, not «النت ضعيف» / «الصورة مش واضحة»
+  await sect('feedback page in English', async () => {
+    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    let sent = null;
+    await page.route('**/webhook/wasl-feedback', r => { sent = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }); });
+    await page.goto(base + 'feedback.html?t=3&u=2&d=1#en');
+    const left = await page.evaluate(() => { document.getElementById('lang').remove(); return [document.title, document.body.innerText, ...[...document.querySelectorAll('[placeholder]')].map(e => e.placeholder)].join('\n').split('\n').filter(l => /[\u0621-\u064A]/.test(l)); });
+    left.length ? fail('feedback en', 'still Arabic: ' + left.join(' | ')) : pass('feedback en', 'no Arabic left');
+    const dir = await page.evaluate(() => document.documentElement.dir + ' ' + document.documentElement.lang);
+    dir === 'ltr en' ? pass('feedback en', 'left to right') : fail('feedback en', dir);
+    await page.click('#go');
+    /WhatsApp number/.test(await page.innerText('#err')) ? pass('feedback en', 'error in English') : fail('feedback en', 'error text');
+    await page.fill('#phone', '01012345678');
+    await page.click('[data-k=help] button[data-v="4"]');
+    await page.click('[data-k=done] button >> text=All of them');
+    await page.click('[data-k=used] button >> text=General chat');
+    await page.click('#go');
+    await page.waitForSelector('#done:not(.hidden)');
+    sent && sent.done === 'كلها' && sent.used[0] === 'ترجمة' && sent.help === 4 && sent.appTasks === 3 ? pass('feedback en', 'same values sent as the Arabic page') : fail('feedback en', JSON.stringify(sent));
+    await page.goto(base + 'feedback.html');
+    /رأيك في/.test(await page.innerText('h1')) && await page.evaluate(() => document.documentElement.dir) === 'rtl' ? pass('feedback', 'plain link opens in Arabic') : fail('feedback', 'plain link not Arabic');
+    await page.click('#lang'); await page.waitForTimeout(150);
+    /What do you think/.test(await page.innerText('h1')) ? pass('feedback', 'English button works') : fail('feedback', 'English button');
+    await page.click('#lang'); await page.waitForTimeout(150);
+    /رأيك في/.test(await page.innerText('h1')) ? pass('feedback', 'back to Arabic') : fail('feedback', 'back to Arabic');
+    page.errs.length ? fail('feedback', page.errs.join(' | ')) : pass('feedback', 'no errors');
+    await ctx.close();
+  });
+
+  await sect('feedback and sign-up: sign-up page', async () => {
+    for (const en of [false, true]) {
+      const tag = en ? 'sign-up en' : 'sign-up';
+      const { ctx, page } = await newPage(browser, PHONES[0], base);
+      let sent = null, n = 0;
+      await page.route('**/webhook/wasl-join', r => { n++; sent = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }); });
+      await page.goto(base + 'join.html' + (en ? '#en' : ''));
+      const txt = await page.evaluate(() => { document.getElementById('lang').remove(); return document.title + '\n' + document.body.innerText + '\n' + [...document.querySelectorAll('option')].map(o => o.textContent).join('\n'); });
+      if (en) { const left = txt.split('\n').filter(l => /[\u0621-\u064A]/.test(l)); left.length ? fail(tag, 'still Arabic: ' + left.join(' | ')) : pass(tag, 'no Arabic left'); }
+      /\b100\b|شهر|month/i.test(txt) ? fail(tag, 'a number of testers or a trial length') : pass(tag, 'no number of testers, no trial length');
+      const go = async (re, what) => { await page.click('#go'); re.test(await page.innerText('#err')) ? pass(tag, 'asks for ' + what) : fail(tag, what + ': ' + await page.innerText('#err')); };
+      await go(en ? /name/ : /اسمك/, 'the name'); await page.fill('#name', 'Test');
+      await page.fill('#phone', '123'); await go(en ? /WhatsApp/ : /واتساب/, 'a right number'); await page.fill('#phone', '01012345678');
+      await go(en ? /governorate/ : /المحافظة/, 'the governorate'); await page.selectOption('#gov', 'القاهرة');
+      for (const [k, v] of [['hearing', 'أصم'], ['sign', 'لغتي الأولى'], ['device', 'أندرويد'], ['q1', 'ph'], ['q2', 'na'], ['helper', 'أهلي'], ['need', 'كل يوم'], ['tripHard', '4'], ['voiceHard', '5'], ['net', 'دايماً'], ['wa', 'أيوه'], ['free', 'أيوه']]) await page.click(`[data-k=${k}] button[data-v="${v}"]`);
+      await go(/18/, 'the age box'); await page.check('#adult'); await go(en ? /agree/ : /موافقتك/, 'consent');
+      n ? fail(tag, 'sent before consent') : pass(tag, 'nothing sent before consent');
+      await page.check('#consent'); await page.click('#go'); await page.waitForSelector('#done:not(.hidden)');
+      const want = { k: 'wasl-nrg-2026', name: 'Test', phone: '01012345678', gov: 'القاهرة', hearing: 'أصم', sign: 'لغتي الأولى', device: 'أندرويد', q1: 'ph', q2: 'na', source: '', helper: ['أهلي'], need: 'كل يوم', tripHard: 4, voiceHard: 5, net: 'دايماً', wa: 'أيوه', free: 'أيوه', adult: true, consent: true };
+      n === 1 && JSON.stringify(sent) === JSON.stringify(want) ? pass(tag, 'one sign-up sent, with the values the server knows') : fail(tag, JSON.stringify(sent));
+      page.errs.length ? fail(tag, page.errs.join(' | ')) : pass(tag, 'no errors');
+      await ctx.close();
+    }
+  });
+
   await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);

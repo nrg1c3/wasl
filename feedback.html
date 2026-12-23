@@ -22,7 +22,7 @@ function go(){fetch('https://'+l.host+'/manifest.webmanifest',{mode:'no-cors',ca
 :root{--ink:#13262F;--ink2:#1E3A47;--bg:#F6F3EE;--card:#fff;--line:#E3DCCF;--or:#D97A2B;--orl:#FBE6D4;--ord:#8F4612;--mute:#5B6870;--ok:#1F7A4D;--bad:#B3261E}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif}
 header{background:var(--ink);color:var(--bg);padding:22px 18px 26px}
-.brand{display:flex;align-items:center;gap:12px}.brand svg{width:52px;height:52px}.brand b{font-size:28px;font-weight:800}.brand small{display:block;color:#BFD3D8;font-size:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:52px;height:52px}.brand b{font-size:28px;font-weight:800}.brand small{display:block;color:#BFD3D8;font-size:14px}.brand .lang{margin-inline-start:auto;min-height:48px;display:flex;align-items:center;padding:0 14px;border:1px solid #4A6672;border-radius:999px;color:var(--bg);font-weight:700;font-size:15px;text-decoration:none}
 header h1{font-size:26px;line-height:1.35;margin:18px 0 6px}header p{margin:0;color:#BFD3D8;font-size:16px;line-height:1.6}
 main{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -50,7 +50,7 @@ textarea{min-height:84px;border:1px solid var(--line);border-radius:12px;padding
 </head>
 <body>
 <header>
-<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>صوتك في كل مكان</small></div></div>
+<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
 <h1>رأيك في بَدالَك</h1>
 <p>دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.</p>
 </header>
@@ -104,20 +104,48 @@ const Q=new URLSearchParams(location.search);
 const pick={};
 document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(c.hasAttribute('data-multi')){b.classList.toggle('on');pick[c.dataset.k]=[...c.querySelectorAll('button.on')].map(x=>x.dataset.v);return}c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pick[c.dataset.k]=b.dataset.v}));
 try{const ph=localStorage.getItem('wasl_phone');if(ph)$('phone').value=ph}catch(e){}
+/* English: when the link has #en (the app adds it), or the person picked English in the app. The answers keep their Arabic values (data-v), so the results sheet stays one language. */
+const EN_FB={
+'بَدالَك':'Badalak','سمعك وصوتك':'Your ears and your voice','رأيك في بَدالَك':'What do you think of Badalak?',
+'دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.':'It takes only two minutes. Your honest opinion, even a bad one, makes the app better.',
+'رقم واتساب اللي سجّلت بيه':'The WhatsApp number you signed up with','إحنا في:':'You are now in:','الأسبوع الأول':'The first week','الأسبوع التاني':'The second week','آخر التجربة':'The end of the trial',
+'استخدمت إيه في بَدالَك؟ (اختار كل اللي ينطبق)':'What did you use in Badalak? (Choose all that apply)','اتكلم بدالي':'Speak for me','ترجمة':'General chat','طلب دواء':'Order medicine','الرسايل الصوتية':'Voice notes','طوارئ':'Emergency','تنبيهات الأصوات':'Sound alerts','إشارات':'Signs',
+'بَدالَك فادك؟':'Did Badalak help you?','بَدالَك فادك قد إيه؟':'How much did Badalak help you?','خالص':'Not at all','شوية':'A little','متوسط':'So-so','كتير':'A lot','جداً':'Very much',
+'المهام اللي جربتها خلصت؟':'Did the tasks you tried get done?','كلها':'All of them','بعضها':'Some of them','ولا واحدة':'None of them','استخدامه كان سهل؟':'How easy was it to use?',
+'دلوقتي مع بَدالَك، المشاوير زي الصيدلية والتاكسي صعبة قد إيه؟':'Now, with Badalak, how hard are errands like the pharmacy or a taxi?','ومع بَدالَك، المكالمات والرسايل الصوتية صعبة قد إيه؟':'And with Badalak, how hard are calls and voice notes?',
+'سهل جداً':'Very easy','سهل':'Easy','صعب':'Hard','صعب جداً':'Very hard','هتكمّل تستخدمه؟':'Will you keep using it?','أيوه':'Yes','ممكن':'Maybe','لأ':'No',
+'تنصح صاحبك الأصم بيه؟ (من 0 لـ 10)':'Would you recommend it to a Deaf friend? (0 to 10)','مستحيل':'Never','أكيد':'Definitely',
+'إيه اللي ما اشتغلش؟':'What did not work?','الكلام اتكتب غلط':'Words were written wrong','بطيء':'Slow','الصوت مش واضح':'The voice was not clear','النت':'Internet','صعب أفهم':'Hard to understand','الناس اتلخبطت':'People got confused','حاجة تانية':'Something else',
+'احكيلنا المشكلة (لو حابب)':'Tell us about the problem (if you like)','مثلاً: في الصيدلية الكلام ما اتكتبش كله':'For example: at the pharmacy, not everything was written','أكتر حاجة ساعدتك':'What helped you most',
+'حصلك موقف مع بَدالَك؟':'Do you have a story with Badalak?','احكيه في سطرين':'Tell it in two lines','مثلاً: طلبت الدواء لوحدي من غير ما أكلم أخويا':'For example: I ordered my medicine on my own',
+'ينفع نحكي قصتك في عرض المشروع؟':'May we tell your story when we present the project?','أيوه باسمي':'Yes, with my name','أيوه من غير اسمي':'Yes, without my name','ينفع نعمل معاك فيديو قصير بلغة الإشارة؟':'May we film a short sign language video with you?',
+'ابعت رأيي':'Send my feedback','رأيك بيتحفظ عند فريق بَدالَك للتجربة بس.':'The Badalak team keeps your feedback for this trial only.','سياسة الخصوصية':'Privacy policy','وصلنا رأيك، شكراً':'We got your feedback. Thank you!','كل رأي بيتقري، وبنصلّح اللي ما اشتغلش.':'We read every answer, and we fix what did not work.',
+'اكتب رقم الواتساب اللي سجّلت بيه، زي 01012345678':'Write the WhatsApp number you signed up with, like 01012345678','قولنا بَدالَك فادك قد إيه.':'Tell us how much Badalak helped you.','بيتبعت...':'Sending...','رقم الواتساب مش مظبوط.':'The WhatsApp number is not right.','حصلت مشكلة. جرّب تاني بعد دقيقة.':'Something went wrong. Try again in a minute.','النت ضعيف. جرّب تاني.':'The internet is weak. Try again.'};
+/* one question reads differently with the same short answers: «سهل؟» */
+const EASY={'خالص':'Not easy','شوية':'A little','متوسط':'So-so','كتير':'Easy','جداً':'Very easy'};
+let EN=false;const t=x=>EN&&EN_FB[x]||x;const TX=[];
+(function(){const w=document.createTreeWalker(document.body,4);let x;while(x=w.nextNode()){const a=x.data.trim(),e=x.parentElement;if(!a||!/[\u0621-\u064A]/.test(a)||/SCRIPT|STYLE/.test(e.tagName))continue;TX.push([x,x.data,a,e.closest('[data-k=easy]')?EASY[a]:EN_FB[a]])}})();
+const PH=['issueText','story'].map(i=>[$(i),$(i).placeholder]);
+function draw(){let u=null;try{u=JSON.parse(localStorage.getItem('wasl_ui'))}catch(e){}
+ EN=location.hash==='#en'||(location.hash!=='#ar'&&u==='en');const h=document.documentElement;h.lang=EN?'en':'ar';h.dir=EN?'ltr':'rtl';
+ TX.forEach(([x,raw,a,en])=>{x.data=EN&&en?raw.replace(a,en):raw});PH.forEach(([e,a])=>e.placeholder=t(a));say('');
+ document.title=t('رأيك في بَدالَك');const a=$('lang');a.textContent=EN?'العربية':'English';a.href=EN?'#ar':'#en';a.lang=EN?'ar':'en';
+ document.querySelector('.note a').href=EN?'privacy.html#en':'privacy.html#ar'}
 const say=t=>{$('err').textContent=t;$('err').classList.toggle('hidden',!t);if(t)$('err').scrollIntoView({block:'center',behavior:'smooth'})};
 const n=k=>{const v=Q.get(k);return v!==null&&/^\d{1,3}$/.test(v)?+v:undefined};
 const dev=/iphone|ipad|ipod/i.test(navigator.userAgent)?'آيفون':/android/i.test(navigator.userAgent)?'أندرويد':'';
 $('f').onsubmit=async e=>{e.preventDefault();say('');
  const digits=$('phone').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(0020|20)(?=1\d{9}$)/,'0').replace(/^(?=1\d{9}$)/,'0');
- if(!/^01[0125]\d{8}$/.test(digits))return say('اكتب رقم الواتساب اللي سجّلت بيه، زي 01012345678');
- if(!pick.help)return say('قولنا بَدالَك فادك قد إيه.');
- $('go').disabled=true;$('go').textContent='بيتبعت...';
+ if(!/^01[0125]\d{8}$/.test(digits))return say(t('اكتب رقم الواتساب اللي سجّلت بيه، زي 01012345678'));
+ if(!pick.help)return say(t('قولنا بَدالَك فادك قد إيه.'));
+ $('go').disabled=true;$('go').textContent=t('بيتبعت...');
  const body={k:'wasl-nrg-2026',phone:digits,week:pick.week||'',used:pick.used||[],help:+pick.help,done:pick.done||'',easy:pick.easy?+pick.easy:'',tripHard:pick.tripHard?+pick.tripHard:'',voiceHard:pick.voiceHard?+pick.voiceHard:'',keep:pick.keep||'',nps:pick.nps!==undefined?+pick.nps:'',issues:pick.issues||[],issueText:$('issueText').value.trim(),best:$('best').value.trim(),story:$('story').value.trim(),storyOk:pick.storyOk||'',video:pick.video||'',appTasks:n('t'),appUp:n('u'),appDown:n('d'),device:dev};
  try{const r=await fetch(URL_FB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
   if(r.ok&&d.ok){$('f').classList.add('hidden');$('done').classList.remove('hidden');scrollTo(0,0);try{localStorage.setItem('wasl_phone',digits)}catch(e){}return}
-  say(d.why==='phone'?'رقم الواتساب مش مظبوط.':'حصلت مشكلة. جرّب تاني بعد دقيقة.')}
- catch(e){say('النت ضعيف. جرّب تاني.')}
- $('go').disabled=false;$('go').textContent='ابعت رأيي'};
+  say(t(d.why==='phone'?'رقم الواتساب مش مظبوط.':'حصلت مشكلة. جرّب تاني بعد دقيقة.'))}
+ catch(e){say(t('النت ضعيف. جرّب تاني.'))}
+ $('go').disabled=false;$('go').textContent=t('ابعت رأيي')};
+addEventListener('hashchange',draw);draw();
 </script>
 </body>
 </html>
