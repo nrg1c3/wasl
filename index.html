@@ -4532,13 +4532,13 @@ const mWhy=e=>{const w=(e&&(e.why||(e.data&&e.data.why)))||'';return/device|dail
 
 /* ---- «ترجمة الصوت إلى نص» ---- */
 let audRun=0;
-IC.wave='<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>';
+IC.film='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';IC.wave='<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>';
 /* one kind at a time: asked for sound and video together, Android opens its files list with only some of the videos; asked for video alone it opens the gallery */
 function audPick(kinds){buzz([30]);$('aFile').accept=kinds;$('aFile').click()}
 function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصوت إلى نص'));
  $('audio').innerHTML=mTop('aBack','ترجمة الصوت إلى نص')+`<div class="cbody">
 <div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
-<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','play','فيديو')}${mBtn('aSnd','wave','صوت')}</div><input type="file" id="aFile" class="hidden">
+<button class="cambtn" id="aPick" aria-expanded="false" aria-controls="aKind">${tr('صوت أو فيديو')}</button><div class="mrow hidden" id="aKind">${mBtn('aVid','film','فيديو')}${mBtn('aSnd','wave','صوت')}</div><input type="file" id="aFile" class="hidden">
 <div class="field"><b class="mlab" id="aLangT">${tr('لغة الكلام في المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
 <ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>
 <p class="cerr hidden" id="aErr" role="alert"></p>
