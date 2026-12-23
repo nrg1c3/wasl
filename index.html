@@ -290,7 +290,6 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .hgrp{display:flex;flex-direction:column;gap:10px}
 .hback{min-height:48px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 16px Cairo,sans-serif;padding:0 16px}
 .ghead{display:flex;align-items:center;gap:10px}.ghead b{flex:1;font-size:21px;font-weight:800}
-#callGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}#callGrid button{min-height:128px!important;font-size:19px}#callGrid .si{width:60px!important;height:60px!important}#callGrid .si svg{width:36px!important;height:36px!important}
 @media (max-height:700px){.hbig{min-height:88px}.hbig .si{width:52px;height:52px}.hbig b{font-size:22px}}
 /* home look (Mohamed's pick 17 Dec 2026, «4-مزيج-3-و-2»): white page; the sound wave and the slogan under the header; a big orange
    «وجهًا لوجه» tile, then two colour tiles; a red pill for Emergency. Only the home screen changes. */
@@ -304,7 +303,6 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #homeMain .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:182px;border-radius:28px;padding:16px 18px 18px;
  background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
 #homeMain .hbig:first-child{grid-column:1/-1;min-height:196px;border-radius:30px}
-#homeMain .hbig{grid-column:1/-1}#homeMain .hbig:nth-child(2){min-height:170px}#homeMain .hbig:nth-child(2) b{font-size:32px}#homeMain .hbig:nth-child(2) small{font-size:17px}
 #homeMain .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}
 #homeMain .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
 #homeMain .hbig .hbg{position:absolute;inset-inline-end:-28px;bottom:-34px;width:150px;height:150px;opacity:.16;pointer-events:none}
@@ -320,30 +318,60 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #home .hnav button{background:none;font-size:15px;font-weight:800;min-height:62px}
 @media (max-height:780px){.hbars{height:46px;gap:7px}.hbars i{height:calc(var(--h)*.72)}.hwave b{font-size:20px}.hwave small{font-size:13.5px}#homeMain{gap:10px}#homeMain .hbig{min-height:150px}#homeMain .hbig:first-child{min-height:160px}#homeMain .hbig:first-child b{font-size:30px}#homeMain .hbig .si{width:46px;height:46px}#homeMain .hbig .si svg{width:26px;height:26px}}
 @media (max-height:780px){#homeMain .hsg{min-height:52px}.hslog span{font-size:15px}}
-@media (max-height:700px){.hwave{display:none}#homeMain .hbig:nth-child(2){min-height:124px}#homeMain .hbig:nth-child(2) b{font-size:26px}#homeMain .hsg{min-height:48px;font-size:17px}.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig:first-child{min-height:136px}#homeMain .hbig b{font-size:21px}#homeMain .hbig:first-child b{font-size:27px}#homeMain .hbig small{font-size:13.5px}}
+@media (max-height:700px){.hwave{display:none}#homeMain .hsg{min-height:48px;font-size:17px}.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig:first-child{min-height:136px}#homeMain .hbig b{font-size:21px}#homeMain .hbig:first-child b{font-size:27px}#homeMain .hbig small{font-size:13.5px}}
+/* «مكالمات» and «رسائل» side by side; inside them, wide doors in the same look */
+#homeMain .hbig:nth-child(2),#homeMain .hbig:nth-child(3){grid-column:auto;min-height:170px}#homeMain .hbig:nth-child(2) b,#homeMain .hbig:nth-child(3) b{font-size:28px}#homeMain .hbig:nth-child(2) small,#homeMain .hbig:nth-child(3) small{font-size:14.5px}
+.hdoors{display:flex;flex-direction:column;gap:14px}
+.hdoors .hbig{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-height:190px;border-radius:28px;padding:16px 18px 18px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 10px 22px -8px var(--hs)}
+.hdoors .hbig .si{position:absolute;top:16px;inset-inline-start:16px;width:54px;height:54px;border-radius:50%;background:#fff}.hdoors .hbig .si svg{width:30px;height:30px;stroke:var(--h2)}
+.hdoors .hbg{position:absolute;inset-inline-end:-10px;bottom:-34px;width:160px;height:160px;opacity:.16;pointer-events:none}.hdoors .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
+.hdoors .tx{position:relative}.hdoors .hbig b{font-size:32px;line-height:1.25}.hdoors .hbig small{font-size:17px;opacity:.95}
+@media (max-height:700px){#homeMain .hbig:nth-child(2),#homeMain .hbig:nth-child(3){min-height:124px}#homeMain .hbig:nth-child(2) b,#homeMain .hbig:nth-child(3) b{font-size:23px}#homeMain .hbig:nth-child(2) small,#homeMain .hbig:nth-child(3) small{font-size:13.5px}
+ .hdoors{gap:10px}.hdoors .hbig{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.hdoors .hbig .si{position:static;width:46px;height:46px}.hdoors .hbig .si svg{width:26px;height:26px}.hdoors .hbig b{font-size:26px}.hdoors .hbig small{font-size:15px}}
+.rxtip{border-radius:24px;background:#FBE6D4;color:#13262F;padding:18px;display:flex;flex-direction:column;gap:12px}.rxtip.hidden{display:none}.rxtip b{font-size:21px;line-height:1.5}.rxtip button{min-height:54px;border:0;border-radius:18px;background:#13262F;color:#fff;font:800 19px Cairo,sans-serif}
+@media (max-height:700px){#grpIn{gap:8px}.rxtip{flex-direction:row;align-items:center;padding:8px 14px;border-radius:20px}.rxtip b{flex:1;font-size:16px;line-height:1.4}.rxtip button{min-height:48px;font-size:17px;padding:0 18px}#grpIn .rxcard{gap:8px;padding:12px 16px}}
+/* the call writing screen: white, soft fields, four small line-icon buttons */
+#call{background:#fff}#call .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#call .top .back{background:#F2F4F5;color:var(--ink)}
+#cSetup .field label{font-size:18px;font-weight:800;color:var(--ink)}#cSetup .field input,#cSetup .field textarea{background:#F2F4F5;border-color:#D9DEE1;border-radius:16px;font-size:18px}#cSetup .field input:focus,#cSetup .field textarea:focus{border-color:var(--or)}
+#cSetup .cnote{background:none;color:#5B6770;padding:0;font-size:14px;text-align:center}
+.cideas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ci{border:0;border-radius:18px;background:#F2F4F5;color:var(--ink);font:800 15px/1.2 Cairo,sans-serif;min-height:78px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.ci svg{width:27px;height:27px;stroke:#13262F;stroke-width:1.9}.ci:active{background:var(--orl)}
+#cSetup .cdial{display:flex;align-items:center;gap:10px}.cdial b{font-size:16px;white-space:nowrap}.cdial .seg{flex:1;grid-template-columns:repeat(3,1fr);gap:0;background:#F2F4F5;border-radius:24px;padding:3px}.cdial .seg button{border:0;border-radius:21px;background:transparent;color:var(--ink);min-height:48px;padding:0 4px;font-size:15px}.cdial .seg button[aria-pressed="true"]{background:#13262F;color:#fff}
+#cGo{display:flex;align-items:center;justify-content:center;gap:10px}#cGo svg{width:28px;height:28px;stroke:#fff}
+/* «رسائل» screens: the same white look as the call screen */
+#audio,#write{background:#fff}#audio .top,#write .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#audio .top .back,#write .top .back{background:#F2F4F5;color:var(--ink)}
+#audio .cbody,#write .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.mcol{display:flex;flex-direction:column;gap:12px}.mcol.hidden{display:none}.mlab,#write .field label{font-size:18px;font-weight:800;color:var(--ink)}
+#audio .seg,#write .seg{gap:0;background:#F2F4F5;border-radius:26px;padding:4px}#audio .seg button,#write .seg button{border:0;border-radius:22px;background:transparent;min-height:48px;font-size:17px;color:var(--ink)}#audio .seg button[aria-pressed="true"],#write .seg button[aria-pressed="true"]{background:#13262F;color:#fff}
+#write textarea,#write .field input{background:#F2F4F5;border:1px solid #D9DEE1;border-radius:16px;font-size:18px}#write textarea:focus,#write .field input:focus{border-color:var(--or)}
+#write .mbox{font-size:20px;line-height:1.7}.mbig{margin:0;font-size:clamp(20px,5.6vw,24px);line-height:1.75;font-weight:600;background:#F2F4F5;border-radius:20px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+#audio .cambtn svg{width:30px;height:30px;stroke:#7A3A0E}#audio .cambtn span{display:flex}.mhow{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.6;color:#5B6770}
+#audio .cnote,#write .cnote{background:none;color:#5B6770;padding:0;font-size:14.5px;text-align:center}#audio #aNote,#write #wNote{background:#FFF4DB;color:#5C4300;padding:10px 12px;font-size:16px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}#audio .mcol .btn,#write .mcol .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-size:16.5px;padding:0 10px}#audio .mcol .btn svg,#write .mcol .btn svg{width:22px;height:22px;flex-shrink:0}#audio .mcol .btn.startbig,#write .mcol .btn.startbig{min-height:64px;font-size:22px}.mgo svg{stroke:#fff;width:26px!important;height:26px!important}
+.wwarn{margin:0;background:#FDE8E6;color:#8E1B13;border:2px solid #E0332A;border-radius:18px;padding:12px 14px;font-weight:800;font-size:17px;line-height:1.6}.wwarn.hidden{display:none}
+.wtodo{background:#E3F1EA;color:#12402B;border-radius:18px;padding:12px 14px}.wtodo b{font-size:16px}.wtodo p{margin:4px 0 0;font-size:19px;font-weight:700;line-height:1.6}
+.wreply{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:#E4EAEC;border-radius:16px;padding:8px 12px}.wreply.hidden{display:none}.wreply button{min-height:48px;padding:0 14px;border-radius:14px;font-weight:800}.wreply p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 /* the five screens in the home look (Mohamed's yes to the six pictures, 17 Dec 2026): colour tiles with the icon in a white circle,
    white headers, white cards. Pictures: design-proposals/screens/1-5. */
-#sitGrid,#callGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-#sitGrid button,#callGrid button{position:relative;overflow:hidden;min-height:116px!important;border-radius:24px!important;color:#fff!important;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 10px 20px -10px var(--g2)!important;align-items:flex-start!important;justify-content:flex-end!important;padding:12px 16px 14px!important;font-size:21px!important;text-align:start!important;line-height:1.25}
-#callGrid button{min-height:130px!important}
-#sitGrid .si,#callGrid .si{position:absolute;top:12px;inset-inline-start:12px;width:46px!important;height:46px!important;border-radius:50%!important;background:#fff!important}
-#sitGrid .si svg,#callGrid .si svg{width:26px!important;height:26px!important;stroke:var(--g2)!important}
+#sitGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#sitGrid button{position:relative;overflow:hidden;min-height:116px!important;border-radius:24px!important;color:#fff!important;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 10px 20px -10px var(--g2)!important;align-items:flex-start!important;justify-content:flex-end!important;padding:12px 16px 14px!important;font-size:21px!important;text-align:start!important;line-height:1.25}
+#sitGrid .si{position:absolute;top:12px;inset-inline-start:12px;width:46px!important;height:46px!important;border-radius:50%!important;background:#fff!important}
+#sitGrid .si svg{width:26px!important;height:26px!important;stroke:var(--g2)!important}
 .sit .hbg{display:none}
-#sitGrid .hbg,#callGrid .hbg{display:block;position:absolute;inset-inline-end:-18px;bottom:-26px;width:110px;height:110px;opacity:.16;pointer-events:none}
-#sitGrid .hbg svg,#callGrid .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
+#sitGrid .hbg{display:block;position:absolute;inset-inline-end:-18px;bottom:-26px;width:110px;height:110px;opacity:.16;pointer-events:none}
+#sitGrid .hbg svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}
 #sitGrid button:nth-child(1){--g1:#2A9AAA;--g2:#1C6F7C}#sitGrid button:nth-child(2){--g1:#3BA776;--g2:#23835A}#sitGrid button:nth-child(3){--g1:#F2B23E;--g2:#C27A12}
 #sitGrid button:nth-child(4){--g1:#2E4D5E;--g2:#13262F}#sitGrid button:nth-child(5){--g1:#F07B3F;--g2:#D94F1C}#sitGrid button:nth-child(6){--g1:#8C7BD8;--g2:#6553B8}
-#callGrid button:nth-child(1){--g1:#2E4D5E;--g2:#13262F}#callGrid button:nth-child(2){--g1:#F07B3F;--g2:#D94F1C}#callGrid button:nth-child(3){--g1:#3BA776;--g2:#23835A}#callGrid button:nth-child(4){--g1:#5C7CFA;--g2:#3B5BDB}
 #toolGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#toolGrid button{background:#F2F4F5!important;color:var(--ink)!important;box-shadow:none!important;border-radius:22px!important;min-height:96px!important;font-size:15px!important}
 #toolGrid .si{width:44px!important;height:44px!important;border-radius:50%!important;background:#13262F!important}#toolGrid .si svg{width:24px!important;height:24px!important;stroke:#fff!important}
-#home .ghead .hback{background:#F2F4F5;color:var(--ink)}#home .ghead b{font-size:24px}
+#home .ghead .hback{background:#F2F4F5;color:var(--ink)}#home .ghead b{font-size:24px}@media(max-width:380px){#home .ghead b{font-size:20px}}
 /* «مكالمات»: the number card on top (receiving calls lives here now, no separate home square) */
 .rxcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,#2A9AAA,#1C6F7C);box-shadow:0 10px 22px -10px #1C6F7C}
 .rxcard .rxct{font-size:19px;font-weight:800}.rxcn{font-size:24px;font-weight:800;direction:ltr;text-align:end;letter-spacing:.5px}
 .rxsw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:0;border-radius:26px;background:rgba(255,255,255,.16);color:#fff;font:800 18px Cairo,sans-serif;padding:0 14px}
 .rxsw .sw{background:rgba(255,255,255,.35)}.rxsw[aria-checked="true"] .sw{background:#fff}.rxsw[aria-checked="true"] .sw i{transform:translateX(-26px);background:#1C6F7C}
 [dir="ltr"] .rxsw[aria-checked="true"] .sw i{transform:translateX(26px)}
-.rxmd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rxmd button{min-height:46px;border:1.5px solid rgba(255,255,255,.55);border-radius:23px;background:transparent;color:#fff;font:800 15px Cairo,sans-serif;padding:0 8px;line-height:1.2}
+.rxmd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rxmd button{min-height:48px;border:1.5px solid rgba(255,255,255,.55);border-radius:23px;background:transparent;color:#fff;font:800 15px Cairo,sans-serif;padding:0 8px;line-height:1.2}
 .rxmd button.on{background:#fff;color:#1C6F7C;border-color:#fff}
 .rxnt{margin:0;font-size:13px;font-weight:700;opacity:.9;line-height:1.5}.rxer{margin:0;background:#fff;color:#B3261E;border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px}
 .rxto{font-size:20px;font-weight:800;margin-top:4px}
@@ -698,8 +726,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <button id="demoFab" class="hidden" style="position:fixed;top:72px;left:16px;min-height:48px;z-index:40;background:#E4602A;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:800 16px Cairo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)">▶ تجربة</button>
 <div class="hhead">
 <div class="hbrand"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#13262F"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div class="hname"><b>بَدالَك</b><p class="hslog"><span>بدالك… سمعك وصوتك</span><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
-<label class="sr" for="lang">لهجة الشخص أمامك</label>
-<select id="lang"><option value="ar-EG">مصري</option><option value="ar-SA">خليجي</option><option value="en-US">English</option></select>
+<label class="sr" for="lang">لغة التطبيق</label>
+<select id="lang"><option value="ar">عربي</option><option value="en">English</option></select>
 </div>
 <div class="hbody">
 <div id="hWave" class="hwave"><div class="hbars" aria-hidden="true"><i style="--h:10px;--o:0.46"></i><i style="--h:22px;--o:0.59"></i><i style="--h:36px;--o:0.70"></i><i style="--h:52px;--o:0.80"></i><i style="--h:30px;--o:0.89"></i><i style="--h:58px;--o:0.95"></i><i style="--h:40px;--o:0.99"></i><i style="--h:24px;--o:1.00"></i><i style="--h:46px;--o:0.99"></i><i style="--h:62px;--o:0.95"></i><i style="--h:38px;--o:0.89"></i><i style="--h:20px;--o:0.80"></i><i style="--h:44px;--o:0.70"></i><i style="--h:28px;--o:0.59"></i><i style="--h:14px;--o:0.46"></i></div></div>
@@ -902,6 +930,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <!-- ============ EMERGENCY ============ -->
 <!-- ============ CALL (built in the script, so every word goes through tr()) ============ -->
 <section id="call" class="screen" aria-label="مكالمة"></section>
+<section id="audio" class="screen" aria-label="ترجمة الصوت إلى نص"></section>
+<section id="write" class="screen" aria-label="اكتب لي رسالة"></section>
 <section id="hunt" class="screen" aria-label="ابحث عن دواء"></section>
 <section id="rcv" class="screen" aria-label="استقبل مكالمات"></section>
 <section id="trial" class="screen" aria-label="مكالمة تجربة"></section>
@@ -985,6 +1015,8 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <script src="meds.js"></script>
 <script>
 const EN={
+/* the two cards of «رسائل» (home draws them early, so their English is here) */
+'واتساب':'WhatsApp','ترجمة الصوت إلى نص':'Sound to text','رسالة صوتية أو فيديو قصير':'A voice note or a short video','اكتب لي رسالة':'Write me a message','واتساب أو إيميل، وأشرح لك أي رسالة':'WhatsApp or email, and I explain any message','الصوت إلى نص، واكتب لي رسالة':'Sound to text, and write me a message',
 'بدالك… سمعك وصوتك':'Badalak… your ears and your voice','مساعد ذكي للصم وضعاف السمع':'A smart assistant for Deaf and hard-of-hearing people','أقرب صيدلية':'Nearest pharmacy','صيدلية قريبة مني':'pharmacy near me','مفيش نت. الخريطة محتاجة نت.':'No internet. The map needs internet.',
 'أدويتي':'My medicines','دواء بتاعي':'My medicine','عدّل أدويتي':'Edit my medicines','عايز {n}':'I want {n}','اسم دواك هيتحفظ على موبايلك بس. بيتقال بس لما إنت تطلبه.':'Your medicine name is saved on your phone only. It is said only when you ask for it.',
 'موافق':'I agree','عندك 10 أدوية. امسح واحد الأول.':'You have 10 medicines. Delete one first.','أكتب الاسم':'Write the name','صوّر العلبة':'Photo of the box','اسم الدواء':'Medicine name','اتأكد من الاسم، القراية ممكن تغلط.':'Check the name. The reading can be wrong.',
@@ -1084,7 +1116,7 @@ const EN={
 'اتنسخ ✓':'Copied ✓',
 // ---- profile
 'لغة التطبيق':'App language',
-'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'The language Badalak speaks to people is chosen at the top of the home screen.',
+'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'The dialect Badalak speaks is chosen on the call screen.',
 'مقفول':'Off','شغّال':'On',
 'نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
 'الاسم':'Name','أنا':'I am','ذكر':'Male','أنثى':'Female',
@@ -1959,9 +1991,11 @@ const GU={
 };
 /* One word differs by country (his pick): Egypt says «روشتة», the UAE says «وصفة». */
 Object.assign(GU,{'صوّر الروشتة':'صوّر الوصفة','مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل','أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة','عايز أروح مشوار، وأعرف الأجرة كام':'أبي أروح مشوار، وأعرف الأجرة كم','عايز أروح: ':'أبي أروح: ','عايز في البنك: ':'أبي في البنك: ','عايز أفتح حساب في البنك':'أبي أفتح حساب في البنك','عايز أستفسر عن الكارت أو الحساب بتاعي':'أبي أستفسر عن البطاقة أو الحساب حقي','عايز أسحب فلوس من حسابي':'أبي أسحب فلوس من حسابي','عايز أودع فلوس في حسابي':'أبي أودع فلوس في حسابي','عايز أصرف أو أودع شيك':'أبي أصرف أو أودع شيك','لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.','ارفع روشتة من الموبايل':'ارفع وصفة من الموبايل'});
+Object.assign(EN,{'إجراء مكالمة':'Make a call','لهجة بدالك':'Badalak speaks','رسائل':'Messages','استقبال مكالمة':'Receive a call','بدالك يتصل ويتكلم عنك':'Badalak calls and speaks for you','دواء':'Medicine','طلب':'Order','مواعيد':'Hours',
+'أريد حجز كشف عند الطبيب':'I want to book a visit with the doctor','أريد أن أسأل إن كان هذا الدواء متوفرًا: ':'I want to ask if they have this medicine: ','أريد أن أسأل عن طلب: ':'I want to ask about an order: ','أريد معرفة مواعيد العمل':'I want to know the opening hours',
+'اترك التطبيق مفتوحًا لتصلك المكالمات.':'Keep the app open so calls can reach you.','فهمت':'Got it','رسالة واتساب للصيدلية':'WhatsApp message to the pharmacy'});
 Object.assign(EN,{'مكالمات':'Calls','بدالك يتصل ويرد عنك':'Badalak calls and answers for you','رقمك على بدالك':'Your Badalak number','بدالك يرد عنك':'Badalak answers for you','اتصل بـ':'Call','رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح':'A test number until a phone company joins · keep the app open'});
 Object.assign(EN,{'كلام الشخص أمامك سيظهر هنا':'What the other person says shows here','كلام الشخص أمامك سيظهر هنا...':'What they say shows here...','✨ صحّح الكلام':'✨ Fix my words','بدالك يصحّح الجملة':'Badalak fixes the sentence','اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»':'Type your words first, then tap «Show them»','بدالك يسأل أي شخص في الشارع عن الطريق':'Badalak asks someone in the street the way','جهات حكومية':'Government offices','محافظ إلكترونية':'E-wallets','فواتير':'Bills','سحب من المحفظة':'Withdraw from a wallet','إيداع في المحفظة':'Deposit into a wallet','إنترنت':'Internet','نوع آخر':'Other type','اكتب نوع الفاتورة':'Type the bill type','نوع الفاتورة':'Bill type','الشبكة':'Network','المحفظة':'Wallet','رقم الهاتف أو رقم الحساب':'Phone or account number','رقم الهاتف':'Phone number','المبلغ (لو تعرفه)':'Amount (if you know it)','المبلغ':'Amount','أو صوّر الفاتورة':'Or take a photo of the bill','قل للكاشير':'Tell the cashier','موبايل':'Mobile','إنترنت أرضي':'Home internet','كهرباء':'Electricity','مياه':'Water','غاز':'Gas','أخرى':'Other','محفظة إلكترونية':'E-wallet','الدفع عند الكاشير':'Pay at the cashier','المكان على الخريطة':'Place on the map','عايز أروح: ':'I want to go to: ','كم الأجرة؟':'How much is the fare?','إلى البيت':'Home','النزول هنا':'Drop me here','صورة عنوان مكتوب':'Photo of a written address','صوّر ورقة العنوان':'Photo of the address paper','خدمة عملاء':'Customer service','فتح حساب':'Open an account','استفسار عن كارت أو حساب':'Ask about a card or account','خزينة':'Teller','سحب':'Withdraw','إيداع':'Deposit','شيكات':'Cheques','عايز في البنك: ':'At the bank I want: ','عايز أفتح حساب في البنك':'I want to open a bank account','عايز أستفسر عن الكارت أو الحساب بتاعي':'I want to ask about my card or account','عايز أودع فلوس في حسابي':'I want to deposit money in my account','عايز أصرف أو أودع شيك':'I want to cash or deposit a cheque','إلى أين تريد الذهاب؟':'Where do you want to go?','البيت':'Home','احفظ عنوان البيت في بياناتي':'Save your home address in My info','حدّد المكان على الخريطة':'Pick the place on the map','اكتب العنوان أو الصق لينك اللوكيشن':'Type the address or paste a location link','اعرض للسائق':'Show the driver','حرّك الخريطة حتى يكون الدبوس على المكان':'Move the map until the pin is on the place','هذا هو المكان':'This is the place','المكان على الخريطة':'The place on the map','بجوار {n}':'next to {n}','أريد الذهاب إلى: ':'I want to go here: ','أريد الذهاب إلى:':'Please take me to:','إغلاق':'Close','افتح في الخرائط':'Open in Maps','طلبت منه يعيد الجملة':'I asked them to say it again','هل تريد الخروج من بدالك؟':'Leave Badalak?','نعم':'Yes','صورة أو ملف PDF عندك':'A photo or PDF on your phone','لم أستطع فتح الملف. جرّب صورة للروشتة.':'I could not open the file. Try a photo of the prescription.'});
-const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>ما ينحفظ</b> لو المهمة نجحت. ولو صار خطأ، ينمسح بعد 7 أيام. <a href="privacy.html">اقرا صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، مو بديل عن الإسعاف أو الشرطة.</li><li>إذا عمرك <b>أقل من 18</b>، لازم أهلك يوافقون.</li>'};
 
 
 /* ================= APP LANGUAGE (UI) =================
@@ -1969,10 +2003,469 @@ const GU_HTML={wList:'<li>بدالك <b>مجاني</b>.</li><li>كلامك <b>م
    its English. tr('...') for text the code builds ({x} fills in a value). Text on the hearing person's half of the
    screen follows the conversation language (LANG) instead: trH('...'). */
 const LOC=UI==='en'?'en-GB':'ar-EG-u-nu-latn';
+/* One Arabic for the app (Mohamed, 23 Dec 2026): the app language is Arabic or English only. AR gives the screen's older Egyptian
+   sentences in simple Arabic that reads well in Egypt and the Gulf. The dialect (LANG: مصري / خليجي) is only for what Badalak says
+   aloud, chosen on the call screen: ready sentences the user sends or says are not in AR, and trS() / trH() never use it. */
+const AR={
+'مفيش نت. الخريطة محتاجة نت.':'لا يوجد إنترنت. الخريطة تحتاج إلى إنترنت.',
+'دواء بتاعي':'دوائي',
+'اسم دواك هيتحفظ على موبايلك بس. بيتقال بس لما إنت تطلبه.':'اسم دوائك يُحفظ على هاتفك فقط، ولا يُقال إلا عندما تطلبه.',
+'النت ضعيف. جرّب تاني، أو اكتب الاسم.':'الإنترنت ضعيف. حاول مرة أخرى، أو اكتب الاسم.',
+'مش فاهم أنهي ورقة محتاجها. اطلب منه يورّيهالي.':'لم أفهم أي ورقة يحتاج. اطلب منه أن يريها لي.',
+'مفيش نت.':'لا يوجد إنترنت.',
+'شغّال: الطوارئ (اتصال ورسالة لأهلك)، و«اعرض للناس»، والكتابة.':'يعمل: الطوارئ (اتصال ورسالة لأهلك)، و«اعرض للناس»، والكتابة.',
+'مش شغّال: «اتكلم بدالي»، والردود الذكية، والسماع، والصوت المصري.':'لا يعمل: «تكلم بدلًا مني»، والردود الذكية، والسماع، والصوت المصري.',
+'🚨 عندي طوارئ دلوقتي':'🚨 عندي طوارئ الآن',
+'🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ مش بتتحسب':'🎁 30 مهمة مجانية في الشهر · 🆘 الطوارئ لا تُحسب',
+'🎁 فاضلك {n} من {l} مهمة الشهر ده · 🆘 الطوارئ مش بتتحسب':'🎁 باقي لك {n} من {l} مهمة هذا الشهر · 🆘 الطوارئ لا تُحسب',
+'ثبّت بَدالَك: دوس ⋮ فوق، وبعدين «تثبيت التطبيق»':'ثبّت بَدالَك: اضغط ⋮ في الأعلى، ثم «تثبيت التطبيق»',
+'ارفع روشتة من الموبايل':'ارفع وصفة من الهاتف',
+'الصورة مش واضحة. صوّر تاني قريب ومن غير ضل.':'الصورة غير واضحة. صوّر مرة أخرى من قرب وبدون ظل.',
+'النت ضعيف. جرّب تاني.':'الإنترنت ضعيف. حاول مرة أخرى.',
+'الخدمة الذكية واقفة دلوقتي. جرّب بعد شوية.':'الخدمة الذكية متوقفة الآن. حاول بعد قليل.',
+'الخدمة الذكية واقفة دلوقتي. اكتب الاسم بإيدك.':'الخدمة الذكية متوقفة الآن. اكتب الاسم بنفسك.',
+'الخدمة الذكية واقفة دلوقتي، بجرّب تاني...':'الخدمة الذكية متوقفة الآن، أحاول مرة أخرى...',
+'الخدمة الذكية واقفة دلوقتي. دوس هنا عشان تجرّب تاني':'الخدمة الذكية متوقفة الآن. اضغط هنا لتحاول مرة أخرى',
+'بسمع... الردود الذكية واقفة دلوقتي':'أسمع... الردود الذكية متوقفة الآن',
+'شغّال':'يعمل',
+'بدالك بيعيد أبطأ...':'بدالك يعيد ببطء...',
+'لأ':'لا',
+'ماما':'أمي',
+'لو شغلك أو جمعيتك إدّتك كود، اكتبه هنا.':'إذا أعطتك جهة عملك أو جمعيتك كودًا، اكتبه هنا.',
+'الموبايل ده متفعّل مع {co}.':'هذا الهاتف مفعّل مع {co}.',
+'خلصت مهام الشهر ده':'انتهت مهام هذا الشهر',
+'فاضلك {n} مهمة الشهر ده':'باقي لك {n} مهمة هذا الشهر',
+'مهامك الشهر ده: {u} من {l}. بتتجدد يوم {d}. الطوارئ مش بتتحسب، وكل مرة تفتح فيها المحادثة العامة بتتحسب مهمة.':'مهامك هذا الشهر: {u} من {l}. تتجدد يوم {d}. الطوارئ لا تُحسب، وكل مرة تفتح فيها المحادثة العامة تُحسب مهمة.',
+'استخدمت الـ {n} مهمة بتوعك مع {co} الشهر ده.':'استخدمت {n} مهمة مع {co} هذا الشهر.',
+'استخدمت الـ {n} مهمة المجانية بتاعة الشهر ده.':'استخدمت {n} مهمة مجانية هذا الشهر.',
+' هيرجعوا تاني يوم {d}.':' تعود يوم {d}.',
+'الطوارئ شغالة في أي وقت. والمحادثة العامة بتفضل تكتب الكلام، بس من غير ردود ذكية.':'الطوارئ تعمل في أي وقت. والمحادثة العامة تستمر في كتابة الكلام، لكن بدون ردود ذكية.',
+'بتأكد من الكود...':'أتأكد من الكود...',
+'اتفعّل ✓ الموبايل ده بقى مع {co}.':'تم التفعيل ✓ هذا الهاتف الآن مع {co}.',
+'الجهة دي':'هذه الجهة',
+'الكود ده مش صح. اتأكد منه واكتبه تاني.':'هذا الكود غير صحيح. تأكد منه واكتبه مرة أخرى.',
+'اشتراك الكود ده خلص. كلّم الجهة اللي إدّتك الكود.':'اشتراك هذا الكود انتهى. تواصل مع الجهة التي أعطتك الكود.',
+'الكود ده وصل لأقصى عدد موبايلات. كلّم الجهة اللي إدّتك الكود.':'وصل هذا الكود إلى أقصى عدد من الهواتف. تواصل مع الجهة التي أعطتك الكود.',
+'جربت كتير. استنى ساعة وجرّب تاني.':'حاولت كثيرًا. انتظر ساعة وحاول مرة أخرى.',
+'مقدرتش أتأكد من الموبايل. جرّب تاني بعد شوية.':'لم أستطع التأكد من الهاتف. حاول مرة أخرى بعد قليل.',
+'اللي قدامك ممكن يشاورلك عليها. دوس على الكلمة، وهنبعتها هي والجملة لفريق بدالك عشان نصلّح نطقها. مش هيتبعت أي حاجة تانية.':'يمكن للشخص أمامك أن يشير إليها. اضغط على الكلمة، وسنرسلها مع الجملة لفريق بدالك لنصلح نطقها. لن يُرسل أي شيء آخر.',
+'وصل ✓ شكراً. هنصلّح نطقها.':'وصلت ✓ شكرًا. سنصلح نطقها.',
+'مقدرتش أبعت دلوقتي. جرّب تاني.':'لم أستطع الإرسال الآن. حاول مرة أخرى.',
+'أيوه':'نعم',
+'مش متوفر هنا':'غير متوفر هنا',
+'استنى شوية':'انتظر قليلًا',
+'خلي بالك':'انتبه',
+'بيسألك':'يسألك',
+'مش عارف':'لا أعرف',
+'بيبدأ...':'يبدأ...',
+'صاحب الموبايل أصم، وأنا مساعده. اتكلم عادي وأنا هوصّل كلامك.':'صاحب الهاتف أصم، وأنا مساعده. تكلم بشكل عادي وأنا أوصل كلامك.',
+'الصورة اللي صوّرها صاحب الموبايل':'الصورة التي صوّرها صاحب الهاتف',
+'اللي قدامك بيقول دلوقتي':'الشخص أمامك يقول الآن',
+'آخر كلام قاله اللي قدامك':'آخر كلام قاله الشخص أمامك',
+'الموبايل ده بيسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، وبيصرف نت أكتر شوية.':'هذا الهاتف يسمع عن طريق سيرفر بدالك، فيجب وجود إنترنت، ويستهلك بيانات أكثر قليلًا.',
+'لأ، استنى':'لا، انتظر',
+'اكتب اللي عايز بدالك يقوله أو يعرفه':'اكتب ما تريد أن يقوله بدالك أو يعرفه',
+'ابعت':'أرسل',
+'ماساعدنيش':'لم يساعدني',
+'مش عايز':'لا أريد',
+'مش محتاج':'لا أحتاج',
+'📅 ضيفه لتقويم الموبايل':'📅 أضفه إلى تقويم الهاتف',
+'مفهمش اللي قدامي':'لم يفهم الشخص أمامي',
+'الصوت مش واضح':'الصوت غير واضح',
+'قال حاجة غلط':'قال شيئًا خطأ',
+'حاجة تانية':'شيء آخر',
+'ابعت الملخص':'أرسل الملخص',
+'أنا هكتب':'سأكتب',
+'اللي قدامك':'الشخص أمامك',
+'إنت قررت':'أنت قررت',
+'بسمع اللي قدامك...':'أسمع الشخص أمامك...',
+'بدالك بيفكر...':'بدالك يفكر...',
+'النت فاصل. دوس هنا عشان تجرّب تاني':'الإنترنت مقطوع. اضغط هنا لتحاول مرة أخرى',
+'النت ضعيف، بجرّب تاني...':'الإنترنت ضعيف، أحاول مرة أخرى...',
+'تختار إيه؟':'ماذا تختار؟',
+'بسمع لو فيه كلام تاني · دوس إنهاء لما تخلص':'أسمع إن كان هناك كلام آخر · اضغط إنهاء عندما تنتهي',
+'بدالك بيتكلم...':'بدالك يتكلم...',
+'راجع الجملة، ودوس «قوله»':'راجع الجملة، ثم اضغط «قلها»',
+'(صاحب الموبايل وقّف الجملة دي ومتقالتش: {s})':'(صاحب الهاتف أوقف هذه الجملة ولم تُقل: {s})',
+'الجملة متقالتش. اكتب اللي عايز بدالك يقوله':'لم تُقل الجملة. اكتب ما تريد أن يقوله بدالك',
+'السماع وقف. دوس هنا عشان أسمع تاني':'توقف السماع. اضغط هنا لأسمع مرة أخرى',
+'اكتب العلامة المميزة (مثلاً: جنب مسجد الحصري، 6 أكتوبر)':'اكتب العلامة المميزة (مثلًا: بجوار مسجد الحصري، 6 أكتوبر)',
+'اكتب وابعت، وبدالك هيقوله':'اكتب وأرسل، وبدالك يقوله',
+'اكتب العنوان اللي عايز توريه للي قدامك على الخريطة':'اكتب العنوان الذي تريد أن تعرضه على الخريطة للشخص أمامك',
+'قبل أول مهمة:\n\nعشان بدالك يخلّص المهمة، الكلام اللي بيتقال قدامك بيتحول لكتابة بخدمة المتصفح (Google أو Apple)، وبعدها بيتبعت هو وطلبك واسمك والحساسية والتأمين لو كتبتهم لخدمة ذكاء اصطناعي (Claude من Anthropic)، والجمل اللي بدالك هيقولها بتتبعت لخدمة الصوت (Telnyx).\n\nلو المهمة نجحت، مفيش حاجة من دي بتتحفظ عندنا. لو حصل خطأ، بنحتفظ بالمحادثة 7 أيام عشان نصلّح التطبيق، وبعدها بتتمسح. وتقدر تمسح بياناتك من الموبايل في أي وقت.\n\nموافق؟':'قبل أول مهمة:\n\nلكي ينجز بدالك المهمة، يتحول الكلام الذي يُقال أمامك إلى كتابة بخدمة المتصفح (Google أو Apple)، ثم يُرسل مع طلبك واسمك والحساسية والتأمين إن كتبتها إلى خدمة ذكاء اصطناعي (Claude من Anthropic)، والجمل التي سيقولها بدالك تُرسل إلى خدمة الصوت (Telnyx).\n\nإذا نجحت المهمة، لا يُحفظ شيء من هذا عندنا. وإذا حدث خطأ، نحتفظ بالمحادثة 7 أيام لنصلح التطبيق، ثم تُمسح. ويمكنك مسح بياناتك من الهاتف في أي وقت.\n\nموافق؟',
+'بدالك محتاج المايك عشان يسمع اللي قدامك. اسمح بالمايك من إعدادات المتصفح ({e})':'بدالك يحتاج الميكروفون ليسمع الشخص أمامك. اسمح بالميكروفون من إعدادات المتصفح ({e})',
+'الموبايل ده مش بيحوّل الكلام لكتابة لوحده.\n\nعشان بدالك يسمع اللي قدامك، صوت كلامه هيتبعت لسيرفر بدالك وخدمة Telnyx تحوّله لكتابة. مفيش حاجة بتتحفظ، بس لازم يكون فيه نت.\n\nموافق؟':'هذا الهاتف لا يحوّل الكلام إلى كتابة وحده.\n\nلكي يسمع بدالك الشخص أمامك، يُرسل صوت كلامه إلى سيرفر بدالك، وخدمة Telnyx تحوّله إلى كتابة. لا يُحفظ شيء، لكن يجب وجود إنترنت.\n\nموافق؟',
+'الموبايل ده مش بيسمع الكلام. استخدم Chrome على أندرويد، أو آخر نسخة على الآيفون. الكتابة شغالة عادي.':'هذا الهاتف لا يسمع الكلام. استخدم Chrome على أندرويد، أو آخر نسخة على الآيفون. الكتابة تعمل بشكل عادي.',
+'الموبايل مش بيسمع عربي. حدّث تطبيق Google وفعّل العربي في «الكتابة بالصوت»':'الهاتف لا يسمع العربية. حدّث تطبيق Google وفعّل العربية في «الكتابة بالصوت»',
+'المايك مشغول في تطبيق تاني. اقفله ودوس هنا':'الميكروفون مشغول في تطبيق آخر. أغلقه ثم اضغط هنا',
+'السماع محتاج نت. اتأكد من النت ودوس هنا':'السماع يحتاج إلى إنترنت. تأكد من الإنترنت ثم اضغط هنا',
+'السماع عن طريق السيرفر وصل لحده النهارده. اكتب، أو دوس هنا تجرّب تاني':'وصل السماع عن طريق السيرفر إلى حده اليوم. اكتب، أو اضغط هنا لتحاول مرة أخرى',
+'💊 أفكّرك قبل ما {m} يخلص؟ العلبة بتكفيك قد إيه؟':'💊 هل أذكّرك قبل أن ينتهي {m}؟ كم يومًا تكفيك العلبة؟',
+'✓ هفكّرك يوم {d}، قبل ما يخلص بـ 3 أيام.':'✓ سأذكّرك يوم {d}، قبل أن ينتهي بثلاثة أيام.',
+'افتح بدالك ودوس اطلبه تاني':'افتح بدالك واضغط «اطلبه مرة أخرى»',
+'اطلبه تاني':'اطلبه مرة أخرى',
+'أوجمنتين فيه بنسلين، وإنت عندك حساسية منه. أسأله على بديل؟':'أوجمنتين فيه بنسلين، وعندك حساسية منه. هل أسأله عن بديل؟',
+'أيوه، اسأله على بديل':'نعم، اسأله عن بديل',
+'لأ، خده':'لا، اشترِه',
+'اشتريت أوجمنتين 1 جرام بـ 180 جنيه. تنبيه: فيه بنسلين وإنت عندك حساسية منه.':'اشتريت أوجمنتين 1 جرام بـ 180 جنيهًا. تنبيه: فيه بنسلين وعندك حساسية منه.',
+'أيوه، خده':'نعم، اشترِه',
+'لأ، شكراً':'لا، شكرًا',
+'اشتريت كلاسيد 500 بـ 90 جنيه بدل أوجمنتين، لأنه فيه بنسلين. الجرعة: قرص كل 12 ساعة لمدة 7 أيام.':'اشتريت كلاسيد 500 بـ 90 جنيهًا بدل أوجمنتين، لأن فيه بنسلين. الجرعة: قرص كل 12 ساعة لمدة 7 أيام.',
+'مشتريتش حاجة. الصيدلي اقترح كلاسيد 500 بـ 90 جنيه بديل لأوجمنتين.':'لم تشترِ شيئًا. اقترح الصيدلي كلاسيد 500 بـ 90 جنيهًا بديلًا عن أوجمنتين.',
+'اتحضّر {n} من {m}، جرّب تاني':'تم تجهيز {n} من {m}، حاول مرة أخرى',
+'دوس "ابدأ"، واسند الموبايل.':'اضغط "ابدأ"، وأسند الهاتف.',
+'خلصت مهام الشهر: الكلام هيفضل يتكتب، من غير ردود ذكية':'انتهت مهام الشهر: الكلام سيستمر مكتوبًا، بدون ردود ذكية',
+'✨ بيجهّز ردود...':'✨ يجهّز الردود...',
+'السماع وقف. دوس هنا':'توقف السماع. اضغط هنا',
+'هتدفع إزاي؟':'كيف ستدفع؟',
+'بدالك هيقول طريقة الدفع للي قدامك':'بدالك سيقول طريقة الدفع للشخص أمامك',
+'هدفع {p}':'سأدفع {p}',
+'بدالك بيساعدك تطلب المساعدة، لكنه مش بديل عن الإسعاف والشرطة. لو تقدر، اتصل بنفسك أو خلّي حد جنبك يتصل.':'بدالك يساعدك على طلب المساعدة، لكنه ليس بديلًا عن الإسعاف والشرطة. إذا استطعت، اتصل بنفسك أو اطلب من شخص بجانبك أن يتصل.',
+'إيه اللي حصل؟':'ماذا حدث؟',
+'بيحدد مكانك...':'يحدد مكانك...',
+'اعرض للناس اللي حواليك':'اعرض للناس حولك',
+'ابعت لأهلي':'أرسل لأهلي',
+'شغّل السبيكر وارجع هنا ودوس «اتكلم دلوقتي». الرد مش هيتكتب، فابعت لأهلك كمان':'شغّل مكبر الصوت ثم ارجع هنا واضغط «تكلم الآن». الرد لن يُكتب، فأرسل لأهلك أيضًا',
+'اللي بدالك هيقوله:':'ما سيقوله بدالك:',
+'🔊 اتكلم دلوقتي':'🔊 تكلم الآن',
+'لو الكلام ما طلعش في المكالمة، حط الموبايل قريب من السماعة ودوس تاني.':'إذا لم يصل الكلام إلى المكالمة، قرّب الهاتف من السماعة واضغط مرة أخرى.',
+'نوع تاني من الطوارئ':'نوع آخر من الطوارئ',
+'رسالة لـ999 (لازم تسجّل الأول: ابعت register لـ999)':'رسالة إلى 999 (يجب التسجيل أولًا: أرسل register إلى 999)',
+'🔇 وقّف الإنذار':'🔇 أوقف الإنذار',
+'🔦 وقّف الفلاش':'🔦 أوقف الفلاش',
+'الفلاش مش مدعوم':'الفلاش غير مدعوم',
+'الفلاش مش متاح':'الفلاش غير متاح',
+'تهت ومحتاج حد':'ضللت الطريق وأحتاج مساعدة',
+'فيه حريق ومحتاج المطافي':'يوجد حريق وأحتاج الإطفاء',
+'فيه ريحة غاز أو مشكلة كهربا خطيرة':'توجد رائحة غاز أو مشكلة كهرباء خطيرة',
+'لسه ما كتبتش بياناتك. ضيف فصيلة الدم والحساسية وأرقام أهلك عشان تظهر للمسعفين.':'لم تكتب بياناتك بعد. أضف فصيلة الدم والحساسية وأرقام أهلك لتظهر للمسعفين.',
+'الموبايل مش بيدّي المكان. اكتب عنوانك في بياناتي.':'الهاتف لا يعطي المكان. اكتب عنوانك في بياناتي.',
+'ما قدرتش أحدد المكان. اسمح بالموقع، وهستخدم العنوان المكتوب في بياناتك.':'لم أستطع تحديد المكان. اسمح بالموقع، وسأستخدم العنوان المكتوب في بياناتك.',
+'ضيف أرقام أهلك في بياناتي الأول':'أضف أرقام أهلك في بياناتي أولًا',
+'ضيف رقم طوارئ واحد على الأقل في بياناتي.':'أضف رقم طوارئ واحدًا على الأقل في بياناتي.',
+'دوس "ابدأ" وسيب الموبايل في مكان واضح.':'اضغط "ابدأ" واترك الهاتف في مكان واضح.',
+'🎓 علّم بدالك صوت من بيتك':'🎓 علّم بدالك صوتًا من بيتك',
+'لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس "سجّل"، وشغّل الصوت جنب الموبايل.':'إذا لم يتعرف بدالك على جرس بيتك أو هاتفك، علّمه مرة واحدة: اختر الصوت، واضغط "سجّل"، وشغّل الصوت بجانب الهاتف.',
+'لسه مفيش تنبيهات.':'لا توجد تنبيهات بعد.',
+'خلي الصفحة دي مفتوحة. بدالك بيحاول يخلي الشاشة منوّرة عشان يفضل سامع. التعرف على الأصوات بيحصل على الموبايل نفسه، ومفيش أي صوت بيتبعت لبرّه.':'اترك هذه الصفحة مفتوحة. بدالك يحاول إبقاء الشاشة مضيئة ليستمر في السماع. التعرف على الأصوات يتم على الهاتف نفسه، ولا يُرسل أي صوت إلى الخارج.',
+'التليفون':'الهاتف',
+'بيجهّز...':'يجهّز...',
+'بيحمّل موديل الأصوات، ثواني.':'يحمّل نموذج الأصوات، ثوانٍ قليلة.',
+'مفيش أصوات مهمة دلوقتي.':'لا توجد أصوات مهمة الآن.',
+'اتأكد من النت وجرّب تاني.':'تأكد من الإنترنت وحاول مرة أخرى.',
+'🎙️ شغّل الصوت دلوقتي جنب الموبايل... {n}':'🎙️ شغّل الصوت الآن بجانب الهاتف... {n}',
+'ما سمعتش صوت واضح. قرّب الموبايل من الصوت وجرّب تاني.':'لم أسمع صوتًا واضحًا. قرّب الهاتف من الصوت وحاول مرة أخرى.',
+'✅ اتعلمته! من دلوقتي لما الصوت ده يتكرر بدالك هينبّهك. جرّبه مرة كمان عشان تتأكد.':'✅ تعلمته! من الآن، عندما يتكرر هذا الصوت سينبّهك بدالك. جرّبه مرة أخرى لتتأكد.',
+'بيشغّل الكاميرا...':'يشغّل الكاميرا...',
+'ابعت الجملة':'أرسل الجملة',
+'سجّل كل إشارة 3 مرات على الأقل. الإشارات بتتحفظ على الموبايل ده بس.':'سجّل كل إشارة 3 مرات على الأقل. الإشارات تُحفظ على هذا الهاتف فقط.',
+'لسه مفيش إشارات':'لا توجد إشارات بعد',
+'بيحمّل الموديل...':'يحمّل النموذج...',
+'مش متعرف عليها':'لم أتعرف عليها',
+'مفيش إيد قدام الكاميرا':'لا توجد يد أمام الكاميرا',
+'الكاميرا لسه ما اشتغلتش':'الكاميرا لم تعمل بعد',
+'بيسجل: {l} ({n})':'يسجل: {l} ({n})',
+'اتسجلت ✓ سجّلها مرتين كمان':'سُجلت ✓ سجّلها مرتين أخريين',
+'ثبّت بَدالَك: دوس زرار المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»':'ثبّت بَدالَك: اضغط زر المشاركة ⬆️ في الأسفل، ثم «إضافة إلى الشاشة الرئيسية»',
+'الدواء ده سعره كام؟':'كم سعر هذا الدواء؟',
+'دوس في أي حتة عشان تقفل':'اضغط في أي مكان للإغلاق',
+'بدالك يكتب الطلب للصيدلية على واتساب بتاعك، ويقرالك ردهم، حتى لو كان رسالة صوتية.':'بدالك يكتب الطلب للصيدلية على واتساب، ويقرأ لك ردهم، حتى لو كان رسالة صوتية.',
+'بيجهّز':'يجهّز',
+'اكتب اللي عايز تقوله للصيدلية':'اكتب ما تريد أن تقوله للصيدلية',
+'افتح واتساب وابعت':'افتح واتساب وأرسل',
+'واتساب هيفتح والرسالة مكتوبة. دوس إرسال هناك، وارجع لبدالك.':'سيفتح واتساب والرسالة مكتوبة. اضغط إرسال هناك، ثم ارجع إلى بدالك.',
+'لما يردّوا على واتساب: دوس مطوّل على ردهم ← مشاركة ← بَدالَك. أو انسخه وارجع هنا.':'عندما يردون على واتساب: اضغط مطولًا على ردهم ← مشاركة ← بَدالَك. أو انسخه وارجع هنا.',
+'رقم الصيدلية مش مظبوط. اكتبه زي 01xxxxxxxxx':'رقم الصيدلية غير صحيح. اكتبه مثل 01xxxxxxxxx أو 9715xxxxxxxx',
+'قبل أول طلب:\n\nعشان بدالك يكتب الرسايل ويفهم رد الصيدلية، طلبك والعنوان ورسايل الصيدلية اللي بتلصقها أو بتشاركها بتتبعت لخدمة ذكاء اصطناعي (Claude من Anthropic)، والرسايل الصوتية بتتبعت لخدمة تحويل الصوت لكلام (Telnyx).\n\nالرسايل للصيدلية بتطلع من واتساب بتاعك، وإنت اللي بتدوس إرسال. لو المهمة نجحت، مفيش حاجة بتتحفظ عندنا. لو حصل خطأ، بنحتفظ بالمحادثة 7 أيام عشان نصلّح التطبيق، وبعدها بتتمسح.\n\nموافق؟':'قبل أول طلب:\n\nلكي يكتب بدالك الرسائل ويفهم رد الصيدلية، يُرسل طلبك والعنوان ورسائل الصيدلية التي تلصقها أو تشاركها إلى خدمة ذكاء اصطناعي (Claude من Anthropic)، والرسائل الصوتية إلى خدمة تحويل الصوت إلى نص (Telnyx).\n\nالرسائل للصيدلية تخرج من واتساب الخاص بك، وأنت من يضغط إرسال. إذا نجحت المهمة، لا يُحفظ شيء عندنا. وإذا حدث خطأ، نحتفظ بالمحادثة 7 أيام لنصلح التطبيق، ثم تُمسح.\n\nموافق؟',
+'إنت بعت':'أنت أرسلت',
+'ابعت (تجربة من غير واتساب)':'أرسل (تجربة بدون واتساب)',
+'بدالك بيكتب...':'بدالك يكتب...',
+'النت ضعيف ومقدرتش أكمّل. جرّب تاني.':'الإنترنت ضعيف ولم أستطع الإكمال. حاول مرة أخرى.',
+'مقدرتش أقرا المنسوخ. الصق ردهم هنا (دوس مطوّل ← لصق)':'لم أستطع قراءة المنسوخ. الصق ردهم هنا (اضغط مطولًا ← لصق)',
+'تلغي الطلب ده؟':'هل تلغي هذا الطلب؟',
+'مفيش طلب مفتوح. ابدأ طلب جديد، وبعدين شارك رد الصيدلية لبدالك.':'لا يوجد طلب مفتوح. ابدأ طلبًا جديدًا، ثم شارك رد الصيدلية مع بدالك.',
+'الصيدلية بعتت رسالة صوتية، وبتقول: كونكور 5 للأسف مش متوفر دلوقتي، والبديل المتاح بيزوكور 5 بنفس المادة الفعالة بـ 60 جنيه، وتوصيل خلال ساعة.':'الصيدلية أرسلت رسالة صوتية، وتقول: كونكور 5 غير متوفر الآن للأسف، والبديل المتاح بيزوكور 5 بنفس المادة الفعالة بـ 60 جنيهًا، والتوصيل خلال ساعة.',
+'الصيدلية بتقول إن كونكور 5 للأسف مش متوفر، والبديل المتاح بيزوكور 5 بنفس المادة الفعالة وسعره 60 جنيه.':'الصيدلية تقول إن كونكور 5 غير متوفر للأسف، والبديل المتاح بيزوكور 5 بنفس المادة الفعالة وسعره 60 جنيهًا.',
+'هاخد البديل':'سآخذ البديل',
+'اسألهم على بديل تاني':'اسألهم عن بديل آخر',
+'علبة بيزوكور 5 (بديل كونكور 5) خرجت مع الطيار من {p}. هتوصل خلال ساعة، والسعر 60 جنيه كاش عند الاستلام.':'علبة بيزوكور 5 (بديل كونكور 5) خرجت مع المندوب من {p}. ستصل خلال ساعة، والسعر 60 جنيهًا نقدًا عند الاستلام.',
+'اكتب اللي عايز بدالك يقوله':'اكتب ما تريد أن يقوله بدالك',
+'اكتب عايز بدالك يقول إيه في المكالمة.':'اكتب ما تريد أن يقوله بدالك في المكالمة.',
+'الخط اتقفل عشان الرد اتأخر، وبدالك قالهم إننا هنكلمهم تاني.':'أُغلق الخط لأن الرد تأخر، وقال لهم بدالك إننا سنتصل مرة أخرى.',
+'الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567':'هذا الرقم غير كامل. اكتبه كاملًا، مثلًا 01001234567 أو +971501234567',
+'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.':'هذا الرقم غير مسموح. تأكد منه وحاول مرة أخرى.',
+'المكالمة خلصت · بدالك بيقفل الخط':'انتهت المكالمة · بدالك يغلق الخط',
+'المكالمة شغالة · بدالك بيسمع':'المكالمة جارية · بدالك يسمع',
+'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.':'لم تتم المكالمة. تأكد من الرقم وحاول مرة أخرى.',
+'النت ضعيف، بحاول تاني...':'الإنترنت ضعيف، أحاول مرة أخرى...',
+'بيتصل...':'يتصل...',
+'بيرن... مستني حد يرد':'يرن... في انتظار الرد',
+'بيقفل المكالمة...':'يغلق المكالمة...',
+'خدمة المكالمات مشغولة النهارده. جرّب بكرة.':'خدمة المكالمات مشغولة اليوم. حاول غدًا.',
+'قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. الكلام بيتمسح من عندنا ومن عندهم بعد المكالمة بدقيقتين بالكتير، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه.\n\nموافق؟':'قبل أول مكالمة:\n\nسيتصل بدالك بهذا الرقم، ويقول في البداية إنه مساعد بالذكاء الاصطناعي يتكلم نيابةً عنك.\n\nالكلام يمر على شركة الاتصالات ومساعدها الصوتي ليُقال ويُكتب. المساعد يأخذ اسمك وهدف المكالمة فقط، وأي شيء آخر يسألك عنه أولًا.\n\nالمكالمة لا تُسجَّل. يُمسح الكلام من عندنا ومن عندهم بعد المكالمة بدقيقتين على الأكثر، وإذا حدث خطأ نحتفظ به 7 أيام لنصلحه.\n\nموافق؟',
+'المكالمة خلصت · بيجيب آخر الكلام...':'انتهت المكالمة · يجلب آخر الكلام...',
+'مقدرتش أبعت. جرّب تاني.':'لم أستطع الإرسال. حاول مرة أخرى.',
+'بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'الاستقبال على رقم أمريكي لحين الربط مع شركة الاتصالات.',
+'المساعد بيرد لوحده':'المساعد يرد وحده',
+'استنى لحظة':'انتظر لحظة',
+'ابعت رسالة':'أرسل رسالة',
+'التطبيق بيرد بالنيابة عنك.':'التطبيق يرد نيابةً عنك.',
+'المتصل بيتقاله إنه مساعد آلي.':'يعرف المتصل أنه مساعد آلي.',
+'كلامه بيظهر لك مكتوب.':'يظهر لك كلامه مكتوبًا.',
+'النص بيتمسح بعد المكالمة بدقيقتين بالكتير.':'يُمسح النص بعد المكالمة بدقيقتين على الأكثر.',
+'لو حصل خطأ، بنحتفظ بيه 7 أيام عشان نصلّحه.':'إذا حدث خطأ، نحتفظ به 7 أيام لنصلحه.',
+'اللي عايز يكلمك يتصل بالرقم ده:':'من يريد أن يكلمك يتصل بهذا الرقم:',
+'مستني مكالمة...':'في انتظار مكالمة...',
+'الاستقبال وقف. دوس «ابدأ» تاني.':'توقف الاستقبال. اضغط «ابدأ» مرة أخرى.',
+'حد بيتصل بيك!':'شخص يتصل بك!',
+'بيرد على المكالمة...':'يرد على المكالمة...',
+'مفيش رقم متاح دلوقتي. جرّب بعد شوية.':'لا يوجد رقم متاح الآن. حاول بعد قليل.',
+'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.':'الاستقبال غير متاح الآن. حاول بعد قليل.',
+'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.':'توجد مكالمة جارية الآن. انتظر حتى تنتهي.',
+'حاول تاني':'حاول مرة أخرى',
+'الاستقبال مقفول دلوقتي. جرّب بعدين.':'الاستقبال مغلق الآن. حاول لاحقًا.',
+'سيب التطبيق مفتوح والشاشة صاحية.':'اترك التطبيق مفتوحًا والشاشة مضيئة.',
+'لو فتحت حاجة تانية، الاستقبال بيقف.':'إذا فتحت شيئًا آخر، يتوقف الاستقبال.',
+'ابدأ تاني':'ابدأ مرة أخرى',
+'بنقفل المكالمة...':'نغلق المكالمة...',
+'المكالمات لسه تجريبية.':'المكالمات ما زالت تجريبية.',
+'الملخص ده على موبايلك بس.':'هذا الملخص على هاتفك فقط.',
+'بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.':'بدالك يتصل الآن بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا فقط.',
+'بدالك بيفكر في الرد...':'بدالك يفكر في الرد...',
+'بدالك محتاج قرارك · الطرف التاني مستني':'بدالك يحتاج قرارك · الطرف الآخر ينتظر',
+'وصلت لأقصى عدد مكالمات النهارده. جرّب بكرة.':'وصلت إلى أقصى عدد من المكالمات اليوم. حاول غدًا.',
+'إنت':'أنت',
+'اتعلمتها ✓ جرّبها دلوقتي':'تعلمتها ✓ جرّبها الآن',
+'اعمل الإشارة دلوقتي ({k} من 3)':'اعمل الإشارة الآن ({k} من 3)',
+'الإشارات القديمة محتاجة تتسجّل تاني بالطريقة الجديدة.':'الإشارات القديمة تحتاج إلى تسجيل جديد بالطريقة الجديدة.',
+'الإشارات اللي بدالك يفهمها هتظهر هنا':'الإشارات التي يفهمها بدالك ستظهر هنا',
+'الكاميرا بتشتغل على الموبايل بس، ومفيش فيديو بيتبعت':'الكاميرا تعمل على الهاتف فقط، ولا يُرسل أي فيديو',
+'الكاميرا شغّالة في تطبيق تاني. اقفله وجرّب تاني.':'الكاميرا تعمل في تطبيق آخر. أغلقه وحاول مرة أخرى.',
+'الكاميرا ما اشتغلتش. اقفل الشاشة دي وافتحها تاني.':'لم تعمل الكاميرا. أغلق هذه الشاشة وافتحها مرة أخرى.',
+'الكاميرا مش متاحة هنا. افتح بدالك من المتصفح (Chrome) بالرابط اللي بيبدأ بـ https':'الكاميرا غير متاحة هنا. افتح بدالك من المتصفح (Chrome) بالرابط الذي يبدأ بـ https',
+'الكاميرا مقفولة. افتح إعدادات المتصفح، واختار «الأذونات» ثم «الكاميرا»، وخليها «سماح». وبعدين اقفل الشاشة دي وافتحها تاني.':'الكاميرا غير مسموحة. افتح إعدادات المتصفح، واختر «الأذونات» ثم «الكاميرا»، واجعلها «سماح». ثم أغلق هذه الشاشة وافتحها مرة أخرى.',
+'برنامج الإشارات ما نزلش. اتأكد إن فيه نت وجرّب تاني. وتقدر تختار بالصور.':'لم يُحمَّل برنامج الإشارات. تأكد من الإنترنت وحاول مرة أخرى. ويمكنك الاختيار بالصور.',
+'بعّد الموبايل شوية عشان راسك وكتافك يبانوا':'أبعد الهاتف قليلًا حتى يظهر رأسك وكتفاك',
+'بيحمّل برنامج الإشارات... (أول مرة بس، محتاج نت)':'يحمّل برنامج الإشارات... (أول مرة فقط، يحتاج إلى إنترنت)',
+'تمسح كل إشاراتك من الموبايل ده؟':'هل تمسح كل إشاراتك من هذا الهاتف؟',
+'جرّب تاني، أو اختار بالصور':'حاول مرة أخرى، أو اختر بالصور',
+'دوس وخليك دايس وإنت بتعمل الإشارة':'اضغط واستمر في الضغط وأنت تعمل الإشارة',
+'كل إشارة بتتسجّل 3 مرات، كل مرة تلت ثواني. الإشارات بتتحفظ على الموبايل ده بس.':'كل إشارة تُسجَّل 3 مرات، كل مرة ثلاث ثوانٍ. الإشارات تُحفظ على هذا الهاتف فقط.',
+'ما اتسجلتش. جرّب تاني في مكان فيه نور':'لم تُسجَّل. حاول مرة أخرى في مكان مضيء',
+'مش فاهمها. جرّب تاني، أو اختار بالصور':'لم أفهمها. حاول مرة أخرى، أو اختر بالصور',
+'مش فاهمها. يمكن واحدة من دول؟':'لم أفهمها. ربما واحدة من هذه؟',
+'مش لاقي كاميرا أمامية في الموبايل ده.':'لم أجد كاميرا أمامية في هذا الهاتف.',
+'مش متأكد. اختار الصح':'لست متأكدًا. اختر الصحيح',
+'مشفتش إيدك. خلّي إيدك جوه الصورة':'لم أرَ يدك. اجعل يدك داخل الصورة',
+'بدالك لسه ما اتعلمش إشارات. علّمه من تحت، أو اختار بالصور':'بدالك لم يتعلم إشارات بعد. علّمه من الأسفل، أو اختر بالصور',
+'موبايل':'هاتف',
+'بيشتغل من غير نت':'يعمل بدون إنترنت',
+'صيدلية: بدالك بيتكلم عنك':'صيدلية: بدالك يتكلم عنك',
+'هيوصلك طلب سحب على موبايلك من فودافون كاش':'سيصلك طلب سحب على هاتفك من فودافون كاش',
+'هتوصلك رسالة من أورانج كاش':'ستصلك رسالة من أورانج كاش',
+'أكّد الطلب من موبايلك بالكود اللي في الرسالة':'أكّد الطلب من هاتفك بالكود الذي في الرسالة',
+'🪪 خلي البطاقة والخط معاك':'🪪 جهّز البطاقة والخط معك',
+'إنت فين؟ (المنطقة)':'أين أنت؟ (المنطقة)',
+'اكتب اسم الدواء أو الحاجة اللي عايزها.':'اكتب اسم الدواء أو الشيء الذي تريده.',
+'المكالمات لسه تجريبية. كل مكالمة بتتحسب مهمة ومكالمة من مكالماتك.':'المكالمات ما زالت تجريبية. كل مكالمة تُحسب مهمة ومكالمة من مكالماتك.',
+'الميزة دي مش في العرض التجريبي.':'هذه الميزة ليست في العرض التجريبي.',
+'بدالك يدوّر على أقرب صيدليات، ويتصل بيهم واحدة ورا التانية لحد ما يلاقي الدواء.':'بدالك يبحث عن أقرب الصيدليات، ويتصل بها واحدة بعد الأخرى حتى يجد الدواء.',
+'بيدوّر...':'يبحث...',
+'دوّر تاني':'ابحث مرة أخرى',
+'فاتح دلوقتي':'مفتوح الآن',
+'مالقيناهوش في الأماكن دي':'لم نجده في هذه الأماكن',
+'مفيش نت. جرّب تاني لما النت يرجع.':'لا يوجد إنترنت. حاول مرة أخرى عندما يعود.',
+'ممكن تدوّر تاني بمنطقة تانية.':'يمكنك البحث مرة أخرى في منطقة أخرى.',
+'وقّف الدور':'أوقف البحث',
+'📞 بدالك يتصل بيهم بالترتيب':'📞 بدالك يتصل بهم بالترتيب',
+'في «دوّر على دواء» آخر كلام المكالمة بيتبعت عشان نعرف الدواء موجود، ومش بيتحفظ.':'في «ابحث عن دواء» يُرسل آخر كلام المكالمة لنعرف هل الدواء موجود، ولا يُحفظ.',
+'الخدمة مشغولة النهارده. جرّب بكرة.':'الخدمة مشغولة اليوم. حاول غدًا.',
+'طلبات كتير ورا بعض. جرّب بعد شوية.':'طلبات كثيرة متتالية. حاول بعد قليل.',
+'مالقيتش أماكن قريبة ليها رقم. جرّب تكتب المنطقة أوضح.':'لم أجد أماكن قريبة لها رقم. اكتب المنطقة بشكل أوضح.',
+'مش واضح إنت عايز إيه. اكتب اسم الدواء بس.':'لم يتضح ما تريد. اكتب اسم الدواء فقط.',
+'⏸ لسه':'⏸ لم يحن دوره',
+'❌ مش عندهم':'❌ غير موجود عندهم',
+'📞 بدالك بيتصل دلوقتي…':'📞 بدالك يتصل الآن…',
+'خلصت مكالماتك المجانية الشهر ده.':'انتهت مكالماتك المجانية هذا الشهر.',
+'خدمة المكالمات مشغولة النهارده.':'خدمة المكالمات مشغولة اليوم.',
+'خلصت مهامك المجانية الشهر ده.':'انتهت مهامك المجانية هذا الشهر.',
+'قبل أول مرة:\n\nبدالك هيدوّر على النت على أقرب أماكن عندها اللي إنت عايزه. اللي كتبته والمنطقة بيتبعتوا لخدمة ذكاء اصطناعي (Claude من Anthropic) عشان تدوّر.\n\nمفيش مكالمة بتتعمل غير لما تدوس «اتصل». وبعد كل مكالمة، آخر كلامها بيتبعت للخدمة دي عشان تعرف لو الدواء موجود، ومش بيتحفظ.\n\nموافق؟':'قبل أول مرة:\n\nسيبحث بدالك على الإنترنت عن أقرب أماكن عندها ما تريد. ما كتبته والمنطقة يُرسلان إلى خدمة ذكاء اصطناعي (Claude من Anthropic) للبحث.\n\nلا تتم أي مكالمة إلا عندما تضغط «اتصل». وبعد كل مكالمة، يُرسل آخر كلامها إلى هذه الخدمة لتعرف هل الدواء موجود، ولا يُحفظ.\n\nموافق؟',
+'تاني':'مرة أخرى',
+'كلام اللي قدامك بالإشارة':'كلام الشخص أمامك بالإشارة',
+'مفيش إشارة للكلام ده لسه':'لا توجد إشارة لهذا الكلام بعد',
+'لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'لا توجد جمل بعد. اكتب جملة وأضفها، أو اختر واحدة من هذه:',
+'الجملة دي موجودة.':'هذه الجملة موجودة.',
+'الكلمة دي موجودة.':'هذه الكلمة موجودة.',
+'بدالك هيقول كده. تقدر تعدّل:':'سيقول بدالك هذا. يمكنك التعديل:',
+'النت ضعيف. سيبت كلامك زي ما هو.':'الإنترنت ضعيف. تركت كلامك كما هو.',
+'بدالك سابها زي ما هي':'بدالك تركها كما هي',
+'عندك 10 أدوية. امسح واحد الأول.':'عندك 10 أدوية. امسح واحدًا أولًا.',
+'اتأكد من الاسم، القراية ممكن تغلط.':'تأكد من الاسم، فقد تخطئ القراءة.',
+'بقرا الاسم...':'أقرأ الاسم...',
+'ما قدرتش أقرا الاسم. اكتبه بإيدك.':'لم أستطع قراءة الاسم. اكتبه بنفسك.',
+'مكالمة جاية (تجريبي)':'مكالمة واردة (تجريبي)',
+'مكالمة جاية':'مكالمة واردة',
+'اتنسخ ✓':'تم النسخ ✓',
+'فاضل {t}':'باقي {t}',
+'الاستقبال خلص.':'انتهى الاستقبال.',
+'الاستقبال وقف لما خرجت من التطبيق.':'توقف الاستقبال عندما خرجت من التطبيق.',
+'البوّاب':'حارس العمارة',
+'أهلاً بيك في بَدالَك':'أهلًا بك في بَدالَك',
+'✅ يلا نبدأ':'✅ هيا نبدأ',
+'تنبيهات الأصوات مقفولة · شغّلها':'تنبيهات الأصوات متوقفة · شغّلها',
+'تنبيهات الأصوات شغالة':'تنبيهات الأصوات تعمل',
+'الورق المطلوب':'الأوراق المطلوبة',
+'بقرا الصورة...':'أقرأ الصورة...',
+'مقفول':'مغلق',
+'كلمة اتنطقت غلط؟':'هل نُطقت كلمة خطأ؟',
+'أنهي كلمة اتنطقت غلط؟':'أي كلمة نُطقت خطأ؟',
+'ببعت...':'أرسل...',
+'افتح الخريطة ووريهاله':'افتح الخريطة وأرها له',
+'محتاج ورق':'يحتاج أوراقًا',
+'اتأكد الأول:':'تأكد أولًا:',
+'قوله':'قلها',
+'بدالك محتاج قرارك':'بدالك يحتاج قرارك',
+'وقّفت الجملة، ومتقالتش':'أوقفت الجملة، ولم تُقل',
+'المايك مقفول. اسمح بيه من إعدادات المتصفح':'الميكروفون مغلق. اسمح به من إعدادات المتصفح',
+'اكتب العنوان أو اسم المكان والمنطقة (مثلاً: شارع التحرير، الدقي)':'اكتب العنوان أو اسم المكان والمنطقة (مثلًا: شارع التحرير، الدقي)',
+'💊 {m} قرب يخلص - اطلبه من بدالك':'💊 {m} قارب على الانتهاء - اطلبه من بدالك',
+'{m} قرب يخلص':'{m} قارب على الانتهاء',
+'بسمع...':'أسمع...',
+'المايك مقفول ({e}). اسمح بيه من إعدادات المتصفح':'الميكروفون مغلق ({e}). اسمح به من إعدادات المتصفح',
+'فيزا':'بطاقة بنكية',
+'رسالة مكتوبة من غير مكالمة':'رسالة مكتوبة بدون مكالمة',
+'إقفل':'أغلق',
+'تعبان ومحتاج إسعاف':'مريض وأحتاج الإسعاف',
+'ريحة غاز أو كهربا':'رائحة غاز أو كهرباء',
+'مطافي':'إطفاء',
+'كهربا':'كهرباء',
+'📍 مكانك اتحدد (دقة حوالي {m} متر)':'📍 تحدد مكانك (بدقة حوالي {m} متر)',
+'لـ{x}، ومعاها مكانك':'إلى {x}، ومعها مكانك',
+'تمام، شُفت':'تمام، رأيته',
+'بسمع البيت بدالك...':'أسمع البيت بدلًا منك...',
+'ما اشتغلش':'لم يعمل',
+'اسمح بالمايك من إعدادات المتصفح.':'اسمح بالميكروفون من إعدادات المتصفح.',
+'بسمع: {x} ({p}%)':'أسمع: {x} ({p}%)',
+'معنى الإشارة، مثلاً: محتاج دكتور':'معنى الإشارة، مثلًا: أحتاج طبيبًا',
+'جاهز، اعمل إشارة':'جاهز، اعمل الإشارة',
+'الكاميرا ما اشتغلتش، اسمح بالكاميرا من المتصفح':'لم تعمل الكاميرا، اسمح بالكاميرا من المتصفح',
+'ابعتها لبدالك':'أرسلها إلى بدالك',
+'اكتب معنى الإشارة الأول':'اكتب معنى الإشارة أولًا',
+'صوّر الروشتة':'صوّر الوصفة',
+'الشارع ورقم العمارة والدور والمنطقة':'الشارع ورقم المبنى والدور والمنطقة',
+'✍️ اكتبلي الرسالة':'✍️ اكتب لي الرسالة',
+'▶ جرّب طلب تجريبي (من غير صيدلية حقيقية)':'▶ جرّب طلبًا تجريبيًا (بدون صيدلية حقيقية)',
+'⏳ مستنيين رد الصيدلية':'⏳ في انتظار رد الصيدلية',
+'محتاج قرارك':'يحتاج قرارك',
+'مستنيين ردهم':'في انتظار ردهم',
+'بقرا الروشتة...':'أقرأ الوصفة...',
+'اكتب الدواء الأول، أو صوّر الروشتة':'اكتب الدواء أولًا، أو صوّر الوصفة',
+'بقرا رد الصيدلية...':'أقرأ رد الصيدلية...',
+'الرسالة الصوتية كبيرة أوي.':'الرسالة الصوتية كبيرة جدًا.',
+'🎤 بحوّل الرسالة الصوتية لكلام...':'🎤 أحوّل الرسالة الصوتية إلى نص...',
+'مقدرتش أفهم الرسالة الصوتية. ممكن تطلب منهم يكتبوا الرد؟':'لم أستطع فهم الرسالة الصوتية. هل يمكنك أن تطلب منهم كتابة الرد؟',
+'جهزت الرسالة. راجعها ولو تمام ابعتها.':'الرسالة جاهزة. راجعها ثم أرسلها.',
+'الطلب خرج.':'خرج الطلب.',
+'مستنيين الصيدلية.':'في انتظار الصيدلية.',
+'بحضّر الأصوات {n}/{m}...':'أجهّز الأصوات {n}/{m}...',
+'الأصوات جاهزة ✓ (يشتغل من غير نت)':'الأصوات جاهزة ✓ (تعمل بدون إنترنت)',
+'الطرف التاني':'الطرف الآخر',
+'ببعت ردك...':'أرسل ردك...',
+'تنهي المكالمة؟':'هل تنهي المكالمة؟',
+'المكالمة خلصت.':'انتهت المكالمة.',
+'الخط اتقطع.':'انقطع الخط.',
+'المكالمة اتقفلت قبل أي كلام.':'أُغلقت المكالمة قبل أي كلام.',
+'محدش رد على المكالمة.':'لم يرد أحد على المكالمة.',
+'المكالمة اتلغت.':'أُلغيت المكالمة.',
+'✓ المكالمة خلصت':'✓ انتهت المكالمة',
+'المكالمة اتقفلت':'أُغلقت المكالمة',
+'بشوف... ✋':'أنظر... ✋',
+'قصدك أنهي؟':'أيها تقصد؟',
+'نزّل إيدك، وبعدين اعمل الإشارة':'أنزل يدك، ثم اعمل الإشارة',
+'مثلًا: أريد دواء الضغط الموجود في الروشتة':'مثلًا: أريد دواء الضغط الموجود في الوصفة',
+'أريد المضاد الحيوي الموجود في الروشتة':'أريد المضاد الحيوي الموجود في الوصفة',
+'لم أستطع فتح الملف. جرّب صورة للروشتة.':'لم أستطع فتح الملف. جرّب صورة للوصفة.',
+'اسم دواء (مكتوب بس)':'اسم دواء (مكتوب فقط)',
+'وصلت لأقصى عدد ({n}). امسح جملة الأول.':'وصلت إلى أقصى عدد ({n}). امسح جملة أولًا.',
+'وصلت لأقصى عدد ({n}). امسح كلمة الأول.':'وصلت إلى أقصى عدد ({n}). امسح كلمة أولًا.',
+'اتحفظت ✓':'تم الحفظ ✓',
+'اكتب كلامك الأول':'اكتب كلامك أولًا',
+'روح':'اذهب',
+'✓ المهمة خلصت':'✓ انتهت المهمة',
+'بَدالَك ساعدك؟':'هل ساعدك بَدالَك؟',
+'المهمة خلصت.':'انتهت المهمة.',
+'تنهي المهمة؟':'هل تنهي المهمة؟',
+'تمسح {n}؟':'هل تمسح {n}؟',
+'خلاص':'تم',
+'البديل كلاسيد 500 بـ 90 جنيه. قرص كل 12 ساعة لمدة أسبوع. ناخده؟':'البديل كلاسيد 500 بـ 90 جنيهًا. قرص كل 12 ساعة لمدة أسبوع. هل نأخذه؟',
+'اعرض للي قدامي':'اعرض للشخص أمامي',
+'✨ ردود على حسب الكلام':'✨ ردود حسب الكلام',
+'⏸ وقف':'⏸ أوقف',
+'نبّهني لما أسمع':'نبّهني عندما أسمع',
+'علّم بدالك أول إشارة من تحت':'علّم بدالك أول إشارة من الأسفل',
+'تمسح كل الإشارات؟':'هل تمسح كل الإشارات؟',
+'تمسح إشارة «{w}»؟':'هل تمسح إشارة «{w}»؟',
+'🎤 ردّوا برسالة صوتية':'🎤 ردوا برسالة صوتية',
+'✓ الطلب خلص':'✓ انتهى الطلب',
+'خلص':'انتهى',
+'الطلب خلص.':'انتهى الطلب.',
+'15 شارع 9، المعادي، الدور التالت':'15 شارع 9، المعادي، الدور الثالث',
+'🎤 رسالة صوتية من الصيدلية · بدالك حوّلها لكلام':'🎤 رسالة صوتية من الصيدلية · بدالك حوّلها إلى نص',
+'اعتذرت للصيدلية بلطف، والطلب اتلغى.':'اعتذرت للصيدلية بلطف، وأُلغي الطلب.',
+'الخط كان مشغول.':'الخط كان مشغولًا.',
+'من غير تسجيل صوت.':'بدون تسجيل صوت.',
+'شوف':'انظر',
+'▶ جرّب من غير صيدلية حقيقية':'▶ جرّب بدون صيدلية حقيقية',
+'شيل {w}':'احذف {w}',
+'اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»':'اكتب الكلام أولًا، ثم اضغط «اعرض للشخص أمامي»',
+'استفسار عن كارت أو حساب':'استفسار عن بطاقة أو حساب',
+'اكتب العنوان أو الصق لينك اللوكيشن':'اكتب العنوان أو الصق رابط الموقع',
+'طلبت منه يعيد الجملة':'طلبت منه أن يعيد الجملة',
+'قفل':'أغلق',
+'استلم الفلوس من الكاشير':'استلم المال من الكاشير',
+'✅ كمّلت':'✅ أكملت',
+'بفكر في الرد...':'أفكر في الرد...',
+'غالباً قافل':'غالبًا مغلق',
+'كمّل':'أكمل',
+'لقيت {n} أماكن لـ «{w}»:':'وجدت {n} أماكن لـ «{w}»:',
+'لو موجود، يحجزهولي على اسمي':'إذا كان موجودًا، يحجزه باسمي',
+'وحجزوهولك.':'وحجزوه لك.',
+'✅ لقيته عند {p}':'✅ وجدته عند {p}',
+'🔎 دوّر':'🔎 ابحث',
+'⏭ ما اتصلناش':'⏭ لم نتصل',
+'❔ ما عرفناش أكيد':'❔ غير مؤكد',
+'📵 ما ردّوش':'📵 لم يردوا',
+'استقبال المكالمات متاح في نسخة التجربة بس.':'استقبال المكالمات متاح في نسخة التجربة فقط.',
+'كلام الطرف التاني بالإشارة':'كلام الطرف الآخر بالإشارة',
+'↑ فوق':'↑ أعلى',
+'↓ تحت':'↓ أسفل',
+'رجّع كلامي':'أعد كلامي',
+'كلّم {n}: {x}':'اتصل بـ {n}: {x}',
+'الميعاد':'الموعد',
+'الموافقة بالرقم السري بتاع المحفظة، على موبايلك. عندك حوالي دقيقة ونص توافق. الرقم السري ما يتكتبش هنا، ولا يتقال للكاشير.':'الموافقة بالرقم السري للمحفظة على هاتفك. عندك حوالي دقيقة ونصف للموافقة. لا تكتب الرقم السري هنا، ولا تقله للكاشير.',
+'وهتوصلك رسالة من فودافون كاش إن المبلغ اتسحب من المحفظة.':'وستصلك رسالة من فودافون كاش بأن المبلغ سُحب من المحفظة.',
+'وهتوصلك رسالة من اتصالات كاش إن المبلغ اتسحب من المحفظة.':'وستصلك رسالة من اتصالات كاش بأن المبلغ سُحب من المحفظة.',
+'اتصل بالكود اللي في الرسالة وكمّل من موبايلك.':'اتصل بالكود الذي في الرسالة وأكمل من هاتفك.',
+'وهتوصلك رسالة برصيدك الجديد.':'وستصلك رسالة برصيدك الجديد.',
+'الرقم السري على موبايلك مش هنا. لو جالك اتصال صوتي، اطلب من الكاشير يخليها رسالة.':'الرقم السري على هاتفك وليس هنا. إذا جاءك اتصال صوتي، اطلب من الكاشير أن يجعلها رسالة.',
+'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'لهجة كلام بدالك تختارها من شاشة المكالمة.',
+'بدالك يتصل بالرقم ويتكلم بالنيابة عنك، وكلام الطرف التاني يظهر لك مكتوب.':'بدالك يتصل ويتكلم نيابةً عنك، وترى الرد مكتوبًا.',
+'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'الاتصال من رقم أمريكي لحين الربط مع شركة الاتصالات.',
+'رقم التليفون':'رقم الهاتف',
+'عايز بدالك يقول إيه؟':'ماذا يقول بدالك؟',
+'مثلاً: عايز أحجز كشف عند دكتور العظام بكرة':'مثال: أريد حجز كشف عند طبيب العظام غدًا',
+'المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي':'المكالمة لا تُسجَّل، وبدالك يعرّف نفسه كمساعد ذكي.',
+'اسألني قبل ما ترد':'اسألني قبل الرد',
+'رد بدالي على طول':'الرد نيابةً عني',
+'مين يرد؟':'من يرد؟',
+'رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح':'رقم تجريبي لحين الربط مع شركة الاتصالات'};
+const AR_HTML={wList:'<li>بَدالَك <b>مجاني</b>.</li><li>كلامك <b>لا يُحفظ</b> إذا نجحت المهمة. وإذا حدث خطأ، يُمسح بعد 7 أيام. <a href="privacy.html">اقرأ صفحة الخصوصية</a></li><li>الطوارئ في بدالك <b>مساعدة</b>، وليست بديلًا عن الإسعاف أو الشرطة.</li><li>إذا كان عمرك <b>أقل من 18</b>، يجب أن يوافق أهلك.</li>'};
 function tx(en,s,v,g){let r=(en&&EN[s]!=null)?EN[s]:(!en&&g&&GU[s]!=null)?GU[s]:s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);return r}
-function tr(s,v){return tx(UI==='en',s,v,GULF)}
+function tr(s,v){return UI!=='en'&&AR[s]!=null?tx(false,AR[s],v,false):tx(UI==='en',s,v,GULF)}
+/* a ready sentence that Badalak says or writes for the user: in the chosen dialect */
+function trS(s,v){return tx(UI==='en',s,v,GULF)}
 function trH(s,v){const L=typeof LANG!=='undefined'?LANG:'';return tx(L==='en-US',s,v,L?L==='ar-SA':GULF)}
-function trDom(root){if(UI!=='en'&&!GULF)return;const EN=UI==='en'?window.EN_MAP:GU,EN_HTML=UI==='en'?window.EN_HTML_MAP:GU_HTML;
+function trDom(root){const EN=UI==='en'?window.EN_MAP:Object.assign({},GULF?GU:null,AR),EN_HTML=UI==='en'?window.EN_HTML_MAP:AR_HTML;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const L=[];while(w.nextNode())L.push(w.currentNode);
  L.forEach(n=>{const v=n.nodeValue,k=v.trim();if(k&&EN[k]!=null)n.nodeValue=v.replace(k,EN[k])});
@@ -1980,7 +2473,7 @@ function trDom(root){if(UI!=='en'&&!GULF)return;const EN=UI==='en'?window.EN_MAP
  root.querySelectorAll('[data-i18n]').forEach(e=>{const h=EN_HTML[e.dataset.i18n];if(h!=null)e.innerHTML=h});
  if(UI==='en')root.querySelectorAll('a[href="privacy.html"]').forEach(a=>a.setAttribute('href','privacy.html#en'))}
 window.EN_MAP=EN;window.EN_HTML_MAP=EN_HTML;
-if(UI==='en'){document.title='Badalak';trDom(document.body)}else if(GULF)trDom(document.body)
+if(UI==='en')document.title='Badalak';trDom(document.body);
 document.documentElement.classList.add('tr');
 </script>
 <script>
@@ -2042,13 +2535,18 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 /* ---------- language ---------- */
 /* The conversation language (how Badalak talks to the hearing person) is separate from the app language. First run on an English phone: English. */
 let LANG=store.get('wasl_lang',null);if(LANG==='en-US'&&!UI_PICKED){LANG=null;store.set('wasl_lang',null)} // set by the old English-phone default, not by the user
-if(!LANG){LANG=UI==='en'?'en-US':GULF?'ar-SA':'ar-EG';if(UI==='en')store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=LANG;
+if(!LANG){LANG=UI==='en'?'en-US':GULF?'ar-SA':'ar-EG';if(UI==='en')store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=UI==='en'?'en':'ar';
 /* The dialect shown in the list is the one Badalak speaks; the screen text must follow the same pick. Save it, and if the page was built for the other dialect, rebuild it once. */
 if(UI!=='en'){store.set('wasl_lang',LANG);try{if((LANG==='ar-SA')!==GULF&&!sessionStorage.getItem('wasl_gfix')){sessionStorage.setItem('wasl_gfix','1');location.replace(location.pathname+location.search)}}catch(e){}}
-$('lang').onchange=()=>{LANG=$('lang').value;store.set('wasl_lang',LANG);
- // one list for everything (#36): English turns the screen English, an Arabic dialect turns it Arabic in that dialect
- const want=LANG==='en-US'?'en':'ar';if(want!==UI){store.set('wasl_ui',want);location.replace(location.pathname);return}
- if(UI!=='en'&&(LANG==='ar-SA')!==GULF)location.replace(location.pathname)}; // the screen follows a Gulf / Egyptian pick: reload in the new dialect
+/* the list on the home screen is the app language: Arabic or English. English speaks English until another dialect is picked on the
+   call screen; going back to Arabic brings back the Arabic dialect that was used before. */
+$('lang').onchange=()=>{const u=$('lang').value;if(u===UI)return;
+ if(u==='en'){store.set('wasl_ar_dialect',LANG==='en-US'?null:LANG);store.set('wasl_lang','en-US')}else store.set('wasl_lang',store.get('wasl_ar_dialect',null));
+ store.set('wasl_ui',u);location.replace(location.pathname)};
+/* the dialect Badalak speaks (call screen): مصري / خليجي / English. The page is rebuilt when the user leaves the call screen (currency, voices). */
+const DIALECTS=[['ar-EG','مصري'],['ar-SA','خليجي'],['en-US','English']];
+let dialectNew=false;
+function setDialect(l){if(l===LANG)return;LANG=l;store.set('wasl_lang',l);if(l!=='en-US')store.set('wasl_ar_dialect',l);dialectNew=true;try{sessionStorage.removeItem('wasl_gfix')}catch(e){}}
 
 /* ---------- screens & tabs ---------- */
 function show(id){if(id!=='free'&&document.getElementById('payBig'))document.getElementById('payBig').remove();try{sessionStorage.setItem('wasl_scr',id);if(id==='home')sessionStorage.removeItem('wasl_open')}catch(e){}if(typeof rcvLeave==='function')rcvLeave(id);document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='home'&&window.waslMaybeReload)setTimeout(waslMaybeReload,300);if(id==='home'&&typeof drawStats==='function'){drawStats();drawRefills();if(typeof drawOrderChip==='function')drawOrderChip()}if(id==='mytasks'&&typeof drawKpis==='function')drawKpis()}
@@ -2098,7 +2596,7 @@ const PICS=[
   {i:'📄',l:'ورقة معي',cam:'ورقة من القسم',pick:1}]}]},
  {i:'📍',l:'اسأل عن مكان',sl:'بدالك يسأل أي شخص في الشارع عن الطريق',g:'عايز أسأل عن مكان'}];
 /* nested groups («جهات حكومية») are translated all the way down */
-if(UI==='en'||GULF){const tp=x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g);if(x.cg)x.cg=tr(x.cg);if(x.n){x.n=tr(x.n);if(UI==='en')x.n=x.n[0].toLowerCase()+x.n.slice(1)}(x.sub||[]).forEach(tp)};PICS.forEach(tp)}
+/* labels in the app language */{const tp=x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g);if(x.cg)x.cg=tr(x.cg);if(x.n){x.n=tr(x.n);if(UI==='en')x.n=x.n[0].toLowerCase()+x.n.slice(1)}(x.sub||[]).forEach(tp)};PICS.forEach(tp)}
 /* box / strip / bottle: drawn, not emoji (there is no emoji for a strip of pills) */
 const QTY={b:{l:'علبة',s:'عايز علبة {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l16-8 16 8v20l-16 8-16-8z" fill="#FFF6DC" stroke="#B8902F" stroke-width="3" stroke-linejoin="round"/><path d="M8 16l16 8 16-8M24 24v20" stroke="#B8902F" stroke-width="3" fill="none"/><path d="M14 28l6 3" stroke="#C0392B" stroke-width="3" stroke-linecap="round"/></svg>'},
  s:{l:'شريط',s:'عايز شريط {n}',svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="5" fill="#E7ECEE" stroke="#5B6B73" stroke-width="3"/><g fill="#fff" stroke="#2B67B5" stroke-width="2.5"><circle cx="13" cy="20" r="4"/><circle cx="24" cy="20" r="4"/><circle cx="35" cy="20" r="4"/><circle cx="13" cy="29" r="4"/><circle cx="24" cy="29" r="4"/><circle cx="35" cy="29" r="4"/></g></svg>'},
@@ -2429,7 +2927,7 @@ const CARD={
  unknown:{l:'مش عارف',c:'#8A6D00',s:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/>'},
  map:{l:'افتح الخريطة ووريهاله',c:'#1F6F80',s:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'},
  doc:{l:'محتاج ورق',c:'#13262F',s:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/>'}};
-if(UI==='en'||GULF)Object.values(CARD).forEach(c=>c.l=tr(c.l));
+/* labels in the app language */Object.values(CARD).forEach(c=>c.l=tr(c.l));
 let lastMap='';
 const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 /* «اعرض للسائق» (his ask, Dec 17): the place in big letters over a map inside Badalak, to turn the phone to the driver.
@@ -2946,7 +3444,7 @@ const GROUPS=[
  {id:'car',icon:'🚗',ar:'بوق سيارة',chip:'بوق السيارة',color:'#7A5A1A',vib:[200,100,200],labels:['Vehicle horn, car horn, honking','Toot','Air horn, truck horn']},
  {id:'dog',icon:'🐕',ar:'كلب ينبح',chip:'نباح كلب',color:'#5B6870',vib:[200,100,200],labels:['Bark','Dog','Growling']}
 ];
-if(UI==='en'||GULF)GROUPS.forEach(g=>{g.ar=tr(g.ar);g.chip=tr(g.chip)});
+/* labels in the app language */GROUPS.forEach(g=>{g.ar=tr(g.ar);g.chip=tr(g.chip)});
 const DEFAULT_ON=['door','baby','fire','alarm','phone','clock'];
 let alOn=false,alClassifier=null,alCtx=null,alStream=null,alNode=null,alWake=null,alStreak={},alLast={},alBuzzT=null;
 let alSel=store.get('wasl_alert_groups',DEFAULT_ON);
@@ -3223,6 +3721,11 @@ const IC={
  talk:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>',
  hand:'<path d="M18 11V6a1.5 1.5 0 0 0-3 0M15 10V4.5a1.5 1.5 0 0 0-3 0V10M12 10V5.5a1.5 1.5 0 0 0-3 0V12M9 12V8.5a1.5 1.5 0 0 0-3 0V15a7 7 0 0 0 14 0v-4a1.5 1.5 0 0 0-3 0"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ msg:'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>',
+ box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ doc:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+ voice:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  flip:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 7h4M10 11h4"/>',
  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
  phonein:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M21 3l-6 6M15 4v5h5"/>',
@@ -3253,25 +3756,33 @@ const SIT=[
  {k:'places',l:'أماكن أخرى',c:'#8F4612',t:'#F6E6D8',more:1}];
 /* «وجهًا لوجه»: the person is in front of you (the cards above + these). «اتصال»: Badalak phones for you. */
 const TOOLS=[{k:'chat',l:'محادثة عامة',go:()=>openFreeScreen()},{k:'deaf',l:'أنا أصم',go:showDeaf},{k:'qr',l:'بدالك على الكاونتر',go:()=>{location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')}}];
-const CALLS=[{k:'phone',l:'مكالمة',go:()=>callOpen()},{k:'homeRx',l:'دواء للبيت',go:()=>window.TRIAL&&window.trialOpen?trialOpen():oOpen()},{k:'steth',l:'موعد طبيب',go:()=>callOpen(tr('عايز أحجز كشف عند الدكتور'))},{k:'bank',l:'اتصال بالبنك',go:()=>callOpen(tr('عايز أسأل البنك عن حاجة'))}];
-if(UI==='en'||GULF){SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l));CALLS.forEach(x=>x.l=tr(x.l))}
+/* home doors (Mohamed's yes to the pictures, 23 Dec 2026): «وجهًا لوجه», «مكالمات» (call out / receive), «رسائل». In trial mode «مكالمة» plays the recorded call. */
+const placeCall=()=>window.TRIAL&&window.trialOpen?trialOpen():callOpen();
+/* labels in the app language */{SIT.forEach(x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g)});TOOLS.forEach(x=>x.l=tr(x.l))}
 const welcomed=()=>store.get('wasl_welcome',false)===true;
 const gated=fn=>()=>{buzz([30]);if(!welcomed()){$('welcome').classList.remove('hidden');return}fn()};
 const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||'transparent'}"${x.tag?` aria-label="${esc(x.l+' ('+tr(x.tag)+')')}"`:''}><span class="hbg" aria-hidden="true">${svgI(x.k)}</span><span class="si">${svgI(x.k)}</span>${esc(x.l)}${x.tag?`<small class="tag" aria-hidden="true">${esc(tr(x.tag))}</small>`:''}</button>`;
 const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c[0]};--h1:${c[0]};--h2:${c[1]};--hs:${c[2]}"><span class="hbg" aria-hidden="true">${svgI(k)}</span><span class="si">${svgI(k)}</span><span class="tx"><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
-$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',['#1F3D4B','#13262F','rgba(19,38,47,.45)'],'مكالمات','بدالك يتصل ويرد عنك')+`</div>`+
- `<div class="hgrp hidden" id="grpCall"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('مكالمات')}</b></div>`+
+const HNV=['#1F3D4B','#13262F','rgba(19,38,47,.45)'],HTL=['#2A9AAA','#1C6F7C','rgba(28,111,124,.45)'],HGR=['#3BA776','#23835A','rgba(35,131,90,.45)'],HOR=['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],HPU=['#8C7BD8','#6553B8','rgba(101,83,184,.45)'];
+const gHead=t=>`<div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr(t)}</b></div>`;
+$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('face','deaf',HOR,'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',HNV,'مكالمات','بدالك يتصل ويرد عنك')+hBig('msg','msg',HGR,'رسائل','الصوت إلى نص، واكتب لي رسالة')+`</div>`+
+ `<div class="hgrp hidden" id="grpCall">${gHead('مكالمات')}<div class="hdoors">`+hBig('out','phone',HNV,'إجراء مكالمة','بدالك يتصل ويتكلم عنك')+hBig('in','phonein',HTL,'استقبال مكالمة','بدالك يرد عنك')+`</div></div>`+
+ `<div class="hgrp hidden" id="grpMsg">${gHead('رسائل')}<div class="hdoors">`+hBig('aud','voice',HPU,'ترجمة الصوت إلى نص','رسالة صوتية أو فيديو قصير')+hBig('wrt','pen',HGR,'اكتب لي رسالة','واتساب أو إيميل، وأشرح لك أي رسالة')+`</div></div>`+
+ `<div class="hgrp hidden" id="grpIn">${gHead('استقبال مكالمة')}`+
  `<div class="rxcard" id="rxCard"><b class="rxct">${tr('رقمك على بدالك')}</b><bdi dir="ltr" class="rxcn" id="rxCN">+1 ••• ••• ••••</bdi>`+
  `<button class="rxsw" id="rxSw" role="switch" aria-checked="false"><span>${tr('بدالك يرد عنك')}</span><span class="sw" aria-hidden="true"><i></i></span></button>`+
  `<div class="rxmd" role="group" aria-label="${esc(tr('مين يرد؟'))}"><button data-m="ask">${tr('اسألني قبل ما ترد')}</button><button data-m="auto">${tr('رد بدالي على طول')}</button></div>`+
  `<p class="rxnt">${tr('رقم تجربة لحد ما تنضم شركة اتصالات · سيب التطبيق مفتوح')}</p><p class="rxer hidden" id="rxEr" role="alert"></p></div>`+
- `<b class="rxto">${tr('اتصل بـ')}</b><div class="sit tools" id="callGrid" role="group" aria-label="${esc(tr('اتصال'))}">${CALLS.map(sitBtn).join('')}</div></div>`+
+ `<div class="rxtip hidden" id="rxTip" role="status"><b>${tr('اترك التطبيق مفتوحًا لتصلك المكالمات.')}</b><button id="rxTipOk">${tr('فهمت')}</button></div></div>`+
  `<div class="hgrp hidden" id="grpFace"><div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr('وجهًا لوجه')}</b><button class="pwrite" id="picWrite">${svgI('pen')}${tr('اكتب بنفسي')}</button></div><div class="sit" id="sitGrid" role="group" aria-label="${esc(tr('وجهًا لوجه'))}">${SIT.map(sitBtn).join('')}</div>`+
  `<div class="sit tools" id="toolGrid">${TOOLS.map(sitBtn).join('')}</div></div>`;
-function homeGroup(g){try{sessionStorage.setItem('wasl_grp',g||'')}catch(e){}$('homeMain').classList.toggle('hidden',!!g);$('grpCall').classList.toggle('hidden',g!=='call');$('grpFace').classList.toggle('hidden',g!=='face');$('hWave').classList.toggle('hidden',!!g);if(g==='call'&&window.rxSync)rxSync();const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
-$('homeMain').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(g==='in'){rcvOpen();return}homeGroup(g)}));
-$('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);homeGroup('')});
-$('callGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>CALLS[+b.dataset.i].go()));
+const HGRP={call:'grpCall',in:'grpIn',msg:'grpMsg',face:'grpFace'};
+function homeGroup(g){g=HGRP[g]?g:'';try{sessionStorage.setItem('wasl_grp',g)}catch(e){}$('homeMain').classList.toggle('hidden',!!g);for(const k in HGRP)$(HGRP[k]).classList.toggle('hidden',k!==g);$('hWave').classList.toggle('hidden',!!g);if(g==='in'&&window.rxSync)rxSync();const b=$('home').querySelector('.hbody');if(b)b.scrollTop=0}
+/* one step back: «استقبال مكالمة» goes back to «مكالمات», everything else to the home doors */
+function homeUp(){homeGroup($('grpIn').classList.contains('hidden')?'':'call')}
+const HDO={out:placeCall,aud:()=>audOpen(),wrt:()=>wrOpen()};
+$('picHome').querySelectorAll('.hbig').forEach(b=>b.onclick=gated(()=>{const g=b.dataset.g;if(HDO[g])HDO[g]();else homeGroup(g)}));
+$('picHome').querySelectorAll('.hback').forEach(b=>b.onclick=()=>{buzz([30]);homeUp()});
 function startSit(g){drawPics(null);taskPhoto=null;$('goal').value=g;$('startTask').click()}
 function typeGoal(pre){drawPics(null);taskPhoto=null;$('goal').value=pre||'';show('talk');quotaGet();const dt=$('goal').closest('details');if(dt)dt.open=true;setTimeout(()=>{const g=$('goal');g.focus();g.setSelectionRange(g.value.length,g.value.length)},60)}
 $('sitGrid').querySelectorAll('button').forEach(b=>b.onclick=gated(()=>{const x=SIT[+b.dataset.i];if(x.ph)openPharm();else if(x.doc)openDoctor();else if(x.taxi)openTaxi();else if(x.bank)openBank();else if(x.cash)openCashier();else if(x.more)openPlaces();else startSit(x.g)}));
@@ -3296,7 +3807,7 @@ $('picWrite').onclick=gated(()=>typeGoal(''));
   if($('payBox')){$('payBox').remove();arm();return}
   if($('pinBox')){$('pinBox').remove();arm();return}
   const cur=document.querySelector('.screen.on'),grp=$('homeMain')&&$('homeMain').classList.contains('hidden');
-  if(!cur||cur.id==='home'){if(grp){homeGroup('');arm();return}askExit();return}
+  if(!cur||cur.id==='home'){if(grp){homeUp();arm();return}askExit();return}
   const b=cur.querySelector('.top .back');try{if(b)b.click()}catch(e){}
   const now=document.querySelector('.screen.on');if(now&&now.id!=='home')show('home');
   if(typeof homeGroup==='function')homeGroup('');arm()});
@@ -3308,7 +3819,7 @@ function openPlaces(){try{sessionStorage.setItem('wasl_open','places')}catch(e){
 const BANK={i:'🏦',l:'بنك',noCam:1,sub:[
  {i:'🙋',l:'خدمة عملاء',sub:[{i:'🆕',l:'فتح حساب',g:'عايز أفتح حساب في البنك'},{i:'💳',l:'استفسار عن كارت أو حساب',g:'عايز أستفسر عن الكارت أو الحساب بتاعي'}]},
  {i:'💵',l:'خزينة',sub:[{i:'⬆️',l:'سحب',g:'عايز أسحب فلوس من حسابي'},{i:'⬇️',l:'إيداع',g:'عايز أودع فلوس في حسابي'},{i:'🧾',l:'شيكات',g:'عايز أصرف أو أودع شيك'}]}]};
-if(UI==='en'||GULF){const t1=x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g);if(x.write)x.write=tr(x.write);(x.sub||[]).forEach(t1)};t1(BANK)}
+/* labels in the app language */{const t1=x=>{x.l=tr(x.l);if(x.g)x.g=tr(x.g);if(x.write)x.write=tr(x.write);(x.sub||[]).forEach(t1)};t1(BANK)}
 /* one «مواصلات» screen (his pick, Dec 17): the button outside and the one inside «أماكن أخرى» open the same cards */
 /* Quick phrases (his call, Dec 17): the driver or the pharmacist needs these at once, so Badalak says one short line
    in the conversation dialect, with no greeting or introduction, then listens and shows the answer as text. */
@@ -3412,6 +3923,7 @@ function callNumber(raw){let s=String(raw||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤
  if(s.startsWith('00'))s='+'+s.slice(2);
  if(!s.startsWith('+')){const cc=CALL_CC[countryCode()];if(cc&&/^0\d{6,12}$/.test(s))s=cc+s.slice(1);else if(cc==='+1'&&/^\d{10}$/.test(s))s=cc+s}
  return /^\+\d{8,15}$/.test(s)?s:''}
+const callGoLabel=()=>svgI('phone')+`<span>${esc(tr('📞 اتصل').replace('📞','').trim())}</span>`;
 function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('call').innerHTML=`<div class="top"><button class="back" id="cBack">${tr('→ رجوع')}</button><b style="font-size:18px" id="cTitle">${tr('مكالمة')}</b><span class="simbadge hidden" id="cBadge">${tr('محاكاة')}</span><span id="cSp" style="width:70px"></span></div>
 <div class="cbody" id="cBody">
@@ -3421,10 +3933,11 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="field"><label for="cNum">${tr('رقم التليفون')}</label><input id="cNum" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><p class="cerr hidden" id="cNumErr" role="alert"></p></div>
 <div class="crecent" id="cRecent"></div>
 <div class="field"><label for="cGoal">${tr('عايز بدالك يقول إيه؟')}</label><textarea id="cGoal" class="goal" rows="3" placeholder="${esc(tr('مثلاً: عايز أحجز كشف عند دكتور العظام بكرة'))}"></textarea><p class="cerr hidden" id="cGoalErr" role="alert"></p></div>
-<div class="qgrid" id="cIdeas"></div>
+<div class="cideas" id="cIdeas"></div>
+<div class="cdial" role="group" aria-labelledby="cDialT"><b id="cDialT">${tr('لهجة بدالك')}</b><div class="seg" id="cDial">${DIALECTS.map(d=>`<button type="button" data-l="${d[0]}">${tr(d[1])}</button>`).join('')}</div></div>
 <p class="cnote" id="cConsent">${tr('المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي')}</p>
 <p class="cerr hidden" id="cErr" role="alert"></p>
-<button class="btn or startbig" id="cGo">${tr('📞 اتصل')}</button>
+<button class="btn or startbig" id="cGo">${callGoLabel()}</button>
 </div>
 <div id="cLive" class="hidden" style="display:flex;flex-direction:column;gap:10px">
 <div class="chunt hidden" id="cHunt" role="status"><span id="cHuntT"></span><button id="cHuntStop">✋ ${tr('وقّف الدور')}</button></div>
@@ -3442,12 +3955,16 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 </div>
 </div>
 <div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('x')}${tr('إنهاء المكالمة')}</button></div>`;
- const IDEAS=[['📅','حجز كشف','عايز أحجز كشف عند الدكتور'],['💊','أسأل على دواء','عايز أسأل لو الدواء ده موجود: '],['📦','أسأل على طلب','عايز أسأل على طلب: '],['🕘','أسأل على المواعيد','عايز أعرف مواعيد الشغل']];
- $('cIdeas').innerHTML=IDEAS.map(x=>`<button class="qbtn"><span aria-hidden="true">${x[0]}</span> ${esc(tr(x[1]))}</button>`).join('');
- $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal');g.value=tr(IDEAS[i][2]);g.focus();g.setSelectionRange(g.value.length,g.value.length)});
+ /* four small examples under the text box (no wide cards, line icons): a press writes the sentence, the user finishes it */
+ const IDEAS=[['steth','حجز كشف','أريد حجز كشف عند الطبيب'],['pill','دواء','أريد أن أسأل إن كان هذا الدواء متوفرًا: '],['box','طلب','أريد أن أسأل عن طلب: '],['clock','مواعيد','أريد معرفة مواعيد العمل']];
+ { const n=$('cSetup').querySelector('.cnote');n.textContent=tr('بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.') } // words only, no flag (its markup line stays: the contact-picker PR edits the line under it)
+ $('cIdeas').innerHTML=IDEAS.map(x=>`<button class="ci">${svgI(x[0])}<span>${esc(tr(x[1]))}</span></button>`).join('');
+ $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal');g.value=tr(IDEAS[i][2]);callErr('cGoalErr','');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
+ const dial=()=>$('cDial').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));dial();
+ $('cDial').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);setDialect(b.dataset.l);dial()});
  $('cGo').onclick=callStart;
  $('cNum').oninput=()=>$('cNumErr').classList.add('hidden');$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
- $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home')};
+ $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home');if(dialectNew)location.replace(location.pathname)};
  $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
  $('cWrite').onclick=()=>{$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
@@ -3458,7 +3975,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  /* ready answers (incoming calls): a big picture card each; the sentence is said to the caller as typed text */
  const QUICK=[['✅','أيوه','أيوه'],['❌','لأ','لأ'],['✋','استنى لحظة','استنى لحظة من فضلك'],['💬','ابعت رسالة','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟'],['🔁','اتصل بعدين','ممكن تتصل بعدين؟']];
  $('cQuick').innerHTML=QUICK.map(x=>`<button><span class="pi" aria-hidden="true">${x[0]}</span>${esc(tr(x[1]))}</button>`).join('');
- $('cQuick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);callReply('typed',tr(QUICK[i][2]))});
+ $('cQuick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);callReply('typed',trS(QUICK[i][2]))});
  /* «أنا أكمل»: the user takes over from the assistant on this phone (ready answers and typing come back) */
  $('cTake').onclick=()=>{buzz([30]);if(CL)CL.auto=false;$('cAuto').classList.add('hidden');$('cQuick').classList.remove('hidden');$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType')}}
 function callErr(id,msg){const e=$(id);e.textContent=msg;e.classList.toggle('hidden',!msg)}
@@ -3469,7 +3986,7 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;const g=$('cGoal');
  $('cTitle').textContent=tr('مكالمة');$('cAuto').classList.add('hidden');$('cQuick').classList.add('hidden');$('cHome').textContent=tr('رجوع للرئيسية');
  if(typeof goal==='string'&&goal){g.value=goal;cGoalPre=goal}else if(cGoalPre&&g.value===cGoalPre){g.value='';cGoalPre=''}
  $('cSetup').classList.remove('hidden');$('cLive').classList.add('hidden');$('cFoot').classList.add('hidden');$('cBadge').classList.add('hidden');$('cSp').classList.remove('hidden');
- ['cNumErr','cGoalErr','cErr'].forEach(id=>callErr(id,''));$('cGo').disabled=false;$('cGo').textContent=tr('📞 اتصل');
+ ['cNumErr','cGoalErr','cErr'].forEach(id=>callErr(id,''));$('cGo').disabled=false;$('cGo').innerHTML=callGoLabel();
  const rec=store.get('wasl_call_recent',[]);$('cRecent').innerHTML=rec.map(n=>`<button class="chip">${esc(n)}</button>`).join('');
  $('cRecent').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('cNum').value=rec[i];callErr('cNumErr','')});
  show('call');quotaGet()}
@@ -3500,7 +4017,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
  catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
   callErr('cErr',tr((e&&W[e.why])||(e&&e.data&&W[e.data.why])||'النت ضعيف. جرّب تاني.'))}
- finally{if(!CL){$('cGo').disabled=false;$('cGo').textContent=tr('📞 اتصل')}}}
+ finally{if(!CL){$('cGo').disabled=false;$('cGo').innerHTML=callGoLabel()}}}
 async function callPoll(){if(!CL||CL.over)return;const my=CL;
  try{const d=await postJSON(CALL_URL,{op:'state',cid:CL.cid},20000);if(my!==CL)return;CL.fails=0;callDraw(d)}
  catch(e){if(my!==CL)return;if(e&&e.status===404){callFinish(null);return}CL.fails++;if(CL.fails>2)callState('think',tr('النت ضعيف، بحاول تاني...'))}
@@ -3771,7 +4288,7 @@ function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقب�
 <button class="btn or startbig" id="rSee"><span aria-hidden="true">👀</span> ${tr('شوف')}</button></div>
 </div>`;
  $('rBack').onclick=()=>{rcvStop(true);show('home')};
- $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx1',true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('call');$('rxSw').click();return}rcvPane('rSetup')};
+ $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx1',true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('in');$('rxSw').click();return}rcvPane('rSetup')};
  $('rNo').onclick=()=>{buzz([30]);window.rxFromCard=false;show('home')};
  s.querySelectorAll('.rxmode').forEach(b=>b.onclick=()=>{buzz([30]);s.querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x===b));store.set('wasl_rx_mode',b.dataset.m)});
  $('rGo').onclick=rcvStart;$('rStop').onclick=()=>{buzz([30]);rcvStop(true);rcvPane('rSetup')};
@@ -3825,7 +4342,7 @@ async function rcvPoll(){if(!RX||!RX.on)return;
 function rcvRing(){rcvPane('rRing');if(!$('rcv').classList.contains('on'))show('rcv');clearInterval(RX.ringT);const b=()=>buzz([400,150,400,150,400]);b();RX.ringT=setInterval(b,2500)}
 function rcvSee(){if(!RX||!RX.cid)return;clearInterval(RX.ringT);buzz([30]);callIncoming(RX.cid,RX.mode)}
 /* after an incoming call: back to waiting (the number is still on), or to the start when it stopped meanwhile */
-function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('home');homeGroup('call');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX){rcvPane('rSetup');if(RX.offMsg){RX.offMsg=false;rcvFail(tr('الاستقبال خلص.'))}}}}
+function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('home');homeGroup('in');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX){rcvPane('rSetup');if(RX.offMsg){RX.offMsg=false;rcvFail(tr('الاستقبال خلص.'))}}}}
 function rcvStop(tell){if(!RX)return;const was=RX.on;RX.on=false;clearInterval(RX.pingT);clearTimeout(RX.pollT);clearTimeout(RX.clockT);clearInterval(RX.ringT);
  if(was&&tell)postJSON(LISTEN_URL,{op:'off',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},8000).catch(()=>{});
  RX.cid='';if(window.rxSync)rxSync()}
@@ -3835,11 +4352,13 @@ function rcvLeave(id){if(RX&&RX.on&&id!=='rcv'&&id!=='call'&&id!=='home')rcvStop
 function rxSync(){if(!$('rxSw'))return;const on=!!(RX&&RX.on);$('rxSw').setAttribute('aria-checked',String(on));$('rxCN').textContent=on&&RX.number?RX.number:'+1 ••• ••• ••••';
  const m=store.get('wasl_rx_mode','ask')==='auto'?'auto':'ask';$('rxCard').querySelectorAll('.rxmd button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',String(b.dataset.m===m))})}
 window.rxSync=rxSync;
-if($('rxSw')){$('rxSw').onclick=gated(async()=>{$('rxEr').classList.add('hidden');
+if($('rxSw')){$('rxTipOk').onclick=()=>{buzz([30]);store.set('wasl_rx_tip',true);$('rxTip').classList.add('hidden')};
+ $('rxSw').onclick=gated(async()=>{$('rxEr').classList.add('hidden');
   if(RX&&RX.on){rcvStop(true);rxSync();return}
   if(!store.get('wasl_consent_rx1',false)){window.rxFromCard=true;rcvOpen();return}
   if(!$('rSetup'))rcvBuild();$('rxSw').disabled=true;await rcvStart();$('rxSw').disabled=false;
   if(!(RX&&RX.on)){const t=($('rErr')&&$('rErr').textContent)||tr('النت ضعيف. جرّب تاني.');$('rxEr').textContent=t;$('rxEr').classList.remove('hidden')}
+  else if(!store.get('wasl_rx_tip',false)){$('rxTip').classList.remove('hidden');$('rxTip').scrollIntoView({block:'center'})}
   rxSync()});
  $('rxCard').querySelectorAll('.rxmd button').forEach(b=>b.onclick=()=>{buzz([30]);store.set('wasl_rx_mode',b.dataset.m);if(RX&&RX.on){RX.mode=b.dataset.m;rcvPing()}rxSync()});
  rxSync()}
@@ -3983,10 +4502,146 @@ function drawOrderChip(){const o=(()=>{const id=store.get('wasl_order_active',0)
  if(!o||o.state==='done'||o.state==='cancel'){el.innerHTML='';return}
  el.innerHTML=`<button class="ochip"><span>💊</span><b>${esc(o.pharmacy)}: ${esc(O_STATE[o.state]||'')}</b><small>${tr('افتح')}</small></button>`;el.firstElementChild.onclick=oOpen}
 
+
+/* ===== «رسائل» (Mohamed, 23 Dec 2026): two screens.
+   «ترجمة الصوت إلى نص»: any voice note, sound clip or short video on this phone -> text (wasl-stt, the same service as before).
+     A small voice note goes as it is. A video, or a long clip, is opened on the phone: only its sound (16 kHz, one channel) is sent,
+     in pieces of about a minute cut at the quietest point, and never more than 3 minutes. The file itself never leaves the phone.
+   «اكتب لي رسالة»: wasl-write {op:'write', kind:'wa'|'email', want, text?, prev?} -> {subject, text, note, warn};
+     {op:'explain', text} -> {explain, todo, warn}. The user copies the text or opens it in WhatsApp / mail and sends it himself. ===== */
+const WRITE_URL=API_BASE+'wasl-write',AUD_MAX=180,AUD_PIECE=60,AUD_RATE=16000;
+Object.assign(EN,{'اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.':'Choose a voice note or a video on your phone, and Badalak writes the words for you.','لغة الكلام في المقطع':'Language spoken in the clip','عربي':'Arabic','اختر المقطع':'Choose the clip','حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.':'Up to 3 minutes. Loud music can cause mistakes.',
+'من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.':'From WhatsApp or Telegram: press and hold the message, then Share, then Badalak.','الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.':'Reels: save the video on your phone first, then choose it here.',
+'أجهّز الصوت...':'Getting the sound ready...','أكتب الكلام...':'Writing the words...','أكتب الكلام... {n} من {m}':'Writing the words... {n} of {m}','الكلام المكتوب':'The words','نسخ النص':'Copy the text','مقطع آخر':'Another clip','اشرح لي الكلام':'Explain it to me',
+'كتبت أول 3 دقائق فقط من المقطع.':'I wrote only the first 3 minutes of the clip.','جزء من المقطع لم يُكتب. حاول مرة أخرى.':'Part of the clip was not written. Try again.','لم أسمع كلامًا واضحًا في هذا المقطع.':'I could not hear clear words in this clip.','لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.':'I could not read the sound in this file. Try another file.',
+'هذا المقطع طويل. اختر مقطعًا أقل من 10 دقائق.':'This clip is long. Choose one shorter than 10 minutes.','وصلت إلى حد المقاطع اليوم. حاول غدًا.':'You reached today\'s limit for clips. Try again tomorrow.',
+'قبل أول مقطع:\n\nصوت المقطع يُرسل إلى سيرفر بدالك وخدمة Telnyx لتحويله إلى نص. الفيديو نفسه يبقى على هاتفك، ونرسل صوته فقط. لا نحفظ الصوت ولا النص.\n\nموافق؟':'Before the first clip:\n\nThe sound of the clip is sent to Badalak\'s server and to Telnyx to turn it into text. The video itself stays on your phone; only its sound is sent. We keep neither the sound nor the text.\n\nOK?',
+'أكتب رسالة':'Write a message','اشرح لي رسالة':'Explain a message','إيميل':'Email','ماذا تريد أن تقول؟':'What do you want to say?','مثال: أريد تأجيل موعد الغد إلى يوم الخميس':'For example: I want to move tomorrow\'s appointment to Thursday','اكتب ما تريد، أو الصق رسالة كتبتها وبدالك يحسّنها.':'Write what you want, or paste a message you wrote and Badalak improves it.',
+'موعد':'Appointment','اعتذار':'Apology','شكوى':'Complaint','أريد أن أسأل الصيدلية عن دواء: ':'I want to ask the pharmacy about a medicine: ','أريد تأجيل موعد: ':'I want to move an appointment: ','أريد أن أعتذر عن: ':'I want to apologise for: ','أريد أن أقدّم شكوى عن: ':'I want to complain about: ',
+'اكتب الرسالة':'Write the message','بدالك يكتب الرسالة...':'Badalak is writing the message...','الرسالة جاهزة':'The message is ready','يمكنك تعديلها قبل الإرسال.':'You can change it before sending.','عنوان الإيميل':'Email subject','افتح في واتساب':'Open in WhatsApp','افتح في الإيميل':'Open in email','نسخ الرسالة':'Copy the message','صياغة أخرى':'Another wording','رسالة جديدة':'New message','أنت من يرسلها. بدالك لا يرسل شيئًا وحده.':'You send it yourself. Badalak never sends anything by itself.',
+'الصق الرسالة التي وصلتك':'Paste the message you received','لصق':'Paste','اشرحها لي':'Explain it','بدالك يقرأ الرسالة...':'Badalak is reading the message...','معنى الرسالة':'What the message says','المطلوب منك':'What you need to do','لا يوجد شيء مطلوب منك.':'Nothing is needed from you.','اكتب ردًا عليها':'Write a reply','ترد على رسالة وصلتك':'You are replying to a message',
+'اكتب ما تريد أن تقوله أولًا.':'Write what you want to say first.','الصق الرسالة أولًا.':'Paste the message first.','اضغط مطولًا داخل المربع ثم اختر لصق.':'Press and hold inside the box, then choose Paste.',
+'قبل أول رسالة:\n\nما تكتبه أو تلصقه، مع اسمك والحساسية إن كتبتها في بياناتي، يُرسل إلى خدمة ذكاء اصطناعي (Claude من Anthropic) لتكتب الرسالة أو تشرحها. لا نحفظ الكلام عندنا، وبدالك لا يرسل الرسالة لأحد: أنت من يرسلها.\n\nموافق؟':'Before the first message:\n\nWhat you write or paste, with your name and allergies if you saved them in My info, is sent to an AI service (Claude by Anthropic) to write or explain the message. We do not keep the words, and Badalak never sends the message to anyone: you send it.\n\nOK?'});
+const mTop=(id,t)=>`<div class="top"><button class="back" id="${id}">${tr('→ رجوع')}</button><b style="font-size:18px">${tr(t)}</b><span style="width:70px"></span></div>`;
+const mCopy=async(b,t)=>{buzz([30]);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(e2){}}if(ok){const l=b.lastElementChild,o=l.textContent;l.textContent=tr('اتنسخ ✓');setTimeout(()=>l.textContent=o,1800)}};
+const mBtn=(id,k,t,c)=>`<button class="btn${c?' '+c:''}" id="${id}">${svgI(k)}<span>${tr(t)}</span></button>`;
+const mHide=(...ids)=>ids.forEach(i=>$(i).classList.add('hidden')),mShow=(...ids)=>ids.forEach(i=>$(i).classList.remove('hidden'));
+const mWhy=e=>{const w=(e&&(e.why||(e.data&&e.data.why)))||'';return/device|daily|rate/.test(w)};
+
+/* ---- «ترجمة الصوت إلى نص» ---- */
+let audRun=0;
+function audBuild(){$('audio').setAttribute('aria-label',tr('ترجمة الصوت إلى نص'));
+ $('audio').innerHTML=mTop('aBack','ترجمة الصوت إلى نص')+`<div class="cbody">
+<div id="aSet" class="mcol"><p class="lead">${tr('اختر رسالة صوتية أو فيديو من هاتفك، وبدالك يكتب لك الكلام.')}</p>
+<button class="cambtn" id="aPick"><span aria-hidden="true">${svgI('voice')}</span>${tr('اختر المقطع')}</button><input type="file" id="aFile" accept="audio/*,video/*,.ogg,.opus,.m4a,.amr" class="hidden">
+<div class="field"><b class="mlab" id="aLangT">${tr('لغة الكلام في المقطع')}</b><div class="seg" id="aLang" role="group" aria-labelledby="aLangT"><button type="button" data-l="ar">${tr('عربي')}</button><button type="button" data-l="en">English</button></div></div>
+<ul class="mhow"><li>${tr('من واتساب أو تليجرام: اضغط مطولًا على الرسالة، ثم مشاركة، ثم بدالك.')}</li><li>${tr('الريلز: نزّل الفيديو على هاتفك أولًا، ثم اختره من هنا.')}</li><li>${tr('حتى 3 دقائق. الموسيقى العالية قد تسبب أخطاء.')}</li></ul></div>
+<p class="cerr hidden" id="aErr" role="alert"></p>
+<div class="state hidden" id="aBusy" role="status"><span class="dot think"></span><span id="aBusyT"></span></div>
+<div id="aOut" class="mcol hidden"><b class="mlab">${tr('الكلام المكتوب')}</b><p class="mbig" id="aText" aria-live="polite"></p><p class="cnote hidden" id="aNote"></p>
+<div class="mrow">${mBtn('aCopy','doc','نسخ النص')}${mBtn('aExp','talk','اشرح لي الكلام')}</div>${mBtn('aNew','voice','مقطع آخر','or')}</div></div>`;
+ const lang=()=>{const l=store.get('wasl_aud_lang',UI==='en'?'en':'ar');$('aLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));return l};lang();
+ $('aLang').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);store.set('wasl_aud_lang',b.dataset.l);lang()});
+ $('aBack').onclick=()=>{audRun++;show('home')};$('aPick').onclick=()=>{buzz([30]);$('aFile').click()};
+ $('aFile').onchange=()=>{const f=$('aFile').files[0];$('aFile').value='';if(f)audTake(f)};
+ $('aCopy').onclick=()=>mCopy($('aCopy'),$('aText').textContent);$('aNew').onclick=()=>{buzz([30]);audOpen()};
+ $('aExp').onclick=()=>{buzz([30]);wrOpen({explain:$('aText').textContent})}}
+function audOpen(){if(!$('aSet'))audBuild();audRun++;mShow('aSet');mHide('aOut','aBusy','aErr','aNote');show('audio')}
+function audFail(t){mHide('aBusy');mShow('aSet','aErr');$('aErr').textContent=t;buzz([200])}
+/* how long the clip is, from the phone's own player; 0 when the phone cannot tell */
+function audLen(f){return new Promise(ok=>{const v=document.createElement(/^video/.test(f.type)?'video':'audio'),u=URL.createObjectURL(f);let done=false;const fin=x=>{if(done)return;done=true;URL.revokeObjectURL(u);v.removeAttribute('src');ok(isFinite(x)&&x>0?x:0)};v.preload='metadata';v.onloadedmetadata=()=>fin(v.duration);v.onerror=()=>fin(0);setTimeout(()=>fin(0),6000);v.src=u})}
+/* the sound of the file as 16 kHz mono samples, 3 minutes at most */
+async function audPcm(f){const C=window.AudioContext||window.webkitAudioContext,O=window.OfflineAudioContext||window.webkitOfflineAudioContext;const ctx=new C();let buf;
+ try{const ab=await f.arrayBuffer();buf=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)})}finally{try{ctx.close()}catch(e){}}
+ const sec=Math.min(buf.duration,AUD_MAX),off=new O(1,Math.max(1,Math.ceil(sec*AUD_RATE)),AUD_RATE),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();
+ const o=await off.startRendering();return{pcm:o.getChannelData(0),long:buf.duration>AUD_MAX+1}}
+/* pieces of about a minute, cut at the quietest tenth of a second near the mark so that no word is cut in two */
+function audPieces(pcm){const out=[],P=AUD_PIECE*AUD_RATE,W=AUD_RATE/10,S=4*AUD_RATE;let a=0;
+ while(pcm.length-a>P+S){let best=a+P,low=Infinity;for(let i=a+P-S;i<a+P+S-W;i+=W){let e=0;for(let j=i;j<i+W;j+=4)e+=pcm[j]*pcm[j];if(e<low){low=e;best=i+W/2}}out.push(pcm.subarray(a,best));a=best}
+ out.push(pcm.subarray(a));return out}
+function audWav(x){const v=new DataView(new ArrayBuffer(44+x.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+x.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,AUD_RATE,true);v.setUint32(28,AUD_RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,x.length*2,true);
+ for(let i=0;i<x.length;i++){const s=Math.max(-1,Math.min(1,x[i]));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}return new Blob([v],{type:'audio/wav'})}
+/* when a piece ends in silence the speech service adds a subtitle credit nobody said («ترجمة نانسي قنقر», seen in the 3 minute test, 23 Dec): take it off the end */
+const audClean=t=>String(t||'').replace(/[\s.،]*(ترجمة\s+)?نانسي\s+قنقر[\s.]*$/,'').replace(/[\s.،]*(ا?شتركوا في القناة|شكرًا? للمشاهدة|thanks for watching)[\s.!]*$/i,'').trim();
+async function audTake(f){if(!store.get('wasl_consent_aud1',false)){if(!confirm(tr('قبل أول مقطع:\n\nصوت المقطع يُرسل إلى سيرفر بدالك وخدمة Telnyx لتحويله إلى نص. الفيديو نفسه يبقى على هاتفك، ونرسل صوته فقط. لا نحفظ الصوت ولا النص.\n\nموافق؟')))return;store.set('wasl_consent_aud1',true)}
+ const my=++audRun,mine=()=>my===audRun;mHide('aSet','aOut','aErr','aNote');mShow('aBusy');$('aBusyT').textContent=tr('أجهّز الصوت...');$('aText').textContent='';
+ const lang=store.get('wasl_aud_lang',UI==='en'?'en':'ar'),video=/^video/.test(f.type)||/\.(mp4|mov|3gp|webm|mkv)$/i.test(f.name||'');
+ const sec=await audLen(f);if(!mine())return;
+ if(sec>600||f.size>150e6){audFail(tr('هذا المقطع طويل. اختر مقطعًا أقل من 10 دقائق.'));return}
+ let parts=null,long=false;
+ // a short voice note: send the file itself (small, as before). Anything else: take the sound out on the phone
+ if(!video&&f.size<1.2e6&&sec>0&&sec<=90)parts=[f];
+ else try{const d=await audPcm(f);long=d.long;parts=audPieces(d.pcm).map(audWav)}catch(e){if(!video&&f.size<3e6&&(!sec||sec<=AUD_MAX))parts=[f]}
+ if(!mine())return;if(!parts){audFail(tr('لم أستطع قراءة الصوت من هذا الملف. جرّب ملفًا آخر.'));return}
+ let text='',bad=0,why=null;
+ for(let i=0;i<parts.length;i++){$('aBusyT').textContent=parts.length>1?tr('أكتب الكلام... {n} من {m}',{n:i+1,m:parts.length}):tr('أكتب الكلام...');
+  let d=null;for(let t=0;t<2&&!d;t++){try{d=await postJSON(STT_URL,{audio:await b64(parts[i]),mime:parts[i].type||'audio/ogg',lang},75000);if(d.error){why=d;d=null}}catch(e){why=e;if(mWhy(e))break}if(!mine())return}
+  if(!d){bad++;if(mWhy(why))break;continue}
+  const said=audClean(d.text);if(said){text+=(text?' ':'')+said;$('aText').textContent=text;mShow('aOut')}}
+ mHide('aBusy');
+ if(!text){audFail(bad?(mWhy(why)?tr('وصلت إلى حد المقاطع اليوم. حاول غدًا.'):tr('النت ضعيف. جرّب تاني.')):tr('لم أسمع كلامًا واضحًا في هذا المقطع.'));mHide('aOut');return}
+ mShow('aOut');buzz([60,40,60]);const n=bad?tr('جزء من المقطع لم يُكتب. حاول مرة أخرى.'):long?tr('كتبت أول 3 دقائق فقط من المقطع.'):'';$('aNote').textContent=n;$('aNote').classList.toggle('hidden',!n)}
+
+/* ---- «اكتب لي رسالة» ---- */
+let wrKind='wa',wrReply='',wrRun=0;
+function wrBuild(){$('write').setAttribute('aria-label',tr('اكتب لي رسالة'));
+ const EX=[['clock','موعد','أريد تأجيل موعد: '],['pill','دواء','أريد أن أسأل الصيدلية عن دواء: '],['heart','اعتذار','أريد أن أعتذر عن: '],['doc','شكوى','أريد أن أقدّم شكوى عن: ']];
+ $('write').innerHTML=mTop('wBack','اكتب لي رسالة')+`<div class="cbody">
+<div class="seg" id="wTab" role="group" aria-label="${esc(tr('اكتب لي رسالة'))}"><button type="button" data-t="w">${tr('أكتب رسالة')}</button><button type="button" data-t="x">${tr('اشرح لي رسالة')}</button></div>
+<div id="wW" class="mcol"><div class="wreply hidden" id="wRep"><b>${tr('ترد على رسالة وصلتك')}</b><button id="wRepX">${tr('إلغاء')}</button><p id="wRepT"></p></div>
+<div class="field"><label for="wWant">${tr('ماذا تريد أن تقول؟')}</label><textarea id="wWant" class="goal" rows="4" maxlength="1500" placeholder="${esc(tr('مثال: أريد تأجيل موعد الغد إلى يوم الخميس'))}"></textarea></div>
+<div class="cideas" id="wEx">${EX.map(x=>`<button class="ci">${svgI(x[0])}<span>${esc(tr(x[1]))}</span></button>`).join('')}</div>
+<div class="seg" id="wKind" role="group"><button type="button" data-k="wa">${tr('واتساب')}</button><button type="button" data-k="email">${tr('إيميل')}</button></div>
+<p class="cnote">${tr('اكتب ما تريد، أو الصق رسالة كتبتها وبدالك يحسّنها.')}</p>
+<button class="btn or startbig mgo" id="wGo">${svgI('pen')}<span>${tr('اكتب الرسالة')}</span></button></div>
+<div id="wX" class="mcol hidden"><div class="field"><label for="wGot">${tr('الصق الرسالة التي وصلتك')}</label><textarea id="wGot" class="goal" rows="5" maxlength="4000"></textarea></div>
+${mBtn('wPaste','doc','لصق')}<button class="btn or startbig mgo" id="wExp">${svgI('talk')}<span>${tr('اشرحها لي')}</span></button></div>
+<p class="cerr hidden" id="wErr" role="alert"></p>
+<div class="state hidden" id="wBusy" role="status"><span class="dot think"></span><span id="wBusyT"></span></div>
+<div id="wOut" class="mcol hidden"><b class="mlab">${tr('الرسالة جاهزة')}</b><p class="wwarn hidden" id="wWarn" role="alert"></p>
+<div class="field hidden" id="wSubF"><label for="wSub">${tr('عنوان الإيميل')}</label><input id="wSub"></div>
+<textarea id="wText" class="goal mbox" rows="6" aria-label="${esc(tr('الرسالة جاهزة'))}"></textarea><p class="cnote hidden" id="wNote"></p>
+<button class="btn or startbig mgo" id="wOpen">${svgI('msg')}<span></span></button><p class="cnote">${tr('يمكنك تعديلها قبل الإرسال.')} ${tr('أنت من يرسلها. بدالك لا يرسل شيئًا وحده.')}</p>
+<div class="mrow">${mBtn('wCopy','doc','نسخ الرسالة')}${mBtn('wAgain','repeat','صياغة أخرى')}</div>${mBtn('wNew','pen','رسالة جديدة')}</div>
+<div id="wMean" class="mcol hidden"><p class="wwarn hidden" id="wWarn2" role="alert"></p><b class="mlab">${tr('معنى الرسالة')}</b><p class="mbig" id="wMeanT"></p>
+<div class="wtodo"><b>${tr('المطلوب منك')}</b><p id="wTodo"></p></div><div class="mrow">${mBtn('wReply','pen','اكتب ردًا عليها')}${mBtn('wNew2','talk','رسالة جديدة')}</div></div></div>`;
+ $('wBack').onclick=()=>{wrRun++;if(!$('wOut').classList.contains('hidden')){wrPane('w');return}if(!$('wMean').classList.contains('hidden')){wrPane('x');return}show('home')};
+ $('wTab').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);wrRun++;wrPane(b.dataset.t)});
+ $('wKind').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);wrKind=b.dataset.k;wrKinds()});
+ $('wEx').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('wWant');g.value=tr(EX[i][2]);wrErr('');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
+ $('wWant').oninput=$('wGot').oninput=()=>wrErr('');$('wRepX').onclick=()=>{buzz([30]);wrReply='';wrPane('w')};
+ $('wGo').onclick=()=>{buzz([30]);wrWrite('')};$('wAgain').onclick=()=>{buzz([30]);wrWrite($('wText').value)};
+ $('wExp').onclick=()=>{buzz([30]);wrExplain()};
+ $('wPaste').onclick=async()=>{buzz([30]);try{const t=await navigator.clipboard.readText();if(t){$('wGot').value=t.slice(0,4000);wrErr('');return}}catch(e){}wrErr(tr('اضغط مطولًا داخل المربع ثم اختر لصق.'));$('wGot').focus()};
+ $('wCopy').onclick=()=>mCopy($('wCopy'),(wrKind==='email'&&$('wSub').value?$('wSub').value+'\n\n':'')+$('wText').value);
+ $('wOpen').onclick=()=>{buzz([30]);const t=$('wText').value.trim();if(!t)return;if(wrKind==='email')location.href='mailto:?subject='+encodeURIComponent($('wSub').value)+'&body='+encodeURIComponent(t);else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+ $('wNew').onclick=()=>{buzz([30]);wrReply='';$('wWant').value='';wrPane('w')};$('wNew2').onclick=()=>{buzz([30]);$('wGot').value='';wrPane('x')};
+ $('wReply').onclick=()=>{buzz([30]);wrReply=$('wGot').value.trim();$('wWant').value='';wrPane('w');$('wWant').focus()}}
+function wrErr(t){$('wErr').textContent=t;$('wErr').classList.toggle('hidden',!t);if(t)buzz([200])}
+function wrKinds(){$('wKind').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===wrKind)))}
+function wrPane(t){mHide('wOut','wMean','wBusy');mShow('wTab');wrErr('');$('wW').classList.toggle('hidden',t!=='w');$('wX').classList.toggle('hidden',t!=='x');$('wTab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));$('wRep').classList.toggle('hidden',!wrReply);$('wRepT').textContent=wrReply.slice(0,160);wrKinds();$('write').querySelector('.cbody').scrollTop=0}
+/* opens fresh; {explain:text} opens «اشرح لي رسالة» with the text already in it (shared from another app, or from the sound screen) */
+function wrOpen(o){if(!$('wW'))wrBuild();wrRun++;wrReply='';$('wWant').value='';$('wGot').value=o&&o.explain?String(o.explain).slice(0,4000):'';wrPane(o&&o.explain?'x':'w');show('write')}
+function wrConsent(){if(store.get('wasl_consent_wr1',false))return true;if(!confirm(tr('قبل أول رسالة:\n\nما تكتبه أو تلصقه، مع اسمك والحساسية إن كتبتها في بياناتي، يُرسل إلى خدمة ذكاء اصطناعي (Claude من Anthropic) لتكتب الرسالة أو تشرحها. لا نحفظ الكلام عندنا، وبدالك لا يرسل الرسالة لأحد: أنت من يرسلها.\n\nموافق؟')))return false;store.set('wasl_consent_wr1',true);return true}
+async function wrAsk(body,busy,hide,back){if(!wrConsent())return null;const my=++wrRun;wrErr('');mHide(...hide);mShow('wBusy');$('wBusyT').textContent=tr(busy);let d=null,e1=null;
+ const p=profile(),prof={};['name','sex','allergies'].forEach(k=>{if(p[k])prof[k]=p[k]});
+ try{d=await postJSON(WRITE_URL,Object.assign({lang:LANG,ui:UI,profile:prof},body),45000);if(d.error){e1=d;d=null}}catch(e){e1=e}
+ if(my!==wrRun)return null;mHide('wBusy');if(!d){mShow(...back);wrErr(e1&&e1.error==='claude'?tr('الخدمة الذكية واقفة دلوقتي. جرّب بعد شوية.'):mWhy(e1)?tr('الخدمة مشغولة النهارده. جرّب بكرة.'):tr('النت ضعيف. جرّب تاني.'))}return d}
+const wrSay=(id,t)=>{$(id).textContent=t||'';$(id).classList.toggle('hidden',!t)};
+async function wrWrite(prev){const want=$('wWant').value.trim();if(want.length<3){wrErr(tr('اكتب ما تريد أن تقوله أولًا.'));return}
+ const d=await wrAsk({op:'write',kind:wrKind,want,text:wrReply,prev},'بدالك يكتب الرسالة...',['wW','wOut','wTab'],prev?['wOut']:['wW','wTab']);if(!d)return;
+ if(!d.text){wrPane('w');wrErr(d.note||tr('النت ضعيف. جرّب تاني.'));return}
+ $('wText').value=d.text;$('wText').rows=Math.min(12,Math.max(4,Math.ceil(d.text.length/34)+d.text.split('\n').length));$('wSub').value=d.subject||'';$('wSubF').classList.toggle('hidden',wrKind!=='email');wrSay('wNote',d.note);wrSay('wWarn',d.warn);
+ $('wOpen').lastElementChild.textContent=tr(wrKind==='email'?'افتح في الإيميل':'افتح في واتساب');mShow('wOut');$('write').querySelector('.cbody').scrollTop=0;buzz(d.warn?[300]:[60,40,60])}
+async function wrExplain(){const text=$('wGot').value.trim();if(text.length<2){wrErr(tr('الصق الرسالة أولًا.'));return}
+ const d=await wrAsk({op:'explain',text},'بدالك يقرأ الرسالة...',['wX','wTab'],['wX','wTab']);if(!d)return;
+ $('wMeanT').textContent=d.explain;$('wTodo').textContent=d.todo||tr('لا يوجد شيء مطلوب منك.');wrSay('wWarn2',d.warn);mShow('wMean');$('write').querySelector('.cbody').scrollTop=0;buzz(d.warn?[300]:[60,40,60])}
+
 /* ---------- replies shared from WhatsApp (Android share sheet) ---------- */
 async function oTakeShared(){if(new URLSearchParams(location.search).get('shared')!=='1')return;history.replaceState(null,'',location.pathname);
  let text='',audio=null;try{const c=await caches.open('wasl-share');const t=await c.match('/wasl-share/text');if(t)text=(await t.json()).text||'';const a=await c.match('/wasl-share/audio');if(a)audio=await a.blob();await c.delete('/wasl-share/text');await c.delete('/wasl-share/audio')}catch(e){}
- const o=oCur();if(!o||o.state==='done'){show('order');oSetup();if(text)$('oGoal').value='';alert(tr('مفيش طلب مفتوح. ابدأ طلب جديد، وبعدين شارك رد الصيدلية لبدالك.'));return}
+ const o=oCur();if(!o||o.state==='done'||o.state==='cancel'){if(audio&&audio.size){audOpen();audTake(audio)}else if(text)wrOpen({explain:text});return} // no open pharmacy order: «ترجمة الصوت إلى نص» or «اشرح لي رسالة»
  show('order');oDraw();if(audio&&audio.size)oVoiceNote(audio);else if(text)oGotReply(text)}
 
 /* ---------- scripted demo: a pharmacy that answers with a voice note ---------- */
@@ -4002,7 +4657,7 @@ function oDemoReply(o){const declined=o.thread.some(m=>m.from==='user'&&!/هاخ
  setTimeout(()=>{if(!OD)return;OD.step++;if(OD.step===1)oGotReply('أهلاً يا فندم، للأسف كونكور خمسة مش موجود دلوقتي، بس عندنا بيزوكور خمسة نفس المادة بستين جنيه، والتوصيل خلال ساعة. تحب نبعته؟',true);
   else oGotReply('تمام يا فندم، الطلب خرج مع الطيار وهيوصلك خلال ساعة، والحساب 60 جنيه كاش. ألف سلامة.')},2200)}
 oTakeShared();
-if(new URLSearchParams(location.search).get('go')==='order')setTimeout(oOpen,300);
+{const go=new URLSearchParams(location.search).get('go');if(go==='order')setTimeout(oOpen,300);else if(go==='write')setTimeout(()=>wrOpen(),300);else if(go==='audio')setTimeout(audOpen,300)}
 </script>
 <script>
 /* ================= VOICE → SIGN =================
@@ -4174,7 +4829,7 @@ async function signShow(where,text){text=String(text||'').trim();if(!text)return
  const cap=$('cap');if(cap){cap.insertAdjacentHTML('beforebegin','<div class="sgrow">'+btn('fSgT')+'</div><div class="sgbox hidden" id="fSg" aria-label="'+esc(tr('كلام اللي قدامك بالإشارة'))+'"></div>')}
  $('tSgT').onclick=()=>vsToggle('task');$('fSgT').onclick=()=>vsToggle('free');
  // the call screen's switch lives on the home screen, under «مكالمات» (Mohamed, 23 Dec 2026): same setting, same defaults
- const hc=document.querySelector('#homeMain .hbig[data-g="call"]');if(hc){hc.insertAdjacentHTML('afterend',`<button type="button" class="sgt hsg hidden" id="hSgT" aria-pressed="false" aria-label="${esc(tr('اعرض الكلام بالإشارة'))}"><span aria-hidden="true">🤟</span><b class="hsgt">${esc(tr('عرض بالإشارة'))}</b><i aria-hidden="true"></i></button>`);$('hSgT').onclick=()=>{buzz([30]);vsToggle('call')}}
+ const hc=document.querySelector('#homeMain .hbig[data-g="msg"]');if(hc){hc.insertAdjacentHTML('afterend',`<button type="button" class="sgt hsg hidden" id="hSgT" aria-pressed="false" aria-label="${esc(tr('اعرض الكلام بالإشارة'))}"><span aria-hidden="true">🤟</span><b class="hsgt">${esc(tr('عرض بالإشارة'))}</b><i aria-hidden="true"></i></button>`);$('hSgT').onclick=()=>{buzz([30]);vsToggle('call')}}
  // the call screen is built when first opened: add its toggle and player then (#call-signs)
  const cb=callBuild;callBuild=function(){const r=cb.apply(this,arguments);const h=document.querySelector('#call .cheard');
   if(h&&!$('cSg')){h.insertAdjacentHTML('afterend','<div class="sgbox wsbig hidden" id="cSg" aria-label="'+esc(tr('كلام الطرف التاني بالإشارة'))+'"></div>');vsDraw()}
@@ -4375,20 +5030,21 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
 </script>
 <script>
 /* ===== Judges' trial mode (picture 6, Mohamed 17 Dec 2026). Link ?trial=1 turns it on for this phone, ?trial=0 off.
-   An orange strip says calls here are recorded; «دواء للبيت» plays a recorded pharmacy call: صيدلية النور hasn't got it,
+   An orange strip says calls here are recorded; «مكالمات» then «مكالمة» plays a recorded pharmacy call: صيدلية النور hasn't got it,
    Badalak thanks them, calls صيدلية الشفاء, which has it. Badalak's lines are spoken in Nada's voice (server voice, cached);
    the pharmacists' words are text only, like the demo video. Nobody is called. ===== */
 (function(){
  if(!window.TRIAL)return;
  const T_=s=>tr(s);
- Object.assign(EN,{'وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد':'Trial mode · calls here are recorded, nobody is called','جرّب: افتح «مكالمات» وبعدين «دواء للبيت»':'Try it: open «Calls», then «Medicine home»','مكالمة تجربة · بنادول إكسترا':'Trial call · Panadol Extra','صيدلية النور':'Al Nour Pharmacy','صيدلية الشفاء':'Al Shifa Pharmacy','بدالك قال':'Badalak said','الصيدلية بتقول':'The pharmacy says','السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟':'Hello, I am Badalak, a smart assistant speaking for a Deaf customer. Do you have Panadol Extra?','للأسف يا فندم، بنادول إكسترا مش موجود عندنا.':'Sorry, we don\'t have Panadol Extra.','شكرًا يا فندم، مع السلامة.':'Thank you, goodbye.','بيتصل بصيدلية الشفاء...':'Calling Al Shifa Pharmacy...','بيرن...':'Ringing...','أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.':'Yes, we have it. We\'ll send it right away, and the delivery person will contact you about the address.','لقيناه في صيدلية الشفاء':'Found at Al Shifa Pharmacy','الدليفري هيكلمك عشان العنوان':'The delivery person will call you about the address','إنهاء المكالمة':'End call','تمام':'Done','جرّب تاني':'Try again','مكالمة تجربة':'Trial call','بنادول إكسترا':'Panadol Extra'});
+ Object.assign(EN,{'وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد':'Trial mode · calls here are recorded, nobody is called','جرّب: افتح «مكالمات» ثم «إجراء مكالمة»':'Try it: open «Calls», then «Make a call»','مكالمة تجربة':'Trial call','مكالمة تجربة · بنادول إكسترا':'Trial call · Panadol Extra','صيدلية النور':'Al Nour Pharmacy','صيدلية الشفاء':'Al Shifa Pharmacy','بدالك قال':'Badalak said','الصيدلية بتقول':'The pharmacy says','السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟':'Hello, I am Badalak, a smart assistant speaking for a Deaf customer. Do you have Panadol Extra?','للأسف يا فندم، بنادول إكسترا مش موجود عندنا.':'Sorry, we don\'t have Panadol Extra.','شكرًا يا فندم، مع السلامة.':'Thank you, goodbye.','بيتصل بصيدلية الشفاء...':'Calling Al Shifa Pharmacy...','بيرن...':'Ringing...','أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.':'Yes, we have it. We\'ll send it right away, and the delivery person will contact you about the address.','لقيناه في صيدلية الشفاء':'Found at Al Shifa Pharmacy','الدليفري هيكلمك عشان العنوان':'The delivery person will call you about the address','إنهاء المكالمة':'End call','تمام':'Done','جرّب تاني':'Try again','مكالمة تجربة':'Trial call','بنادول إكسترا':'Panadol Extra'});
+ Object.assign(AR,{'وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد':'وضع التجربة · المكالمات هنا مسجّلة، ولا نتصل بأحد','الصيدلية بتقول':'الصيدلية تقول','بيتصل بصيدلية الشفاء...':'يتصل بصيدلية الشفاء...','بيرن...':'يرن...','لقيناه في صيدلية الشفاء':'وجدناه في صيدلية الشفاء','الدليفري هيكلمك عشان العنوان':'مندوب التوصيل سيتواصل معك بشأن العنوان','جرّب تاني':'جرّب مرة أخرى'});
  const FLASK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>';
  const LOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>';
  const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
  const bar=()=>`<div class="trbar" role="note">${FLASK}<span>${esc(T_('وضع التجربة · المكالمات هنا متسجلة، مفيش اتصال بحد'))}</span></div>`;
  document.documentElement.classList.add('trial');
  const hh=document.querySelector('#home .hhead');if(hh)hh.insertAdjacentHTML('afterend',bar());
- const hm=$('homeMain');if(hm)hm.insertAdjacentHTML('beforeend',`<p class="trhint">${esc(T_('جرّب: افتح «مكالمات» وبعدين «دواء للبيت»'))}</p>`);
+ const hm=$('homeMain');if(hm)hm.insertAdjacentHTML('beforeend',`<p class="trhint">${esc(T_('جرّب: افتح «مكالمات» ثم «إجراء مكالمة»'))}</p>`);
  const L1='السلام عليكم، أنا بدالك، مساعد ذكي بتكلم بالنيابة عن عميلة صمّاء. عندكم بنادول إكسترا؟',L2='شكرًا يا فندم، مع السلامة.';
  const NO='للأسف يا فندم، بنادول إكسترا مش موجود عندنا.',YES='أيوه موجود يا فندم، هبعته لحضرتك حالًا، والدليفري هيتواصل معاك بخصوص العنوان.';
  const VL=UI==='en'?'en-US':'ar-EG';
@@ -4431,7 +5087,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
    add(`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div>`);
    foot(true);buzz([60,40,60])}catch(e){}}
  window.trialOpen=function(){const s=$('trial');
-  s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><b style="font-size:18px">${esc(T_('دواء للبيت'))}</b><span style="width:70px"></span></div>${bar()}<div class="trcard" id="trCard"></div><div id="trBody"><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
+  s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><b style="font-size:18px">${esc(T_('مكالمة تجربة'))}</b><span style="width:70px"></span></div>${bar()}<div class="trcard" id="trCard"></div><div id="trBody"><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
   $('trBack').onclick=back;show('trial');
   // fetch Nada's two lines now, so they play without a wait
   [L1,L2].forEach(t=>{ttsBlob(T_(t),VL,'f',true).catch(()=>{})});

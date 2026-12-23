@@ -52,8 +52,8 @@
       ]
     },
     {
-      "name": "اطلب دوا",
-      "url": "./?go=order",
+      "name": "اكتب لي رسالة",
+      "url": "./?go=write",
       "icons": [
         {
           "src": "icon-192.png",
@@ -75,6 +75,8 @@
           "name": "audio",
           "accept": [
             "audio/*",
+            "video/*",
+            ".mp4",
             ".ogg",
             ".opus",
             ".m4a",
