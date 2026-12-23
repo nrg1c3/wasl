@@ -1,7 +1,7 @@
 {
-  "name": "بَدالَك — صوتك في كل مكان",
+  "name": "بدالك… سمعك وصوتك",
   "short_name": "بَدالَك",
-  "description": "مساعد ذكي بيتكلم بالنيابة عن الصم وضعاف السمع. Badalak speaks for you.",
+  "description": "مساعد ذكي للصم وضعاف السمع. A smart assistant for Deaf and hard-of-hearing people.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "ترجمة",
+      "name": "محادثة عامة",
       "url": "./?go=free",
       "icons": [
         {

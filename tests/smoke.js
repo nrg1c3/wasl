@@ -124,7 +124,7 @@ async function pastWelcome(page) {
     }
 
     // one home for everyone (#48): the 6 situations, the tools (counter included) and the emergency button all show without
-    // scrolling, above the bottom bar; «التنبيهات» is in the bottom bar with its icon; a user who once chose «بقرا كويس»
+    // scrolling, above the bottom bar; «أصوات حولي» is in the bottom bar with its icon; a user who once chose «بقرا كويس»
     // (wasl_pic=false) gets the same home
     for (const old of [null, 'false']) {
       const where = `${tag} home${old ? ' (old wasl_pic=false)' : ''}`;
@@ -132,22 +132,22 @@ async function pastWelcome(page) {
       if (old) await page.addInitScript(v => { localStorage.setItem('wasl_pic', v); localStorage.setItem('wasl_welcome', 'true'); }, old);
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
       const doors = await page.evaluate(() => { const H = Math.min(innerHeight, document.querySelector('.hnav').getBoundingClientRect().top) + 1; return [...document.querySelectorAll('#homeMain .hbig')].filter(b => b.getBoundingClientRect().bottom <= H).map(b => b.dataset.g).join(); });
-      doors === 'face,call,msg' ? pass(where, 'three doors in view: face to face, calls, messages') : fail(where, 'doors in view: ' + doors);
+      doors === 'shop,face,call,msg' ? pass(where, 'four doors in view: the counter first, then face to face, calls, messages') : fail(where, 'doors in view: ' + doors);
       await face(page);
       const r = await page.evaluate(() => {
         const nav = document.querySelector('.hnav').getBoundingClientRect(), H = innerHeight;
         const vis = el => { const b = el.getBoundingClientRect(); return b.height >= 48 && b.top >= 0 && b.bottom <= Math.min(H, nav.top) + 1; };
         const al = document.getElementById('openAlerts'), ab = al.getBoundingClientRect();
         return { pm: !document.getElementById('bigTalk') && !document.getElementById('openFree'), picSw: !!document.getElementById('picSw'),
-          sit: [...document.querySelectorAll('#sitGrid button')].filter(vis).length, tools: [...document.querySelectorAll('#toolGrid button')].filter(vis).length,
-          toolsAll: document.querySelectorAll('#toolGrid button').length, sos: vis(document.getElementById('sosBtn')),
-          alerts: ab.height >= 48 && ab.bottom <= H + 1 && !!al.querySelector('svg') && /التنبيهات/.test(al.textContent), scroll: document.scrollingElement.scrollTop };
+          sit: [...document.querySelectorAll('#sitGrid button')].filter(vis).length, tools: ['fChat', 'fDeaf'].filter(i => vis(document.getElementById(i))).length,
+          toolsAll: 2, top: vis(document.getElementById('fChat')), noShop: !document.querySelector('#grpFace [data-g="shop"]') && document.querySelector('#homeMain .hbig').dataset.g === 'shop', sos: vis(document.getElementById('sosBtn')),
+          alerts: ab.height >= 48 && ab.bottom <= H + 1 && !!al.querySelector('svg') && /أصوات حولي/.test(al.textContent), scroll: document.scrollingElement.scrollTop };
       });
       r.pm && !r.picSw ? pass(where, 'one interface (no picture-mode switch, no old home buttons)') : fail(where, `old buttons gone=${r.pm} picSw=${r.picSw}`);
       // since 17 Dec the cards sit under the title of «وجهًا لوجه»: on the smallest phone the tools need a scroll, and must then come out above the red button
-      const down = await page.evaluate(async () => { const b = [...document.querySelectorAll('#toolGrid button')], box = document.querySelector('#home .hbody') || document.scrollingElement; box.scrollTop = 1e5; await new Promise(o => setTimeout(o, 150)); const y = document.getElementById('sosBtn').getBoundingClientRect().top; const ok = b.length === 3 && b.every(x => x.getBoundingClientRect().bottom <= y + 1); box.scrollTop = 0; return ok; });
-      r.sit === 6 && (r.tools === r.toolsAll || down) && r.sos ? pass(where, `6 situations + emergency in view; ${r.toolsAll} tools ${r.tools === r.toolsAll ? 'in view' : 'after a scroll'}`) : fail(where, `visible: ${r.sit} situations, ${r.tools}/${r.toolsAll} tools, emergency ${r.sos}`);
-      r.alerts ? pass(where, '«التنبيهات» in the bottom bar with its icon') : fail(where, '«التنبيهات» not visible in the bottom bar');
+      const down = await page.evaluate(async () => { const b = [document.getElementById('fChat'), document.getElementById('fDeaf')], box = document.querySelector('#home .hbody') || document.scrollingElement; box.scrollTop = 1e5; await new Promise(o => setTimeout(o, 150)); const y = document.getElementById('sosBtn').getBoundingClientRect().top; const ok = b[1].getBoundingClientRect().bottom <= y + 1; box.scrollTop = 0; return ok; });
+      r.sit === 6 && r.top && r.noShop && (r.tools === r.toolsAll || down) && r.sos ? pass(where, `6 situations + emergency in view; ${r.toolsAll} tools ${r.tools === r.toolsAll ? 'in view' : 'after a scroll'}`) : fail(where, `visible: ${r.sit} situations, ${r.tools}/${r.toolsAll} tools, emergency ${r.sos}`);
+      r.alerts ? pass(where, '«أصوات حولي» in the bottom bar with its icon') : fail(where, '«أصوات حولي» not visible in the bottom bar');
       if (page.errs.length) fail(where, 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }
@@ -291,8 +291,8 @@ async function pastWelcome(page) {
       await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
       const said = async f => { sent.length = 0; await page.setInputFiles('#aFile', f); await page.waitForFunction(() => document.getElementById('aBusy').classList.contains('hidden') && document.getElementById('aText').textContent, null, { timeout: 25000 }); return page.textContent('#aText'); };
       await page.evaluate(() => audOpen());
-      const kinds = await page.evaluate(() => { const f = document.getElementById('aFile'), got = []; f.click = () => got.push(f.accept); document.getElementById('aPick').click(); const mic = document.querySelector('#aPick svg'); document.getElementById('aVid').click(); document.getElementById('aSnd').click(); delete f.click; return { got, mic: !!mic, t: document.getElementById('aPick').textContent }; });
-      kinds.t === 'صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«صوت أو فيديو», no mic mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
+      const kinds = await page.evaluate(() => { const f = document.getElementById('aFile'), got = []; f.click = () => got.push(f.accept); document.getElementById('aPick').click(); const mic = !document.querySelector('#aPick svg path[d^="M21 11.5"]'); document.getElementById('aVid').click(); document.getElementById('aSnd').click(); delete f.click; return { got, mic: !!mic, t: document.getElementById('aPick').textContent }; });
+      kinds.t === 'ارفع ملف صوت أو فيديو' && !kinds.mic && kinds.got[0] === 'video/*' && /^audio/.test(kinds.got[1]) && !/video/.test(kinds.got[1]) ? pass(tag + ' sound', '«ارفع ملف صوت أو فيديو», paperclip mark; asks for video alone or sound alone') : fail(tag + ' sound', JSON.stringify(kinds));
       let t = await said(wav(20)); t === 'جملة 1' && sent.length === 1 && sent[0].lang === 'ar' ? pass(tag + ' sound', 'short clip: one request; the made-up subtitle credit is taken off') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length }));
       t = await said(wav(200)); const over = await page.isVisible('#aNote');
       sent.length === 3 && sent.every(x => x.mime === 'audio/wav' && x.audio.length < 2.9e6) && over ? pass(tag + ' sound', '200 s clip: three pieces, and says only the first 3 minutes were written') : fail(tag + ' sound', JSON.stringify({ t, n: sent.length, over }));
@@ -302,6 +302,16 @@ async function pastWelcome(page) {
       const b = sent[0] || {}, warn = await page.isVisible('#wWarn'), before = await page.evaluate(() => window.__open.length); await page.click('#wOpen');
       const o = await page.evaluate(() => window.__open);
       b.op === 'write' && b.kind === 'wa' && !!b.text && warn && before === 0 && o.length === 1 && o[0].startsWith('https://wa.me/?text=') ? pass(tag + ' write', 'reply written, warning shown, WhatsApp opens only on the tap') : fail(tag + ' write', JSON.stringify({ b, warn, before, o }));
+      // «كتابة فورية»: words show while they are spoken, a break in listening loses nothing, nothing is sent to our server
+      await page.evaluate(() => { store.set('wasl_consent_cap', true); micOk = async () => true; capOpen(); }); await page.waitForTimeout(300);
+      const cap = await page.evaluate(() => { const o = {}; if (!capOn) return { on: false }; capSt('listening'); capNow('أهلًا'); o.live = document.getElementById('cpNow').textContent; capAdd('أهلًا وسهلًا'); capNow('الموعد'); capStop(); o.t = document.getElementById('cpText').textContent; o.srv = srvCan; o.on = true; o.off = !capOn && !wantListen; capOn = true; o.srv = srvCan(); capOn = false; return o; });
+      cap.on && cap.live === 'أهلًا' && cap.t === 'أهلًا وسهلًا الموعد' && cap.off && cap.srv === false ? pass(tag + ' captions', 'words show while spoken, kept after stop, no server path') : fail(tag + ' captions', JSON.stringify(cap));
+      // «أصوات حولي»: the list opens with nothing chosen, «صوت آخر» asks for a name, and the taught sound matches itself, not another one
+      await page.evaluate(() => { show('home'); document.getElementById('openAlerts').click(); });
+      const snd = await page.evaluate(() => { const g = $('lrnG'), o = { t: $('lrnV').textContent, off: $('lrnGo').disabled }; g.value = 'other'; g.onchange(); o.nameOff = $('lrnGo').disabled; $('lrnN').value = 'قطة'; $('lrnN').oninput(); o.on = !$('lrnGo').disabled;
+        const v = i => { const x = new Float32Array(521); x[i] = .8; x[i + 1] = .4; return x; }; alSamples.push({ g: 'u1', n: 'قطة', vs: [sndPack(v(76))], d: 1 }); alSel.push('u1'); o.same = sndSim(v(76), alSamples[0].vs); o.other = sndSim(v(300), alSamples[0].vs);
+        onSounds([], v(300), .1); o.none = !$('bigAlert').classList.contains('on'); onSounds([], v(76), .1); o.name = $('baText').textContent; $('baOk').click(); alSamples.length = 0; return o; });
+      snd.t === 'نوع الصوت' && snd.off && snd.nameOff && snd.on && snd.same > .99 && snd.other < .1 && snd.none && snd.name === 'قطة' ? pass(tag + ' sounds', 'type list, own name, the alert shows the name') : fail(tag + ' sounds', JSON.stringify(snd));
       if (page.errs.length) fail(tag + ' messages', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }
@@ -614,7 +624,7 @@ async function pastWelcome(page) {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
-    await face(page); await page.locator('#toolGrid button[data-i="0"]').click(); await page.waitForTimeout(300); // «ترجمة»
+    await face(page); await page.locator('#fChat').click(); await page.waitForTimeout(300); // «ترجمة»
     const r = await page.evaluate(() => { docAsk('هات البطاقة لو سمحت'); const b = document.getElementById('docPop');
       return { on: !b.classList.contains('hidden'), word: b.querySelector('.dw').textContent, btns: [...b.querySelectorAll('button')].map(x => x.getBoundingClientRect().height), hs: document.documentElement.scrollWidth - innerWidth }; });
     r.on && /البطاقة/.test(r.word) ? pass('docs', 'ID card shown') : fail('docs', 'no card for «هات البطاقة»');
@@ -701,7 +711,7 @@ async function pastWelcome(page) {
     await page.evaluate(() => rcvOpen()); // the full receiving screen (consent, ringing); the number card on the home side opens it the first time
     await page.waitForTimeout(250);
     const cons = await page.evaluate(() => document.getElementById('rConsent').classList.contains('hidden') ? 0 : document.querySelectorAll('#rConsent .rxlist li').length);
-    cons === 7 ? pass('receive', `${tag}: first time: 7 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
+    cons === 8 ? pass('receive', `${tag}: first time: 8 consent pictures (trial + US number first, «سيب التطبيق مفتوح» last)`) : fail('receive', `${tag} consent rows: ${cons}`);
     await page.click('#rAgree'); await page.click(mode === 'ask' ? '#rAsk' : '#rAuto'); await page.click('#rGo'); await page.waitForTimeout(600);
     const on = sent.listen.find(x => x.op === 'on');
     const num = await page.evaluate(() => { const e = document.getElementById('rNum'); return { t: e.textContent, ltr: e.tagName === 'BDI' && e.getAttribute('dir') === 'ltr', clock: document.getElementById('rClock').textContent,
@@ -751,7 +761,7 @@ async function pastWelcome(page) {
       if (/wasl-listen/.test(u)) return r.fulfill({ status: st, headers: H, contentType: 'application/json', body: JSON.stringify({ error: 'blocked', why }) });
       if (/api\.nrg-egypt\.com/.test(u)) return r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(MOCK) });
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(500);
     const e = await page.evaluate(() => ({ err: document.getElementById('rErr').textContent, go: !document.getElementById('rGo').disabled, retry: !document.getElementById('rRetry').classList.contains('hidden') && document.getElementById('rRetry').getBoundingClientRect().height >= 48 }));
     re.test(e.err) && e.go && e.retry ? pass('receive', `blocked (HTTP ${st}, why:${why}): one sentence + «حاول تاني»`) : fail('receive', `blocked ${why}: ` + JSON.stringify(e));
@@ -772,7 +782,7 @@ async function pastWelcome(page) {
       if (/wasl-inbox/.test(u)) return J(inboxOff ? { cid: '', state: 'off' } : { cid: '', state: 'waiting' });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
     const tagNum = await page.evaluate(() => /تجريبي/.test(document.getElementById('rxCard').textContent) && /اسألني قبل الرد/.test(document.getElementById('rAsk').textContent) && document.getElementById('rAsk').classList.contains('on'));
     await page.click('#rGo'); await page.waitForTimeout(500);
@@ -799,7 +809,7 @@ async function pastWelcome(page) {
       if (/wasl-inbox/.test(u)) return J({ cid: '', state: 'waiting' });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600); await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200);
     await page.click('#rGo'); await page.waitForTimeout(500);
     const keep = await page.evaluate(() => { const k = document.querySelector('#rOn .rxkeep'); return { t: k ? k.textContent : '', n: document.querySelectorAll('#rOn .rxkeep').length, hs: document.documentElement.scrollWidth - innerWidth }; });
@@ -884,7 +894,7 @@ async function pastWelcome(page) {
       if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدواء.' } : { state: 'live', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call3', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
     // testers only: ?hunt turns the card on (and keeps it on), so it is card 4 of the pharmacy cards
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
@@ -927,7 +937,7 @@ async function pastWelcome(page) {
         return J({ state: 'active', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx1', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_rx2', 'true'); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent,
       endOff: document.getElementById('cEnd').disabled, foot: !document.getElementById('cFoot').classList.contains('hidden') }));
@@ -969,27 +979,64 @@ async function pastWelcome(page) {
   const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم.' }];
   const RING = { state: 'ringing', lines: [] }, ON = { state: 'active', lines: L };
   const RUNS = [ // [name, server states in order (the last one repeats), mode, expected bar, expected words, count on the bar]
-    ['ringing', [RING], 'live', 'ring', /^يرنّ الآن/, /^$/], ['live', [RING, ON], 'live', 'live', /^مكالمة جارية/, /^00:0\d$/],
-    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/],
-    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يردّ أحد$/, /^$/], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول$/, /^$/],
-    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة$/, /^$/], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^أُلغيت قبل الرد$/, /^$/],
-    ['simulator', [ON], 'sim', 'live', /^مكالمة جارية/, /^$/]];
+    ['ringing', [RING], 'live', 'ring', /^جارٍ الاتصال\.\.\.010 0123 4567$/, /^$/, { btn: ['cEnd'], big: '010 0123 4567' }], ['live', [RING, ON], 'live', 'live', /^010 0123 4567مكالمة جارية$/, /^00:0\d$/, { btn: ['cSign', 'cWrite', 'cEnd'] }],
+    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/, { btn: ['cHome'], open: true, sum: /هذه المكالمة كاملة/ }],
+    ['ended with a summary', [RING, ON, { state: 'ended', lines: L, summary: 'الدواء موجود.', duration: 84 }], 'live', 'over', /^انتهت المكالمة/, /^$/, { btn: ['cHome'], open: false, sum: /الدواء موجود/ }],
+    ['disconnected', [RING, ON, { state: 'failed', lines: L, duration: 41 }], 'live', 'lost', /^انقطع الاتصال.*00:41/, /^$/, { btn: ['cAgain', 'cHome'], open: true, sum: /هذا كل ما قيل قبل انقطاع الاتصال/ }],
+    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يتم الرد/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }],
+    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^انتهت قبل أي كلام/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }],
+    ['simulator', [ON], 'sim', 'live', /^010 0123 4567مكالمة جارية$/, /^$/, {}]];
   await Promise.all(RUNS.flatMap(run => PHONES.map(async vp => {
-    const [name, seq, mode, want, words, count] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
+    const [name, seq, mode, want, words, count, X] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
     page.on('pageerror', e => errs.push(e.message));
     await page.route('**/*', r => { const u = r.request().url(), J = o => r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
       if (u.startsWith(base)) return r.continue();
       if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...seq[Math.min(i++, seq.length - 1)] });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call4'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); await page.waitForTimeout(5200);
-    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, hs: document.documentElement.scrollWidth - innerWidth }; });
+    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: getComputedStyle(n).position === 'absolute' ? 0 : n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, btn: ['cSign', 'cWrite', 'cEnd', 'cAgain', 'cHome'].filter(id => document.getElementById(id).offsetHeight >= 48), big: document.getElementById('cRN').offsetHeight ? document.getElementById('cRN').textContent : '', open: document.getElementById('cLogBox').open, sum: document.getElementById('cSum').offsetHeight ? document.getElementById('cSumT').textContent : '', hs: document.documentElement.scrollWidth - innerWidth }; });
     v.now === want && words.test(v.words) && count.test(v.count) && v.sim === (mode === 'sim') && v.badge === (mode === 'sim') && v.clip <= 0 && v.hs <= 0 && !errs.length
+      && (!X.btn || v.btn.join() === X.btn.join()) && v.big === (X.big || '') && (X.open == null || v.open === X.open) && (!X.sum || X.sum.test(v.sum))
       ? pass('call state', `${tag}: ${v.now} «${v.words}» ${v.count}`) : fail('call state', tag + ': ' + JSON.stringify({ v, errs }));
+    // «اتصل مرة أخرى» calls the same number with the same request
+    if (name === 'busy') { const q = page.waitForRequest(r => /wasl-call-start/.test(r.url()), { timeout: 6000 }).then(r => JSON.parse(r.postData())).catch(() => ({})); await page.click('#cAgain'); const b = await q;
+      b.to === '+201001234567' && b.goal === 'عايز الدواء ده' ? pass('call state', `${tag}: «اتصل مرة أخرى» → same number, same request`) : fail('call state', tag + ' again: ' + JSON.stringify(b)); }
     await ctx.close();
   })));
+  });
+
+  // after a real call the phone asks once for one or two sentences; anything else (too short, slow, blocked, simulator) leaves the whole call on screen
+  await sect('call: short summary', async () => {
+  const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم وسعره 60 جنيه.' }], NOTE = 'الدواء موجود، وسعره 60 جنيهًا.', EN_NOTE = 'The medicine is available. It costs 60 pounds.';
+  const RUNS = [['summary', { ok: true, summary: NOTE }, 1], ['english', { ok: true, summary: EN_NOTE }, 1], ['blocked', { ok: false, why: 'rate' }, 1], ['not there', null, 1], ['slow', 'slow', 1], ['too short', { ok: true, summary: NOTE }, 0], ['simulator', { ok: true, summary: NOTE }, 0], ['incoming', { ok: true, summary: NOTE }, 1]];
+  for (let g = 0; g < RUNS.length; g += 4) await Promise.all(RUNS.slice(g, g + 4).map(async ([name, ans, want]) => {
+    const vp = PHONES[0], ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = [], asked = []; let i = 0, inbox = 'c5';
+    page.on('pageerror', e => errs.push(e.message));
+    const lines = name === 'too short' ? [L[0], { r: 'callee', t: 'ألو' }] : L, mode = name === 'simulator' ? 'sim' : 'live';
+    await page.route('**/*', async r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = o => r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      if (/wasl-call-summary/.test(u)) { asked.push(JSON.parse(r.request().postData())); if (ans === null) return r.fulfill({ status: 404, headers: H, body: '{}' }); if (ans === 'slow') return new Promise(() => {}); await new Promise(x => setTimeout(x, 1500)); return J(ans).catch(() => {}); }
+      if (/wasl-listen/.test(u)) return J({ ok: true, number: '+15550100123', until: Date.now() + 30 * 60000 });
+      if (/wasl-inbox/.test(u)) return J({ cid: inbox, state: 'active' });
+      if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...(i++ < 2 ? { state: 'active', lines } : { state: 'ended', lines, duration: 84 }) });
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(en => { try { ['wasl_welcome', 'wasl_consent_call4', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); if (en) { localStorage.setItem('wasl_ui', '"en"'); localStorage.setItem('wasl_lang', '"en-US"'); } } catch (e) {} window.confirm = () => true; }, name === 'english');
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    if (name === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
+    else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
+    await page.waitForSelector('#cSumT:not(:empty)', { state: 'visible', timeout: 15000 });
+    const view = () => page.evaluate(() => ({ big: (document.querySelector('#cSumT .cbig') || {}).textContent || '', wait: !!document.querySelector('#cSumT .csw'), txt: document.getElementById('cSumT').textContent, open: document.getElementById('cLogBox').open, log: document.querySelectorAll('#cLog .msg').length, err: document.getElementById('toast') && document.getElementById('toast').offsetHeight ? document.getElementById('toast').textContent : '', tasks: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').map(t => t.summary) }));
+    const a = await view(); await page.waitForTimeout(name === 'slow' ? 10000 : 2600); const z = await view(), ok = ans && ans.ok && want, note = ok ? ans.summary : '';
+    asked.length === want && a.wait === !!(want && ans !== null) && a.open && a.log === 2 && !z.wait && z.big === note && z.open === !ok && z.log === 2 && !errs.length && !/خطأ|error/i.test(z.txt + z.err)
+      && (!want || (asked[0].lines.length === 2 && asked[0].ui === (name === 'english' ? 'en' : 'ar') && asked[0].k && (name === 'incoming' ? !asked[0].goal : !!asked[0].goal)))
+      && (name === 'incoming' ? !z.tasks.length && /لن نحفظ/.test(z.txt) : z.tasks.length === 1 && z.tasks[0].startsWith(note) && (!ok || /على هاتفك|on your phone/.test(z.txt)))
+      ? pass('call summary', `${name}: ${ok ? 'large on top, the whole call folded behind its button' : want ? 'no summary, the whole call stays, no error' : 'nothing is sent'}`) : fail('call summary', name + ': ' + JSON.stringify({ asked, a, z, errs }));
+    await ctx.close();
+  }));
   });
 
   // the last words reach the server a few seconds after the line closes: state 'ended' + more:true → the screen waits, the new lines
@@ -1017,13 +1064,13 @@ async function pastWelcome(page) {
         return J({ state: 'ended', lines: L.concat(END.slice(0, n)), held: true, more: n < 4 }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3', 'wasl_consent_rx1'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call4', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     if (run === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
     else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
     await page.waitForTimeout(2200); S.closed = true; if (run === 'incoming') S.inbox = '';
     const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent, sumT: document.getElementById('cSumT').textContent,
-      log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
+      open: document.getElementById('cLogBox').open, log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
       task: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').map(t => t.summary).join('\n') }));
     await page.waitForTimeout(run === 'incoming' ? 3300 : 2600); const a = await view();
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tail-${tag.replace(/ /g, '-')}.png` });
@@ -1035,8 +1082,8 @@ async function pastWelcome(page) {
     else if (run === 'stuck') !m.sum && z.sum && z.log.length === 3 && ends === 1 ? pass('last words', `${tag}: the last words never come → closes after 25 s with what is on screen`) : fail('last words', tag + ': ' + JSON.stringify({ m, z, ops: S.ops }));
     else {
       !a.sum && /يجلب آخر الكلام/.test(a.st) && !a.foot && a.hs <= 0 ? pass('last words', `${tag}: line closed → «بيجيب آخر الكلام...», no summary yet, no buttons`) : fail('last words', tag + ' wait: ' + JSON.stringify(a));
-      z.sum && /انتهت المكالمة/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && /مع السلامة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
-        ? pass('last words', `${tag}: «ملخّص المكالمة» has all 7 lines to «مع السلامة», then op:end once`) : fail('last words', tag + ' end: ' + JSON.stringify({ z, ops: S.ops }));
+      z.sum && /انتهت المكالمة/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && z.open && /هذه المكالمة كاملة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
+        ? pass('last words', `${tag}: «نص المكالمة» has all 7 lines to «مع السلامة», then op:end once`) : fail('last words', tag + ' end: ' + JSON.stringify({ z, ops: S.ops }));
     }
     if (errs.length) fail('last words', tag + ' page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
@@ -1044,6 +1091,95 @@ async function pastWelcome(page) {
   });
 
   // the smart service (Claude on the server) is down, e.g. its key expired: say so plainly, not «النت ضعيف» / «الصورة مش واضحة»
+  await sect('feedback page in English', async () => {
+    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    let sent = null;
+    await page.route('**/webhook/wasl-feedback', r => { sent = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }); });
+    await page.goto(base + 'feedback.html?t=3&u=2&d=1#en');
+    const left = await page.evaluate(() => { document.getElementById('lang').remove(); return [document.title, document.body.innerText, ...[...document.querySelectorAll('[placeholder]')].map(e => e.placeholder)].join('\n').split('\n').filter(l => /[\u0621-\u064A]/.test(l)); });
+    left.length ? fail('feedback en', 'still Arabic: ' + left.join(' | ')) : pass('feedback en', 'no Arabic left');
+    const dir = await page.evaluate(() => document.documentElement.dir + ' ' + document.documentElement.lang);
+    dir === 'ltr en' ? pass('feedback en', 'left to right') : fail('feedback en', dir);
+    await page.click('#go');
+    /mobile number/.test(await page.innerText('#err')) ? pass('feedback en', 'error in English') : fail('feedback en', 'error text');
+    await page.fill('#phone', '01012345678');
+    await page.click('[data-k=help] button[data-v="4"]');
+    await page.click('[data-k=done] button >> text=All of them');
+    await page.click('[data-k=used] button >> text=General chat');
+    await page.click('#go');
+    await page.waitForSelector('#done:not(.hidden)');
+    sent && sent.done === 'كلها' && sent.used[0] === 'ترجمة' && sent.help === 4 && sent.appTasks === 3 ? pass('feedback en', 'same values sent as the Arabic page') : fail('feedback en', JSON.stringify(sent));
+    await page.goto(base + 'feedback.html');
+    /رأيك في/.test(await page.innerText('h1')) && await page.evaluate(() => document.documentElement.dir) === 'rtl' ? pass('feedback', 'plain link opens in Arabic') : fail('feedback', 'plain link not Arabic');
+    await page.click('#lang'); await page.waitForTimeout(150);
+    /What do you think/.test(await page.innerText('h1')) ? pass('feedback', 'English button works') : fail('feedback', 'English button');
+    await page.click('#lang'); await page.waitForTimeout(150);
+    /رأيك في/.test(await page.innerText('h1')) ? pass('feedback', 'back to Arabic') : fail('feedback', 'back to Arabic');
+    page.errs.length ? fail('feedback', page.errs.join(' | ')) : pass('feedback', 'no errors');
+    await ctx.close();
+  });
+
+  await sect('feedback and sign-up: sign-up page', async () => {
+    for (const en of [false, true]) {
+      const tag = en ? 'sign-up en' : 'sign-up';
+      const { ctx, page } = await newPage(browser, PHONES[0], base);
+      let sent = null, n = 0;
+      await page.route('**/webhook/wasl-join', r => { n++; sent = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }); });
+      await page.goto(base + 'join.html' + (en ? '#en' : ''));
+      const txt = await page.evaluate(() => { document.getElementById('lang').remove(); return document.title + '\n' + document.body.innerText + '\n' + [...document.querySelectorAll('option')].map(o => o.textContent).join('\n'); });
+      if (en) { const left = txt.split('\n').filter(l => /[\u0621-\u064A]/.test(l)); left.length ? fail(tag, 'still Arabic: ' + left.join(' | ')) : pass(tag, 'no Arabic left'); }
+      /\b100\b|شهر|month/i.test(txt) ? fail(tag, 'a number of testers or a trial length') : pass(tag, 'no number of testers, no trial length');
+      /أحيانًا، |محمد شراء|Mohamed wants|sometimes, /.test(txt) || await page.locator('[data-k=sign] button').count() !== 3 || await page.locator('[data-k=q1],#source').count() ? fail(tag, 'an old question is left') : pass(tag, 'three sign-language choices, one short question');
+      const go = async (re, what) => { await page.click('#go'); re.test(await page.innerText('#err')) ? pass(tag, 'asks for ' + what) : fail(tag, what + ': ' + await page.innerText('#err')); };
+      await go(en ? /name/ : /اسمك/, 'the name'); await page.fill('#name', 'Test');
+      await page.fill('#phone', '123'); await go(en ? /mobile number/ : /رقم الهاتف/, 'a right number'); await page.fill('#phone', '01012345678');
+      await go(en ? /governorate/ : /المحافظة/, 'the governorate'); await page.selectOption('#gov', 'القاهرة');
+      for (const [k, v] of [['hearing', 'أصم'], ['sign', 'لغتي الأولى'], ['device', 'أندرويد'], ['q2', 'na'], ['helper', 'أهلي'], ['need', 'كل يوم'], ['tripHard', '4'], ['net', 'دايماً'], ['wa', 'أيوه'], ['free', 'أيوه']]) await page.click(`[data-k=${k}] button[data-v="${v}"]`);
+      const vq = () => page.isVisible('#voiceQ'), hear = v => page.click(`[data-k=hearing] button[data-v="${v}"]`);
+      const deaf = await vq(); await hear('ضعيف سمع'); const hoh = await vq();
+      await go(en ? /Your life now/ : /حياتك الآن/, 'the calls question when hard of hearing');
+      await page.click('[data-k=voiceHard] button[data-v="5"]'); await hear('أصم'); const back = await vq(), left = await page.locator('[data-k=voiceHard] .on').count();
+      !deaf && hoh && !back && !left ? pass(tag, 'calls question: hard of hearing only, and it follows the choice') : fail(tag, JSON.stringify([deaf, hoh, back, left]));
+      await go(/18/, 'the age box'); await page.check('#adult'); await go(en ? /agree/ : /موافقتك/, 'consent');
+      n ? fail(tag, 'sent before consent') : pass(tag, 'nothing sent before consent');
+      await page.check('#consent'); await page.click('#go'); await page.waitForSelector('#done:not(.hidden)');
+      const want = { k: 'wasl-nrg-2026', name: 'Test', phone: '01012345678', gov: 'القاهرة', hearing: 'أصم', sign: 'لغتي الأولى', device: 'أندرويد', q2: 'na', source: '', helper: ['أهلي'], need: 'كل يوم', tripHard: 4, voiceHard: '', net: 'دايماً', wa: 'أيوه', free: 'أيوه', adult: true, consent: true, lang: en ? 'en' : 'ar' };
+      n === 1 && JSON.stringify(sent) === JSON.stringify(want) ? pass(tag, 'one sign-up sent, with the values the server knows') : fail(tag, JSON.stringify(sent));
+      page.errs.length ? fail(tag, page.errs.join(' | ')) : pass(tag, 'no errors');
+      await ctx.close();
+    }
+  });
+
+  await sect('feedback, intro and sponsor pages', async () => {
+    const AR_LINE = /[\u0621-\u064A]/;
+    for (const en of [false, true]) {
+      const tag = 'intro' + (en ? ' en' : '');
+      const { ctx, page } = await newPage(browser, PHONES[0], base);
+      await page.goto(base + 'site/' + (en ? '?lang=en' : ''));
+      const txt = await page.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); const l = document.getElementById('lang'), href = l.getAttribute('href'); l.remove(); return { href, dir: document.documentElement.dir, w: document.documentElement.scrollWidth - innerWidth, t: document.title + '\n' + document.body.innerText + '\n' + [...document.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join('\n') }; });
+      if (en) { const left = txt.t.split('\n').filter(l => AR_LINE.test(l)); left.length ? fail(tag, 'still Arabic: ' + left.join(' | ')) : pass(tag, 'no Arabic left'); }
+      txt.dir === (en ? 'ltr' : 'rtl') && txt.href === (en ? '?lang=ar' : '?lang=en') && txt.w <= 0 ? pass(tag, 'direction, language button, no sideways scroll') : fail(tag, JSON.stringify([txt.dir, txt.href, txt.w]));
+      /\b100\b|شهر|\bmonth|فيسبوك|Facebook/i.test(txt.t) ? fail(tag, 'an old line is left') : pass(tag, 'no number of testers, no trial length');
+      page.errs.length ? fail(tag, page.errs.join(' | ')) : pass(tag, 'no errors');
+      await ctx.close();
+      const st = 'sponsor' + (en ? ' en' : ''), s = await newPage(browser, PHONES[0], base);
+      const days = [1, 2, 3].map(i => ({ day: '2026-12-0' + i, sessions: i === 2 ? null : 6, done: i === 2 ? null : 5, small: i === 2 }));
+      let who = 'demo'; const sent = [];
+      await s.page.route('**/webhook/wasl-sponsor-stats', r => { sent.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true, sponsor: { id: who, name: 'Shop X' }, period: { from: '2026-12-01', to: '2026-12-31' }, updated: '2026-12-23T10:00:00+02:00', totals: { sessions: 12, staff_joined: 11, asked: 10, done: 9, not_done: 1 }, places: [{ id: 'a', name: 'Real Shop', sessions: 12, staff_joined: 11, asked: 10, done: 9 }, { id: 'b', name: 'Real Shop 2', small: true }], by_day: days } }); });
+      const url = base + 'sponsor.html' + (en ? '?lang=en' : '') + '#s=demo.' + 'a'.repeat(24);
+      await s.page.goto(url); await s.page.waitForSelector('#vData:not(.hidden)');
+      const read = () => s.page.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return { t: document.title + '\n' + document.body.innerText, href: document.getElementById('lang').getAttribute('href'), demo: !document.getElementById('demo').classList.contains('hidden'), badge: !document.getElementById('badgeW').classList.contains('hidden'), w: document.documentElement.scrollWidth - innerWidth }; });
+      let v = await read();
+      v.demo && !v.badge && !/Real Shop|Shop X/.test(v.t) ? pass(st, 'example: made-up numbers never sit beside a real name') : fail(st, 'example: ' + JSON.stringify([v.demo, v.badge]));
+      if (en) { const left = v.t.split('\n').filter(l => AR_LINE.test(l) && l.trim() !== 'العربية'); left.length ? fail(st, 'still Arabic: ' + left.join(' | ')) : pass(st, 'no Arabic left'); }
+      v.href.endsWith('#s=demo.' + 'a'.repeat(24)) && v.w <= 0 && sent[0].key === 'a'.repeat(24) ? pass(st, 'the private link survives the language button') : fail(st, v.href + ' ' + v.w);
+      who = 'x'; await s.page.click('.seg button[data-p=last]'); await s.page.waitForFunction(() => /Real Shop/.test(document.body.innerText)); v = await read();
+      !v.demo && v.badge ? pass(st, 'a real place shows its own name') : fail(st, 'real place');
+      s.page.errs.length ? fail(st, s.page.errs.join(' | ')) : pass(st, 'no errors');
+      await s.ctx.close();
+    }
+  });
+
   await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);

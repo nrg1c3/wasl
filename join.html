@@ -8,11 +8,11 @@ function go(){fetch('https://'+l.host+'/manifest.webmanifest',{mode:'no-cors',ca
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#13262F">
-<title>جرّب بَدالَك</title>
+<title>جرّب بدالك</title>
 <link rel="canonical" href="https://badalak.nrg-egypt.com/join.html">
-<meta name="description" content="سجّل عشان تجرّب بَدالَك، تطبيق مجاني بيساعد الصم وضعاف السمع في مشاويرهم.">
-<meta property="og:title" content="جرّب بَدالَك — محتاجين 100 مجرّب">
-<meta property="og:description" content="تطبيق مجاني بيتكلم عنك، ويكتبلك كلام اللي قدامك، ويحوّل رسايل واتساب الصوتية لكلام.">
+<meta name="description" content="تطبيق مجاني للصم وضعاف السمع. جرّبه وأخبرنا برأيك.">
+<meta property="og:title" content="ندعو الصم وضعاف السمع إلى تجربة بدالك">
+<meta property="og:description" content="تطبيق مجاني يتحدث عنك وجهًا لوجه، ويكتب لك كلام من أمامك، ويحوّل الرسائل الصوتية إلى نص.">
 <meta property="og:image" content="https://badalak.nrg-egypt.com/icon-512.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@ function go(){fetch('https://'+l.host+'/manifest.webmanifest',{mode:'no-cors',ca
 :root{--ink:#13262F;--ink2:#1E3A47;--bg:#F6F3EE;--card:#fff;--line:#E3DCCF;--or:#D97A2B;--orl:#FBE6D4;--ord:#8F4612;--mute:#5B6870;--ok:#1F7A4D;--bad:#B3261E}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif}
 header{background:var(--ink);color:var(--bg);padding:22px 18px 26px}
-.brand{display:flex;align-items:center;gap:12px}.brand svg{width:52px;height:52px}.brand b{font-size:28px;font-weight:800}.brand small{display:block;color:#BFD3D8;font-size:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:52px;height:52px}.brand b{font-size:28px;font-weight:800}.brand small{display:block;color:#BFD3D8;font-size:14px}.brand .lang{margin-inline-start:auto;min-height:48px;display:flex;align-items:center;padding:0 14px;border:1px solid #4A6672;border-radius:999px;color:var(--bg);font-weight:700;font-size:15px;text-decoration:none}
 header h1{font-size:26px;line-height:1.35;margin:18px 0 6px}header p{margin:0;color:#BFD3D8;font-size:16px;line-height:1.6}
 main{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -47,91 +47,214 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
 </head>
 <body>
 <header>
-<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>صوتك في كل مكان</small></div></div>
-<h1>محتاجين 100 مجرّب من الصم وضعاف السمع</h1>
-<p>تطبيق مجاني. جرّبه شهر، ورأيك هيغيّر فيه.</p>
+<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>بدالك… سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
+<h1>ندعو الصم وضعاف السمع إلى تجربة بدالك</h1>
+<p>تطبيق مجاني. جرّبه وأخبرنا برأيك، فرأيك يساعدنا على تحسينه.</p>
 </header>
 <main>
 <section class="card" id="about">
-<h2>بَدالَك بيعمل إيه؟</h2>
+<h2>ماذا يفعل بدالك؟</h2>
 <ul class="pts">
-<li><span>💊</span>يكتب طلبك للصيدلية على واتساب، ويحوّل ردهم الصوتي لكلام مكتوب.</li>
-<li><span>🗣️</span>يتكلم عنك في الصيدلية والتاكسي، وكلامهم يظهرلك مكتوب.</li>
-<li><span>🆘</span>زرار طوارئ يبعت مكانك لأهلك.</li>
+<li><span>🗣️</span>يتحدث عنك وجهًا لوجه، في الصيدلية أو البنك أو التاكسي، ويكتب لك الرد.</li>
+<li><span>💊</span>يكتب طلب الدواء للصيدلية، وأنت ترسله من واتساب.</li>
+<li><span>🎧</span>يحوّل الرسائل الصوتية ومقاطع الفيديو القصيرة إلى نص.</li>
+<li><span>💬</span>يكتب كلام من حولك أثناء حديثه، إذا كان متصفح هاتفك يدعم ذلك.</li>
+<li><span>🔔</span>ينبّهك إلى أصوات مثل جرس الباب، ما دام التطبيق مفتوحًا.</li>
+<li><span>🆘</span>زر طوارئ يجهّز رسالة لأهلك فيها مكانك، وأنت ترسلها.</li>
 </ul>
-<p class="note">إنت اللي بتقرر دايماً. مش بنسجّل صوتك، ومش بنبيع بياناتك.</p>
+<p class="note">المكالمات الهاتفية ما زالت قيد التجربة، وليست متاحة للمجرّبين الآن.</p>
+<p class="note">القرار لك دائمًا. لا نحتفظ بأي تسجيل صوتي، ولا نبيع بياناتك.</p>
 </section>
 
 <form id="f" novalidate>
 <section class="card">
 <h2>بياناتك</h2>
-<label class="f">اسمك<input id="name" autocomplete="name" maxlength="60" required></label>
-<label class="f">رقم واتساب<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
-<label class="f">المحافظة<select id="gov" required><option value="">اختار</option></select></label>
-<div><p class="q">إنت:</p><div class="chips" data-k="hearing"><button type="button" data-v="أصم">أصم</button><button type="button" data-v="ضعيف سمع">ضعيف سمع</button></div></div>
-<div><p class="q">لغة الإشارة:</p><div class="chips" data-k="sign"><button type="button" data-v="لغتي الأولى">لغتي الأولى</button><button type="button" data-v="بستخدمها أحياناً">بستخدمها أحياناً</button><button type="button" data-v="لأ">لأ</button></div></div>
-<div><p class="q">موبايلك:</p><div class="chips" data-k="device"><button type="button" data-v="أندرويد">أندرويد</button><button type="button" data-v="آيفون">آيفون</button></div></div>
+<label class="f">الاسم<input id="name" autocomplete="name" maxlength="60" required></label>
+<label class="f">رقم الهاتف المحمول<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
+<label class="f">المحافظة<select id="gov" required><option value="">اختر</option></select></label>
+<div><p class="q">أنت:</p><div class="chips" data-k="hearing"><button type="button" data-v="أصم">أصم</button><button type="button" data-v="ضعيف سمع">ضعيف السمع</button></div></div>
+<div><p class="q">لغة الإشارة:</p><div class="chips" data-k="sign"><button type="button" data-v="لغتي الأولى">لغتي الأساسية</button><button type="button" data-v="بستخدمها أحياناً">أعرفها وأستخدمها قليلًا</button><button type="button" data-v="لأ">لا أعرفها</button></div></div>
+<div><p class="q">هاتفك:</p><div class="chips" data-k="device"><button type="button" data-v="أندرويد">أندرويد</button><button type="button" data-v="آيفون">آيفون</button></div></div>
 </section>
 
 <section class="card">
-<h2>سؤالين صغيرين</h2>
-<div><p class="q">محمد عايز يشتري دواء للصداع. هيروح فين؟</p><div class="chips" data-k="q1"><button type="button" data-v="rs">المطعم</button><button type="button" data-v="ph">الصيدلية</button><button type="button" data-v="bk">البنك</button></div></div>
-<div><p class="q">الصيدلي قال: «الدواء مش متوفر دلوقتي». يعني إيه؟</p><div class="chips" data-k="q2"><button type="button" data-v="ok">الدواء موجود</button><button type="button" data-v="na">الدواء مش موجود دلوقتي</button><button type="button" data-v="ex">الدواء غالي</button></div></div>
+<h2>سؤال قصير</h2>
+<p class="note" style="font-size:16px">يساعدنا هذا السؤال على تجهيز بدالك بما يناسبك. ليس اختبارًا، وأي إجابة مقبولة.</p>
+<div><p class="q">قال الصيدلي: «الدواء غير متوفر الآن». ماذا يقصد؟</p><div class="chips" data-k="q2"><button type="button" data-v="ok">الدواء موجود</button><button type="button" data-v="na">الدواء غير موجود الآن</button><button type="button" data-v="ex">الدواء غالٍ</button></div></div>
 </section>
 
 <section class="card">
-<h2>حياتك دلوقتي</h2>
-<div><p class="q">لما بتحتاج تكلم حد سامع، مين بيساعدك؟ (اختار كل اللي ينطبق)</p><div class="chips" data-k="helper" data-multi><button type="button" data-v="أهلي">أهلي</button><button type="button" data-v="صحابي">صحابي</button><button type="button" data-v="مترجم إشارة">مترجم إشارة</button><button type="button" data-v="بكتب على ورقة">بكتب على ورقة</button><button type="button" data-v="بستغنى عن المشوار">بستغنى عن المشوار</button></div></div>
-<div><p class="q">بتحتاج المساعدة دي كام مرة؟</p><div class="chips" data-k="need"><button type="button" data-v="كل يوم">كل يوم</button><button type="button" data-v="كام مرة في الأسبوع">كام مرة في الأسبوع</button><button type="button" data-v="نادراً">نادراً</button></div></div>
-<div><p class="q">المشاوير زي الصيدلية والتاكسي، صعبة عليك قد إيه؟</p><div class="chips scale" data-k="tripHard"><button type="button" data-v="1">😀<small>سهل جداً</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جداً</small></button></div></div>
-<div><p class="q">المكالمات والرسايل الصوتية، صعبة عليك قد إيه؟</p><div class="chips scale" data-k="voiceHard"><button type="button" data-v="1">😀<small>سهل جداً</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جداً</small></button></div></div>
-<div><p class="q">النت على موبايلك:</p><div class="chips" data-k="net"><button type="button" data-v="دايماً">شغال دايماً</button><button type="button" data-v="أحياناً">أحياناً</button><button type="button" data-v="واي فاي بس">واي فاي بس</button></div></div>
-<div><p class="q">بتستخدم واتساب كل يوم؟</p><div class="chips" data-k="wa"><button type="button" data-v="أيوه">أيوه</button><button type="button" data-v="لأ">لأ</button></div></div>
-<div><p class="q">فاضي تجرّب بَدالَك شهر، 3 مهام صغيرة في الأسبوع، وتقولنا رأيك؟</p><div class="chips" data-k="free"><button type="button" data-v="أيوه">أيوه</button><button type="button" data-v="لأ">لأ</button></div></div>
+<h2>حياتك الآن</h2>
+<div><p class="q">من يساعدك عندما تحتاج إلى التحدث مع شخص سامع؟ (اختر كل ما ينطبق)</p><div class="chips" data-k="helper" data-multi><button type="button" data-v="أهلي">أهلي</button><button type="button" data-v="صحابي">أصدقائي</button><button type="button" data-v="مترجم إشارة">مترجم لغة إشارة</button><button type="button" data-v="بكتب على ورقة">أكتب على ورقة</button><button type="button" data-v="بستغنى عن المشوار">ألغي المشوار</button></div></div>
+<div><p class="q">كم مرة تحتاج إلى هذه المساعدة؟</p><div class="chips" data-k="need"><button type="button" data-v="كل يوم">كل يوم</button><button type="button" data-v="كام مرة في الأسبوع">عدة مرات في الأسبوع</button><button type="button" data-v="نادراً">نادرًا</button></div></div>
+<div><p class="q">ما مدى صعوبة المشاوير عليك، مثل الصيدلية والتاكسي؟</p><div class="chips scale" data-k="tripHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
+<div id="voiceQ" class="hidden"><p class="q">ما مدى صعوبة المكالمات والرسائل الصوتية عليك؟</p><div class="chips scale" data-k="voiceHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
+<div><p class="q">الإنترنت على هاتفك:</p><div class="chips" data-k="net"><button type="button" data-v="دايماً">يعمل دائمًا</button><button type="button" data-v="أحياناً">أحيانًا</button><button type="button" data-v="واي فاي بس">واي فاي فقط</button></div></div>
+<div><p class="q">هل تستخدم واتساب كل يوم؟</p><div class="chips" data-k="wa"><button type="button" data-v="أيوه">نعم</button><button type="button" data-v="لأ">لا</button></div></div>
+<div><p class="q">هل لديك وقت لتجربة بدالك وإخبارنا برأيك؟</p><div class="chips" data-k="free"><button type="button" data-v="أيوه">نعم</button><button type="button" data-v="لأ">لا</button></div></div>
 </section>
 
 <section class="card">
-<label class="f">عرفت بَدالَك منين؟ (اسم الجروب أو الصفحة)<input id="source" maxlength="80"></label>
-<label class="check"><input type="checkbox" id="adult">سني 18 سنة أو أكتر.</label>
-<label class="check"><input type="checkbox" id="consent">موافق أشارك في التجربة، وفريق بَدالَك يكلمني على واتساب. أقدر أنسحب في أي وقت.</label>
-<p class="note">بنستخدم بياناتك للتجربة دي بس. <a href="privacy.html" style="display:inline-block;padding:13px 0">سياسة الخصوصية</a></p>
+<label class="check"><input type="checkbox" id="adult">عمري 18 سنة أو أكثر.</label>
+<label class="check"><input type="checkbox" id="consent">أوافق على المشاركة في التجربة، وأن يتواصل معي فريق بدالك على واتساب أو برسالة نصية. أستطيع الانسحاب في أي وقت.</label>
+<p class="note">نحفظ إجاباتك في جدول على Google لا يفتحه إلا فريق بدالك، ونستخدمها لهذه التجربة فقط. لحذفها، راسلنا على واتساب أو بالإيميل. <a href="privacy.html" style="display:block;width:max-content;padding:13px 0">سياسة الخصوصية</a></p>
 <p class="err hidden" id="err"></p>
-<button class="go" id="go" type="submit">سجّلني</button>
+<button class="go" id="go" type="submit">أرسل التسجيل</button>
 </section>
 </form>
 
 <section class="card done hidden" id="done">
 <div class="big">✅</div>
-<h2>اتسجلت، شكراً</h2>
-<p class="note" style="font-size:16px">هنراجع التسجيلات، ولو اتختارت هنكلمك على واتساب خلال أسبوع ونبعتلك الرابط وطريقة التثبيت.</p>
+<h2>تم التسجيل، شكرًا لك</h2>
+<p class="note" style="font-size:16px">سنراجع التسجيلات. إذا اخترناك للتجربة، نرسل إليك الرابط وطريقة التثبيت على واتساب أو برسالة نصية.</p>
 </section>
 </main>
 <script>
 const URL_JOIN='https://api.nrg-egypt.com/webhook/wasl-join';
 const $=id=>document.getElementById(id);
-['القاهرة','الجيزة','الإسكندرية','القليوبية','الدقهلية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','الوادي الجديد','شمال سيناء','جنوب سيناء','بره مصر'].forEach(g=>{const o=document.createElement('option');o.value=o.textContent=g;$('gov').appendChild(o)});
+['القاهرة','الجيزة','الإسكندرية','القليوبية','الدقهلية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','الوادي الجديد','شمال سيناء','جنوب سيناء','بره مصر'].forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g==='بره مصر'?'خارج مصر':g;$('gov').appendChild(o)});
 const pick={};
 document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(c.hasAttribute('data-multi')){b.classList.toggle('on');pick[c.dataset.k]=[...c.querySelectorAll('button.on')].map(x=>x.dataset.v);return}c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pick[c.dataset.k]=b.dataset.v}));
+/* English: when the link has #en, or the person picked English in the app. The answers keep their Arabic values (data-v), as the server checks them and the sheet stays one language. */
+const EN_J={"بَدالَك":"Badalak",
+"بدالك… سمعك وصوتك":"Badalak… your ears and your voice",
+"ندعو الصم وضعاف السمع إلى تجربة بدالك":"Deaf and hard of hearing? Come and try Badalak",
+"تطبيق مجاني. جرّبه وأخبرنا برأيك، فرأيك يساعدنا على تحسينه.":"A free app. Try it and tell us what you think. Your opinion makes it better.",
+"ماذا يفعل بدالك؟":"What does Badalak do?",
+"يتحدث عنك وجهًا لوجه، في الصيدلية أو البنك أو التاكسي، ويكتب لك الرد.":"Speaks for you face to face, at the pharmacy, the bank or in a taxi, and writes the answer for you.",
+"يكتب طلب الدواء للصيدلية، وأنت ترسله من واتساب.":"Writes your medicine order for the pharmacy. You send it on WhatsApp.",
+"يحوّل الرسائل الصوتية ومقاطع الفيديو القصيرة إلى نص.":"Turns voice notes and short videos into text.",
+"يكتب كلام من حولك أثناء حديثه، إذا كان متصفح هاتفك يدعم ذلك.":"Writes what people around you say as they speak, if your phone's browser supports it.",
+"ينبّهك إلى أصوات مثل جرس الباب، ما دام التطبيق مفتوحًا.":"Alerts you to sounds like the doorbell, while the app is open.",
+"زر طوارئ يجهّز رسالة لأهلك فيها مكانك، وأنت ترسلها.":"An emergency button prepares a message with your location for your family. You send it.",
+"المكالمات الهاتفية ما زالت قيد التجربة، وليست متاحة للمجرّبين الآن.":"Phone calls are still being tested, and are not open to testers now.",
+"القرار لك دائمًا. لا نحتفظ بأي تسجيل صوتي، ولا نبيع بياناتك.":"You always decide. We keep no sound recordings, and we do not sell your data.",
+"بياناتك":"Your details",
+"الاسم":"Your name",
+"رقم الهاتف المحمول":"Mobile number (Egyptian)",
+"المحافظة":"Governorate",
+"اختر":"Choose",
+"أنت:":"You are:",
+"أصم":"Deaf",
+"ضعيف السمع":"Hard of hearing",
+"لغة الإشارة:":"Sign language:",
+"لغتي الأساسية":"My main language",
+"أعرفها وأستخدمها قليلًا":"I know it and use it a little",
+"لا":"No",
+"هاتفك:":"Your phone:",
+"أندرويد":"Android",
+"آيفون":"iPhone",
+"سؤال قصير":"One short question",
+"يساعدنا هذا السؤال على تجهيز بدالك بما يناسبك. ليس اختبارًا، وأي إجابة مقبولة.":"This question helps us set up Badalak for you. It is not a test, and any answer is fine.",
+"لا أعرفها":"I do not know it",
+"قال الصيدلي: «الدواء غير متوفر الآن». ماذا يقصد؟":"The pharmacist said: \"The medicine is not available now.\" What does it mean?",
+"الدواء موجود":"They have the medicine",
+"الدواء غير موجود الآن":"They do not have the medicine now",
+"الدواء غالٍ":"The medicine is expensive",
+"حياتك الآن":"Your life now",
+"من يساعدك عندما تحتاج إلى التحدث مع شخص سامع؟ (اختر كل ما ينطبق)":"Who helps you when you need to talk to a hearing person? (Choose all that apply)",
+"أهلي":"My family",
+"أصدقائي":"My friends",
+"مترجم لغة إشارة":"A sign language interpreter",
+"أكتب على ورقة":"I write on paper",
+"ألغي المشوار":"I skip the errand",
+"كم مرة تحتاج إلى هذه المساعدة؟":"How often do you need this help?",
+"كل يوم":"Every day",
+"عدة مرات في الأسبوع":"A few times a week",
+"نادرًا":"Rarely",
+"ما مدى صعوبة المشاوير عليك، مثل الصيدلية والتاكسي؟":"How hard are errands for you, like the pharmacy or a taxi?",
+"ما مدى صعوبة المكالمات والرسائل الصوتية عليك؟":"How hard are calls and voice notes for you?",
+"سهل جدًا":"Very easy",
+"سهل":"Easy",
+"متوسط":"So-so",
+"صعب":"Hard",
+"صعب جدًا":"Very hard",
+"الإنترنت على هاتفك:":"Internet on your phone:",
+"يعمل دائمًا":"Always on",
+"أحيانًا":"Sometimes",
+"واي فاي فقط":"Wi-Fi only",
+"هل تستخدم واتساب كل يوم؟":"Do you use WhatsApp every day?",
+"نعم":"Yes",
+"هل لديك وقت لتجربة بدالك وإخبارنا برأيك؟":"Do you have time to try Badalak and tell us what you think?",
+"عمري 18 سنة أو أكثر.":"I am 18 or older.",
+"أوافق على المشاركة في التجربة، وأن يتواصل معي فريق بدالك على واتساب أو برسالة نصية. أستطيع الانسحاب في أي وقت.":"I agree to take part in the trial, and that the Badalak team contacts me on WhatsApp or by text message. I can leave at any time.",
+"نحفظ إجاباتك في جدول على Google لا يفتحه إلا فريق بدالك، ونستخدمها لهذه التجربة فقط. لحذفها، راسلنا على واتساب أو بالإيميل.":"We keep your answers in a Google sheet that only the Badalak team can open, and use them only for this trial. To delete them, message us on WhatsApp or by email.",
+"سياسة الخصوصية":"Privacy policy",
+"أرسل التسجيل":"Sign me up",
+"تم التسجيل، شكرًا لك":"You are signed up. Thank you!",
+"سنراجع التسجيلات. إذا اخترناك للتجربة، نرسل إليك الرابط وطريقة التثبيت على واتساب أو برسالة نصية.":"We will go through the sign-ups. If we choose you for the trial, we send you the link and how to install it, on WhatsApp or by text message.",
+"اكتب اسمك.":"Write your name.",
+"رقم الهاتف غير صحيح. اكتبه هكذا: 01012345678":"The mobile number is not right. Write it like 01012345678",
+"اختر المحافظة.":"Choose your governorate.",
+"اختر: أصم أو ضعيف السمع، ونوع هاتفك.":"Choose Deaf or hard of hearing, and your phone.",
+"أجب عن السؤال القصير.":"Answer the short question.",
+"أجب عن أسئلة «حياتك الآن».":"Answer the questions in \"Your life now\".",
+"هذه التجربة لمن عمره 18 سنة أو أكثر.":"This trial is for people aged 18 or older.",
+"نحتاج إلى موافقتك على المشاركة.":"We need you to agree to take part.",
+"جارٍ الإرسال...":"Sending...",
+"تسجيلات كثيرة من المكان نفسه. حاول بعد قليل.":"Too many sign-ups from the same place. Try again in a while.",
+"حدثت مشكلة. حاول مرة أخرى بعد دقيقة.":"Something went wrong. Try again in a minute.",
+"الإنترنت ضعيف. حاول مرة أخرى.":"The internet is weak. Try again.",
+"القاهرة":"Cairo",
+"الجيزة":"Giza",
+"الإسكندرية":"Alexandria",
+"القليوبية":"Qalyubia",
+"الدقهلية":"Dakahlia",
+"الشرقية":"Sharqia",
+"الغربية":"Gharbia",
+"المنوفية":"Monufia",
+"البحيرة":"Beheira",
+"كفر الشيخ":"Kafr El Sheikh",
+"دمياط":"Damietta",
+"بورسعيد":"Port Said",
+"الإسماعيلية":"Ismailia",
+"السويس":"Suez",
+"الفيوم":"Fayoum",
+"بني سويف":"Beni Suef",
+"المنيا":"Minya",
+"أسيوط":"Assiut",
+"سوهاج":"Sohag",
+"قنا":"Qena",
+"الأقصر":"Luxor",
+"أسوان":"Aswan",
+"البحر الأحمر":"Red Sea",
+"مطروح":"Matrouh",
+"الوادي الجديد":"New Valley",
+"شمال سيناء":"North Sinai",
+"جنوب سيناء":"South Sinai",
+"خارج مصر":"Outside Egypt",
+"جرّب بدالك":"Try Badalak"};
+let EN=false;const t=x=>EN&&EN_J[x]||x;const TX=[];
+(function(){const w=document.createTreeWalker(document.body,4);let x;while(x=w.nextNode()){const a=x.data.trim();if(!a||!/[\u0621-\u064A]/.test(a)||/SCRIPT|STYLE/.test(x.parentElement.tagName))continue;TX.push([x,x.data,a])}})();
+function draw(){let u=null;try{u=JSON.parse(localStorage.getItem('wasl_ui'))}catch(e){}
+ EN=location.hash==='#en'||(location.hash!=='#ar'&&u==='en');const h=document.documentElement;h.lang=EN?'en':'ar';h.dir=EN?'ltr':'rtl';
+ TX.forEach(([x,raw,a])=>{x.data=raw.replace(a,()=>t(a))});say('');document.title=t('جرّب بدالك');
+ const a=$('lang');a.textContent=EN?'العربية':'English';a.href=EN?'#ar':'#en';a.lang=EN?'ar':'en';
+ document.querySelectorAll('a[href^="privacy.html"]').forEach(p=>p.href=EN?'privacy.html#en':'privacy.html#ar')}
+/* calls and voice notes: asked only of hard-of-hearing people; the page follows when the choice changes, and a hidden answer is dropped */
+const HOH=()=>pick.hearing==='ضعيف سمع';
+document.querySelector('[data-k=hearing]').addEventListener('click',()=>{const h=HOH();$('voiceQ').classList.toggle('hidden',!h);if(!h){delete pick.voiceHard;$('voiceQ').querySelectorAll('.on').forEach(b=>b.classList.remove('on'))}});
 const say=t=>{$('err').textContent=t;$('err').classList.toggle('hidden',!t);if(t)$('err').scrollIntoView({block:'center',behavior:'smooth'})};
 $('f').onsubmit=async e=>{e.preventDefault();say('');
  const name=$('name').value.trim(),phone=$('phone').value.trim();
  const digits=phone.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(0020|20)(?=1\d{9}$)/,'0').replace(/^(?=1\d{9}$)/,'0');
- if(!name)return say('اكتب اسمك.');
- if(!/^01[0125]\d{8}$/.test(digits))return say('رقم الواتساب مش مظبوط. اكتبه زي 01012345678');
- if(!$('gov').value)return say('اختار المحافظة.');
- if(!pick.hearing||!pick.device)return say('اختار: أصم أو ضعيف سمع، ونوع موبايلك.');
- if(!pick.q1||!pick.q2)return say('جاوب على السؤالين الصغيرين.');
- if(!pick.need||!pick.tripHard||!pick.voiceHard||!pick.net||!pick.wa||!pick.free)return say('جاوب على أسئلة «حياتك دلوقتي».');
- if(!$('adult').checked)return say('التجربة دي للي سنهم 18 سنة أو أكتر.');
- if(!$('consent').checked)return say('محتاجين موافقتك على المشاركة.');
- $('go').disabled=true;$('go').textContent='بيتسجل...';
- try{const r=await fetch(URL_JOIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',name,phone:digits,gov:$('gov').value,hearing:pick.hearing,sign:pick.sign||'',device:pick.device,q1:pick.q1,q2:pick.q2,source:$('source').value.trim(),helper:pick.helper||[],need:pick.need,tripHard:+pick.tripHard,voiceHard:+pick.voiceHard,net:pick.net,wa:pick.wa,free:pick.free,adult:true,consent:true})});
+ if(!name)return say(t('اكتب اسمك.'));
+ if(!/^01[0125]\d{8}$/.test(digits))return say(t('رقم الهاتف غير صحيح. اكتبه هكذا: 01012345678'));
+ if(!$('gov').value)return say(t('اختر المحافظة.'));
+ if(!pick.hearing||!pick.device)return say(t('اختر: أصم أو ضعيف السمع، ونوع هاتفك.'));
+ if(!pick.q2)return say(t('أجب عن السؤال القصير.'));
+ if(!pick.need||!pick.tripHard||(HOH()&&!pick.voiceHard)||!pick.net||!pick.wa||!pick.free)return say(t('أجب عن أسئلة «حياتك الآن».'));
+ if(!$('adult').checked)return say(t('هذه التجربة لمن عمره 18 سنة أو أكثر.'));
+ if(!$('consent').checked)return say(t('نحتاج إلى موافقتك على المشاركة.'));
+ $('go').disabled=true;$('go').textContent=t('جارٍ الإرسال...');
+ try{const r=await fetch(URL_JOIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',name,phone:digits,gov:$('gov').value,hearing:pick.hearing,sign:pick.sign||'',device:pick.device,q2:pick.q2,source:'',helper:pick.helper||[],need:pick.need,tripHard:+pick.tripHard,voiceHard:HOH()?+pick.voiceHard:'',net:pick.net,wa:pick.wa,free:pick.free,adult:true,consent:true,lang:EN?'en':'ar'})});
   const d=await r.json().catch(()=>({}));
   if(r.ok&&d.ok){$('f').classList.add('hidden');$('about').classList.add('hidden');$('done').classList.remove('hidden');scrollTo(0,0);try{localStorage.setItem('wasl_joined','1');localStorage.setItem('wasl_phone',digits)}catch(e){}return}
-  say(d.why==='rate'?'اتسجل كتير من نفس الجهاز. جرّب بعد شوية.':'حصلت مشكلة. جرّب تاني بعد دقيقة.')}
- catch(e){say('النت ضعيف. جرّب تاني.')}
- $('go').disabled=false;$('go').textContent='سجّلني'};
+  say(t(d.why==='rate'?'تسجيلات كثيرة من المكان نفسه. حاول بعد قليل.':'حدثت مشكلة. حاول مرة أخرى بعد دقيقة.'))}
+ catch(e){say(t('الإنترنت ضعيف. حاول مرة أخرى.'))}
+ $('go').disabled=false;$('go').textContent=t('أرسل التسجيل')};
 try{if(localStorage.getItem('wasl_joined')==='1'&&!/again/.test(location.search)){$('f').classList.add('hidden');$('about').classList.add('hidden');$('done').classList.remove('hidden')}}catch(e){}
+addEventListener('hashchange',draw);draw();
 </script>
 </body>
 </html>
