@@ -946,7 +946,7 @@ async function pastWelcome(page) {
     const a = await view(); await page.waitForTimeout(name === 'slow' ? 10000 : 2600); const z = await view(), ok = ans && ans.ok && want, note = ok ? ans.summary : '';
     asked.length === want && a.wait === !!(want && ans !== null) && a.open && a.log === 2 && !z.wait && z.big === note && z.open === !ok && z.log === 2 && !errs.length && !/خطأ|error/i.test(z.txt + z.err)
       && (!want || (asked[0].lines.length === 2 && asked[0].ui === (name === 'english' ? 'en' : 'ar') && asked[0].k && (name === 'incoming' ? !asked[0].goal : !!asked[0].goal)))
-      && (name === 'incoming' ? !z.tasks.length && /لن نحفظ/.test(z.txt) : z.tasks.length === 1 && z.tasks[0].startsWith(note) && (!ok || /هاتفك فقط|your phone only/.test(z.txt)))
+      && (name === 'incoming' ? !z.tasks.length && /لن نحفظ/.test(z.txt) : z.tasks.length === 1 && z.tasks[0].startsWith(note) && (!ok || /على هاتفك|on your phone/.test(z.txt)))
       ? pass('call summary', `${name}: ${ok ? 'large on top, the whole call folded behind its button' : want ? 'no summary, the whole call stays, no error' : 'nothing is sent'}`) : fail('call summary', name + ': ' + JSON.stringify({ asked, a, z, errs }));
     await ctx.close();
   }));
