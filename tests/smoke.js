@@ -1100,10 +1100,40 @@ async function pastWelcome(page) {
       await go(/18/, 'the age box'); await page.check('#adult'); await go(en ? /agree/ : /موافقتك/, 'consent');
       n ? fail(tag, 'sent before consent') : pass(tag, 'nothing sent before consent');
       await page.check('#consent'); await page.click('#go'); await page.waitForSelector('#done:not(.hidden)');
-      const want = { k: 'wasl-nrg-2026', name: 'Test', phone: '01012345678', gov: 'القاهرة', hearing: 'أصم', sign: 'لغتي الأولى', device: 'أندرويد', q1: 'ph', q2: 'na', source: '', helper: ['أهلي'], need: 'كل يوم', tripHard: 4, voiceHard: 5, net: 'دايماً', wa: 'أيوه', free: 'أيوه', adult: true, consent: true };
+      const want = { k: 'wasl-nrg-2026', name: 'Test', phone: '01012345678', gov: 'القاهرة', hearing: 'أصم', sign: 'لغتي الأولى', device: 'أندرويد', q1: 'ph', q2: 'na', source: '', helper: ['أهلي'], need: 'كل يوم', tripHard: 4, voiceHard: 5, net: 'دايماً', wa: 'أيوه', free: 'أيوه', adult: true, consent: true, lang: en ? 'en' : 'ar' };
       n === 1 && JSON.stringify(sent) === JSON.stringify(want) ? pass(tag, 'one sign-up sent, with the values the server knows') : fail(tag, JSON.stringify(sent));
       page.errs.length ? fail(tag, page.errs.join(' | ')) : pass(tag, 'no errors');
       await ctx.close();
+    }
+  });
+
+  await sect('feedback, intro and sponsor pages', async () => {
+    const AR_LINE = /[\u0621-\u064A]/;
+    for (const en of [false, true]) {
+      const tag = 'intro' + (en ? ' en' : '');
+      const { ctx, page } = await newPage(browser, PHONES[0], base);
+      await page.goto(base + 'site/' + (en ? '?lang=en' : ''));
+      const txt = await page.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); const l = document.getElementById('lang'), href = l.getAttribute('href'); l.remove(); return { href, dir: document.documentElement.dir, w: document.documentElement.scrollWidth - innerWidth, t: document.title + '\n' + document.body.innerText + '\n' + [...document.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join('\n') }; });
+      if (en) { const left = txt.t.split('\n').filter(l => AR_LINE.test(l)); left.length ? fail(tag, 'still Arabic: ' + left.join(' | ')) : pass(tag, 'no Arabic left'); }
+      txt.dir === (en ? 'ltr' : 'rtl') && txt.href === (en ? '?lang=ar' : '?lang=en') && txt.w <= 0 ? pass(tag, 'direction, language button, no sideways scroll') : fail(tag, JSON.stringify([txt.dir, txt.href, txt.w]));
+      /\b100\b|شهر|\bmonth|فيسبوك|Facebook/i.test(txt.t) ? fail(tag, 'an old line is left') : pass(tag, 'no number of testers, no trial length');
+      page.errs.length ? fail(tag, page.errs.join(' | ')) : pass(tag, 'no errors');
+      await ctx.close();
+      const st = 'sponsor' + (en ? ' en' : ''), s = await newPage(browser, PHONES[0], base);
+      const days = [1, 2, 3].map(i => ({ day: '2026-12-0' + i, sessions: i === 2 ? null : 6, done: i === 2 ? null : 5, small: i === 2 }));
+      let who = 'demo'; const sent = [];
+      await s.page.route('**/webhook/wasl-sponsor-stats', r => { sent.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true, sponsor: { id: who, name: 'Shop X' }, period: { from: '2026-12-01', to: '2026-12-31' }, updated: '2026-12-23T10:00:00+02:00', totals: { sessions: 12, staff_joined: 11, asked: 10, done: 9, not_done: 1 }, places: [{ id: 'a', name: 'Real Shop', sessions: 12, staff_joined: 11, asked: 10, done: 9 }, { id: 'b', name: 'Real Shop 2', small: true }], by_day: days } }); });
+      const url = base + 'sponsor.html' + (en ? '?lang=en' : '') + '#s=demo.' + 'a'.repeat(24);
+      await s.page.goto(url); await s.page.waitForSelector('#vData:not(.hidden)');
+      const read = () => s.page.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return { t: document.title + '\n' + document.body.innerText, href: document.getElementById('lang').getAttribute('href'), demo: !document.getElementById('demo').classList.contains('hidden'), badge: !document.getElementById('badgeW').classList.contains('hidden'), w: document.documentElement.scrollWidth - innerWidth }; });
+      let v = await read();
+      v.demo && !v.badge && !/Real Shop|Shop X/.test(v.t) ? pass(st, 'example: made-up numbers never sit beside a real name') : fail(st, 'example: ' + JSON.stringify([v.demo, v.badge]));
+      if (en) { const left = v.t.split('\n').filter(l => AR_LINE.test(l) && l.trim() !== 'العربية'); left.length ? fail(st, 'still Arabic: ' + left.join(' | ')) : pass(st, 'no Arabic left'); }
+      v.href.endsWith('#s=demo.' + 'a'.repeat(24)) && v.w <= 0 && sent[0].key === 'a'.repeat(24) ? pass(st, 'the private link survives the language button') : fail(st, v.href + ' ' + v.w);
+      who = 'x'; await s.page.click('.seg button[data-p=last]'); await s.page.waitForFunction(() => /Real Shop/.test(document.body.innerText)); v = await read();
+      !v.demo && v.badge ? pass(st, 'a real place shows its own name') : fail(st, 'real place');
+      s.page.errs.length ? fail(st, s.page.errs.join(' | ')) : pass(st, 'no errors');
+      await s.ctx.close();
     }
   });
 

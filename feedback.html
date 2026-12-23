@@ -50,7 +50,7 @@ textarea{min-height:84px;border:1px solid var(--line);border-radius:12px;padding
 </head>
 <body>
 <header>
-<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
+<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>بدالك… سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
 <h1>رأيك في بَدالَك</h1>
 <p>دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.</p>
 </header>
@@ -106,7 +106,7 @@ document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forE
 try{const ph=localStorage.getItem('wasl_phone');if(ph)$('phone').value=ph}catch(e){}
 /* English: when the link has #en (the app adds it), or the person picked English in the app. The answers keep their Arabic values (data-v), so the results sheet stays one language. */
 const EN_FB={
-'بَدالَك':'Badalak','سمعك وصوتك':'Your ears and your voice','رأيك في بَدالَك':'What do you think of Badalak?',
+'بَدالَك':'Badalak','بدالك… سمعك وصوتك':'Badalak… your ears and your voice','رأيك في بَدالَك':'What do you think of Badalak?',
 'دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.':'It takes only two minutes. Your honest opinion, even a bad one, makes the app better.',
 'رقم واتساب اللي سجّلت بيه':'The WhatsApp number you signed up with','إحنا في:':'You are now in:','الأسبوع الأول':'The first week','الأسبوع التاني':'The second week','آخر التجربة':'The end of the trial',
 'استخدمت إيه في بَدالَك؟ (اختار كل اللي ينطبق)':'What did you use in Badalak? (Choose all that apply)','اتكلم بدالي':'Speak for me','ترجمة':'General chat','طلب دواء':'Order medicine','الرسايل الصوتية':'Voice notes','طوارئ':'Emergency','تنبيهات الأصوات':'Sound alerts','إشارات':'Signs',

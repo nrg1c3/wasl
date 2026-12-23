@@ -47,7 +47,7 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
 </head>
 <body>
 <header>
-<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
+<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>بدالك… سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
 <h1>ندعو الصم وضعاف السمع إلى تجربة بدالك</h1>
 <p>تطبيق مجاني. جرّبه وأخبرنا برأيك، فرأيك يساعدنا على تحسينه.</p>
 </header>
@@ -118,7 +118,7 @@ const pick={};
 document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(c.hasAttribute('data-multi')){b.classList.toggle('on');pick[c.dataset.k]=[...c.querySelectorAll('button.on')].map(x=>x.dataset.v);return}c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pick[c.dataset.k]=b.dataset.v}));
 /* English: when the link has #en, or the person picked English in the app. The answers keep their Arabic values (data-v), as the server checks them and the sheet stays one language. */
 const EN_J={"بَدالَك":"Badalak",
-"سمعك وصوتك":"Your ears and your voice",
+"بدالك… سمعك وصوتك":"Badalak… your ears and your voice",
 "ندعو الصم وضعاف السمع إلى تجربة بدالك":"Deaf and hard of hearing? Come and try Badalak",
 "تطبيق مجاني. جرّبه وأخبرنا برأيك، فرأيك يساعدنا على تحسينه.":"A free app. Try it and tell us what you think. Your opinion makes it better.",
 "ماذا يفعل بدالك؟":"What does Badalak do?",
@@ -248,7 +248,7 @@ $('f').onsubmit=async e=>{e.preventDefault();say('');
  if(!$('adult').checked)return say(t('هذه التجربة لمن عمره 18 سنة أو أكثر.'));
  if(!$('consent').checked)return say(t('نحتاج إلى موافقتك على المشاركة.'));
  $('go').disabled=true;$('go').textContent=t('جارٍ الإرسال...');
- try{const r=await fetch(URL_JOIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',name,phone:digits,gov:$('gov').value,hearing:pick.hearing,sign:pick.sign||'',device:pick.device,q1:pick.q1,q2:pick.q2,source:$('source').value.trim(),helper:pick.helper||[],need:pick.need,tripHard:+pick.tripHard,voiceHard:+pick.voiceHard,net:pick.net,wa:pick.wa,free:pick.free,adult:true,consent:true})});
+ try{const r=await fetch(URL_JOIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'wasl-nrg-2026',name,phone:digits,gov:$('gov').value,hearing:pick.hearing,sign:pick.sign||'',device:pick.device,q1:pick.q1,q2:pick.q2,source:$('source').value.trim(),helper:pick.helper||[],need:pick.need,tripHard:+pick.tripHard,voiceHard:+pick.voiceHard,net:pick.net,wa:pick.wa,free:pick.free,adult:true,consent:true,lang:EN?'en':'ar'})});
   const d=await r.json().catch(()=>({}));
   if(r.ok&&d.ok){$('f').classList.add('hidden');$('about').classList.add('hidden');$('done').classList.remove('hidden');scrollTo(0,0);try{localStorage.setItem('wasl_joined','1');localStorage.setItem('wasl_phone',digits)}catch(e){}return}
   say(t(d.why==='rate'?'تسجيلات كثيرة من المكان نفسه. حاول بعد قليل.':'حدثت مشكلة. حاول مرة أخرى بعد دقيقة.'))}
