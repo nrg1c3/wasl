@@ -885,6 +885,34 @@ async function pastWelcome(page) {
   }
   });
 
+  // the bar on top says the state of the call; every ending has its own words, and the count starts only after the other side answered
+  await sect('call: state bar', async () => {
+  const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم.' }];
+  const RING = { state: 'ringing', lines: [] }, ON = { state: 'active', lines: L };
+  const RUNS = [ // [name, server states in order (the last one repeats), mode, expected bar, expected words, count on the bar]
+    ['ringing', [RING], 'live', 'ring', /^يرنّ الآن/, /^$/], ['live', [RING, ON], 'live', 'live', /^مكالمة جارية/, /^00:0\d$/],
+    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/],
+    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يردّ أحد$/, /^$/], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول$/, /^$/],
+    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة$/, /^$/], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^أُلغيت قبل الرد$/, /^$/],
+    ['simulator', [ON], 'sim', 'live', /^مكالمة جارية/, /^$/]];
+  await Promise.all(RUNS.flatMap(run => PHONES.map(async vp => {
+    const [name, seq, mode, want, words, count] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
+    page.on('pageerror', e => errs.push(e.message));
+    await page.route('**/*', r => { const u = r.request().url(), J = o => r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...seq[Math.min(i++, seq.length - 1)] });
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); await page.waitForTimeout(5200);
+    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, hs: document.documentElement.scrollWidth - innerWidth }; });
+    v.now === want && words.test(v.words) && count.test(v.count) && v.sim === (mode === 'sim') && v.badge === (mode === 'sim') && v.clip <= 0 && v.hs <= 0 && !errs.length
+      ? pass('call state', `${tag}: ${v.now} «${v.words}» ${v.count}`) : fail('call state', tag + ': ' + JSON.stringify({ v, errs }));
+    await ctx.close();
+  })));
+  });
+
   // the last words reach the server a few seconds after the line closes: state 'ended' + more:true → the screen waits, the new lines
   // appear, and the summary opens with the whole call; then op:end tells the server the phone has it (held:true), once.
   await sect('call: the last words after the line closes', async () => {
