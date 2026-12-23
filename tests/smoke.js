@@ -892,13 +892,15 @@ async function pastWelcome(page) {
   const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم.' }];
   const RING = { state: 'ringing', lines: [] }, ON = { state: 'active', lines: L };
   const RUNS = [ // [name, server states in order (the last one repeats), mode, expected bar, expected words, count on the bar]
-    ['ringing', [RING], 'live', 'ring', /^يرنّ الآن/, /^$/], ['live', [RING, ON], 'live', 'live', /^مكالمة جارية/, /^00:0\d$/],
-    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/],
-    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يردّ أحد$/, /^$/], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول$/, /^$/],
-    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة$/, /^$/], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^أُلغيت قبل الرد$/, /^$/],
-    ['simulator', [ON], 'sim', 'live', /^مكالمة جارية/, /^$/]];
+    ['ringing', [RING], 'live', 'ring', /^جارٍ الاتصال\.\.\.010 0123 4567$/, /^$/, { btn: ['cEnd'], big: '010 0123 4567' }], ['live', [RING, ON], 'live', 'live', /^010 0123 4567مكالمة جارية$/, /^00:0\d$/, { btn: ['cSign', 'cWrite', 'cEnd'] }],
+    ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/, { btn: ['cHome'], open: true, sum: /هذه المكالمة كاملة/ }],
+    ['ended with a summary', [RING, ON, { state: 'ended', lines: L, summary: 'الدواء موجود.', duration: 84 }], 'live', 'over', /^انتهت المكالمة/, /^$/, { btn: ['cHome'], open: false, sum: /الدواء موجود/ }],
+    ['disconnected', [RING, ON, { state: 'failed', lines: L, duration: 41 }], 'live', 'lost', /^انقطع الاتصال.*00:41/, /^$/, { btn: ['cAgain', 'cHome'], open: true, sum: /هذا كل ما قيل قبل انقطاع الاتصال/ }],
+    ['no answer', [RING, { state: 'noanswer', lines: [] }], 'live', 'lost', /^لم يتم الرد/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }], ['busy', [{ state: 'busy', lines: [] }], 'live', 'lost', /^الخط مشغول/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }],
+    ['failed', [{ state: 'failed', lines: [] }], 'live', 'lost', /^لم تتم المكالمة/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }], ['over before an answer', [RING, { state: 'ended', lines: [] }], 'live', 'lost', /^انتهت قبل أي كلام/, /^$/, { btn: ['cAgain', 'cHome'], big: '010 0123 4567' }],
+    ['simulator', [ON], 'sim', 'live', /^010 0123 4567مكالمة جارية$/, /^$/, {}]];
   await Promise.all(RUNS.flatMap(run => PHONES.map(async vp => {
-    const [name, seq, mode, want, words, count] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
+    const [name, seq, mode, want, words, count, X] = run, tag = `${vp.width}x${vp.height} ${name}`, ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = []; let i = 0;
     page.on('pageerror', e => errs.push(e.message));
     await page.route('**/*', r => { const u = r.request().url(), J = o => r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
       if (u.startsWith(base)) return r.continue();
@@ -908,9 +910,13 @@ async function pastWelcome(page) {
     await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call3'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); await page.waitForTimeout(5200);
-    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, hs: document.documentElement.scrollWidth - innerWidth }; });
+    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: getComputedStyle(n).position === 'absolute' ? 0 : n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, btn: ['cSign', 'cWrite', 'cEnd', 'cAgain', 'cHome'].filter(id => document.getElementById(id).offsetHeight >= 48), big: document.getElementById('cRN').offsetHeight ? document.getElementById('cRN').textContent : '', open: document.getElementById('cLogBox').open, sum: document.getElementById('cSum').offsetHeight ? document.getElementById('cSumT').textContent : '', hs: document.documentElement.scrollWidth - innerWidth }; });
     v.now === want && words.test(v.words) && count.test(v.count) && v.sim === (mode === 'sim') && v.badge === (mode === 'sim') && v.clip <= 0 && v.hs <= 0 && !errs.length
+      && (!X.btn || v.btn.join() === X.btn.join()) && v.big === (X.big || '') && (X.open == null || v.open === X.open) && (!X.sum || X.sum.test(v.sum))
       ? pass('call state', `${tag}: ${v.now} «${v.words}» ${v.count}`) : fail('call state', tag + ': ' + JSON.stringify({ v, errs }));
+    // «اتصل مرة أخرى» calls the same number with the same request
+    if (name === 'busy') { const q = page.waitForRequest(r => /wasl-call-start/.test(r.url()), { timeout: 6000 }).then(r => JSON.parse(r.postData())).catch(() => ({})); await page.click('#cAgain'); const b = await q;
+      b.to === '+201001234567' && b.goal === 'عايز الدواء ده' ? pass('call state', `${tag}: «اتصل مرة أخرى» → same number, same request`) : fail('call state', tag + ' again: ' + JSON.stringify(b)); }
     await ctx.close();
   })));
   });
@@ -946,7 +952,7 @@ async function pastWelcome(page) {
     else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
     await page.waitForTimeout(2200); S.closed = true; if (run === 'incoming') S.inbox = '';
     const view = () => page.evaluate(() => ({ st: document.getElementById('cState').textContent, sum: !document.getElementById('cSum').classList.contains('hidden'), title: document.getElementById('cSumH').textContent, sumT: document.getElementById('cSumT').textContent,
-      log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
+      open: document.getElementById('cLogBox').open, log: [...document.querySelectorAll('#cLog .msg')].map(x => x.textContent), foot: !document.getElementById('cFoot').classList.contains('hidden'), hs: document.documentElement.scrollWidth - innerWidth,
       task: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').map(t => t.summary).join('\n') }));
     await page.waitForTimeout(run === 'incoming' ? 3300 : 2600); const a = await view();
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tail-${tag.replace(/ /g, '-')}.png` });
@@ -958,7 +964,7 @@ async function pastWelcome(page) {
     else if (run === 'stuck') !m.sum && z.sum && z.log.length === 3 && ends === 1 ? pass('last words', `${tag}: the last words never come → closes after 25 s with what is on screen`) : fail('last words', tag + ': ' + JSON.stringify({ m, z, ops: S.ops }));
     else {
       !a.sum && /يجلب آخر الكلام/.test(a.st) && !a.foot && a.hs <= 0 ? pass('last words', `${tag}: line closed → «بيجيب آخر الكلام...», no summary yet, no buttons`) : fail('last words', tag + ' wait: ' + JSON.stringify(a));
-      z.sum && /انتهت المكالمة/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && /مع السلامة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
+      z.sum && /انتهت المكالمة/.test(z.title) && z.log.length === 7 && /مع السلامة/.test(z.log[6]) && /العنوان/.test(z.log[5]) && z.open && /هذه المكالمة كاملة/.test(z.sumT) && ends === 1 && z.hs <= 0 && (run === 'incoming' ? !z.task : /العنوان/.test(z.task) && /مع السلامة/.test(z.task))
         ? pass('last words', `${tag}: «ملخّص المكالمة» has all 7 lines to «مع السلامة», then op:end once`) : fail('last words', tag + ' end: ' + JSON.stringify({ z, ops: S.ops }));
     }
     if (errs.length) fail('last words', tag + ' page errors: ' + errs.join(' | ').slice(0, 300));

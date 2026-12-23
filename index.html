@@ -359,11 +359,28 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .cring .crs{display:inline-flex;align-items:center;gap:9px;font-size:20px;font-weight:700;color:#fff}.cring .crs::before{content:'';width:13px;height:13px;border-radius:50%;background:#FFA64D;animation:rxpulse 1.1s ease-in-out infinite}
 .cring .cr1{width:140px;height:140px;margin:min(9vh,76px) 0 0;background:#2C4B59;color:#fff;font-size:62px;font-weight:800}.cring svg{width:70px;height:70px;animation:none}
 #call[data-now] .state{color:#D5E2E6}#call[data-now] .cheard{background:rgba(0,0,0,.38);color:#fff}#call[data-now] .cheard small{color:#BFD3D8}#call[data-now] .csaid{background:rgba(255,255,255,.1);color:#fff}#call[data-now] #cLogBox{background:none;border:0;color:#fff}#call[data-now] #cLogBox summary{color:#D5E2E6}#call[data-now] .msg.w{background:rgba(255,255,255,.1);color:#fff}#call[data-now] .msg.h{background:#fff;border-color:#fff;color:#13262F}
-#call[data-now] .tfoot{background:none;border:0;justify-content:space-evenly}#call[data-now] .tfoot button{flex:1 1 0;min-height:104px;background:none!important;border:0;color:#fff!important;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px}
+#call[data-now] .tfoot{background:none;border:0;justify-content:space-evenly}#call[data-now] .tfoot button{flex:1 1 0;min-width:0;line-height:1.25;min-height:104px;background:none!important;border:0;color:#fff!important;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px}
 #call[data-now] .tfoot button>svg,#call[data-now] .tfoot button>span{box-sizing:border-box;width:68px;height:68px;padding:19px;border-radius:50%;background:rgba(255,255,255,.16);stroke:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
 #call[data-now] .tfoot .end>svg{background:#E0362C;transform:rotate(135deg)}
 #call.asking[data-now] .tfoot button{min-height:66px;font-size:13px;gap:3px}#call.asking[data-now] .tfoot button>svg,#call.asking[data-now] .tfoot button>span{width:42px;height:42px;padding:11px;font-size:19px}
 #call[data-now=ring] #cSign,#call[data-now=ring] #cWrite{display:none}#call[data-now=ring] .tfoot .end>svg{width:78px;height:78px;padding:22px}
+#call.miss .cring{display:flex}#call.miss:not(.sim) .top{background:transparent!important;color:#fff!important}#call.miss .top .back{background:rgba(255,255,255,.14);color:#fff}#call.miss:not(.sim) .cnow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#call.miss #cSum,#call.miss #cLogBox,#call.miss .cheard,#call.miss .csaid{display:none}#call.miss .crs{color:#FF9A8C;font-size:26px;font-weight:800}#call.miss .crs::before{display:none}.crs i{width:34px;height:34px;border-radius:50%;background:#E0362C;color:#fff;display:flex;align-items:center;justify-content:center}.crs i svg{width:20px;height:20px}
+.cring .crh{font-size:17px;font-weight:600;color:#D5E2E6;line-height:1.6}.cring .crh:empty{display:none}#call.miss .cr1{animation:none;box-shadow:none;margin-top:min(6vh,48px)}
+.cact{display:none}#call.fin .cact{display:flex;flex-direction:column;gap:10px;position:sticky;bottom:-14px;margin:auto -16px -14px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#13262F 14px)}#call.fin #cLive,#call.fin #cBody{flex:1}
+#call.fin #cAgain{background:#1F7A4D;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;font-size:21px}#call.fin #cAgain.hidden{display:none}#cAgain svg{width:26px;height:26px}#call.fin #cHome{background:#fff;color:#13262F;border:0}#call.fin #cHome.ghost{background:rgba(255,255,255,.14);color:#fff}
+#call.fin .cheard,#call.fin .csaid{display:none}#call.fin .summary{border-width:0;gap:6px}#cSumT .cbig{display:block;font-size:calc(clamp(22px,6.6vw,27px)*min(var(--fz),1.2));font-weight:800;line-height:1.55}
+.cl2,.cl3{display:none}#call.fin .cl1,#call.fin #cLogBox[open] .cl2{display:none}#call.fin .cl2,#call.fin #cLogBox[open] .cl3{display:inline}#call.fin #cLogBox:has(#cLog:empty){display:none}
+#call.fin #cLogBox{padding:0}#call.fin #cLog{margin-top:12px}#call.fin #cLogBox.bare #cLog{margin-top:0}#call.fin #cLogBox.bare summary{display:none!important}#call.fin #cLogBox summary{min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid rgba(255,255,255,.45);border-radius:16px;color:#fff;font-size:18px;font-weight:700;list-style:none}#call.fin #cLogBox summary::after{content:'';width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}#call.fin #cLogBox[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+/* the judges' trial: the same screens, with its yellow dashed bar and orange strip kept, so a recording never passes for a live call */
+#trial[data-now]{background:linear-gradient(#1E3A47,#13262F 55%)}#trial[data-now] .cring{display:flex}#trial[data-now=ring] .trcard,#trial.fin .trcard{display:none}
+#trial[data-now] .trcard{background:#2C4B59;box-shadow:0 6px 14px rgba(0,0,0,.35)}#trial[data-now] .trmsg.me{background:rgba(255,255,255,.12);color:#fff}#trial[data-now] .trmsg.me em{color:#FFB38A}#trial[data-now] .trmsg.ph{background:#fff}
+#trial[data-now] .trfoot .trend{flex:0 0 auto;min-width:130px;background:none;color:#fff;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px}#trial[data-now] .trend svg{box-sizing:border-box;width:64px;height:64px;padding:18px;border-radius:50%;background:#E0362C;transform:rotate(135deg)}
+#trial[data-now] .trstop{background:rgba(255,255,255,.16)}#trial[data-now] .trdone{background:#fff;color:#13262F}#trial[data-now] .tragain{background:rgba(255,255,255,.14);color:#fff}
+#trial.fin .trok{padding:20px 18px}#trial.fin .trok b{font-size:clamp(22px,6.6vw,27px);line-height:1.4}#trial.fin .trok small{font-size:17px;line-height:1.5}
+.trall h3{margin:14px 0 6px;font-size:16px;font-weight:800;color:#fff}.trall .trmsg{margin-bottom:8px;animation:none}.trall summary{min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid rgba(255,255,255,.45);border-radius:16px;color:#fff;font-size:18px;font-weight:700;list-style:none;cursor:pointer}.trall summary::-webkit-details-marker,#cLogBox summary::-webkit-details-marker{display:none}
+.trall summary::after{content:'';width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}.trall[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.trall .cl2,.trall[open] .cl3{display:inline}.trall[open] .cl2{display:none}
+@media (max-width:350px){#call[data-now] .tfoot button{font-size:12.5px;padding:4px 0}#trial .trcard .trbars{display:none}}
 @media (prefers-reduced-motion:reduce){.cring .crs::before,.cnow .ci2,.cnow b::before,.cring .cr1,.cring svg{animation:none!important}.cring .cr1{box-shadow:0 0 0 14px #FFE3C4}}
 #call{background:#fff}#call .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#call .top .back{background:#F2F4F5;color:var(--ink)}
 #cSetup .field label{font-size:18px;font-weight:800;color:var(--ink)}#cSetup .field input,#cSetup .field textarea{background:#F2F4F5;border-color:#D9DEE1;border-radius:16px;font-size:18px}#cSetup .field input:focus,#cSetup .field textarea:focus{border-color:var(--or)}
@@ -1556,7 +1573,7 @@ const EN={
 'المكالمة اتقفلت':'The call has ended',
 'المكالمة اتلغت.':'The call was cancelled.',
 'المكالمة خلصت · بدالك بيقفل الخط':'The call is done · Badalak is hanging up',
-'المكالمة خلصت.':'The call is over.','الخط اتقطع.':'The line was cut.','المكالمة اتقفلت قبل أي كلام.':'The call ended before anyone spoke.',
+'المكالمة خلصت.':'The call is over.','الخط اتقطع.':'The call disconnected.','المكالمة اتقفلت قبل أي كلام.':'The call ended before anyone spoke.',
 'المكالمة شغالة · بدالك بيسمع':'On the call · Badalak is listening',
 'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.':'The call did not go through. Check the number and try again.',
 'المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي':'The call is not recorded, and Badalak tells the other person that it is an AI assistant',
@@ -1991,7 +2008,7 @@ const GU={
 "ببعت ردك...": "أرسل ردك...",
 "مقدرتش أبعت. جرّب تاني.": "ما قدرت أرسل. جرّب مرة ثانية.",
 "تنهي المكالمة؟": "تبي تنهي المكالمة؟",
-"المكالمة خلصت.": "خلصت المكالمة.","الخط اتقطع.": "انقطع الخط.","المكالمة اتقفلت قبل أي كلام.": "انقفلت المكالمة قبل أي كلام.",
+"المكالمة خلصت.": "خلصت المكالمة.","الخط اتقطع.": "انقطع الاتصال.","المكالمة اتقفلت قبل أي كلام.": "انقفلت المكالمة قبل أي كلام.",
 "محدش رد على المكالمة.": "ما أحد رد على المكالمة.",
 "المكالمة اتلغت.": "المكالمة انلغت.",
 "الخط اتقفل عشان الرد اتأخر، وبدالك قالهم إننا هنكلمهم تاني.": "الخط تسكّر لأن الرد تأخر، وبدالك قال لهم إننا بنكلمهم مرة ثانية.",
@@ -2410,7 +2427,7 @@ const AR={
 'ببعت ردك...':'أرسل ردك...',
 'تنهي المكالمة؟':'هل تنهي المكالمة؟',
 'المكالمة خلصت.':'انتهت المكالمة.',
-'الخط اتقطع.':'انقطع الخط.',
+'الخط اتقطع.':'انقطع الاتصال.',
 'المكالمة اتقفلت قبل أي كلام.':'أُغلقت المكالمة قبل أي كلام.',
 'محدش رد على المكالمة.':'لم يرد أحد على المكالمة.',
 'المكالمة اتلغت.':'أُلغيت المكالمة.',
@@ -3981,15 +3998,16 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="chunt hidden" id="cHunt" role="status"><span id="cHuntT"></span><button id="cHuntStop">✋ ${tr('وقّف الدور')}</button></div>
 <div class="cauto hidden" id="cAuto" role="status"><span><span aria-hidden="true">🤖</span> ${tr('المساعد بيرد لوحده')}</span><button id="cTake"><span aria-hidden="true">✋</span> ${tr('أنا أكمل')}</button></div>
 <div class="state"><span class="dot think" id="cDot"></span><span id="cState">${tr('بيتصل...')}</span></div>
-<div class="cring" aria-hidden="true"><span class="crn" id="cRN"></span><span class="cr2" id="cR2" dir="ltr"></span><span class="crs">${tr('جارٍ الاتصال...')}</span><span class="cr1" id="cRA"></span></div>
+<div class="cring" aria-hidden="true"><span class="crn" id="cRN"></span><span class="cr2" id="cR2" dir="ltr"></span><span class="crs" id="cRS">${tr('جارٍ الاتصال...')}</span><span class="crh" id="cRH"></span><span class="cr1" id="cRA"></span></div>
 <div class="cheard" id="cHeardB" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
 <div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
 <div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button></div>
-<div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
-<details class="typebox" id="cLogBox"><summary>${tr('ملخّص المكالمة')}</summary><div class="log" id="cLog"></div></details>
+<div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p></div>
+<details class="typebox" id="cLogBox"><summary><span class="cl1">${tr('ملخّص المكالمة')}</span><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary><div class="log" id="cLog"></div></details>
+<div class="cact"><button class="btn hidden" id="cAgain">${svgI('phone')}<span>${tr('اتصل مرة أخرى')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
 </div>
 </div>
 <div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('phone')}${tr('إنهاء المكالمة')}</button></div>`;
@@ -4005,6 +4023,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home');if(dialectNew)location.replace(location.pathname)};
  $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
+ $('cAgain').onclick=callAgain;
  $('cWrite').onclick=()=>{$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
  $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';callReply('typed',full)};
  $('cIn').onkeydown=e=>{if(e.key==='Enter')$('cSend').click()};
@@ -4035,7 +4054,7 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(!w&&CL&&CL.name)w=CL.name;if(!w&&CL&&CL.to)w=CL.to;
  if(!w){L.textContent=tr('الطرف الآخر يقول');return}
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
- L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(w)+'</bdi>':esc(w))}
+ L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(telShow(w))+'</bdi>':esc(w))}
 async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
@@ -4048,7 +4067,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
  try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(),agender:vg()},30000);
   if(!d||!d.cid)throw new Error('no call');
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
-  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;
+  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
@@ -4062,27 +4081,39 @@ async function callPoll(){if(!CL||CL.over)return;const my=CL;
  if(CL&&!CL.over&&my===CL){clearTimeout(CL.timer);CL.timer=setTimeout(callPoll,1500)}}
 /* the bar on top. n: ring | live | over | lost ('' = no call). The words of an ending never mix: «انتهت المكالمة» only for a call that
    was answered; no answer, busy, failed, cut and cancelled each say their own. The count starts with the first state after ringing. */
-const NOW_LOST={noanswer:'لم يردّ أحد',busy:'الخط مشغول',failed:'لم تتم المكالمة',canceled:'أُلغيت المكالمة',cut:'انقطع الخط',before:'أُلغيت قبل الرد'};
-Object.assign(EN,{'جارٍ الاتصال...':'Calling...','تجربة مسجّلة':'Recorded trial','أعد التجربة':'Replay the demo','يرنّ الآن':'Ringing','في انتظار الرد':'Waiting for an answer','مكالمة جارية':'Call in progress','نُنهي المكالمة...':'Ending the call...','انتهت المكالمة':'Call ended','المدة {t}':'Duration {t}','نجلب آخر الكلام...':'Getting the last words...','لم يردّ أحد':'No answer','الخط مشغول':'Line busy','لم تتم المكالمة':'Call failed','أُلغيت المكالمة':'Call cancelled','انقطع الخط':'Line cut','أُلغيت قبل الرد':'Cancelled before an answer','واردة':'Incoming'});
+const NOW_LOST={noanswer:'لم يردّ أحد',busy:'الخط مشغول',failed:'لم تتم المكالمة',canceled:'أُلغيت المكالمة',cut:'انقطع الاتصال',before:'أُلغيت قبل الرد'};
+Object.assign(EN,{'جارٍ الاتصال...':'Calling...','تجربة مسجّلة':'Recorded trial','أعد التجربة':'Replay the demo','يرنّ الآن':'Ringing','في انتظار الرد':'Waiting for an answer','مكالمة جارية':'Call in progress','نُنهي المكالمة...':'Ending the call...','انتهت المكالمة':'Call ended','المدة {t}':'Duration {t}','نجلب آخر الكلام...':'Getting the last words...','لم يردّ أحد':'No answer','الخط مشغول':'Line busy','لم تتم المكالمة':'Call failed','أُلغيت المكالمة':'Call cancelled','انقطع الاتصال':'Call disconnected','أُلغيت قبل الرد':'Cancelled before an answer','واردة':'Incoming'});
 const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function nowBar(scr,box,n,title,sub,t){if(!n){delete scr.dataset.now;box.classList.add('hidden');box.dataset.k='';return}
  const k=[n,title,sub].join('|');scr.dataset.now=n;
- if(box.dataset.k!==k){box.dataset.k=k;box.classList.remove('hidden');box.innerHTML=`<span class="ci2">${svgI(n==='lost'?'x':'phone')}</span><span class="cw" role="status"><b>${esc(title)}</b>${sub?`<small>${nums(sub)}</small>`:''}</span><bdi class="ct" dir="ltr" aria-hidden="true"></bdi>`}
- box.querySelector('.ct').textContent=t||''}
+ if(box.dataset.k!==k){box.dataset.k=k;box.classList.remove('hidden');box.innerHTML=`<span class="ci2">${svgI(n==='lost'?'x':'phone')}</span><span class="cw" role="status"><b>${telBdi(title)}</b>${sub?`<small>${/^[\d+ ]{8,}$/.test(sub)?telBdi(sub):nums(sub)}</small>`:''}</span><bdi class="ct" dir="ltr" aria-hidden="true"></bdi>`}
+ box.querySelector('.ct').textContent=t||'';barFit(box)}
+/* a long number or name in the bar gets smaller until it fits, then the round icon gives it its place (small phones, big fonts) */
+function barFit(box){const b=box.querySelector('b'),i=box.querySelector('.ci2'),w=box.clientWidth+'|'+box.dataset.k+'|'+box.querySelector('.ct').textContent.length;if(!b||!box.clientWidth||box._w===w)return;box._w=w;i.style.display='';b.style.fontSize='';b.style.whiteSpace='';const over=()=>b.scrollWidth>b.clientWidth;
+ let f=19;while(over()&&f>15)b.style.fontSize=--f+'px';if(over()){i.style.display='none';f=19;b.style.fontSize='';while(over()&&f>14)b.style.fontSize=--f+'px'}if(over())b.style.whiteSpace='normal'}
 /* who the call is with: the pharmacy's name in «دوّر على دواء», or the name the user gave the number; '' = show the number */
 function callName(){if(HU&&HU.run&&HU.places&&HU.places[HU.i])return String(HU.places[HU.i].place||'').trim().slice(0,40);return CL&&CL.name||''}
+/* nobody spoke: the screen stays like the dialling one, with the number and why, in words, an icon and red (Mohamed, 23 Dec 2026) */
+const MISS={noanswer:['لم يتم الرد','يمكنك المحاولة مرة أخرى بعد قليل.'],busy:['الخط مشغول','يمكنك المحاولة مرة أخرى بعد قليل.'],failed:['لم تتم المكالمة','تأكد من الرقم ثم حاول مرة أخرى.'],canceled:['أُلغيت المكالمة',''],before:['أُلغيت قبل الرد',''],quiet:['انتهت قبل أي كلام','يمكنك المحاولة مرة أخرى.'],cut:['انقطع الاتصال قبل الرد','يمكنك المحاولة مرة أخرى.']};
+Object.assign(EN,{'لم يتم الرد':'No answer','يمكنك المحاولة مرة أخرى بعد قليل.':'You can try again in a little while.','تأكد من الرقم ثم حاول مرة أخرى.':'Check the number, then try again.','انقطع الاتصال قبل الرد':'Disconnected before an answer','يمكنك المحاولة مرة أخرى.':'You can try again.','اتصل مرة أخرى':'Call again','عرض المكالمة كاملة':'Show the full call','إخفاء المكالمة':'Hide the call','انقطع الاتصال قبل نهاية المكالمة':'Disconnected before the call was finished','انتهت قبل أي كلام':'Ended before anyone spoke','هذا كل ما قيل قبل انقطاع الاتصال:':'This is everything said before the call disconnected:','هذه المكالمة كاملة:':'This is the full call:','بعد {t}':'After {t}','هذا الكلام على هاتفك فقط.':'This text stays on your phone only.'});
+const telBdi=t=>/^[\d+ ]{8,}$/.test(t)?'<bdi dir="ltr">'+esc(t)+'</bdi>':esc(t); // a spaced number keeps its order inside Arabic
 function telShow(n){n=String(n||'');const m=n.match(/^\+20(1\d)(\d{4})(\d{4})$/);return m?'0'+m[1]+' '+m[2]+' '+m[3]:n}
-function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL;if(!C||!st){nowBar(s,box,'');s.classList.remove('sim');clearInterval(callNow.t);return}
+function callHead(C,nm){const n=$('cRN');n.innerHTML=nm?esc(nm):C.to?'<bdi dir="ltr">'+esc(telShow(C.to))+'</bdi>':esc(tr('واردة'));n.classList.toggle('num',!nm&&!!C.to);$('cR2').textContent=nm&&C.to?telShow(C.to):'';$('cRA').innerHTML=HU&&HU.run?svgI('pill'):nm?esc([...nm.replace(/^(د\.|dr\.?)\s*/i,'')][0]||''):svgI('user')}
+function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL;s.classList.remove('miss','fin');if(!C||!st){nowBar(s,box,'');s.classList.remove('sim');clearInterval(callNow.t);return}
  const sim=C.mode==='sim',secs=()=>(Date.now()-C.liveAt)/1000;s.classList.toggle('sim',sim);
  const nm=callName();
- if(st==='ringing'){const n=$('cRN');n.innerHTML=nm?esc(nm):'<bdi dir="ltr">'+esc(telShow(C.to))+'</bdi>';n.classList.toggle('num',!nm);$('cR2').textContent=nm?telShow(C.to):'';$('cRA').innerHTML=nm?esc([...nm.replace(/^(د\.|dr\.?)\s*/i,'')][0]||''):svgI('user');nowBar(s,box,'ring',tr('جارٍ الاتصال...'),nm||telShow(C.to));return}
+ if(st==='ringing'){callHead(C,nm);$('cRS').textContent=tr('جارٍ الاتصال...');$('cRH').textContent='';nowBar(s,box,'ring',tr('جارٍ الاتصال...'),nm||telShow(C.to));return}
  if(!CALL_FINAL.includes(st)&&st!=='closed'&&st!=='cut'){if(!C.liveAt)C.liveAt=Date.now();
   const w=nm||(C.incoming?tr('واردة'):telShow(C.to));
   const draw=()=>{if(CL!==C||C.over||C.tail){clearInterval(callNow.t);return}nowBar(s,box,'live',C.ending?tr('نُنهي المكالمة...'):w,C.ending?w:tr('مكالمة جارية'),sim?'':mmss(secs()))};
   clearInterval(callNow.t);callNow.t=setInterval(draw,1000);draw();return}
  clearInterval(callNow.t);if(C.liveAt&&!C.dur)C.dur=secs();if(d&&d.duration)C.dur=d.duration;
  if(C.liveAt&&(st==='ended'||st==='closed'||st==='timeout'))nowBar(s,box,'over',tr('انتهت المكالمة'),C.tail&&!C.over?tr('نجلب آخر الكلام...'):sim?'':tr('المدة {t}',{t:mmss(C.dur||0)}));
- else nowBar(s,box,'lost',tr(NOW_LOST[st==='ended'||st==='closed'?'before':st==='timeout'?'cut':st]||NOW_LOST.cut),'')}
+ else if(C.liveAt||C.lines.length)nowBar(s,box,'lost',tr(st==='canceled'?NOW_LOST.canceled:NOW_LOST.cut),C.dur?tr('بعد {t}',{t:mmss(C.dur)}):'');
+ else{const m=MISS[st==='ended'||st==='closed'?(C.mine?'before':'quiet'):st==='timeout'?'cut':st]||MISS.cut;callHead(C,nm);$('cRS').innerHTML='<i>'+svgI('x')+'</i>'+esc(tr(m[0]));$('cRH').textContent=tr(m[1]);nowBar(s,box,'lost',tr(m[0]),nm||telShow(C.to));s.classList.add('miss')}
+ if(C.over)s.classList.add('fin')}
+/* «اتصل مرة أخرى»: the same number and the same request, through the normal start (its checks, limits and consent) */
+function callAgain(){const C=CL;if(!C||!C.over||C.incoming||!C.to)return;buzz([30]);const to=C.to,goal=C.goal;callOpen();$('cNum').value=to;$('cGoal').value=goal;callStart()}
 function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textContent=text}
 function callLog(l){const d=document.createElement('div');d.className='msg '+(l.r==='callee'?'h':l.r==='wasl'?'w':'u');
  d.innerHTML='<b>'+tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت')+'</b>'+nums(l.t);$('cLog').appendChild(d)}
@@ -4152,7 +4183,7 @@ async function callEnd(){if(!CL||CL.over){CL=null;show('home');return}
  if(CL.tail){callFinish(CL.tail);return} // the line is closed already: don't wait for the last words
  if(CL.ending)return;
  if(!CL.summary&&!confirm(tr('تنهي المكالمة؟')))return;
- const my=CL;my.ending=true;if(my.liveAt)callNow('ending');$('cEnd').disabled=true;['cDecide','cOk','cType','cQuick','cAuto'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');
+ const my=CL;my.ending=my.mine=true;if(my.liveAt)callNow('ending');$('cEnd').disabled=true;['cDecide','cOk','cType','cQuick','cAuto'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');
  callState('think',tr('بنقفل المكالمة...'));buzz([60]);
  my.endT=setTimeout(()=>{if(CL===my&&!my.over)callFinish('closed')},12000);
  try{const d=await postJSON(CALL_URL,{op:'end',cid:my.cid},12000);if(CL===my)callDraw(d)}catch(e){}
@@ -4304,9 +4335,13 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  // «✓ done» only when the call really ended; a cut, a timeout or no answer says why, above the last words
  const ended=st==='ended'||(!st&&!!CL.summary),ok=ended&&(!!CL.summary||had);
  // the reason never contradicts the title: a lost call (no state) «اتقطع»; an ended call with no words «اتقفلت قبل أي كلام»
- const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut),msg=[why,CL.summary||''].filter(Boolean).join('\n');
- $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):tr('المكالمة اتقفلت');
- $('cSumT').innerHTML=(msg?nums(msg):'')+(had?`<span class="csl">${tr('آخر كلام في المكالمة:')}</span>`+last.map(l=>`<span class="csl"><b>${esc(who(l))}:</b> ${nums(l.t)}</span>`).join('')+`<small class="csl">${tr(HU&&HU.run&&HU.cid&&HU.cid===CL.cid?'في «دوّر على دواء» آخر كلام المكالمة بيتبعت عشان نعرف الدواء موجود، ومش بيتحفظ.':'الملخص ده على موبايلك بس.')}</small>`:'');
+ const why=ended?(CL.summary||had?'':tr(W.empty)):st==='closed'?'':tr(W[st]||W.cut);
+ const spoke=!!CL.liveAt||had,again=!CL.incoming&&!!CL.to&&!(HU&&HU.run)&&!(st==='ended'&&spoke);
+ $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):spoke&&st!=='closed'&&st!=='ended'&&st!=='timeout'?tr('انقطع الاتصال قبل نهاية المكالمة'):tr('المكالمة اتقفلت');
+ // the result on top, large, and the whole call one press away: nothing is said twice (Mohamed, 23 Dec 2026). With no summary the call itself is shown, open
+ const cut=spoke&&!ended&&st!=='closed'&&st!=='timeout';
+ $('cSumT').innerHTML=(CL.summary?`<span class="cbig">${nums(CL.summary)}</span>`:'')+(why&&!cut?`<span class="csl">${nums(why)}</span>`:'')+(!CL.summary&&had?`<span class="csl">${tr(cut?'هذا كل ما قيل قبل انقطاع الاتصال:':'هذه المكالمة كاملة:')}</span>`:'')+(had?`<small class="csl">${tr(HU&&HU.run&&HU.cid&&HU.cid===CL.cid?'في «دوّر على دواء» آخر كلام المكالمة بيتبعت عشان نعرف الدواء موجود، ومش بيتحفظ.':CL.summary?'الملخص ده على موبايلك بس.':'هذا الكلام على هاتفك فقط.')}</small>`:'');
+ $('cLogBox').classList.toggle('bare',!CL.summary); $('cLogBox').open=!CL.summary;$('cAgain').classList.toggle('hidden',!again);$('cHome').classList.toggle('ghost',again);
  ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
@@ -4433,7 +4468,7 @@ function callIncoming(cid,mode){if(!$('cSetup'))callBuild();
  $('cEnd').disabled=false;CL={cid,mode:'live',goal:'',to:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,incoming:true,auto:mode==='auto',opened:false};
  callNow('');$('cTitle').textContent=tr('مكالمة جاية');$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
- $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;
+ $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;$('cAgain').classList.add('hidden');
  callState('think',tr('بيرد على المكالمة...'));show('call');buzz([150,80,150]);CL.timer=setTimeout(callPoll,300)}
 if($('openCall'))$('openCall').onclick=()=>{buzz([30]);callOpen()};
 /* «بدالك على الكاونتر» lives in «وجهًا لوجه» only, not inside the pharmacy screen */ if($('openCounter'))$('openCounter').onclick=()=>{buzz([30]);location.href='counter.html'+(GULF?'?l=ar-SA':UI==='en'?'?l=en-US':'')};
@@ -5139,13 +5174,14 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
    let o=over();if(o>0){const h=st.offsetHeight-o;if(h>=170)w(h);else{box.classList.add('side');w(175);o=over();if(o>0)w(175-o)}}} // a short phone: the words sit beside the picture
   const end=l.scrollHeight;while(from>0&&end-top(A[from-1])+P<=H)from--;
   const y=top(A[from]);l.style.minHeight=Math.ceil(y+H-2*P)+'px';s.scrollTop=y}
- function add(html){$('trList').insertAdjacentHTML('beforeend',html);rest()}
+ const said=[]; // the words of both calls, for «عرض المكالمة كاملة»
+ function add(html){if(/^<div class="trmsg/.test(html))said.push(html);$('trList').insertAdjacentHTML('beforeend',html);rest()}
  const msg=(who,t)=>`<div class="trmsg ${who}" role="status"><em>${esc(T_(who==='me'?'بدالك قال':'الصيدلية بتقول'))}</em>${esc(T_(t))}</div>`;
  const note=t=>`<div class="trwait" id="trWait" role="status">${LOAD}<span>${esc(T_(t))}</span></div>`;
  const dropNote=()=>{const w=$('trWait');if(w)w.remove()};
  // the call is over and the next pharmacy is about to be called: nothing to hang up, so the button stops the search (same words as «دوّر على دواء»)
  function footNext(){$('trFoot').innerHTML=`<button class="trstop" id="trStop">${svgI('hand')}${esc(T_('وقّف الدور'))}</button>`;$('trStop').onclick=back}
- function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('أعد التجربة'))}</button>`:`<button class="trend" id="trEnd">${esc(T_('إنهاء المكالمة'))}</button>`;
+ function foot(end){$('trFoot').innerHTML=end?`<button class="trdone" id="trDone">${esc(T_('تمام'))}</button><button class="tragain" id="trAgain">${esc(T_('أعد التجربة'))}</button>`:`<button class="trend" id="trEnd">${svgI('phone')}${esc(T_('إنهاء المكالمة'))}</button>`;
   if(end){$('trDone').onclick=back;$('trAgain').onclick=play}else $('trEnd').onclick=back}
  function back(){stop();show('home');homeGroup('call')}
  // the pharmacy's reply in sign language under its words (library clips, no server); the medicine name is written, never signed
@@ -5155,19 +5191,20 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  // same bar as a real call, in the dashed yellow look and with the words «تجربة مسجّلة»: no count, so it never passes for a live call
  const now=(n,t)=>{$('trial').classList.add('sim');nowBar($('trial'),$('trNow'),n,T_(t),T_('تجربة مسجّلة'))};
  async function pharmacy(name,answer,r){
-  card(name);$('trList').innerHTML='';$('trCard').classList.add('live');add(note('بيرن...'));now('ring','يرنّ الآن');foot(false);
-  await wait(1600,r);dropNote();now('live','مكالمة جارية');
+  said.push(`<h3>${esc(T_(name))}</h3>`);card(name);$('trCard').classList.add('live');now('ring','جارٍ الاتصال...');foot(false);
+  $('trList').innerHTML=`<div class="cring" role="status"><span class="crn">${esc(T_(name))}</span><span class="crs">${esc(T_('جارٍ الاتصال...'))}</span><span class="cr1">${svgI('pill')}</span></div>`;$('trList').style.minHeight='';$('trBody').scrollTop=0;
+  await wait(2600,r);$('trList').innerHTML='';now('live','مكالمة جارية');
   add(msg('me',L1));await say(L1,r);live(r);
   await wait(2600,r); // the pharmacist listens a few seconds before answering
   add(msg('ph',answer));await signs(answer===NO?['SORRY','MEDICINE',{w:T_('بنادول إكسترا'),type:'med'},'NOT-AVAILABLE']:['YES','NOW','DELIVERY','ADDRESS'],r);await wait(1200,r)}
- async function play(){stop();const r=run;foot(false);
+ async function play(){stop();const r=run;said.length=0;$('trial').classList.remove('fin');foot(false);
   try{
    await pharmacy('صيدلية النور',NO,r);
    add(msg('me',L2));await say(L2,r);live(r);
    $('trCard').classList.remove('live');now('over','انتهت المكالمة');footNext();add(note('بيتصل بصيدلية الشفاء...'));await wait(2600,r);
    await pharmacy('صيدلية الشفاء',YES,r);
    $('trCard').classList.remove('live');now('over','انتهت المكالمة');
-   add(`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div>`);
+   $('trial').classList.add('fin');$('trList').innerHTML=`<div class="trok" role="status"><span class="si">${CHECK}</span><span><b>${esc(T_('لقيناه في صيدلية الشفاء'))}</b><small>${esc(T_('الدليفري هيكلمك عشان العنوان'))}</small></span></div><details class="trall"><summary><span class="cl2">${esc(T_('عرض المكالمة كاملة'))}</span><span class="cl3">${esc(T_('إخفاء المكالمة'))}</span></summary><div>${said.join('')}</div></details>`;$('trList').style.minHeight='';$('trBody').scrollTop=0;
    foot(true);buzz([60,40,60])}catch(e){}}
  window.trialOpen=function(){const s=$('trial');
   s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><div class="cnow hidden" id="trNow"></div><b style="font-size:18px">${esc(T_('مكالمة تجربة'))}</b><span class="trsp" style="width:70px"></span></div>${bar()}<div class="trcard" id="trCard"></div><div id="trBody"><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
