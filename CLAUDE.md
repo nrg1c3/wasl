@@ -86,7 +86,7 @@
 (لازم يفضل فيه `k`، والـtoken `t` بيتضاف تلقائي من الـfetch wrapper في `index.html`).
 
 `API_BASE = https://api.nrg-egypt.com/webhook/` (سطر واحد في `index.html`):
-`wasl-register` · `wasl-agent` · `wasl-replies` · `wasl-tts` · `wasl-stt` · `wasl-vision` ·
+`wasl-register` · `wasl-agent` · `wasl-replies` · `wasl-tts` · `wasl-stt` · `wasl-sound-text` («ترجمة الصوت إلى نص» بس، Microsoft) · `wasl-vision` ·
 `wasl-quota` · `wasl-say-report` · `wasl-refine` · `wasl-sign` · `wasl-wa` · `wasl-call-start` · `wasl-call`
 
 وفي الصفحات التانية: `wasl-counter` (counter.html) · `wasl-review` و`wasl-review-file`
