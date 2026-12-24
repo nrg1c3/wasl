@@ -479,6 +479,7 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 #trial .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}
 #trial .top .back{background:#F2F4F5;color:var(--ink)}
 #trBody{flex:1;overflow-y:auto;padding:12px 18px 18px;display:flex;flex-direction:column;gap:12px}
+#trial[data-now] #trBody{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}/* a computer's scroll bar: no white strip on the dark call screen */
 .trcard{background:linear-gradient(135deg,#1F3D4B,#13262F);color:#fff;border-radius:22px;padding:16px 18px 14px;box-shadow:0 8px 20px rgba(19,38,47,.28)}
 .trcard .trh{display:flex;align-items:center;gap:14px}
 .trcard .si{width:54px;height:54px;border-radius:50%;background:#fff;color:#13262F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -3614,7 +3615,7 @@ function alertsShortcut(){$('openAlerts').click();const id=new URLSearchParams(l
 function lrnSync(){const v=$('lrnG').value,o=$('lrnG').selectedOptions[0];$('lrnV').textContent=o?o.text:'';$('lrnV').parentNode.classList.toggle('ph',!v);$('lrnN').classList.toggle('hidden',v!=='other');
  $('lrnGo').disabled=!!learning||!v||(v==='other'&&!$('lrnN').value.trim())}
 $('lrnG').onchange=()=>{$('lrnMsg').textContent='';lrnSync();if($('lrnG').value==='other')$('lrnN').focus()};$('lrnN').oninput=lrnSync;
-function drawLearn(keep){$('lrnG').innerHTML=`<option value="">${esc(tr('نوع الصوت'))}</option>`+allGroups().map(g=>`<option value="${esc(g.id)}">${g.icon} ${esc(g.chip)}</option>`).join('')+`<option value="other">➕ ${esc(tr('صوت آخر'))}</option>`;$('lrnG').value=keep||'';lrnSync();
+function drawLearn(keep){$('lrnG').setAttribute('aria-label',tr('نوع الصوت'));$('lrnN').setAttribute('aria-label',tr('اسم الصوت'));$('lrnN').placeholder=tr('اسم الصوت، مثلًا: قطة');$('lrnG').innerHTML=`<option value="">${esc(tr('نوع الصوت'))}</option>`+allGroups().map(g=>`<option value="${esc(g.id)}">${g.icon} ${esc(g.chip)}</option>`).join('')+`<option value="other">➕ ${esc(tr('صوت آخر'))}</option>`;$('lrnG').value=keep||'';lrnSync();
  $('lrnList').innerHTML=alSamples.map((sm,k)=>{const g=allGroups().find(x=>x.id===sm.g)||{icon:'🔔',chip:sm.g};return`<div class="row" style="align-items:center"><span>${g.icon} ${esc(tr('{x} · صوت متعلّم',{x:g.chip}))}</span><button class="btn ghost" data-k="${k}" style="min-height:40px;flex:0 0 auto">${tr('امسح')}</button></div>`}).join('');
  $('lrnList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const g=alSamples.splice(+b.dataset.k,1)[0];if(g&&g.n&&!alSamples.some(x=>x.g===g.g)){alSel=alSel.filter(x=>x!==g.g);store.set('wasl_alert_groups',alSel)}store.set('wasl_snd_samples',alSamples);drawLearn();drawGroups()})}
 $('lrnGo').onclick=async()=>{let g=$('lrnG').value,n='';if(!g)return;
@@ -5432,7 +5433,7 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
    foot(true);buzz([60,40,60])}catch(e){}}
  window.trialOpen=function(){const s=$('trial');
   s.innerHTML=`<div class="top"><button class="back" id="trBack">${tr('→ رجوع')}</button><div class="cnow hidden" id="trNow"></div><b style="font-size:18px">${esc(T_('مكالمة تجربة'))}</b><span class="trsp" style="width:70px"></span></div>${bar()}<div class="trcard" id="trCard"></div><div id="trBody"><div id="trList" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div></div><div class="trfoot" id="trFoot"></div>`;
-  $('trBack').onclick=back;show('trial');
+  $('trBack').onclick=back;s.setAttribute('aria-label',T_('مكالمة تجربة'));show('trial');
   // fetch Nada's two lines now, so they play without a wait
   [L1,L2].forEach(t=>{ttsBlob(T_(t),VL,'f',true).catch(()=>{})});
   play()};
