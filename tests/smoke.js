@@ -927,18 +927,20 @@ async function pastWelcome(page) {
         let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
         if (/wasl-near/.test(u)) { if (b.act === 'near') { S.near = b; return J({ ok: true, task: { type: doc ? 'visit' : 'thing', what, when: b.when }, places: [1, 2].map(i => ({ place: 'مكان ' + i, area: 'المقطم', phone: '+2022500000' + i, open: 'unknown' })) }); }
           S.judge.push(b); return J({ ok: true, st: 'alt', has: 'no', held: false, price: '', alt: doc ? 'الساعة 10 مساءً' : 'نصف لتر', summary: 'عرضوا غيره.' }); }
-        if (/wasl-call-start/.test(u)) { S.goals.push(b.goal); return J({ cid: 'g' + S.goals.length, mode: 'live', state: 'ringing' }); }
+        if (/wasl-call-start/.test(u)) { S.goals.push(b.goal); (S.to = S.to || []).push(b.to); return J({ cid: 'g' + S.goals.length, mode: 'live', state: 'ringing' }); }
         if (/wasl-call\b/.test(u)) return J({ state: b.cid === 'g1' ? 'noanswer' : 'ended', mode: 'live', lines: b.cid === 'g1' ? [] : [{ r: 'callee', t: 'عندنا غيره.' }] });
         if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
         return r.abort(); });
       await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
       await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
       await page.evaluate(() => callOpen()); await page.click('#cFind'); await page.click(`#hKinds button:nth-child(${doc ? 3 : 2})`);
-      await page.fill('#hWhat', what); if (doc) await page.fill('#hWhen', 'اليوم الساعة 8 مساءً'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace'); await page.click('#hGo');
+      await page.fill('#hWhat', what); if (doc) await page.fill('#hWhen', 'اليوم الساعة 8 مساءً'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace');
+      if (!doc) { await page.fill('#hFirst', '01000000001'); } await page.click('#hGo');
       await page.waitForSelector('#hSum:not(.hidden)', { timeout: 50000 }).catch(() => {});
       const v = await page.evaluate(() => ({ h: hSumH.textContent, t: hSumT.innerText, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent), whenOff: hWhenF.classList.contains('hidden') }));
-      S.near.place === (doc ? 'طبيب أو عيادة' : 'سوبر ماركت') && S.near.when === (doc ? 'اليوم الساعة 8 مساءً' : '') && v.whenOff !== doc && S.judge.length === 1 && S.judge[0].kind === (doc ? 'visit' : 'thing') ? pass('hunt', k + ': kind of place and time are sent') : fail('hunt', k + ' sent: ' + JSON.stringify({ S, v }));
-      S.goals.length === 2 && S.goals.every(g => g.length <= 300 && !/صيدلي|دواء/.test(g) && (!doc || /للسؤال فقط: لا تحجز/.test(g))) && /لم يتم الرد/.test(v.st[0]) && !/صيدلي|دواء/.test(v.h + v.t) && (doc ? /10 مساءً/ : /نصف لتر/).test(v.t) ? pass('hunt', k + ': no answer goes to the next place, the other offer is named, nothing booked') : fail('hunt', k + ' round: ' + JSON.stringify({ S, v }));
+      S.near.place === (doc ? 'طبيب أو عيادة' : 'سوبر ماركت') && S.near.when === (doc ? 'اليوم الساعة 8 مساءً' : '') && v.whenOff !== doc && S.judge.length === (doc ? 1 : 2) && S.judge[0].kind === (doc ? 'visit' : 'thing') ? pass('hunt', k + ': kind of place and time are sent') : fail('hunt', k + ' sent: ' + JSON.stringify({ S, v }));
+      if (!doc) S.to[0] === '+201000000001' && S.to[1] === '+20225000001' ? pass('hunt', 'shop: a number the user typed is called first') : fail('hunt', 'first number: ' + JSON.stringify(S.to));
+      S.goals.length === (doc ? 2 : 3) && S.goals.every(g => g.length <= 300 && !/صيدلي|دواء/.test(g) && (!doc || /للسؤال فقط: لا تحجز/.test(g))) && /لم يتم الرد/.test(v.st[0]) && !/صيدلي|دواء/.test(v.h + v.t) && (doc ? /10 مساءً/ : /نصف لتر/).test(v.t) ? pass('hunt', k + ': no answer goes to the next place, the other offer is named, nothing booked') : fail('hunt', k + ' round: ' + JSON.stringify({ S, v }));
       if (doc) { await page.click('.hbook'); const c = await page.evaluate(() => ({ on: call.classList.contains('on') && !cSetup.classList.contains('hidden'), n: cNum.value, g: cGoal.value })); c.on && c.n === '+20225000002' && /أريد حجز/.test(c.g) && /10 مساءً/.test(c.g) && S.goals.length === 2 ? pass('hunt', 'doctor: «احجز هذا الموعد» fills the call and waits for the user to press call') : fail('hunt', 'book: ' + JSON.stringify(c)); }
       if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
       await ctx.close(); }

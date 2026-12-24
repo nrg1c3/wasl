@@ -4315,7 +4315,7 @@ Object.assign(EN,{
 'الموعد متاح':'The time is free','لا يوجد موعد':'No free time','عرضوا موعدًا آخر':'They offered another time',
 '✅ موعد متاح عند {p}':'✅ Free time at {p}','لم نجد موعدًا في هذه الأماكن':'No free time at these places',
 'لم نجد ما طلبته تمامًا. عرضوا:':'We did not find exactly that. They offered:','لم نجد الموعد الذي طلبته. عرضوا:':'We did not find the time you asked for. They offered:',
-'احتفظوا به لك.':'They are keeping it for you.','حجزوا لك الموعد.':'Your appointment is booked.','لم نحجزه بعد.':'Not booked yet.','لم يحجزوه لك.':'They did not keep it for you.','احجز هذا الموعد':'Book this time','اطلب منهم أن يحتفظوا به':'Ask them to keep it','أريد حجز: {w}. الموعد: {t}.':'I want to book: {w}. Time: {t}.','أريد أن تحتفظوا لي بـ: {w}.':'Please keep this for me: {w}.','السعر الذي قالوه: {p}.':'The price they said: {p}.',
+'احتفظوا به لك.':'They are keeping it for you.','حجزوا لك الموعد.':'Your appointment is booked.','لم نحجزه بعد.':'Not booked yet.','رقم تعرفه، نتصل به أولًا (اختياري)':'A number you know, called first (optional)','الرقم الذي كتبته':'The number you typed','لم يحجزوه لك.':'They did not keep it for you.','احجز هذا الموعد':'Book this time','اطلب منهم أن يحتفظوا به':'Ask them to keep it','أريد حجز: {w}. الموعد: {t}.':'I want to book: {w}. Time: {t}.','أريد أن تحتفظوا لي بـ: {w}.':'Please keep this for me: {w}.','السعر الذي قالوه: {p}.':'The price they said: {p}.',
 'لم نصل إليهم:':'We did not reach:',
 'لا توجد مكالمات حقيقية متاحة الآن. حاول غدًا.':'No real calls are available now. Try tomorrow.',
 'بعد كل مكالمة نرسل كلامها المكتوب إلى خدمة ذكاء اصطناعي لنعرف الجواب. لا نحفظه عندنا، وقد يبقى عندها 30 يومًا على الأكثر.':'After each call, its written words go to an AI service to read the answer. We do not keep them; the service may keep them for up to 30 days.',
@@ -4350,6 +4350,7 @@ function huntBuild(){$('hunt').innerHTML=`<div class="top"><button class="back" 
 <div class="summary hidden" id="hSum"><b id="hSumH"></b><p id="hSumT"></p></div>
 <p class="lead" id="hHead"></p>
 <div id="hPlaces" class="hplaces"></div>
+<div class="field" id="hFirstF"><label for="hFirst">${tr('رقم تعرفه، نتصل به أولًا (اختياري)')}</label><input id="hFirst" type="tel" inputmode="tel" dir="ltr" autocomplete="off" maxlength="24" placeholder="01xxxxxxxxx"><p class="cerr hidden" id="hFirstErr" role="alert"></p></div>
 <p class="hsafe" id="hSafe">🔒 ${tr('لن يحجز بدالك شيئًا ولن يطلبه قبل أن توافق هنا.')}</p>
 <p class="cnote" id="hNote">${tr('بعد كل مكالمة نرسل كلامها المكتوب إلى خدمة ذكاء اصطناعي لنعرف الجواب. لا نحفظه عندنا، وقد يبقى عندها 30 يومًا على الأكثر.')}</p>
 <p class="cerr hidden" id="hErr2" role="alert"></p>
@@ -4362,7 +4363,7 @@ function huntBuild(){$('hunt').innerHTML=`<div class="top"><button class="back" 
  $('hBack').onclick=()=>{if(HU&&HU.run){huntStop();return}HU=null;if(HFROM)callOpen();else show('home')};
  $('hFind').onclick=huntFind;$('hGo').onclick=huntRun;$('hStop').onclick=huntStop;
  $('hAgain').onclick=()=>{HU=null;huntOpen()};$('hHome').onclick=()=>{HU=null;show('home')};
- $('hWhat').oninput=()=>callErr('hWhatErr','')}
+ $('hWhat').oninput=()=>callErr('hWhatErr','');$('hFirst').oninput=()=>callErr('hFirstErr','')}
 /* kind: 0 from the pharmacy cards, -1 from «إجراء مكالمة», nothing from «دوّر تاني» */
 function huntOpen(kind){if(!$('hSetup'))huntBuild();if(HU&&HU.run){show('hunt');return}if(kind!=null)HFROM=kind<0;HU=null;huntPick(kind===0?0:HPK);
  $('hSetup').classList.remove('hidden');$('hList').classList.add('hidden');['hWhatErr','hErr'].forEach(id=>callErr(id,''));
@@ -4381,14 +4382,20 @@ async function huntFind(){const what=$('hWhat').value.trim(),area=$('hArea').val
   if(!d||!d.ok||!Array.isArray(d.places)||!d.places.length){const W={unclear:'لم يتضح ما تريد. اكتبه بكلمات أبسط.',none:'مالقيتش أماكن قريبة ليها رقم. جرّب تكتب المنطقة أوضح.'};callErr('hErr',tr(W[d&&d.why]||W.none));return}
   const T=d.task||{},kind=pk===0||T.type==='medicine'||(!T.type&&pk<0)?'medicine':T.type==='visit'||T.type==='thing'?T.type:when?'visit':'thing';
   HU={what:T.what||what,kind,when:kind==='visit'?T.when||when:'',ic:pk>=0?HPL[pk][3]:{medicine:'pharm',visit:'clock',thing:'places'}[kind],places:d.places.map(p=>Object.assign({},p,{st:'wait',line:'',log:null})),i:0,run:false,stop:false,cid:''};huntDraw();
-  $('hSetup').classList.add('hidden');$('hList').classList.remove('hidden');$('hGo').classList.remove('hidden');$('hGo').disabled=false;$('hStop').classList.add('hidden');['hSum','hAct'].forEach(id=>$(id).classList.add('hidden'));['hSafe','hNote'].forEach(id=>$(id).classList.remove('hidden'));callErr('hErr2','');buzz([80])}
+  $('hSetup').classList.add('hidden');$('hList').classList.remove('hidden');$('hGo').classList.remove('hidden');$('hGo').disabled=false;$('hStop').classList.add('hidden');['hSum','hAct'].forEach(id=>$(id).classList.add('hidden'));['hSafe','hNote','hFirstF'].forEach(id=>$(id).classList.remove('hidden'));$('hFirst').value='';['hErr2','hFirstErr'].forEach(id=>callErr(id,''));buzz([80])}
  catch(e){const W={rate:'طلبات كتير ورا بعض. جرّب بعد شوية.',daily:'الخدمة مشغولة النهارده. جرّب بكرة.'};
   callErr('hErr',tr((e&&W[e.why])||(aiDown(e)?AI_DOWN:'النت ضعيف. جرّب تاني.')))}
  finally{$('hFind').disabled=false;$('hFind').textContent=tr('🔎 دوّر')}}
 function huntDraw(){if(!HU)return;$('hHead').textContent=tr('لقيت {n} أماكن لـ «{w}»:',{n:HU.places.length,w:HU.what});
  $('hPlaces').innerHTML=HU.places.map((p,i)=>`<div class="hplace${HU.run&&i===HU.i&&p.st==='calling'?' now':''}"><b>${i+1}. ${esc(p.place||tr('مكان'))}</b>${p.area?`<small>${esc(p.area)}</small>`:''}<small><bdi dir="ltr">${esc(p.phone)}</bdi>${p.open==='yes'?' · '+tr('فاتح دلوقتي'):p.open==='no'?' · '+tr('غالباً قافل'):''}</small><span class="hst">${huntSt(p.st)}${p.sim?` <span class="simbadge">${tr('محاكاة')}</span>`:''}</span>${p.line?`<span class="hline">${nums(p.line)}</span>`:''}${!HU.run&&p.log&&p.log.length?`<details class="hfull"><summary><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary>${p.log.map(l=>`<div class="msg ${l.r==='callee'?'h':l.r==='wasl'?'w':'u'}"><b>${tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت')}</b>${nums(l.t)}</div>`).join('')}</details>`:''}</div>`).join('')}
-function huntRun(){if(!HU||HU.run)return;HU.run=true;HU.stop=false;HU.i=0;
- ['hGo','hSafe','hNote'].forEach(id=>$(id).classList.add('hidden'));$('hStop').classList.remove('hidden');HU.id=Date.now();huntNext()}
+/* a number the user already knows goes first, then the places found; three calls at most in all */
+function huntFirst(){const raw=$('hFirst').value.trim();callErr('hFirstErr','');if(!raw)return true;const n=callNumber(raw);
+ const bad=!n?'الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567':!/^\+(20|971|966|44|1)\d/.test(n)?'بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.':'';
+ if(bad){callErr('hFirstErr',tr(bad));buzz([200]);$('hFirst').focus();return false}
+ const same=HU.places.find(p=>callNumber(p.phone)===n);
+ HU.places=[same||{place:tr('الرقم الذي كتبته'),area:'',phone:n,open:'unknown',st:'wait',line:'',log:null},...HU.places.filter(p=>p!==same)].slice(0,3);return true}
+function huntRun(){if(!HU||HU.run||!huntFirst())return;HU.run=true;HU.stop=false;HU.i=0;
+ ['hGo','hSafe','hNote','hFirstF'].forEach(id=>$(id).classList.add('hidden'));$('hStop').classList.remove('hidden');HU.id=Date.now();huntNext()}
 /* what Badalak is asked to do in each call. The server keeps 300 characters, so a long name is cut here, never the rules at the end.
    Three kinds, named by the server from the user's words: medicine (another strength is not the same medicine), visit (a time with
    somebody), thing (anything else). For a visit the call only asks; a booking is its own call, after the user presses «احجز هذا الموعد»
