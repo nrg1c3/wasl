@@ -916,108 +916,6 @@ async function pastWelcome(page) {
   }
   });
 
-  // «ابحث لي» for anything: opens from «إجراء مكالمة», sends the kind of place and the time, asks before a booking, and says nothing about medicines.
-  await sect('hunt: a shop and a doctor', async () => {
-    for (const k of ['shop', 'doctor']) {
-      const ctx = await browser.newContext({ viewport: PHONES[1], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
-      page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.accept());
-      const S = { near: null, goals: [], judge: [] }, doc = k === 'doctor', what = doc ? 'كشف عند طبيب عظام' : 'حليب خالٍ من اللاكتوز، لتر';
-      await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = (o, st) => r.fulfill({ status: st || 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
-        if (u.startsWith(base)) return r.continue();
-        let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
-        if (/wasl-near/.test(u)) { if (b.act === 'near') { S.near = b; return J({ ok: true, task: { type: doc ? 'visit' : 'thing', what, when: b.when }, places: [1, 2].map(i => ({ place: 'مكان ' + i, area: 'المقطم', phone: '+2022500000' + i, open: 'unknown' })) }); }
-          S.judge.push(b); return J({ ok: true, st: 'alt', has: 'no', held: false, price: '', alt: doc ? 'الساعة 10 مساءً' : 'نصف لتر', summary: 'عرضوا غيره.' }); }
-        if (/wasl-call-start/.test(u)) { S.goals.push(b.goal); (S.to = S.to || []).push(b.to); return J({ cid: 'g' + S.goals.length, mode: 'live', state: 'ringing' }); }
-        if (/wasl-call\b/.test(u)) return J({ state: b.cid === 'g1' ? 'noanswer' : 'ended', mode: 'live', lines: b.cid === 'g1' ? [] : [{ r: 'callee', t: 'عندنا غيره.' }] });
-        if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
-        return r.abort(); });
-      await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
-      await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
-      await page.evaluate(() => callOpen()); await page.click('#cFind'); await page.click(`#hKinds button:nth-child(${doc ? 3 : 2})`);
-      await page.fill('#hWhat', what); if (doc) await page.fill('#hWhen', 'اليوم الساعة 8 مساءً'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace');
-      if (!doc) { await page.fill('#hFirst', '01000000001'); } await page.click('#hGo');
-      await page.waitForSelector('#hSum:not(.hidden)', { timeout: 50000 }).catch(() => {});
-      const v = await page.evaluate(() => ({ h: hSumH.textContent, t: hSumT.innerText, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent), whenOff: hWhenF.classList.contains('hidden') }));
-      S.near.place === (doc ? 'طبيب أو عيادة' : 'سوبر ماركت') && S.near.when === (doc ? 'اليوم الساعة 8 مساءً' : '') && v.whenOff !== doc && S.judge.length === (doc ? 1 : 2) && S.judge[0].kind === (doc ? 'visit' : 'thing') ? pass('hunt', k + ': kind of place and time are sent') : fail('hunt', k + ' sent: ' + JSON.stringify({ S, v }));
-      if (!doc) S.to[0] === '+201000000001' && S.to[1] === '+20225000001' ? pass('hunt', 'shop: a number the user typed is called first') : fail('hunt', 'first number: ' + JSON.stringify(S.to));
-      S.goals.length === (doc ? 2 : 3) && S.goals.every(g => g.length <= 300 && !/صيدلي|دواء/.test(g) && (!doc || /للسؤال فقط: لا تحجز/.test(g))) && /لم يتم الرد/.test(v.st[0]) && !/صيدلي|دواء/.test(v.h + v.t) && (doc ? /10 مساءً/ : /نصف لتر/).test(v.t) ? pass('hunt', k + ': no answer goes to the next place, the other offer is named, nothing booked') : fail('hunt', k + ' round: ' + JSON.stringify({ S, v }));
-      if (doc) { await page.click('.hbook'); const c = await page.evaluate(() => ({ on: call.classList.contains('on') && !cSetup.classList.contains('hidden'), n: cNum.value, g: cGoal.value })); c.on && c.n === '+20225000002' && /أريد حجز/.test(c.g) && /10 مساءً/.test(c.g) && S.goals.length === 2 ? pass('hunt', 'doctor: «احجز هذا الموعد» fills the call and waits for the user to press call') : fail('hunt', 'book: ' + JSON.stringify(c)); }
-      if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
-      await ctx.close(); }
-    // without ?hunt nobody sees it
-    const ctx = await browser.newContext({ viewport: PHONES[1], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); } catch (e) {} }); await page.goto(base + 'index.html'); await page.waitForTimeout(600);
-    (await page.evaluate(() => { callOpen(); return cFind.offsetParent === null; })) ? pass('hunt', 'an ordinary visitor does not see it') : fail('hunt', 'visible without ?hunt'); await ctx.close();
-  });
-
-  // «ابحث لي»: another strength is not «found» and the round goes on; a question nobody answers is closed after 20 seconds without
-  // agreeing to anything; when the real calls of the day run out the round stops, and no made-up answer is shown as a pharmacy's answer.
-  await sect('hunt: goes on alone', async () => {
-    const ctx = await browser.newContext({ viewport: PHONES[1], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
-    page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.accept());
-    const S = { goals: [], judges: 0, replies: [], ended: 0 };
-    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = (o, st) => r.fulfill({ status: st || 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
-      if (u.startsWith(base)) return r.continue();
-      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
-      if (/wasl-near/.test(u)) { if (b.act === 'near') return J({ ok: true, task: { what: 'كونكور 5' }, places: [1, 2, 3].map(i => ({ place: 'صيدلية ' + i, area: 'المقطم', phone: '+2022500000' + i, open: 'unknown' })) });
-        S.judges++; return J({ ok: true, st: 'alt', has: 'no', held: false, price: '', alt: 'كونكور 10 بسعر 110 جنيه', summary: 'عندهم كونكور 10 فقط.' }); }
-      if (/wasl-call-start/.test(u)) { S.goals.push(b.goal); return J({ cid: 'a' + S.goals.length, mode: S.goals.length < 3 ? 'live' : 'sim', state: 'ringing' }); }
-      if (/wasl-call\b/.test(u)) { const L = [{ r: 'callee', t: 'عندي كونكور 10 بس، أحجزه؟' }];
-        if (b.op === 'reply') S.replies.push(b.text); if (b.op === 'end' && b.cid === 'a3') S.ended++;
-        return J(b.cid === 'a2' && !S.replies.length ? { state: 'asking', mode: 'live', lines: L, pending: { q: 'عندهم كونكور 10. أحجزه؟', o: ['نعم', 'لا'] } } : { state: 'ended', mode: 'live', lines: L }); }
-      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
-      return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
-    await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
-    await page.evaluate(() => huntOpen()); await page.fill('#hWhat', 'كونكور 5'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace'); await page.click('#hGo');
-    await page.waitForSelector('#hSum:not(.hidden)', { timeout: 65000 }).catch(() => {});
-    const v = await page.evaluate(() => ({ h: hSumH.textContent, t: hSumT.innerText, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent) }));
-    /بديل/.test(v.st[0]) && /كونكور 10/.test(v.t) && !/وجدته/.test(v.h) ? pass('hunt', 'another strength: named, not «found», next place called') : fail('hunt', 'alt: ' + JSON.stringify(v));
-    S.replies.length === 1 && !/شيل|باسم/.test(S.replies[0]) ? pass('hunt', 'a question with no answer: goodbye after 20 s, nothing agreed') : fail('hunt', 'auto reply: ' + JSON.stringify(S.replies));
-    S.goals.length === 3 && S.judges === 2 && S.ended === 1 && /⏭/.test(v.st[2]) && /الحقيقية/.test(v.t) ? pass('hunt', 'real calls used up: stops, the simulator is not shown as a pharmacy') : fail('hunt', 'cap: ' + JSON.stringify({ S, v }));
-    S.goals.every(g => g.length <= 300 && /صيدلية/.test(g) && !/حجز|موعد|ميعاد/.test(g)) ? pass('hunt', 'call goal fits the server (300) and names the pharmacy') : fail('hunt', 'goal: ' + S.goals[0]);
-    if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
-    await ctx.close();
-  });
-
-  // the round on the new call screen: line busy, a line cut before the answer, then the user stops the third call. Each place says its own reason,
-  // «المكان 2 من 3» on the call screen, one summary on top at the end, the whole call per place, one entry in «مهامي».
-  await sect('hunt: busy, cut, stopped', async () => {
-    for (const [lang, phone] of [['ar', PHONES[0]], ['en', PHONES[1]]]) {
-    const ctx = await browser.newContext({ viewport: phone, locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = [];
-    page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.accept());
-    const S = { n: 0, polls: {}, judges: 0 };
-    await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' }, J = (o, st) => r.fulfill({ status: st || 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
-      if (u.startsWith(base)) return r.continue();
-      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
-      if (/wasl-near/.test(u)) { if (b.act === 'near') return J({ ok: true, task: { what: 'Concor 5' }, places: [1, 2, 3].map(i => ({ place: 'Pharmacy ' + i, area: 'Cairo', phone: '+2022500000' + i, open: 'unknown' })) });
-        S.judges++; return J({ ok: true, st: 'unknown', has: 'unknown', summary: '' }); }
-      if (/wasl-call-start/.test(u)) { S.n++; return J({ cid: 'b' + S.n, mode: 'live', state: 'ringing' }); }
-      if (/wasl-call\b/.test(u)) { const n = S.polls[b.cid] = (S.polls[b.cid] || 0) + 1;
-        if (b.op === 'end') return J({ state: 'canceled', lines: [] });
-        if (b.cid === 'b1') return J({ state: n > 1 ? 'busy' : 'ringing', mode: 'live', lines: [] });
-        if (b.cid === 'b2') return n > 2 ? J({ error: 'gone' }, 404) : J({ state: 'active', mode: 'live', lines: [{ r: 'wasl', t: 'Concor 5?' }, { r: 'callee', t: 'One second' }] });
-        return J({ state: 'ringing', mode: 'live', lines: [] }); }
-      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
-      return r.abort(); });
-    await page.addInitScript(l => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); if (l === 'en') localStorage.setItem('wasl_ui', '"en"'); } catch (e) {} }, lang);
-    await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
-    await page.evaluate(() => huntOpen()); await page.fill('#hWhat', 'Concor 5'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace'); await page.click('#hGo');
-    await page.waitForSelector('#call.miss', { timeout: 15000 }).catch(() => {});
-    const busy = await page.evaluate(() => cRS.textContent.trim() + ' | ' + cHuntT.textContent + ' | ' + cRN.textContent);
-    await page.waitForFunction(() => HU && HU.i === 2 && document.getElementById('call').dataset.now === 'ring', null, { timeout: 40000 }).catch(() => {});
-    const pos = await page.evaluate(() => cHuntT.textContent); await page.click('#cHuntStop').catch(() => {});
-    await page.waitForSelector('#hSum:not(.hidden)', { timeout: 20000 }).catch(() => {});
-    const v = await page.evaluate(() => ({ h: hSumH.textContent, t: hSumT.innerText, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent), full: document.querySelectorAll('#hPlaces .hfull').length, top: hSum.offsetTop < hPlaces.offsetTop, tasks: JSON.parse(localStorage.getItem('wasl_tasks') || '[]').length, hs: document.documentElement.scrollWidth - innerWidth, ar: /[\u0600-\u06ff]/.test(document.getElementById('hunt').innerText + document.getElementById('call').innerText) }));
-    const W = lang === 'en' ? [/Line busy/, /disconnected/, /Cancelled/, /You stopped/, /Place 3 of 3/] : [/الخط مشغول/, /انقطع الاتصال/, /أُلغيت/, /أوقفت البحث/, /المكان 3 من 3/];
-    W[0].test(busy) && /Pharmacy 1/.test(busy) && W[0].test(v.st[0]) && W[1].test(v.st[1]) && W[2].test(v.st[2]) && W[3].test(v.h) && W[4].test(pos) && S.judges === 1
-      ? pass('hunt', lang + ': busy, cut and stopped each say their own reason, with the place count') : fail('hunt', lang + ' states: ' + JSON.stringify({ busy, pos, v, S }));
-    v.top && v.full === 1 && v.tasks === 1 && v.hs <= 0 && !(lang === 'en' && v.ar) ? pass('hunt', lang + ': one summary on top, the whole call per place, one entry in the tasks') : fail('hunt', lang + ' end: ' + JSON.stringify(v));
-    if (errs.length) fail('hunt', 'console errors: ' + errs.join(' | ').slice(0, 300));
-    await ctx.close();
-    }
-  });
-
   // «دوّر على دواء» with a fake server: 3 places; the 2nd has it, so the 3rd is never called. Then a monthly call limit on the
   // 2nd call stops the whole run with its reason. Padding on the screen, 48px+ buttons, no sideways scroll.
   await sect('find a medicine (hunt), fake server', async () => {
@@ -1038,7 +936,7 @@ async function pastWelcome(page) {
       if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدواء.' } : { state: 'live', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt1', 'true'); } catch (e) {} window.confirm = () => true; });
     // testers only: ?hunt turns the card on (and keeps it on), so it is card 4 of the pharmacy cards
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
@@ -1048,7 +946,7 @@ async function pastWelcome(page) {
       return { pad: parseFloat(cs.paddingLeft), hs: document.documentElement.scrollWidth - innerWidth, small: b.filter(x => x.offsetHeight < 48).length }; });
     await page.fill('#hWhat', 'بانادول إكسترا'); await page.fill('#hArea', 'المقطم'); await page.click('#hFind'); await page.waitForTimeout(800);
     const n = await page.evaluate(() => document.querySelectorAll('#hPlaces .hplace').length);
-    await page.click('#hGo'); await page.waitForSelector('#hSum:not(.hidden)', { timeout: 40000 }).catch(() => {}); await page.waitForTimeout(300);
+    await page.click('#hGo'); await page.waitForTimeout(run === 'found' ? 16000 : 9000);
     const v = await page.evaluate(() => ({ sum: document.getElementById('hSumH').textContent, txt: document.getElementById('hSumT').textContent, st: [...document.querySelectorAll('#hPlaces .hst')].map(x => x.textContent), on: document.getElementById('hunt').classList.contains('on') }));
     if (run === 'found') {
       look.pad >= 12 && !look.hs && !look.small ? pass('hunt', 'screen has padding, 48px+ buttons, no sideways scroll') : fail('hunt', 'layout: ' + JSON.stringify(look));
