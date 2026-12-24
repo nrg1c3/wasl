@@ -615,6 +615,9 @@ html.en:not(.tr) body{visibility:hidden}
 .simbadge{font-size:13px;font-weight:800;background:#FFF1C2;color:#5C4300;border:1px solid #D9B84A;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .cerr{margin:0;color:#B3261E;font-weight:700;font-size:15px;line-height:1.5}
 .crecent{display:flex;flex-wrap:wrap;gap:8px}.crecent .chip{direction:ltr}
+.cnumrow{display:flex;gap:8px;align-items:stretch}.cnumrow input{flex:1;min-width:0}
+.cpick{flex:0 0 auto;min-height:48px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--bg);padding:0 12px;font-size:15px;font-weight:800}.cpick svg{width:22px;height:22px}.cpick.hidden{display:none}
+.cpick:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 .chunt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E1EFF1;color:#14505C;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15px}.chunt.hidden{display:none}
 /* moving on to the next pharmacy: big and clear, for users who read a little */
 .chunt.next{flex-direction:column;align-items:stretch;gap:10px;background:#1F6F80;color:#fff;padding:16px 14px;text-align:center;font-size:clamp(22px,6.4vw,28px);line-height:1.35}.chunt.next small{display:block;font-size:clamp(17px,4.8vw,20px);font-weight:700;opacity:.92;margin-top:4px}.chunt.next button{background:#fff;color:#14505C;border:0}.chunt button{min-height:48px;border-radius:12px;padding:0 12px;font-weight:800}
@@ -1622,7 +1625,7 @@ const EN={
 'تجريبي (محاكاة)':'Test (simulation)',
 'تنهي المكالمة؟':'End the call?',
 'خدمة المكالمات مشغولة النهارده. جرّب بكرة.':'The call service is busy today. Try tomorrow.',
-'رقم التليفون':'Phone number',
+'رقم التليفون':'Phone number','اختار من الأسماء':'Pick from contacts','اختار الرقم':'Choose the number','تعذّر فتح الأسماء. اكتب الرقم بنفسك.':"Can't open your contacts. Type the number.",'هذا الاسم بدون رقم. اختر اسمًا آخر أو اكتب الرقم.':'This contact has no number. Pick another one or type the number.',
 'عايز أسأل على طلب: ':'I want to ask about an order: ',
 'عايز أسأل لو الدواء ده موجود: ':'I want to ask if they have this medicine: ',
 'عايز أعرف مواعيد الشغل':'I want to know the opening hours',
@@ -2538,7 +2541,7 @@ const AR={
 'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'لهجة كلام بدالك تختارها من شاشة المكالمة.',
 'بدالك يتصل بالرقم ويتكلم بالنيابة عنك، وكلام الطرف التاني يظهر لك مكتوب.':'بدالك يتصل ويتكلم نيابةً عنك، وترى الرد مكتوبًا.',
 'بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.':'الاتصال من رقم أمريكي لحين الربط مع شركة الاتصالات.',
-'رقم التليفون':'رقم الهاتف',
+'رقم التليفون':'رقم الهاتف','اختار من الأسماء':'اختر من الأسماء','اختار الرقم':'اختر الرقم',
 'عايز بدالك يقول إيه؟':'ماذا يقول بدالك؟',
 'مثلاً: عايز أحجز كشف عند دكتور العظام بكرة':'مثال: أريد حجز كشف عند طبيب العظام غدًا',
 'المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي':'المكالمة لا تُسجَّل، وبدالك يعرّف نفسه كمساعد ذكي.',
@@ -4044,7 +4047,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <p class="lead">${tr('بدالك يتصل بالرقم ويتكلم بالنيابة عنك، وكلام الطرف التاني يظهر لك مكتوب.')}</p>
 <p class="cnote">🇺🇸 ${tr('بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.')}</p>
 <button class="cfind hidden" id="cFind"><span class="si">${svgI('places')}</span><span><b>${tr('لا تعرف الرقم؟ ابحث لي')}</b><small>${tr('بدالك يتصل بالأماكن حتى يجد ما تريد')}</small></span></button>
-<div class="field"><label for="cNum">${tr('رقم التليفون')}</label><input id="cNum" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><p class="cerr hidden" id="cNumErr" role="alert"></p></div>
+<div class="field"><label for="cNum">${tr('رقم التليفون')}</label><div class="cnumrow"><input id="cNum" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><button type="button" class="cpick hidden" id="cPick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17a4 4 0 0 1 8 0"/><path d="M3 7h2M3 12h2M3 17h2"/></svg>${tr('اختار من الأسماء')}</button></div><div class="crecent hidden" id="cPickList" role="group" aria-label="${esc(tr('اختار الرقم'))}"></div><p class="cerr hidden" id="cNumErr" role="alert"></p></div>
 <div class="crecent" id="cRecent"></div>
 <div class="field"><label for="cGoal">${tr('عايز بدالك يقول إيه؟')}</label><textarea id="cGoal" class="goal" rows="3" placeholder="${esc(tr('مثلاً: عايز أحجز كشف عند دكتور العظام بكرة'))}"></textarea><p class="cerr hidden" id="cGoalErr" role="alert"></p></div>
 <div class="cideas" id="cIdeas"></div>
@@ -4079,6 +4082,19 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cDial').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);setDialect(b.dataset.l);dial()});
  $('cGo').onclick=callStart;
  $('cNum').oninput=()=>$('cNumErr').classList.add('hidden');$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
+ /* «اختار من الأسماء» (Mohamed, 23 Dec 2026): the phone's own contact list (Contact Picker API: Android Chrome).
+    Only the number the user picks reaches the page; we keep no names. Browsers without it (iPhone, desktop) don't show the button. */
+ const canPick=!!(navigator.contacts&&typeof navigator.contacts.select==='function'&&'ContactsManager' in window);
+ $('cPick').classList.toggle('hidden',!canPick);
+ const pickSet=n=>{$('cNum').value=n;$('cPickList').classList.add('hidden');$('cPickList').innerHTML='';callErr('cNumErr','');buzz([30]);$('cNum').dispatchEvent(new Event('input',{bubbles:true}))};
+ $('cPick').onclick=async()=>{buzz([30]);if(!canPick)return;let r=null;
+  try{r=await navigator.contacts.select(['tel'],{multiple:false})}catch(e){callErr('cNumErr',tr('تعذّر فتح الأسماء. اكتب الرقم بنفسك.'));return}
+  if(!r||!r.length)return; // closed without picking
+  const nums=[...new Set((r[0].tel||[]).map(t=>String(t||'').replace(/[^\d+٠-٩۰-۹]/g,'')).filter(t=>t.replace(/\D/g,'').length>=6))].slice(0,6);
+  if(!nums.length){callErr('cNumErr',tr('هذا الاسم بدون رقم. اختر اسمًا آخر أو اكتب الرقم.'));return}
+  if(nums.length===1){pickSet(nums[0]);return}
+  const L=$('cPickList');L.innerHTML=nums.map(n=>`<button type="button" class="chip">${esc(n)}</button>`).join('');L.classList.remove('hidden');
+  L.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pickSet(nums[i]))};
  $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home');if(dialectNew)location.replace(location.pathname)};
  $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
