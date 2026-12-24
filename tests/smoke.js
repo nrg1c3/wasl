@@ -316,6 +316,10 @@ async function pastWelcome(page) {
       const ui = () => page.evaluate(() => [document.documentElement.lang, localStorage.getItem('wasl_ui')].join()); const t1 = await ui();
       await page.goto(base + 'index.html?trial=0'); await page.waitForTimeout(500); const t0 = await ui();
       t1 === 'en,' && t0 === 'ar,' ? pass(tag + ' trial', 'opens in English, nothing saved; ?trial=0 is Arabic again') : fail(tag + ' trial', 'language ' + JSON.stringify({ t1, t0 }));
+      // the judges' real-calls link (trial=0 with a code) is English and Badalak still speaks Arabic; a code alone (the owner's link) is Arabic. Made-up code, server mocked
+      const lk = async q => { await page.goto(base + 'index.html?' + q); await page.waitForTimeout(500); return page.evaluate(() => [document.documentElement.lang, LANG].join()); };
+      const j1 = await lk('trial=0&jc=MADEUPCODE1234'), j2 = await lk('jc=MADEUPCODE1234'); await lk('trial=0&jc=');
+      j1 === 'en,ar-EG' && j2 === 'ar,ar-EG' ? pass(tag + ' judges', 'real-calls link in English, calls in Arabic; a code alone stays Arabic') : fail(tag + ' judges', JSON.stringify({ j1, j2 }));
       if (page.errs.length) fail(tag + ' calls', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }

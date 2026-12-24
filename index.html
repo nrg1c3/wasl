@@ -786,16 +786,20 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 /* App language (UI): the user's choice (بياناتي, the welcome card, or English in the dialect list), else Arabic.
    Arabic by default even on an English phone: our users are Deaf people in Egypt, and many of them have English phones (#36).
    One exception (Mohamed, 24 Dec 2026): the judges' trial (?trial=1, kept on this phone until ?trial=0) starts in English. It is only a default:
-   nothing is saved, so a pick of the user's wins, and ?trial=0 (the real-calls link) starts in Arabic as before. */
+   nothing is saved, so a pick of the user's wins, and ?trial=0 alone starts in Arabic as before.
+   The judges' real-calls link has both ?trial=0 and jc=…: it starts in English too (wasl_jen, kept on this phone; any later link with trial or jc
+   sets it again). Badalak still speaks Arabic on those calls until another language is picked on the call screen. A link with jc only (the owner's) stays Arabic. */
 (function(){var u=null,h=document.documentElement;try{u=JSON.parse(localStorage.getItem('wasl_ui'))}catch(e){}
- window.UI_PICKED=(u==='en'||u==='ar');if(!window.UI_PICKED){u='ar';try{var q=/[?&]trial(?:=([^&#]*))?(?:&|$)/.exec(location.search);if(q?q[1]==='1':localStorage.getItem('wasl_trial')==='1')u='en'}catch(e){}}
+ window.UI_PICKED=(u==='en'||u==='ar');window.EN_CALLS=false;
+ try{var s=location.search,q=/[?&]trial(?:=([^&#]*))?(?:&|$)/.exec(s);if(q||/[?&]jc=/.test(s)){if(q&&q[1]==='0'&&/[?&]jc=[A-Za-z0-9]{12,40}(?:&|$)/.test(s))localStorage.setItem('wasl_jen','1');else localStorage.removeItem('wasl_jen')}
+  if(!window.UI_PICKED){u='ar';if(q?q[1]==='1':localStorage.getItem('wasl_trial')==='1')u='en';else if(localStorage.getItem('wasl_jen')==='1'){u='en';window.EN_CALLS=true}}}catch(e){if(!window.UI_PICKED)u='ar'}
  window.UI=u;h.lang=u;h.dir=u==='en'?'ltr':'rtl';if(u==='en'){h.classList.add('en');setTimeout(function(){h.classList.add('tr')},1500)}
  /* Gulf screen (GULF): an Arabic app whose conversation dialect is Gulf. The dialect the user picked on the home screen wins;
     before any pick it follows the country (بياناتي / SOS), else the phone's time zone: Saudi, UAE, Kuwait, Qatar, Bahrain, Oman. */
- var g=false;if(u!=='en'){var L=null,c=null;try{L=JSON.parse(localStorage.getItem('wasl_lang'))}catch(e){}if(L==='ar-AE')L='ar-SA';
+ var g=false;if(u!=='en'||window.EN_CALLS){var L=null,c=null;try{L=JSON.parse(localStorage.getItem('wasl_lang'))}catch(e){}if(L==='ar-AE')L='ar-SA';
   if(L)g=L==='ar-SA';else{try{c=JSON.parse(localStorage.getItem('wasl_country'))}catch(e){}window.GULF_CC=['SA','AE','KW','QA','BH','OM'];
    if(c)g=window.GULF_CC.indexOf(c)>=0;else{try{g=/^Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}catch(e){}}}}
- window.GULF=g;if(g)h.classList.add('gulf')})();</script>
+ window.GULF_VOICE=g;if(u==='en')g=false;window.GULF=g;if(g)h.classList.add('gulf')})();</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b>بدالك… سمعك وصوتك</b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
@@ -2627,9 +2631,9 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- language ---------- */
 /* The conversation language (how Badalak talks to the hearing person) is separate from the app language. First run on an English phone: English. */
-let LANG=store.get('wasl_lang',null);if(LANG==='en-US'&&!UI_PICKED){LANG=null;store.set('wasl_lang',null)} // set by the old English-phone default, not by the user
-if(UI==='en'&&!UI_PICKED&&!store.get('wasl_ar_dialect',null))LANG=null; // the judges' trial in English by default: speak English too, unless a dialect was picked
-if(!LANG){LANG=UI==='en'?'en-US':GULF?'ar-SA':'ar-EG';if(UI==='en'&&UI_PICKED)store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=UI==='en'?'en':'ar';
+let LANG=store.get('wasl_lang',null);if(LANG==='en-US'&&!UI_PICKED&&!EN_CALLS){LANG=null;store.set('wasl_lang',null)} // set by the old English-phone default, not by the user
+if(UI==='en'&&!UI_PICKED&&!EN_CALLS&&!store.get('wasl_ar_dialect',null))LANG=null; // the judges' trial in English by default: speak English too, unless a dialect was picked
+if(!LANG){LANG=UI==='en'&&!EN_CALLS?'en-US':GULF_VOICE?'ar-SA':'ar-EG';if(UI==='en'&&UI_PICKED)store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=UI==='en'?'en':'ar';
 /* The dialect shown in the list is the one Badalak speaks; the screen text must follow the same pick. Save it, and if the page was built for the other dialect, rebuild it once. */
 if(UI!=='en'){store.set('wasl_lang',LANG);try{if((LANG==='ar-SA')!==GULF&&!sessionStorage.getItem('wasl_gfix')){sessionStorage.setItem('wasl_gfix','1');location.replace(location.pathname+location.search)}}catch(e){}}
 /* the list on the home screen is the app language: Arabic or English. English speaks English until another dialect is picked on the
@@ -4686,7 +4690,7 @@ function showDeaf(){const f=$('flip');f.innerHTML=esc(trH('أنا أصم'))+'<sp
  const wl=()=>{$('wAr').setAttribute('aria-pressed',String(UI!=='en'));$('wEn').setAttribute('aria-pressed',String(UI==='en'))};
  if(UI_PICKED)$('wLang').classList.add('hidden');else wl();
  $('wAr').onclick=()=>{buzz([30]);store.set('wasl_ui','ar');if(UI==='en'){store.set('wasl_lang',GULF?'ar-SA':'ar-EG');location.replace(location.pathname);return}$('wLang').classList.add('hidden')};
- $('wEn').onclick=()=>{buzz([30]);store.set('wasl_ui','en');store.set('wasl_lang','en-US');if(UI==='en'){LANG='en-US';$('wLang').classList.add('hidden');return}location.replace(location.pathname)};
+ $('wEn').onclick=()=>{buzz([30]);store.set('wasl_ui','en');if(EN_CALLS)store.set('wasl_lang',LANG);else store.set('wasl_lang','en-US');if(UI==='en'){if(!EN_CALLS)LANG='en-US';$('wLang').classList.add('hidden');return}location.replace(location.pathname)};
  if(!ok())W.classList.remove('hidden');
 })();
 /* Offline: a banner on every screen saying what still works. */
