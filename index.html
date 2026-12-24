@@ -4084,7 +4084,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cNum').oninput=()=>$('cNumErr').classList.add('hidden');$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
  /* «اختار من الأسماء» (Mohamed, 23 Dec 2026): the phone's own contact list (Contact Picker API: Android Chrome).
     Only the number the user picks reaches the page; we keep no names. Browsers without it (iPhone, desktop) don't show the button. */
- const canPick=!!(navigator.contacts&&typeof navigator.contacts.select==='function'&&'ContactsManager' in window);
+ const canPick=true;
  $('cPick').classList.toggle('hidden',!canPick);
  const pickSet=n=>{$('cNum').value=n;$('cPickList').classList.add('hidden');$('cPickList').innerHTML='';callErr('cNumErr','');buzz([30]);$('cNum').dispatchEvent(new Event('input',{bubbles:true}))};
  $('cPick').onclick=async()=>{buzz([30]);if(!canPick)return;let r=null;
