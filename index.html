@@ -784,9 +784,11 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 /* حجم الكلام and تباين عالي (بياناتي), before the first paint */
 try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')document.documentElement.classList.add('fs'+fz);if(localStorage.getItem('wasl_hc')==='true')document.documentElement.classList.add('hc')}catch(e){}
 /* App language (UI): the user's choice (بياناتي, the welcome card, or English in the dialect list), else Arabic.
-   Arabic by default even on an English phone: our users are Deaf people in Egypt, and many of them have English phones (#36). */
+   Arabic by default even on an English phone: our users are Deaf people in Egypt, and many of them have English phones (#36).
+   One exception (Mohamed, 24 Dec 2026): the judges' trial (?trial=1, kept on this phone until ?trial=0) starts in English. It is only a default:
+   nothing is saved, so a pick of the user's wins, and ?trial=0 (the real-calls link) starts in Arabic as before. */
 (function(){var u=null,h=document.documentElement;try{u=JSON.parse(localStorage.getItem('wasl_ui'))}catch(e){}
- window.UI_PICKED=(u==='en'||u==='ar');if(!window.UI_PICKED)u='ar';
+ window.UI_PICKED=(u==='en'||u==='ar');if(!window.UI_PICKED){u='ar';try{var q=/[?&]trial(?:=([^&#]*))?(?:&|$)/.exec(location.search);if(q?q[1]==='1':localStorage.getItem('wasl_trial')==='1')u='en'}catch(e){}}
  window.UI=u;h.lang=u;h.dir=u==='en'?'ltr':'rtl';if(u==='en'){h.classList.add('en');setTimeout(function(){h.classList.add('tr')},1500)}
  /* Gulf screen (GULF): an Arabic app whose conversation dialect is Gulf. The dialect the user picked on the home screen wins;
     before any pick it follows the country (بياناتي / SOS), else the phone's time zone: Saudi, UAE, Kuwait, Qatar, Bahrain, Oman. */
@@ -2626,7 +2628,8 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 /* ---------- language ---------- */
 /* The conversation language (how Badalak talks to the hearing person) is separate from the app language. First run on an English phone: English. */
 let LANG=store.get('wasl_lang',null);if(LANG==='en-US'&&!UI_PICKED){LANG=null;store.set('wasl_lang',null)} // set by the old English-phone default, not by the user
-if(!LANG){LANG=UI==='en'?'en-US':GULF?'ar-SA':'ar-EG';if(UI==='en')store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=UI==='en'?'en':'ar';
+if(UI==='en'&&!UI_PICKED&&!store.get('wasl_ar_dialect',null))LANG=null; // the judges' trial in English by default: speak English too, unless a dialect was picked
+if(!LANG){LANG=UI==='en'?'en-US':GULF?'ar-SA':'ar-EG';if(UI==='en'&&UI_PICKED)store.set('wasl_lang',LANG)}if(LANG==='ar-AE')LANG='ar-SA';if(LANG==='ar-JO')LANG='ar-EG';$('lang').value=UI==='en'?'en':'ar';
 /* The dialect shown in the list is the one Badalak speaks; the screen text must follow the same pick. Save it, and if the page was built for the other dialect, rebuild it once. */
 if(UI!=='en'){store.set('wasl_lang',LANG);try{if((LANG==='ar-SA')!==GULF&&!sessionStorage.getItem('wasl_gfix')){sessionStorage.setItem('wasl_gfix','1');location.replace(location.pathname+location.search)}}catch(e){}}
 /* the list on the home screen is the app language: Arabic or English. English speaks English until another dialect is picked on the
@@ -4683,7 +4686,7 @@ function showDeaf(){const f=$('flip');f.innerHTML=esc(trH('أنا أصم'))+'<sp
  const wl=()=>{$('wAr').setAttribute('aria-pressed',String(UI!=='en'));$('wEn').setAttribute('aria-pressed',String(UI==='en'))};
  if(UI_PICKED)$('wLang').classList.add('hidden');else wl();
  $('wAr').onclick=()=>{buzz([30]);store.set('wasl_ui','ar');if(UI==='en'){store.set('wasl_lang',GULF?'ar-SA':'ar-EG');location.replace(location.pathname);return}$('wLang').classList.add('hidden')};
- $('wEn').onclick=()=>{buzz([30]);store.set('wasl_ui','en');store.set('wasl_lang','en-US');location.replace(location.pathname)};
+ $('wEn').onclick=()=>{buzz([30]);store.set('wasl_ui','en');store.set('wasl_lang','en-US');if(UI==='en'){LANG='en-US';$('wLang').classList.add('hidden');return}location.replace(location.pathname)};
  if(!ok())W.classList.remove('hidden');
 })();
 /* Offline: a banner on every screen saying what still works. */

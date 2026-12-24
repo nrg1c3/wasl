@@ -312,6 +312,10 @@ async function pastWelcome(page) {
       await page.goto(base + 'index.html?trial=1'); await page.waitForTimeout(700); await page.evaluate(() => homeGroup('')); // the tab remembers the last group
       await page.click('.hbig[data-g="call"]'); await page.click('.hbig[data-g="out"]'); await page.waitForTimeout(300);
       (await on()) === 'trial' ? pass(tag + ' trial', 'the recorded call opens from «إجراء مكالمة»') : fail(tag + ' trial', 'on ' + await on());
+      // the judges' trial starts in English (24 Dec 2026); it is a default only, so ?trial=0 is Arabic again
+      const ui = () => page.evaluate(() => [document.documentElement.lang, localStorage.getItem('wasl_ui')].join()); const t1 = await ui();
+      await page.goto(base + 'index.html?trial=0'); await page.waitForTimeout(500); const t0 = await ui();
+      t1 === 'en,' && t0 === 'ar,' ? pass(tag + ' trial', 'opens in English, nothing saved; ?trial=0 is Arabic again') : fail(tag + ' trial', 'language ' + JSON.stringify({ t1, t0 }));
       if (page.errs.length) fail(tag + ' calls', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
       await ctx.close();
     }
