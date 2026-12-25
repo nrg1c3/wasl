@@ -643,6 +643,11 @@ html.en:not(.tr) body{visibility:hidden}
 .cheard p{font-size:clamp(26px,8vw,34px)}#call.asking .cheard p{font-size:22px}
 /* the English line under the Arabic words of a call */
 .car,.cen{display:block}.cen:empty{display:none}.car{text-align:start}.cen{margin-top:4px;text-align:left;font-weight:700}#cHeard .car{font-size:.72em;line-height:1.5}#cHeard .cen{line-height:1.35}#call .cheard p:has(.cen:not(:empty)){max-height:none;font-size:clamp(22px,6.8vw,29px)}#call.asking .cheard p:has(.cen:not(:empty)){max-height:30vh;font-size:19px}#cLog .cen,#cSaidT .cen{font-size:1.05em}#cOkT .cen{font-size:1.05em}
+/* the card with the saved name, address and phone */
+.cdet{display:flex;flex-direction:column;gap:8px}.dr{display:flex;align-items:center;gap:8px;background:var(--orl);border-radius:12px;padding:6px 12px}.dw{flex:1;min-width:0}.dw small{display:block;font-size:14px;opacity:.8}.dw b{display:block;font-size:19px;line-height:1.4;overflow-wrap:anywhere;text-align:start}html[dir=rtl] .dw b[dir=ltr]{text-align:right}.dw i{font-style:normal;font-weight:700;font-size:16px}.dw input{width:100%;min-height:48px;border:2px solid var(--or);border-radius:12px;padding:0 10px;font:inherit;font-size:18px;background:var(--card);color:inherit}
+.dr button{min-width:64px;min-height:48px;border:2px solid var(--or);border-radius:12px;background:var(--card);color:var(--ord);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}.dr button svg{width:18px;height:18px}.cdet .dn{margin:0;font-size:14px;line-height:1.5}
+#call .opts.two{grid-template-columns:1fr 1fr}#call .opts.two button{min-height:72px;flex-direction:column;justify-content:center;text-align:center;gap:2px;font-size:22px}#cDetY{background:#2E7D5B;color:#fff}
+#cType{flex-wrap:wrap}.csave{flex:1 0 100%;display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;font-weight:700;color:#fff}.csave input{flex:none;width:26px;height:26px;min-height:0;accent-color:var(--ord)}
 #cOk .opts{grid-template-columns:1fr 1fr}#cOk .opts button{min-height:96px;flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:22px}#cOkYes{background:#2E7D5B;color:#fff}
 @media (max-height:720px){#call.asking .cbody{gap:8px;padding-top:8px}#call.asking .state{display:none}#call.asking .cheard{padding:8px 12px}#call.asking .cheard p{font-size:18px;max-height:14vh}#call.asking #cCards{margin-top:4px}#call.asking #cCards .pcard{padding:3px 8px;min-width:76px;border-top-width:4px}#call.asking #cCards .pcard svg{width:24px;height:24px}#call.asking #cCards .pcard b{font-size:19px}#call.asking .decide{padding:10px;gap:8px}#call.asking .decide .q{font-size:16px;line-height:1.45}#call.asking .opts button{min-height:52px;font-size:18px}#call.asking .opts .ri{width:32px;height:32px}#call.asking #cOk .opts button{min-height:76px}}
 .sit.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.sit.tools button:nth-child(n+5){grid-column:span 2;flex-direction:row;justify-content:center;gap:8px;min-height:64px;font-size:16px;flex-wrap:wrap}.sit.tools button:nth-child(n+5) .si{width:40px;height:40px}.sit.tools button{font-size:15px;padding:8px 2px}
@@ -883,14 +888,15 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div id="meViewAt"></div>
 <p class="lead">نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.</p>
 <div class="card">
-<div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name"></div>
+<div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name" maxlength="40"></div>
+<div class="field"><label for="pPhone">رقم هاتفك</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx"></div>
+<div class="field"><label for="pAddr">العنوان</label><input id="pAddr" maxlength="160" autocomplete="street-address"><p class="lead" style="margin:4px 0 0;font-size:14px">إذا طلبها المكان في مكالمة، يعرضها عليك بدالك، ويقولها بعد موافقتك بضغطة واحدة.</p></div>
 <div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
 <div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">تلقائي</option><option value="f">أنثى</option><option value="m">ذكر</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">تلقائي: صوت أنثى في المكالمات، ومثل صوتك وجهًا لوجه.</p></div>
 <div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادئ: أوضح لكبار السن</option><option value="1.15">عادي: مناسب لأغلب الناس</option><option value="1.3">أسرع: لمن يسمع جيدًا</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.</p></div>
 <div class="field"><label for="pMem">بدالك يتذكر مهامك السابقة</label><select id="pMem"><option value="on">نعم، لتطلب «مثل المرة السابقة»</option><option value="off">لا</option></select></div>
 <div class="field"><label for="pAll">حساسية من أدوية أو طعام</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
 <div class="field"><label for="pIns">التأمين الصحي</label><input id="pIns" placeholder="مثلًا: لا يوجد، أو اسم الشركة"></div>
-<div class="field"><label for="pAddr">العنوان</label><input id="pAddr"></div>
 <div class="field"><label for="pNotes">معلومات يحتاج بدالك أن يعرفها</label><textarea id="pNotes" rows="3"></textarea></div>
 <b style="margin-top:6px">بيانات الطوارئ</b>
 <div class="field"><label for="pBlood">فصيلة الدم</label><input id="pBlood" placeholder="مثلاً: O+"></div>
@@ -1225,7 +1231,7 @@ const EN={
 'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'The dialect Badalak speaks is chosen on the call screen.',
 'مقفول':'Off','شغّال':'On',
 'نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
-'الاسم':'Name','أنا':'I am','ذكر':'Male','أنثى':'Female',
+'الاسم':'Name','رقم هاتفك':'Your phone number','إذا طلبها المكان في مكالمة، يعرضها عليك بدالك، ويقولها بعد موافقتك بضغطة واحدة.':'If the place asks for these in a call, Badalak shows them to you and says them after you approve with one tap.','أنا':'I am','ذكر':'Male','أنثى':'Female',
 'صوت بدالك':'Badalak speaks with a voice of',
 'تلقائي':'Automatic','تلقائي: صوت أنثى في المكالمات، ومثل صوتك وجهًا لوجه.':'Automatic: a female voice on calls, and a voice like yours face to face.',
 
@@ -2799,7 +2805,7 @@ $('alChip').onclick=()=>$('openAlerts').click();
 function drawAlChip(){$('alChip').classList.toggle('on',!!alOn);$('alChipT').textContent=alOn?tr('تنبيهات الأصوات شغالة'):tr('تنبيهات الأصوات مقفولة · شغّلها')}
 
 /* ---------- profile ---------- */
-const PF={pName:'name',pSex:'sex',pVoice:'voice',pRate:'rate',pMem:'mem',pAll:'allergies',pIns:'insurance',pAddr:'address',pNotes:'notes',pBlood:'blood',pCond:'conditions',pMeds:'meds',pC1n:'c1name',pC1p:'c1phone',pC2n:'c2name',pC2p:'c2phone'};
+const PF={pName:'name',pPhone:'phone',pSex:'sex',pVoice:'voice',pRate:'rate',pMem:'mem',pAll:'allergies',pIns:'insurance',pAddr:'address',pNotes:'notes',pBlood:'blood',pCond:'conditions',pMeds:'meds',pC1n:'c1name',pC1p:'c1phone',pC2n:'c2name',pC2p:'c2phone'};
 function profile(){return DEMO?DEMO.profile:store.get('wasl_profile',{})}
 try{if(!localStorage.getItem('wasl_vmig')){const p=store.get('wasl_profile',null);if(p&&p.voice==='f'){p.voice='auto';store.set('wasl_profile',p)}localStorage.setItem('wasl_vmig','1')}}catch(e){}
 /* Memory sent with «اتكلم بدالي» (wasl-agent). Tasks marked local (call and «بدالك على الكاونتر» summaries) never leave the phone. */
@@ -4080,10 +4086,10 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cring" aria-hidden="true"><span class="crn" id="cRN"></span><span class="cr2" id="cR2" dir="ltr"></span><span class="crs" id="cRS">${tr('جارٍ الاتصال...')}</span><span class="crh" id="cRH"></span><span class="cr1" id="cRA"></span></div>
 <div class="cheard" id="cHeardB" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
-<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
+<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="cdet hidden" id="cDet"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
-<div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button></div>
+<div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button><label class="csave hidden" id="cSaveL"><input type="checkbox" id="cSaveC"><span>${tr('احفظه في «بياناتي» للمرة القادمة')}</span></label></div>
 <div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p></div>
 <details class="typebox" id="cLogBox"><summary><span class="cl1">${tr('نص المكالمة')}</span><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary><div class="log" id="cLog"></div></details>
 <div class="cact"><button class="btn hidden" id="cAgain">${svgI('phone')}<span>${tr('اتصل مرة أخرى')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
@@ -4115,8 +4121,8 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
  $('cAgain').onclick=callAgain;
- $('cWrite').onclick=()=>{$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
- $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';callReply('typed',full)};
+ $('cWrite').onclick=()=>{detTick(null);$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
+ $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';detSave(t);callReply('typed',full)};
  $('cIn').onkeydown=e=>{if(e.key==='Enter')$('cSend').click()};
  $('cOkYes').onclick=()=>callReply('ok');
  $('cOkNo').onclick=()=>callReply('no');
@@ -4249,7 +4255,7 @@ function callLog(l){const d=document.createElement('div');d.className='msg '+(l.
 function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode==='sim';$('cBadge').classList.toggle('hidden',!sim);$('cSp').classList.toggle('hidden',sim);
  /* «lines» comes complete with every state, in time order, and a line may change or be added in the middle:
     redraw from it each time. An empty list keeps what the user saw. After the end the server keeps it two minutes at most (callTail). */
- const got=Array.isArray(d.lines)?d.lines.filter(l=>l&&typeof l.t==='string'&&l.t.trim()):[];
+ const got=Array.isArray(d.lines)?d.lines.filter(l=>l&&typeof l.t==='string'&&l.t.trim()).map(l=>({...l,t:telJoin(l.t)})):[];
  if(got.length){const key=JSON.stringify(got.map(l=>[l.r,l.t]));
   if(key!==CL.linesKey){const heard=n=>n.filter(l=>l.r==='callee').length,more=heard(got)>heard(CL.lines);
    CL.linesKey=key;CL.lines=got;const box=$('cLog');box.innerHTML='';got.forEach(callLog);if(CL.tail||CALL_FINAL.includes(d.state)){if(box.lastElementChild)box.lastElementChild.scrollIntoView({block:'nearest'})}else showBox('cHeardB'); // while the call runs the newest words sit whole under the bar; after it, the end of the text
@@ -4264,14 +4270,16 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  const p=d.pending,key=p?JSON.stringify(p):'';
  if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;clearInterval(CL.autoT);$('cAutoN').classList.add('hidden');$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
   if(p&&UI==='en')cenAsk(p.ok?[{w:'say',t:p.say}]:[{w:'question',t:p.q}].concat((p.o||[]).map(o=>({w:'choice',t:o}))));
+  $('cDet').classList.add('hidden');$('cDet').innerHTML='';$('cOpts').classList.remove('two');detTick(null);const det=detOf(p);
   $('cQ').removeAttribute('lang');$('cQ').removeAttribute('dir');delete $('cQ').dataset.q;delete $('cQ').dataset.d;delete $('cIn').dataset.p;
   if(p&&p.ok){$('cOkT').innerHTML=cenSlot(p.say);$('cOk').classList.remove('hidden');buzz([200,100,200]);showBox('cOk')}
   else if(p&&p.type){$('cType').classList.remove('hidden');$('cIn').placeholder=p.q||tr('اكتب اللي عايز بدالك يقوله');if(cenOn(p.q))$('cIn').dataset.p=p.q.trim();$('cIn').focus();showBox('cType');cenFill()}
+  else if(det&&det.have.length)detCard(det,key)
   else if(p){$('cQ').textContent=p.q||tr('تختار إيه؟');if(cenOn(p.q))$('cQ').dataset.q=p.q.trim();const opts=(p.o&&p.o.length?p.o.slice():[tr('أيوه'),tr('لأ')]);
    if(!opts.some(o=>/اكتب|هكتب|أكتب|بنفسي/.test(o)||/\btype\b|\bwrite\b|myself/i.test(o)))opts.push(tr('سأكتب بنفسي'));
    $('cOpts').innerHTML=opts.map(o=>`<button>${optIc(o)}${cenOn(o)?`<span data-q="${esc(o.trim())}">${esc(o)}</span>`:esc(o)}</button>`).join('');cenFill();
    $('cOpts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const c=opts[i];
-    if(/اكتب|هكتب|أكتب|بنفسي/.test(c)||/\btype\b|\bwrite\b|myself/i.test(c)){CL.typeFor='';$('cDecide').classList.add('hidden');$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType');return}
+    if(/اكتب|هكتب|أكتب|بنفسي/.test(c)||/\btype\b|\bwrite\b|myself/i.test(c)){CL.typeFor='';$('cDecide').classList.add('hidden');if(det)detTick(det.all[0]);$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType');return}
     callReply('decision',c)});
    if(p.k&&p.k.length)drawCards('cCards',p.k);
    $('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide');huntAuto(key)}}
@@ -4306,6 +4314,27 @@ async function callSignReply(ar,shown){if(!CL||CL.over)return;const my=CL,raw=ar
  let out='';if(!DEMO&&navigator.onLine!==false){try{const heard=(my.lines||[]).filter(l=>l.r==='callee').slice(-4).map(l=>l.t);
   const d=await postJSON(REFINE_URL,{text:raw.slice(0,300),heard,lang:LANG,ui:UI,sex:profile().sex==='f'?'f':'m',words:myWords()},8000);out=clean(d&&d.text,300)}catch(e){}}
  if(my!==CL||CL.over)return;$('cIn').value=out||raw;$('cIn').placeholder=tr('اكتب اللي عايز بدالك يقوله');$('cIn').focus();showBox('cType');buzz([60])}
+/* The place asked for the user's name, address or phone number (Mohamed, 25 Dec 2026: they are saved, so don't make him type them; ask only
+   for his approval). The server says which ones (pending.det); the values are read here, from «بياناتي» on this phone. One card, two buttons.
+   Nothing is said before «قلها»; that tap holds for these three only, until this call ends. A value that isn't saved is asked for alone,
+   by typing, with a tick to save it. Nothing saved, a received call or «ابحث لي»: the question and its choices as before. */
+const DETS={name:['الاسم','الاسم','name'],address:['العنوان','العنوان','address'],phone:['رقم الهاتف','الرقم','phone']};
+Object.assign(EN,{'المكان يطلب {x}':'The place asks for {x}','{a} و{b}':'{a} and {b}','{a} و{b} و{c}':'{a}, {b} and {c}','رقم الهاتف':'Phone number','عدّل':'Edit','عدّل {x}':'Edit {x}','التعديل هنا لهذه المكالمة فقط.':'Changes here are for this call only.','غير محفوظ. ستكتبه بعدها.':'Not saved. You will type it next.',
+'قلها':'Say it','لا':'No','موافقتك تشمل الاسم والعنوان ورقم الهاتف في هذه المكالمة فقط.':'Your approval covers your name, address and phone number, in this call only.','احفظه في «بياناتي» للمرة القادمة':'Save it in My info for next time','اكتب {x}':'Type {x}'});
+const detVal=(k,v)=>{let s=String(v||'').replace(/[{}<>\[\]\\"]/g,' ').replace(/\s+/g,' ').trim();if(k!=='phone')return s.slice(0,k==='name'?40:160);s=s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^\d+]/g,'');return/^\+?\d{6,15}$/.test(s)?s:''};
+const telJoin=t=>String(t).replace(/(زائد )?\d(?:[ ،,-]{1,2}\d){7,}(?!\d)/g,(m,p)=>(p?'+':'')+m.replace(/\D/g,'')); // the voice gets a phone number digit by digit; the screen shows it whole
+function detOf(p){if(!p||!Array.isArray(p.det)||!CL||CL.incoming||(HU&&HU.run))return null;const all=p.det.filter(k=>DETS[k]),me=profile(),v={};Object.keys(DETS).forEach(k=>{const x=detVal(k,me[k]);if(x)v[k]=x});return all.length?{all,v,have:all.filter(k=>v[k])}:null}
+const detNames=a=>{const n=a.map(k=>tr(DETS[k][0]));if(UI==='en')n.forEach((x,i)=>n[i]=(i?'':'your ')+x.toLowerCase());return n.length<2?n[0]:tr(n.length===2?'{a} و{b}':'{a} و{b} و{c}',{a:n[0],b:n[1],c:n[2]})};
+function detCard(d,key){const my=CL,v={...d.v},box=$('cDet');$('cQ').textContent=tr('المكان يطلب {x}',{x:detNames(d.all)});
+ box.innerHTML=d.all.map(k=>`<div class="dr" data-k="${k}"><div class="dw"><small>${esc(tr(DETS[k][0]))}</small>${v[k]?`<b dir="${k==='phone'?'ltr':'auto'}">${esc(v[k])}</b>`:`<i>${esc(tr('غير محفوظ. ستكتبه بعدها.'))}</i>`}</div>${v[k]?`<button type="button" aria-label="${esc(tr('عدّل {x}',{x:tr(DETS[k][0])}))}">${svgI('pen')}<span>${esc(tr('عدّل'))}</span></button>`:''}</div>`).join('')+`<p class="dn hidden" id="cDetE">${esc(tr('التعديل هنا لهذه المكالمة فقط.'))}</p><p class="dn">${esc(tr('موافقتك تشمل الاسم والعنوان ورقم الهاتف في هذه المكالمة فقط.'))}</p>`;
+ box.querySelectorAll('.dr button').forEach(b=>b.onclick=()=>{const r=b.closest('.dr'),k=r.dataset.k,w=r.querySelector('b'),i=document.createElement('input');i.value=v[k];i.setAttribute('aria-label',tr(DETS[k][0]));if(k==='phone'){i.type='tel';i.inputMode='tel';i.dir='ltr'}i.maxLength=k==='name'?40:k==='phone'?20:160;w.replaceWith(i);b.remove();$('cDetE').classList.remove('hidden');i.focus()});
+ $('cOpts').classList.add('two');$('cOpts').innerHTML=`<button id="cDetY"><span class="pi" aria-hidden="true">✓</span>${esc(tr('قلها'))}</button><button id="cDetN"><span class="pi" aria-hidden="true">✋</span>${esc(tr('لا'))}</button>`;
+ $('cDetY').onclick=()=>{if(CL!==my||my.over)return;let bad=null;box.querySelectorAll('.dr input').forEach(i=>{const k=i.closest('.dr').dataset.k,x=detVal(k,i.value);if(x)v[k]=x;else bad=bad||i});if(bad){bad.focus();buzz([60]);return}buzz([30]);callReply('details',JSON.stringify({v}))};
+ $('cDetN').onclick=()=>{buzz([30]);callReply('decision','مش عايز أقول '+d.all.map(k=>DETS[k][1]).join(' و'))};
+ $('cDet').classList.remove('hidden');$('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide')}
+/* typing a detail that isn't saved: a tick saves it on this phone */
+function detTick(k){const L=$('cSaveL'),i=$('cIn');if(!L)return;const on=!!k&&!DEMO&&!detVal(k,profile()[k]);L.classList.toggle('hidden',!on);$('cSaveC').checked=false;if(CL)CL.detK=on?k:'';i.type=k==='phone'?'tel':'text';i.placeholder=k?tr('اكتب {x}',{x:UI==='en'?detNames([k]):tr(DETS[k][0])}):tr('اكتب اللي عايز بدالك يقوله')}
+function detSave(t){if(!CL||!CL.detK||!$('cSaveC').checked)return;const k=CL.detK,x=detVal(k,t);if(!x)return;const p=store.get('wasl_profile',{});p[k]=x;store.set('wasl_profile',p)}
 async function callReply(kind,text){if(!CL||CL.over)return;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');callState('think',tr('ببعت ردك...'));
  try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||''},15000);callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
