@@ -397,6 +397,9 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 .ci svg{width:27px;height:27px;stroke:#13262F;stroke-width:1.9}.ci:active{background:var(--orl)}
 #cSetup .cdial{display:flex;align-items:center;gap:10px}.cdial b{font-size:16px;white-space:nowrap}.cdial .seg{flex:1;grid-template-columns:repeat(3,1fr);gap:0;background:#F2F4F5;border-radius:24px;padding:3px}.cdial .seg button{border:0;border-radius:21px;background:transparent;color:var(--ink);min-height:48px;padding:0 4px;font-size:15px}.cdial .seg button[aria-pressed="true"]{background:#13262F;color:#fff}
 #cGo{display:flex;align-items:center;justify-content:center;gap:10px}#cGo svg{width:28px;height:28px;stroke:#fff}
+#cSetup .cdial .seg.two{grid-template-columns:repeat(2,1fr)}
+.cstop{border:2px solid #C99A2E;background:#FFF8E1;color:#13262F;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}.cstop .sh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;line-height:1.4}.cstop .sh svg{width:30px;height:30px;flex:none;stroke:#5C4300}
+.cstop p{margin:0;font-size:17px;line-height:1.6;font-weight:700}.cstop button{border:2px solid #13262F;border-radius:16px;background:#fff;color:#13262F;min-height:56px;padding:8px 12px;font:800 18px/1.4 Cairo,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}.cstop button small{font-size:14.5px;font-weight:700}
 /* «كتابة فورية» */
 .capgo{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:22px;background:#13262F;color:#fff;padding:10px 16px;text-align:start}.capgo svg{width:32px;height:32px;stroke:#fff;flex-shrink:0}.capgo .tx{display:flex;flex-direction:column}.capgo b{font-size:20px}.capgo small{font-size:14.5px;font-weight:600;line-height:1.4;color:#DCE6E9}
 #capt{background:#fff}#capt .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#capt .top .back{background:#F2F4F5;color:var(--ink)}
@@ -640,6 +643,11 @@ html.en:not(.tr) body{visibility:hidden}
 .cheard p{font-size:clamp(26px,8vw,34px)}#call.asking .cheard p{font-size:22px}
 /* the English line under the Arabic words of a call */
 .car,.cen{display:block}.cen:empty{display:none}.car{text-align:start}.cen{margin-top:4px;text-align:left;font-weight:700}#cHeard .car{font-size:.72em;line-height:1.5}#cHeard .cen{line-height:1.35}#call .cheard p:has(.cen:not(:empty)){max-height:none;font-size:clamp(22px,6.8vw,29px)}#call.asking .cheard p:has(.cen:not(:empty)){max-height:30vh;font-size:19px}#cLog .cen,#cSaidT .cen{font-size:1.05em}#cOkT .cen{font-size:1.05em}
+/* the card with the saved name, address and phone */
+.cdet{display:flex;flex-direction:column;gap:8px}.dr{display:flex;align-items:center;gap:8px;background:var(--orl);border-radius:12px;padding:6px 12px}.dw{flex:1;min-width:0}.dw small{display:block;font-size:14px;opacity:.8}.dw b{display:block;font-size:19px;line-height:1.4;overflow-wrap:anywhere;text-align:start}html[dir=rtl] .dw b[dir=ltr]{text-align:right}.dw i{font-style:normal;font-weight:700;font-size:16px}.dw input{width:100%;min-height:48px;border:2px solid var(--or);border-radius:12px;padding:0 10px;font:inherit;font-size:18px;background:var(--card);color:inherit}
+.dr button{min-width:64px;min-height:48px;border:2px solid var(--or);border-radius:12px;background:var(--card);color:var(--ord);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}.dr button svg{width:18px;height:18px}.cdet .dn{margin:0;font-size:14px;line-height:1.5}
+#call .opts.two{grid-template-columns:1fr 1fr}#call .opts.two button{min-height:72px;flex-direction:column;justify-content:center;text-align:center;gap:2px;font-size:22px}#cDetY{background:#2E7D5B;color:#fff}
+#cType{flex-wrap:wrap}.csave{flex:1 0 100%;display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;font-weight:700;color:#fff}.csave input{flex:none;width:26px;height:26px;min-height:0;accent-color:var(--ord)}
 #cOk .opts{grid-template-columns:1fr 1fr}#cOk .opts button{min-height:96px;flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:22px}#cOkYes{background:#2E7D5B;color:#fff}
 @media (max-height:720px){#call.asking .cbody{gap:8px;padding-top:8px}#call.asking .state{display:none}#call.asking .cheard{padding:8px 12px}#call.asking .cheard p{font-size:18px;max-height:14vh}#call.asking #cCards{margin-top:4px}#call.asking #cCards .pcard{padding:3px 8px;min-width:76px;border-top-width:4px}#call.asking #cCards .pcard svg{width:24px;height:24px}#call.asking #cCards .pcard b{font-size:19px}#call.asking .decide{padding:10px;gap:8px}#call.asking .decide .q{font-size:16px;line-height:1.45}#call.asking .opts button{min-height:52px;font-size:18px}#call.asking .opts .ri{width:32px;height:32px}#call.asking #cOk .opts button{min-height:76px}}
 .sit.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.sit.tools button:nth-child(n+5){grid-column:span 2;flex-direction:row;justify-content:center;gap:8px;min-height:64px;font-size:16px;flex-wrap:wrap}.sit.tools button:nth-child(n+5) .si{width:40px;height:40px}.sit.tools button{font-size:15px;padding:8px 2px}
@@ -880,14 +888,15 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div id="meViewAt"></div>
 <p class="lead">نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.</p>
 <div class="card">
-<div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name"></div>
+<div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name" maxlength="40"></div>
+<div class="field"><label for="pPhone">رقم هاتفك</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx"></div>
+<div class="field"><label for="pAddr">العنوان</label><input id="pAddr" maxlength="160" autocomplete="street-address"><p class="lead" style="margin:4px 0 0;font-size:14px">إذا طلبها المكان في مكالمة، يعرضها عليك بدالك، ويقولها بعد موافقتك بضغطة واحدة.</p></div>
 <div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
-<div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">مثل صوتي (ذكر أو أنثى)</option><option value="f">أنثى</option><option value="m">ذكر</option></select></div>
+<div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">تلقائي</option><option value="f">أنثى</option><option value="m">ذكر</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">تلقائي: صوت أنثى في المكالمات، ومثل صوتك وجهًا لوجه.</p></div>
 <div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادئ: أوضح لكبار السن</option><option value="1.15">عادي: مناسب لأغلب الناس</option><option value="1.3">أسرع: لمن يسمع جيدًا</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.</p></div>
 <div class="field"><label for="pMem">بدالك يتذكر مهامك السابقة</label><select id="pMem"><option value="on">نعم، لتطلب «مثل المرة السابقة»</option><option value="off">لا</option></select></div>
 <div class="field"><label for="pAll">حساسية من أدوية أو طعام</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
 <div class="field"><label for="pIns">التأمين الصحي</label><input id="pIns" placeholder="مثلًا: لا يوجد، أو اسم الشركة"></div>
-<div class="field"><label for="pAddr">العنوان</label><input id="pAddr"></div>
 <div class="field"><label for="pNotes">معلومات يحتاج بدالك أن يعرفها</label><textarea id="pNotes" rows="3"></textarea></div>
 <b style="margin-top:6px">بيانات الطوارئ</b>
 <div class="field"><label for="pBlood">فصيلة الدم</label><input id="pBlood" placeholder="مثلاً: O+"></div>
@@ -913,7 +922,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </div>
 <div class="card">
 <b>وضع العرض</b>
-<p class="lead">مشهد صيدلية جاهز للعروض والفيديو: فاطمة تكلّم الصيدلي، وتكتشف الحساسية، وتسألك. جهّز الأصوات مرة وأنت متصل بالإنترنت، وبعدها يعمل بدون إنترنت.</p>
+<p class="lead">مشهد صيدلية جاهز للعروض والفيديو: مريم تكلّم الصيدلي، وتكتشف الحساسية، وتسألك. جهّز الأصوات مرة وأنت متصل بالإنترنت، وبعدها يعمل بدون إنترنت.</p>
 <button class="btn ghost" id="demoPrep">جهّز أصوات العرض</button>
 <button class="btn" id="demoRun">▶ شغّل العرض</button>
 </div>
@@ -1222,9 +1231,9 @@ const EN={
 'تختار لغة الكلام مع الشخص أمامك من أعلى الشاشة الرئيسية.':'The dialect Badalak speaks is chosen on the call screen.',
 'مقفول':'Off','شغّال':'On',
 'نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
-'الاسم':'Name','أنا':'I am','ذكر':'Male','أنثى':'Female',
+'الاسم':'Name','رقم هاتفك':'Your phone number','إذا طلبها المكان في مكالمة، يعرضها عليك بدالك، ويقولها بعد موافقتك بضغطة واحدة.':'If the place asks for these in a call, Badalak shows them to you and says them after you approve with one tap.','أنا':'I am','ذكر':'Male','أنثى':'Female',
 'صوت بدالك':'Badalak speaks with a voice of',
-'مثل صوتي (ذكر أو أنثى)':'Like me (male or female)',
+'تلقائي':'Automatic','تلقائي: صوت أنثى في المكالمات، ومثل صوتك وجهًا لوجه.':'Automatic: a female voice on calls, and a voice like yours face to face.',
 
 'سرعة صوت بدالك':'Speed of Badalak\'s voice',
 'هادئ: أوضح لكبار السن':'Calm: clearer for older people','عادي: مناسب لأغلب الناس':'Normal: right for most people','أسرع: لمن يسمع جيدًا':'Faster: for people who hear well','لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.':'If the person in front of you asks to repeat or slow down, Badalak says it again, slower, by itself.','بدالك بيعيد أبطأ...':'Badalak is repeating, slower...','هادئ':'Calm','عادي':'Normal','أسرع':'Faster',
@@ -1259,7 +1268,7 @@ const EN={
 'اقرأ سياسة الخصوصية':'Read the privacy policy',
 'ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟':'Your info, tasks and signs will be deleted from this phone. Are you sure?',
 'وضع العرض':'Demo mode',
-'مشهد صيدلية جاهز للعروض والفيديو: فاطمة تكلّم الصيدلي، وتكتشف الحساسية، وتسألك. جهّز الأصوات مرة وأنت متصل بالإنترنت، وبعدها يعمل بدون إنترنت.':'A ready pharmacy scene for shows and videos: Badalak talks to the pharmacist, finds the allergy, and asks you. Prepare the voices once while online, then it works offline.',
+'مشهد صيدلية جاهز للعروض والفيديو: مريم تكلّم الصيدلي، وتكتشف الحساسية، وتسألك. جهّز الأصوات مرة وأنت متصل بالإنترنت، وبعدها يعمل بدون إنترنت.':'A ready pharmacy scene for shows and videos: Badalak talks to the pharmacist, finds the allergy, and asks you. Prepare the voices once while online, then it works offline.',
 'جهّز أصوات العرض':'Prepare demo voices',
 '▶ شغّل العرض':'▶ Play the demo',
 'الإشارات':'Signs',
@@ -2647,7 +2656,7 @@ let dialectNew=false;
 function setDialect(l){if(l===LANG)return;LANG=l;store.set('wasl_lang',l);if(l!=='en-US')store.set('wasl_ar_dialect',l);dialectNew=true;try{sessionStorage.removeItem('wasl_gfix')}catch(e){}}
 
 /* ---------- screens & tabs ---------- */
-function show(id){if(id!=='free'&&document.getElementById('payBig'))document.getElementById('payBig').remove();try{sessionStorage.setItem('wasl_scr',id);if(id==='home')sessionStorage.removeItem('wasl_open')}catch(e){}if(typeof rcvLeave==='function')rcvLeave(id);document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='home'&&window.waslMaybeReload)setTimeout(waslMaybeReload,300);if(id==='home'&&typeof drawStats==='function'){drawStats();drawRefills();if(typeof drawOrderChip==='function')drawOrderChip()}if(id==='mytasks'&&typeof drawKpis==='function')drawKpis()}
+function show(id){if(id!=='call')dialBack();if(id!=='free'&&document.getElementById('payBig'))document.getElementById('payBig').remove();try{sessionStorage.setItem('wasl_scr',id);if(id==='home')sessionStorage.removeItem('wasl_open')}catch(e){}if(typeof rcvLeave==='function')rcvLeave(id);document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='home'&&window.waslMaybeReload)setTimeout(waslMaybeReload,300);if(id==='home'&&typeof drawStats==='function'){drawStats();drawRefills();if(typeof drawOrderChip==='function')drawOrderChip()}if(id==='mytasks'&&typeof drawKpis==='function')drawKpis()}
 /* ---------- choose by pictures (no reading needed) ---------- */
 /* «أقرب صيدلية»: opens a Google Maps search for «صيدلية قريبة مني» in a new tab. The app never reads, keeps or sends
    the user's location, the link has nothing about the user in it, and no pharmacy is named: Google asks the phone for the place itself. */
@@ -2796,7 +2805,7 @@ $('alChip').onclick=()=>$('openAlerts').click();
 function drawAlChip(){$('alChip').classList.toggle('on',!!alOn);$('alChipT').textContent=alOn?tr('تنبيهات الأصوات شغالة'):tr('تنبيهات الأصوات مقفولة · شغّلها')}
 
 /* ---------- profile ---------- */
-const PF={pName:'name',pSex:'sex',pVoice:'voice',pRate:'rate',pMem:'mem',pAll:'allergies',pIns:'insurance',pAddr:'address',pNotes:'notes',pBlood:'blood',pCond:'conditions',pMeds:'meds',pC1n:'c1name',pC1p:'c1phone',pC2n:'c2name',pC2p:'c2phone'};
+const PF={pName:'name',pPhone:'phone',pSex:'sex',pVoice:'voice',pRate:'rate',pMem:'mem',pAll:'allergies',pIns:'insurance',pAddr:'address',pNotes:'notes',pBlood:'blood',pCond:'conditions',pMeds:'meds',pC1n:'c1name',pC1p:'c1phone',pC2n:'c2name',pC2p:'c2phone'};
 function profile(){return DEMO?DEMO.profile:store.get('wasl_profile',{})}
 try{if(!localStorage.getItem('wasl_vmig')){const p=store.get('wasl_profile',null);if(p&&p.voice==='f'){p.voice='auto';store.set('wasl_profile',p)}localStorage.setItem('wasl_vmig','1')}}catch(e){}
 /* Memory sent with «اتكلم بدالي» (wasl-agent). Tasks marked local (call and «بدالك على الكاونتر» summaries) never leave the phone. */
@@ -2814,7 +2823,10 @@ const SLOW_W=['معلش','معليش','مش سامع','ما سمعت','ماسم�
  SLOW_ALONE=['تاني','ثاني','نعم','أفندم','افندم','ايش','إيش','ايه','إيه','عفوا','عفوًا','sorry','what'];
 function slowAsk(t){const n=' '+String(t||'').toLowerCase().replace(/[؟?!.،,]/g,' ').replace(/\s+/g,' ').trim()+' ';if(n.length>42)return false;
  return SLOW_ALONE.includes(n.trim())||SLOW_W.some(w=>n.includes(' '+w+' '))}
-function voiceName(){const m=vg()==='m';const n={'ar-EG':['فاطمة','ممدوح'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']}[LANG]||['فاطمة','ممدوح'];return n[m?1:0]}
+/* On phone calls Badalak is مريم for everyone; عمر only if the user picked a man's voice in «بياناتي» (Mohamed, 25 Dec 2026). Face to face the voice still matches the user. */
+function callVoice(){return profile().voice==='m'?'m':'f'}
+const VNAMES={'ar-EG':['مريم','عمر'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']};
+function voiceName(g){return(VNAMES[LANG]||VNAMES['ar-EG'])[(g||vg())==='m'?1:0]}
 function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m'}
 $('wipeMe').onclick=()=>{if(!confirm(tr('ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
  let done=false;const go=()=>{if(!done){done=true;location.reload()}};try{const r=indexedDB.deleteDatabase('wasl-signs');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,1500)}catch(e){go()}};
@@ -3223,7 +3235,7 @@ $('tShare').onclick=async()=>{const t=$('tSumText').innerText;try{if(navigator.s
 
 /* ================= DEMO MODE (scripted pharmacy scene, works offline once voices are prepared) ================= */
 const DL={
- a0:'صباح الخير، أنا فاطمة، مساعدة محمد، وهو أصم، وبتكلم بالنيابة عنه. محتاجين المضاد الحيوي اللي في الروشتة دي لو سمحت.',
+ a0:'صباح الخير، أنا مريم، مساعدة محمد، وهو أصم، وبتكلم بالنيابة عنه. محتاجين المضاد الحيوي اللي في الروشتة دي لو سمحت.',
  p1:'آه، ده أوجمنتين 1 جرام. موجود، والعلبة بـ 180 جنيه.',
  a1:'لحظة واحدة من فضلك، بسأله.',
  a2:'محمد عنده حساسية من البنسلين. فيه بديل مناسب من غير بنسلين؟',
@@ -3480,10 +3492,10 @@ const callVL=d=>d==='en'?'en-US':d==='eg'?'ar-EG':'ar-SA';
 const tidyScript=t=>t.replace(/ (اسمه|اسمها) \./g,'.').replace(/ named \./g,'.').replace(/ {2,}/g,' ');
 function scriptText(m){return tidyScript(scriptText0(m))}
 function scriptText0(m){const p=profile(),d=country().d,fem=p.sex==='f',SAY=fem&&sosT.sayF?sosT.sayF:sosT.say,fill=(s,v)=>s.replace(/\{(\w+)\}/g,(x,k)=>v[k]!=null?v[k]:x);
- const an={'ar-EG':['فاطمة','ممدوح'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']}[callVL(d)][vg()==='m'?1:0];
+ const an=VNAMES[callVL(d)][vg()==='m'?1:0];
  if(CALL_AR[m]){const T=(fem?CALL_AR_F:CALL_AR)[m];return fill(T.t,{n:an,w:p.name||'',s:SAY[m],a:p.address?fill(T.addr,{x:p.address}):(sosPos?T.loc:''),al:p.allergies?fill(T.al,{x:p.allergies}):''})}
  const en=m==='en',f=(s,v)=>tx(en,s,v);const who=p.name||'';
- const nm=en?({'فاطمة':'Fatma','ممدوح':'Mamdouh','منى':'Mona','بندر':'Bandar'}[an]||an):an;
+ const nm=en?({'مريم':'Maryam','عمر':'Omar','منى':'Mona','بندر':'Bandar'}[an]||an):an;
  const addr=p.address?f('العنوان: {x}.',{x:p.address}):(sosPos?f('لو محتاجين المكان، ابعتوا رسالة على نفس الرقم ونبعتهولكم.'):'');
  return f(fem?'ألو، أنا {n}، مساعد صوتي لواحدة صماء اسمها {w}. هي {s}. {a}{al} من فضلكم ابعتوا حد بسرعة. هي مش هتقدر تسمعكم، ولو محتاجين حاجة ابعتوا رسالة على نفس الرقم.':'ألو، أنا {n}، مساعد صوتي لشخص أصم اسمه {w}. هو {s}. {a}{al} من فضلكم ابعتوا حد بسرعة. هو مش هيقدر يسمعكم، ولو محتاجين حاجة ابعتوا رسالة على نفس الرقم.',{n:nm,w:who,s:f(SAY.eg),a:addr,al:p.allergies?f(fem?' عندها حساسية من {x}.':' عنده حساسية من {x}.',{x:p.allergies}):''})}
 function buildScript(){const d=country().d,s=scriptText(d);let shown=s;
@@ -3845,6 +3857,7 @@ const IC={
  msg:'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>',
  box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ phoneoff:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1M6 13a19.8 19.8 0 0 1-3.9-8.8A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 1.6 2.5M13 15.3l1-.8 1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2"/><path d="M22 2 2 22"/>',
  doc:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
  voice:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  flip:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 7h4M10 11h4"/>',
@@ -4060,8 +4073,10 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="field"><label for="cGoal">${tr('عايز بدالك يقول إيه؟')}</label><textarea id="cGoal" class="goal" rows="3" placeholder="${esc(tr('مثلاً: عايز أحجز كشف عند دكتور العظام بكرة'))}"></textarea><p class="cerr hidden" id="cGoalErr" role="alert"></p></div>
 <div class="cideas" id="cIdeas"></div>
 <div class="cdial" role="group" aria-labelledby="cDialT"><b id="cDialT">${tr('لهجة بدالك')}</b><div class="seg" id="cDial">${DIALECTS.map(d=>`<button type="button" data-l="${d[0]}">${tr(d[1])}</button>`).join('')}</div></div>
+<p class="cnote hidden" id="cEgN" role="status">${tr('الرقم مصري، فسيتكلم بدالك بالعربية.')}</p>
 <p class="cnote" id="cConsent">${tr('المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي')}</p>
 <p class="cerr hidden" id="cErr" role="alert"></p>
+<div class="cstop hidden" id="cStop" role="alert"></div>
 <button class="btn or startbig" id="cGo">${callGoLabel()}</button>
 </div>
 <div id="cLive" class="hidden" style="display:flex;flex-direction:column;gap:10px">
@@ -4071,10 +4086,10 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cring" aria-hidden="true"><span class="crn" id="cRN"></span><span class="cr2" id="cR2" dir="ltr"></span><span class="crs" id="cRS">${tr('جارٍ الاتصال...')}</span><span class="crh" id="cRH"></span><span class="cr1" id="cRA"></span></div>
 <div class="cheard" id="cHeardB" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
-<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
+<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="q" id="cQ"></div><div class="cdet hidden" id="cDet"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
-<div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button></div>
+<div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button><label class="csave hidden" id="cSaveL"><input type="checkbox" id="cSaveC"><span>${tr('احفظه في «بياناتي» للمرة القادمة')}</span></label></div>
 <div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p></div>
 <details class="typebox" id="cLogBox"><summary><span class="cl1">${tr('نص المكالمة')}</span><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary><div class="log" id="cLog"></div></details>
 <div class="cact"><button class="btn hidden" id="cAgain">${svgI('phone')}<span>${tr('اتصل مرة أخرى')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
@@ -4086,10 +4101,9 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  { const n=$('cSetup').querySelector('.cnote');n.textContent=tr('بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.') } // words only, no flag (its markup line stays: the contact-picker PR edits the line under it)
  $('cIdeas').innerHTML=IDEAS.map(x=>`<button class="ci">${svgI(x[0])}<span>${esc(tr(x[1]))}</span></button>`).join('');
  $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal');g.value=tr(IDEAS[i][2]);callErr('cGoalErr','');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
- const dial=()=>$('cDial').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));dial();
- $('cDial').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);setDialect(b.dataset.l);dial()});
- $('cGo').onclick=callStart;
- $('cNum').oninput=()=>$('cNumErr').classList.add('hidden');$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
+ $('cDial').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);if(b.dataset.l!==LANG)DIAL_WAS=null;setDialect(b.dataset.l);dialFix()});dialFix();
+ $('cGo').onclick=()=>callStart();
+ $('cNum').oninput=()=>{$('cNumErr').classList.add('hidden');dialFix()};$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
  /* «اختار من الأسماء» (Mohamed, 23 Dec 2026): the phone's own contact list (Contact Picker API: Android Chrome).
     Only the number the user picks reaches the page; we keep no names. Browsers without it (iPhone, desktop) don't show the button. */
  const canPick=!!(navigator.contacts&&typeof navigator.contacts.select==='function'&&'ContactsManager' in window);
@@ -4107,8 +4121,8 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
  $('cAgain').onclick=callAgain;
- $('cWrite').onclick=()=>{$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
- $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';callReply('typed',full)};
+ $('cWrite').onclick=()=>{detTick(null);$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
+ $('cSend').onclick=()=>{const t=$('cIn').value.trim();if(!t)return;$('cIn').value='';$('cType').classList.add('hidden');const full=CL&&CL.typeFor?CL.typeFor+': '+t:t;if(CL)CL.typeFor='';detSave(t);callReply('typed',full)};
  $('cIn').onkeydown=e=>{if(e.key==='Enter')$('cSend').click()};
  $('cOkYes').onclick=()=>callReply('ok');
  $('cOkNo').onclick=()=>callReply('no');
@@ -4118,6 +4132,23 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cQuick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);callReply('typed',trS(QUICK[i][2]))});
  /* «أنا أكمل»: the user takes over from the assistant on this phone (ready answers and typing come back) */
  $('cTake').onclick=()=>{buzz([30]);if(CL)CL.auto=false;$('cAuto').classList.add('hidden');$('cQuick').classList.remove('hidden');$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType')}}
+/* An Egyptian number (25 Dec 2026): people there answer in Arabic, so English speech is not offered and Badalak starts on مصري by itself.
+   Only for this call: the dialect that was picked before comes back with another number, or when the user leaves the call screen (show). */
+var DIAL_WAS;
+function dialFix(){const B=$('cDial');if(!B)return;const eg=callNumber($('cNum').value).startsWith('+20');
+ if(eg&&LANG==='en-US'){DIAL_WAS=LANG;LANG='ar-EG'}else if(!eg)dialBack();
+ B.classList.toggle('two',eg);B.querySelectorAll('button').forEach(b=>{b.classList.toggle('hidden',eg&&b.dataset.l==='en-US');b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});
+ $('cEgN').classList.toggle('hidden',!(eg&&DIAL_WAS))}
+function dialBack(){if(DIAL_WAS){LANG=DIAL_WAS;DIAL_WAS=null}}
+/* The server refused a real call for a reason that is not the number: today's real calls are used up («cap» for this code, «all» for the
+   service; the simulator opens only if the user asks for it), or the phone service itself is stopped («service»). */
+function callStop(d){const S=$('cStop');if(!d){S.classList.add('hidden');S.innerHTML='';return}
+ const cap=d.why!=='service',at=cap&&d.resets?new Date(d.resets):null;
+ const t=at&&!isNaN(at)?at.toLocaleTimeString(UI==='en'?'en-US':'ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'}).replace(/\s*ص$/,' صباحًا').replace(/\s*م$/,' مساءً'):'';
+ S.innerHTML=`<div class="sh">${svgI(cap?'clock':'phoneoff')}<span>${esc(tr(cap?'انتهت المكالمات الحقيقية لهذا اليوم':'خدمة المكالمات متوقفة الآن'))}</span></div><p>${esc(cap?(t?tr('يتجدد العدد الساعة {t}.',{t}):tr('يتجدد العدد غدًا.')):tr('المشكلة من عندنا، وليست من الرقم. حاول لاحقًا.'))}</p>`
+  +(cap?`<button type="button" id="cSimGo"><span>${esc(tr('تجربة محاكاة'))}</span><small>${esc(tr('لن نتصل بأحد، والردود غير حقيقية.'))}</small></button>`:'');
+ S.classList.remove('hidden');if(cap)$('cSimGo').onclick=()=>{buzz([30]);callStart(true)};
+ try{S.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
 function callErr(id,msg){const e=$(id);e.textContent=msg;e.classList.toggle('hidden',!msg)}
 /* goal: a sentence to start the request box with (from a place card, #46); the user can change it before calling.
    Opened later without one, a ready sentence the user never touched is cleared, so it is not said to someone else. */
@@ -4128,9 +4159,9 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;callNow('');const g=
  $('cSetup').classList.remove('hidden');$('cLive').classList.add('hidden');$('cFoot').classList.add('hidden');$('cBadge').classList.add('hidden');$('cSp').classList.remove('hidden');
  ['cNumErr','cGoalErr','cErr'].forEach(id=>callErr(id,''));$('cGo').disabled=false;$('cGo').innerHTML=callGoLabel();
  const rec=store.get('wasl_call_recent',[]);$('cRecent').innerHTML=rec.map(n=>`<button class="chip">${esc(n)}</button>`).join('');
- $('cRecent').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('cNum').value=rec[i];callErr('cNumErr','')});
+ $('cRecent').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('cNum').value=rec[i];callErr('cNumErr','');dialFix()});
  $('cFind').classList.toggle('hidden',!huntOn());$('cFind').onclick=()=>{buzz([30]);huntOpen(-1)};
- show('call');quotaGet()}
+ callStop();dialFix();show('call');quotaGet()}
 /* who is talking on the call, by name: the place in «دوّر على دواء», else the number; «المتصل» on a call coming in (Mohamed, 17 Dec 2026) */
 function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(HU&&HU.run&&HU.places&&HU.places[HU.i])w=String(HU.places[HU.i].place||'').trim().slice(0,40);
@@ -4139,7 +4170,7 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(!w){L.textContent=tr('الطرف الآخر يقول');return}
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
  L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(telShow(w))+'</bdi>':esc(w))}
-async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
+async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
  if(goal.length<3){callErr('cGoalErr',tr('اكتب عايز بدالك يقول إيه في المكالمة.'));bad=true}
@@ -4148,7 +4179,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
  if(!store.get('wasl_consent_call5',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
  if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب، وأثناء المكالمة بيعدّي كمان على خدمة ذكاء اصطناعي شريكة للرد أو الترجمة أو العرض بالإشارة. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. بنمسح كلامها من السيرفر بتاعنا خلال دقيقتين من نهايتها، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه. وشركة الاتصالات ممكن تحتفظ بنسخة منه حسب سياستها.\n\nوبعد المكالمة نفس الخدمة بتكتب لك ملخص قصير، والكلام ممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call5',true)}
  $('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...');callErr('cErr','');
- try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(),agender:vg()},30000);
+ try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,sim:simOk===true||undefined},30000);
   if(!d||!d.cid)throw new Error('no call');
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
   $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
@@ -4157,6 +4188,7 @@ async function callStart(){const n=callNumber($('cNum').value),goal=$('cGoal').v
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
  catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
+  if(['cap','all','service'].includes(CALL_WHY)){buzz([200]);callStop(Object.assign({},e.data,{why:CALL_WHY}));return}
   callErr('cErr',tr((e&&W[e.why])||(e&&e.data&&W[e.data.why])||'النت ضعيف. جرّب تاني.'))}
  finally{if(!CL){$('cGo').disabled=false;$('cGo').innerHTML=callGoLabel()}}}
 async function callPoll(){if(!CL||CL.over)return;const my=CL;
@@ -4223,7 +4255,7 @@ function callLog(l){const d=document.createElement('div');d.className='msg '+(l.
 function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode==='sim';$('cBadge').classList.toggle('hidden',!sim);$('cSp').classList.toggle('hidden',sim);
  /* «lines» comes complete with every state, in time order, and a line may change or be added in the middle:
     redraw from it each time. An empty list keeps what the user saw. After the end the server keeps it two minutes at most (callTail). */
- const got=Array.isArray(d.lines)?d.lines.filter(l=>l&&typeof l.t==='string'&&l.t.trim()):[];
+ const got=Array.isArray(d.lines)?d.lines.filter(l=>l&&typeof l.t==='string'&&l.t.trim()).map(l=>({...l,t:telJoin(l.t)})):[];
  if(got.length){const key=JSON.stringify(got.map(l=>[l.r,l.t]));
   if(key!==CL.linesKey){const heard=n=>n.filter(l=>l.r==='callee').length,more=heard(got)>heard(CL.lines);
    CL.linesKey=key;CL.lines=got;const box=$('cLog');box.innerHTML='';got.forEach(callLog);if(CL.tail||CALL_FINAL.includes(d.state)){if(box.lastElementChild)box.lastElementChild.scrollIntoView({block:'nearest'})}else showBox('cHeardB'); // while the call runs the newest words sit whole under the bar; after it, the end of the text
@@ -4238,14 +4270,16 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  const p=d.pending,key=p?JSON.stringify(p):'';
  if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;clearInterval(CL.autoT);$('cAutoN').classList.add('hidden');$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
   if(p&&UI==='en')cenAsk(p.ok?[{w:'say',t:p.say}]:[{w:'question',t:p.q}].concat((p.o||[]).map(o=>({w:'choice',t:o}))));
+  $('cDet').classList.add('hidden');$('cDet').innerHTML='';$('cOpts').classList.remove('two');detTick(null);const det=detOf(p);
   $('cQ').removeAttribute('lang');$('cQ').removeAttribute('dir');delete $('cQ').dataset.q;delete $('cQ').dataset.d;delete $('cIn').dataset.p;
   if(p&&p.ok){$('cOkT').innerHTML=cenSlot(p.say);$('cOk').classList.remove('hidden');buzz([200,100,200]);showBox('cOk')}
   else if(p&&p.type){$('cType').classList.remove('hidden');$('cIn').placeholder=p.q||tr('اكتب اللي عايز بدالك يقوله');if(cenOn(p.q))$('cIn').dataset.p=p.q.trim();$('cIn').focus();showBox('cType');cenFill()}
+  else if(det&&det.have.length)detCard(det,key)
   else if(p){$('cQ').textContent=p.q||tr('تختار إيه؟');if(cenOn(p.q))$('cQ').dataset.q=p.q.trim();const opts=(p.o&&p.o.length?p.o.slice():[tr('أيوه'),tr('لأ')]);
    if(!opts.some(o=>/اكتب|هكتب|أكتب|بنفسي/.test(o)||/\btype\b|\bwrite\b|myself/i.test(o)))opts.push(tr('سأكتب بنفسي'));
    $('cOpts').innerHTML=opts.map(o=>`<button>${optIc(o)}${cenOn(o)?`<span data-q="${esc(o.trim())}">${esc(o)}</span>`:esc(o)}</button>`).join('');cenFill();
    $('cOpts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const c=opts[i];
-    if(/اكتب|هكتب|أكتب|بنفسي/.test(c)||/\btype\b|\bwrite\b|myself/i.test(c)){CL.typeFor='';$('cDecide').classList.add('hidden');$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType');return}
+    if(/اكتب|هكتب|أكتب|بنفسي/.test(c)||/\btype\b|\bwrite\b|myself/i.test(c)){CL.typeFor='';$('cDecide').classList.add('hidden');if(det)detTick(det.all[0]);$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType');return}
     callReply('decision',c)});
    if(p.k&&p.k.length)drawCards('cCards',p.k);
    $('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide');huntAuto(key)}}
@@ -4280,6 +4314,27 @@ async function callSignReply(ar,shown){if(!CL||CL.over)return;const my=CL,raw=ar
  let out='';if(!DEMO&&navigator.onLine!==false){try{const heard=(my.lines||[]).filter(l=>l.r==='callee').slice(-4).map(l=>l.t);
   const d=await postJSON(REFINE_URL,{text:raw.slice(0,300),heard,lang:LANG,ui:UI,sex:profile().sex==='f'?'f':'m',words:myWords()},8000);out=clean(d&&d.text,300)}catch(e){}}
  if(my!==CL||CL.over)return;$('cIn').value=out||raw;$('cIn').placeholder=tr('اكتب اللي عايز بدالك يقوله');$('cIn').focus();showBox('cType');buzz([60])}
+/* The place asked for the user's name, address or phone number (Mohamed, 25 Dec 2026: they are saved, so don't make him type them; ask only
+   for his approval). The server says which ones (pending.det); the values are read here, from «بياناتي» on this phone. One card, two buttons.
+   Nothing is said before «قلها»; that tap holds for these three only, until this call ends. A value that isn't saved is asked for alone,
+   by typing, with a tick to save it. Nothing saved, a received call or «ابحث لي»: the question and its choices as before. */
+const DETS={name:['الاسم','الاسم','name'],address:['العنوان','العنوان','address'],phone:['رقم الهاتف','الرقم','phone']};
+Object.assign(EN,{'المكان يطلب {x}':'The place asks for {x}','{a} و{b}':'{a} and {b}','{a} و{b} و{c}':'{a}, {b} and {c}','رقم الهاتف':'Phone number','عدّل':'Edit','عدّل {x}':'Edit {x}','التعديل هنا لهذه المكالمة فقط.':'Changes here are for this call only.','غير محفوظ. ستكتبه بعدها.':'Not saved. You will type it next.',
+'قلها':'Say it','لا':'No','موافقتك تشمل الاسم والعنوان ورقم الهاتف في هذه المكالمة فقط.':'Your approval covers your name, address and phone number, in this call only.','احفظه في «بياناتي» للمرة القادمة':'Save it in My info for next time','اكتب {x}':'Type {x}'});
+const detVal=(k,v)=>{let s=String(v||'').replace(/[{}<>\[\]\\"]/g,' ').replace(/\s+/g,' ').trim();if(k!=='phone')return s.slice(0,k==='name'?40:160);s=s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^\d+]/g,'');return/^\+?\d{6,15}$/.test(s)?s:''};
+const telJoin=t=>String(t).replace(/(زائد )?\d(?:[ ،,-]{1,2}\d){7,}(?!\d)/g,(m,p)=>(p?'+':'')+m.replace(/\D/g,'')); // the voice gets a phone number digit by digit; the screen shows it whole
+function detOf(p){if(!p||!Array.isArray(p.det)||!CL||CL.incoming||(HU&&HU.run))return null;const all=p.det.filter(k=>DETS[k]),me=profile(),v={};Object.keys(DETS).forEach(k=>{const x=detVal(k,me[k]);if(x)v[k]=x});return all.length?{all,v,have:all.filter(k=>v[k])}:null}
+const detNames=a=>{const n=a.map(k=>tr(DETS[k][0]));if(UI==='en')n.forEach((x,i)=>n[i]=(i?'':'your ')+x.toLowerCase());return n.length<2?n[0]:tr(n.length===2?'{a} و{b}':'{a} و{b} و{c}',{a:n[0],b:n[1],c:n[2]})};
+function detCard(d,key){const my=CL,v={...d.v},box=$('cDet');$('cQ').textContent=tr('المكان يطلب {x}',{x:detNames(d.all)});
+ box.innerHTML=d.all.map(k=>`<div class="dr" data-k="${k}"><div class="dw"><small>${esc(tr(DETS[k][0]))}</small>${v[k]?`<b dir="${k==='phone'?'ltr':'auto'}">${esc(v[k])}</b>`:`<i>${esc(tr('غير محفوظ. ستكتبه بعدها.'))}</i>`}</div>${v[k]?`<button type="button" aria-label="${esc(tr('عدّل {x}',{x:tr(DETS[k][0])}))}">${svgI('pen')}<span>${esc(tr('عدّل'))}</span></button>`:''}</div>`).join('')+`<p class="dn hidden" id="cDetE">${esc(tr('التعديل هنا لهذه المكالمة فقط.'))}</p><p class="dn">${esc(tr('موافقتك تشمل الاسم والعنوان ورقم الهاتف في هذه المكالمة فقط.'))}</p>`;
+ box.querySelectorAll('.dr button').forEach(b=>b.onclick=()=>{const r=b.closest('.dr'),k=r.dataset.k,w=r.querySelector('b'),i=document.createElement('input');i.value=v[k];i.setAttribute('aria-label',tr(DETS[k][0]));if(k==='phone'){i.type='tel';i.inputMode='tel';i.dir='ltr'}i.maxLength=k==='name'?40:k==='phone'?20:160;w.replaceWith(i);b.remove();$('cDetE').classList.remove('hidden');i.focus()});
+ $('cOpts').classList.add('two');$('cOpts').innerHTML=`<button id="cDetY"><span class="pi" aria-hidden="true">✓</span>${esc(tr('قلها'))}</button><button id="cDetN"><span class="pi" aria-hidden="true">✋</span>${esc(tr('لا'))}</button>`;
+ $('cDetY').onclick=()=>{if(CL!==my||my.over)return;let bad=null;box.querySelectorAll('.dr input').forEach(i=>{const k=i.closest('.dr').dataset.k,x=detVal(k,i.value);if(x)v[k]=x;else bad=bad||i});if(bad){bad.focus();buzz([60]);return}buzz([30]);callReply('details',JSON.stringify({v}))};
+ $('cDetN').onclick=()=>{buzz([30]);callReply('decision','مش عايز أقول '+d.all.map(k=>DETS[k][1]).join(' و'))};
+ $('cDet').classList.remove('hidden');$('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide')}
+/* typing a detail that isn't saved: a tick saves it on this phone */
+function detTick(k){const L=$('cSaveL'),i=$('cIn');if(!L)return;const on=!!k&&!DEMO&&!detVal(k,profile()[k]);L.classList.toggle('hidden',!on);$('cSaveC').checked=false;if(CL)CL.detK=on?k:'';i.type=k==='phone'?'tel':'text';i.placeholder=k?tr('اكتب {x}',{x:UI==='en'?detNames([k]):tr(DETS[k][0])}):tr('اكتب اللي عايز بدالك يقوله')}
+function detSave(t){if(!CL||!CL.detK||!$('cSaveC').checked)return;const k=CL.detK,x=detVal(k,t);if(!x)return;const p=store.get('wasl_profile',{});p[k]=x;store.set('wasl_profile',p)}
 async function callReply(kind,text){if(!CL||CL.over)return;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');callState('think',tr('ببعت ردك...'));
  try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||''},15000);callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
@@ -4335,6 +4390,15 @@ Object.assign(EN,{
 '⏰ طلبوا الاتصال لاحقًا':'⏰ They asked us to call later',
 'إذا لم تختر، يكمل بدالك وحده. الوقت الباقي: {n}':'If you do not choose, Badalak goes on by itself. Seconds left: {n}',
 'ردوا على المكالمة ولم يقولوا شيئًا.':'They picked up and said nothing.',
+'الرقم مصري، فسيتكلم بدالك بالعربية.':'This is an Egyptian number, so Badalak will speak Arabic. You will also see it in English.',
+'انتهت المكالمات الحقيقية لهذا اليوم':'No real calls left for today',
+'يتجدد العدد الساعة {t}.':'You can make real calls again at {t}.',
+'يتجدد العدد غدًا.':'You can make real calls again tomorrow.',
+'تجربة محاكاة':'Try a simulation',
+'لن نتصل بأحد، والردود غير حقيقية.':'We will not call anyone, and the replies are not real.',
+'خدمة المكالمات متوقفة الآن':'Calls are not working right now',
+'المشكلة من عندنا، وليست من الرقم. حاول لاحقًا.':'The problem is on our side, not with the number. Please try again later.',
+'خدمة المكالمات متوقفة الآن. حاول لاحقًا.':'Calls are not working right now. Try again later.',
 'انتهت المكالمات الحقيقية المتاحة اليوم. أكمل غدًا.':'The real calls for today are used up. Continue tomorrow.',
 'لم نجد الدواء نفسه. قالوا إن عندهم:':'We did not find this medicine. They said they have:',
 'اسأل طبيبك أو الصيدلي قبل أن تأخذ دواءً آخر.':'Ask your doctor or the pharmacist before you take a different medicine.',
@@ -4471,8 +4535,8 @@ async function huntNext(){if(!HU)return;
   if(CL.mode==='live')HU.live=true;
   HU.cid=CL.cid;huntBanner();return} // the call runs; callFinish -> huntAfter
  // the call did not start: a limit stops the whole run, anything else skips this place
- const W={calls:'خلصت مكالماتك المجانية الشهر ده.',daily:'خدمة المكالمات مشغولة النهارده.',quota:'خلصت مهامك المجانية الشهر ده.',consent:'',net:''};
- if(CALL_WHY==='calls'||CALL_WHY==='daily'||CALL_WHY==='quota'||CALL_WHY==='consent'){p.st='wait';HU.stop=true;HU.why=W[CALL_WHY]?tr(W[CALL_WHY]):'';show('hunt');return huntNext()}
+ const W={calls:'خلصت مكالماتك المجانية الشهر ده.',daily:'خدمة المكالمات مشغولة النهارده.',quota:'خلصت مهامك المجانية الشهر ده.',consent:'',net:'',cap:'انتهت المكالمات الحقيقية المتاحة اليوم. أكمل غدًا.',all:'انتهت المكالمات الحقيقية المتاحة اليوم. أكمل غدًا.',service:'خدمة المكالمات متوقفة الآن. حاول لاحقًا.'};
+ if(['calls','daily','quota','consent','cap','all','service'].includes(CALL_WHY)){p.st='wait';HU.stop=true;HU.why=W[CALL_WHY]?tr(W[CALL_WHY]):'';show('hunt');return huntNext()}
  p.st='skip';p.line='';HU.i++;show('hunt');huntDraw();setTimeout(huntNext,800)}
 function huntBanner(){const b=$('cHunt');if(!b)return;const on=!!(HU&&HU.run);b.classList.toggle('hidden',!on);
  if(on){$('cHuntT').textContent=tr('المكان {i} من {n}',{i:HU.i+1,n:HU.places.length});$('cHuntStop').onclick=()=>huntStop()}}
@@ -4632,8 +4696,10 @@ function rcvErrText(e){const w=(e&&(e.why||(e.data&&e.data.why)))||'';if(RX_WHY[
  if(e&&e.status===429)return tr('الاستقبال مقفول دلوقتي. جرّب بعدين.');if(e&&e.status===404)return tr('الاستقبال خلص.');return tr('النت ضعيف. جرّب تاني.')}
 /* an error in the start pane: one short sentence + «حاول تاني» */
 function rcvFail(msg){callErr('rErr',msg);$('rRetry').classList.toggle('hidden',!msg)}
+/* name: the server says it as the phone owner's name («بترد بالنيابة عن …»). Badalak's own voice name was sent here by mistake until 25 Dec 2026;
+   empty = «صاحب الموبايل». */
 async function rcvStart(){const mode=store.get('wasl_rx_mode','ask')==='auto'?'auto':'ask';$('rGo').disabled=true;rcvFail('');$('rLeft').classList.add('hidden');
- try{const d=await postJSON(LISTEN_URL,{op:'on',mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},15000);
+ try{const d=await postJSON(LISTEN_URL,{op:'on',mode,name:'',sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},15000);
   if(d&&d.error){const e=new Error('blocked');e.why=d.why;throw e}
   if(!d||!d.number)throw new Error('no number');
   let u=typeof d.until==='number'?(d.until<1e12?d.until*1000:d.until):Date.parse(d.until||'');if(!u||isNaN(u))u=Date.now()+RX_MIN*60000;
@@ -4646,7 +4712,7 @@ async function rcvStart(){const mode=store.get('wasl_rx_mode','ask')==='auto'?'a
    the server ends it (ping 404 / inbox state:'off') */
 function rcvClock(){if(!RX||!RX.on)return;$('rClock').innerHTML=`<span class="rxlive" aria-hidden="true"></span> ${esc(tr('شغّال'))}`}
 async function rcvPing(){if(!RX||!RX.on)return;
- try{const d=await postJSON(LISTEN_URL,{op:'ping',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},10000);
+ try{const d=await postJSON(LISTEN_URL,{op:'ping',mode:RX.mode,name:'',sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},10000);
   if(d&&d.error){const e=new Error('blocked');e.why=d.why;throw e}if(d&&d.until){const u=typeof d.until==='number'?(d.until<1e12?d.until*1000:d.until):Date.parse(d.until);if(u&&!isNaN(u))RX.until=u}}
  catch(e){if(!RX||!RX.on)return;if(e&&(e.why||(e.data&&e.data.why)||e.status===404||e.status===429)){const msg=rcvErrText(e);rcvStop(false);rcvPane('rSetup');rcvFail(msg);buzz([300])}}}
 async function rcvPoll(){if(!RX||!RX.on)return;
@@ -4668,7 +4734,7 @@ function rcvSee(){if(!RX||!RX.cid)return;clearInterval(RX.ringT);buzz([30]);call
 /* after an incoming call: back to waiting (the number is still on), or to the start when it stopped meanwhile */
 function rcvAfterCall(){if(RX&&RX.on){RX.cid='';$('rState').textContent=tr('مستني مكالمة...');rcvPane('rOn');show('home');homeGroup('in');clearTimeout(RX.pollT);RX.pollT=setTimeout(rcvPoll,RX_POLL)}else{show(RX?'rcv':'home');if(RX){rcvPane('rSetup');if(RX.offMsg){RX.offMsg=false;rcvFail(tr('الاستقبال خلص.'))}}}}
 function rcvStop(tell){if(!RX)return;const was=RX.on;RX.on=false;clearInterval(RX.pingT);clearTimeout(RX.pollT);clearTimeout(RX.clockT);clearInterval(RX.ringT);
- if(was&&tell)postJSON(LISTEN_URL,{op:'off',mode:RX.mode,name:voiceName(),sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},8000).catch(()=>{});
+ if(was&&tell)postJSON(LISTEN_URL,{op:'off',mode:RX.mode,name:'',sex:profile().sex==='f'?'f':'m',lang:LANG,ui:UI},8000).catch(()=>{});
  RX.cid='';if(window.rxSync)rxSync()}
 /* leaving for any screen but a call stops receiving (and tells the server) */
 function rcvLeave(id){if(RX&&RX.on&&id!=='rcv'&&id!=='call'&&id!=='home')rcvStop(true)}
