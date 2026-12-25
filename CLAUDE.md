@@ -87,7 +87,7 @@
 
 `API_BASE = https://api.nrg-egypt.com/webhook/` (سطر واحد في `index.html`):
 `wasl-register` · `wasl-agent` · `wasl-replies` · `wasl-tts` · `wasl-stt` · `wasl-sound-text` («ترجمة الصوت إلى نص» بس، Microsoft) · `wasl-vision` ·
-`wasl-quota` · `wasl-say-report` · `wasl-refine` · `wasl-sign` · `wasl-wa` · `wasl-call-start` · `wasl-call`
+`wasl-quota` · `wasl-say-report` · `wasl-refine` · `wasl-sign` · `wasl-wa` · `wasl-call-start` · `wasl-call` · `wasl-call-en` (سطر الإنجليزي تحت كلام المكالمة لما التطبيق إنجليزي)
 
 وفي الصفحات التانية: `wasl-counter` (counter.html) · `wasl-review` و`wasl-review-file`
 (record.html، review.html) · `wasl-join` (join.html) · `wasl-feedback` (feedback.html) ·
