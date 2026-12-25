@@ -4110,15 +4110,16 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cGo').onclick=()=>callStart();
  $('cNum').oninput=()=>{$('cNumErr').classList.add('hidden');dialFix()};$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
  /* «اختار من الأسماء» (Mohamed, 23 Dec 2026): the phone's own contact list (Contact Picker API: Android Chrome).
-    Only the number the user picks reaches the page; we keep no names. Browsers without it (iPhone, desktop) don't show the button. */
+    The picked person's name shows on the call screen in place of the number (PICKED: this page's memory only): it is never saved or sent. Browsers without it (iPhone, desktop) don't show the button. */
  const canPick=!!(navigator.contacts&&typeof navigator.contacts.select==='function'&&'ContactsManager' in window);
  $('cPick').classList.toggle('hidden',!canPick);
  const pickSet=n=>{$('cNum').value=n;$('cPickList').classList.add('hidden');$('cPickList').innerHTML='';callErr('cNumErr','');buzz([30]);$('cNum').dispatchEvent(new Event('input',{bubbles:true}))};
  $('cPick').onclick=async()=>{buzz([30]);if(!canPick)return;let r=null;
-  try{r=await navigator.contacts.select(['tel'],{multiple:false})}catch(e){callErr('cNumErr',tr('تعذّر فتح الأسماء. اكتب الرقم بنفسك.'));return}
+  try{r=await navigator.contacts.select(['name','tel'],{multiple:false})}catch(e){callErr('cNumErr',tr('تعذّر فتح الأسماء. اكتب الرقم بنفسك.'));return}
   if(!r||!r.length)return; // closed without picking
   const nums=[...new Set((r[0].tel||[]).map(t=>String(t||'').replace(/[^\d+٠-٩۰-۹]/g,'')).filter(t=>t.replace(/\D/g,'').length>=6))].slice(0,6);
   if(!nums.length){callErr('cNumErr',tr('هذا الاسم بدون رقم. اختر اسمًا آخر أو اكتب الرقم.'));return}
+  const nm=String((r[0].name||[])[0]||'').replace(/\s+/g,' ').trim().slice(0,40);PICKED=nm&&!/^[\d+ ()-]+$/.test(nm)?{name:nm,to:nums.map(callNumber)}:null;
   if(nums.length===1){pickSet(nums[0]);return}
   const L=$('cPickList');L.innerHTML=nums.map(n=>`<button type="button" class="chip">${esc(n)}</button>`).join('');L.classList.remove('hidden');
   L.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pickSet(nums[i]))};
@@ -4175,6 +4176,7 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(!w){L.textContent=tr('الطرف الآخر يقول');return}
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
  L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(telShow(w))+'</bdi>':esc(w))}
+let PICKED=null; // {name, to:[numbers]} of the last person picked from the phone's contacts
 async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
@@ -4187,7 +4189,7 @@ async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum'
  try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
   if(!d||!d.cid)throw new Error('no call');
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
-  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
+  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,name:PICKED&&PICKED.to.includes(n)&&!(HU&&HU.run)?PICKED.name:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
@@ -4228,7 +4230,7 @@ const MISS={noanswer:['لم يتم الرد','يمكنك المحاولة مرة
 Object.assign(EN,{'لم يتم الرد':'No answer','يمكنك المحاولة مرة أخرى بعد قليل.':'You can try again in a little while.','تأكد من الرقم ثم حاول مرة أخرى.':'Check the number, then try again.','انقطع الاتصال قبل الرد':'Disconnected before an answer','يمكنك المحاولة مرة أخرى.':'You can try again.','اتصل مرة أخرى':'Call again','عرض المكالمة كاملة':'Show the full call','إخفاء المكالمة':'Hide the call','انقطع الاتصال قبل نهاية المكالمة':'Disconnected before the call was finished','انتهت قبل أي كلام':'Ended before anyone spoke','هذا كل ما قيل قبل انقطاع الاتصال:':'This is everything said before the call disconnected:','هذه المكالمة كاملة:':'This is the full call:','بعد {t}':'After {t}','نحفظ هذا الكلام على هاتفك.':'We keep these words on your phone.'});
 const telBdi=t=>/^[\d+ ]{8,}$/.test(t)?'<bdi dir="ltr">'+esc(t)+'</bdi>':esc(t); // a spaced number keeps its order inside Arabic
 function telShow(n){n=String(n||'');const m=n.match(/^\+20(1\d)(\d{4})(\d{4})$/);return m?'0'+m[1]+' '+m[2]+' '+m[3]:n}
-function callHead(C,nm){const n=$('cRN');n.innerHTML=nm?esc(nm):C.to?'<bdi dir="ltr">'+esc(telShow(C.to))+'</bdi>':esc(tr('واردة'));n.classList.toggle('num',!nm&&!!C.to);$('cR2').textContent=nm&&C.to?telShow(C.to):'';$('cRA').innerHTML=HU&&HU.run?svgI(HU.ic||'places'):nm?esc([...nm.replace(/^(د\.|dr\.?)\s*/i,'')][0]||''):svgI('user')}
+function callHead(C,nm){const n=$('cRN');n.innerHTML=nm?esc(nm):C.to?'<bdi dir="ltr">'+esc(telShow(C.to))+'</bdi>':esc(tr('واردة'));n.classList.toggle('num',!nm&&!!C.to);$('cR2').textContent=nm&&C.to&&!C.name?telShow(C.to):'';$('cRA').innerHTML=HU&&HU.run?svgI(HU.ic||'places'):nm?esc([...nm.replace(/^(د\.|dr\.?)\s*/i,'')][0]||''):svgI('user')}
 function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL;s.classList.remove('miss','fin');if(!C||!st){nowBar(s,box,'');s.classList.remove('sim');clearInterval(callNow.t);return}
  const sim=C.mode==='sim',secs=()=>(Date.now()-C.liveAt)/1000;s.classList.toggle('sim',sim);
  const nm=callName();
