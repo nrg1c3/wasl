@@ -939,7 +939,7 @@ async function pastWelcome(page) {
         if (/wasl-call\b/.test(u)) return J({ state: b.cid === 'g1' ? 'noanswer' : 'ended', mode: 'live', lines: b.cid === 'g1' ? [] : [{ r: 'callee', t: 'عندنا غيره.' }] });
         if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
         return r.abort(); });
-      await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
+      await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call5', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
       await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
       await page.evaluate(() => callOpen()); await page.click('#cFind'); await page.click(`#hKinds button:nth-child(${doc ? 3 : 2})`);
       await page.fill('#hWhat', what); if (doc) await page.fill('#hWhen', 'اليوم الساعة 8 مساءً'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace');
@@ -975,7 +975,7 @@ async function pastWelcome(page) {
         return J(b.cid === 'a2' && !S.replies.length ? { state: 'asking', mode: 'live', lines: L, pending: { q: 'عندهم كونكور 10. أحجزه؟', o: ['نعم', 'لا'] } } : { state: 'ended', mode: 'live', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call5', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} });
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     await page.evaluate(() => huntOpen()); await page.fill('#hWhat', 'كونكور 5'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace'); await page.click('#hGo');
     await page.waitForSelector('#hSum:not(.hidden)', { timeout: 65000 }).catch(() => {});
@@ -1008,7 +1008,7 @@ async function pastWelcome(page) {
         return J({ state: 'ringing', mode: 'live', lines: [] }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(l => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); if (l === 'en') localStorage.setItem('wasl_ui', '"en"'); } catch (e) {} }, lang);
+    await page.addInitScript(l => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call5', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); if (l === 'en') localStorage.setItem('wasl_ui', '"en"'); } catch (e) {} }, lang);
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     await page.evaluate(() => huntOpen()); await page.fill('#hWhat', 'Concor 5'); await page.click('#hFind'); await page.waitForSelector('#hPlaces .hplace'); await page.click('#hGo');
     await page.waitForSelector('#call.miss', { timeout: 15000 }).catch(() => {});
@@ -1046,7 +1046,7 @@ async function pastWelcome(page) {
       if (/wasl-call\b/.test(u)) { S.polls[b.cid] = (S.polls[b.cid] || 0) + 1; return J(S.polls[b.cid] > 1 ? { state: 'ended', lines: L, summary: 'سألنا عن الدواء.' } : { state: 'live', lines: L }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call4', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent_call5', 'true'); localStorage.setItem('wasl_consent_hunt3', 'true'); } catch (e) {} window.confirm = () => true; });
     // testers only: ?hunt turns the card on (and keeps it on), so it is card 4 of the pharmacy cards
     await page.goto(base + 'index.html?hunt'); await page.waitForTimeout(600);
     const card = await page.evaluate(() => { const c = PICS.find(x => x.ph); show('talk'); drawPics(c); return [...document.querySelectorAll('#pics button')].map(x => x.textContent); });
@@ -1146,7 +1146,7 @@ async function pastWelcome(page) {
       if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...seq[Math.min(i++, seq.length - 1)] });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call4'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call5'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); await page.waitForTimeout(5200);
     const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: getComputedStyle(n).position === 'absolute' ? 0 : n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, btn: ['cSign', 'cWrite', 'cEnd', 'cAgain', 'cHome'].filter(id => document.getElementById(id).offsetHeight >= 48), big: document.getElementById('cRN').offsetHeight ? document.getElementById('cRN').textContent : '', open: document.getElementById('cLogBox').open, sum: document.getElementById('cSum').offsetHeight ? document.getElementById('cSumT').textContent : '', hs: document.documentElement.scrollWidth - innerWidth }; });
@@ -1176,7 +1176,7 @@ async function pastWelcome(page) {
       if (/wasl-call(-start)?\b/.test(u)) return J({ cid: 'c5', mode, ...(i++ < 2 ? { state: 'active', lines } : { state: 'ended', lines, duration: 84 }) });
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(en => { try { ['wasl_welcome', 'wasl_consent_call4', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); if (en) { localStorage.setItem('wasl_ui', '"en"'); localStorage.setItem('wasl_lang', '"en-US"'); } } catch (e) {} window.confirm = () => true; }, name === 'english');
+    await page.addInitScript(en => { try { ['wasl_welcome', 'wasl_consent_call5', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); if (en) { localStorage.setItem('wasl_ui', '"en"'); localStorage.setItem('wasl_lang', '"en-US"'); } } catch (e) {} window.confirm = () => true; }, name === 'english');
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     if (name === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
     else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
@@ -1216,7 +1216,7 @@ async function pastWelcome(page) {
         return J({ state: 'ended', lines: L.concat(END.slice(0, n)), held: true, more: n < 4 }); }
       if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
       return r.abort(); });
-    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call4', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call5', 'wasl_consent_rx2'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     if (run === 'incoming') { await page.evaluate(() => rcvOpen()); await page.waitForTimeout(200); await page.click('#rGo'); await page.waitForTimeout(3600); await page.click('#rSee'); }
     else { await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); }
