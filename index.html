@@ -885,7 +885,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="card">
 <div class="field"><label for="pName">الاسم</label><input id="pName" autocomplete="name"></div>
 <div class="field"><label for="pSex">أنا</label><select id="pSex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
-<div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">تلقائي: أنثى في المكالمات، ومثلي وجهًا لوجه</option><option value="f">أنثى</option><option value="m">ذكر</option></select></div>
+<div class="field"><label for="pVoice">صوت بدالك</label><select id="pVoice"><option value="auto">تلقائي</option><option value="f">أنثى</option><option value="m">ذكر</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">تلقائي: صوت أنثى في المكالمات، ومثل صوتك وجهًا لوجه.</p></div>
 <div class="field"><label for="pRate">سرعة صوت بدالك</label><select id="pRate"><option value="1">هادئ: أوضح لكبار السن</option><option value="1.15">عادي: مناسب لأغلب الناس</option><option value="1.3">أسرع: لمن يسمع جيدًا</option></select><p class="lead" style="margin:4px 0 0;font-size:14px">لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.</p></div>
 <div class="field"><label for="pMem">بدالك يتذكر مهامك السابقة</label><select id="pMem"><option value="on">نعم، لتطلب «مثل المرة السابقة»</option><option value="off">لا</option></select></div>
 <div class="field"><label for="pAll">حساسية من أدوية أو طعام</label><input id="pAll" placeholder="مثلاً: البنسلين"></div>
@@ -1227,7 +1227,7 @@ const EN={
 'نستخدمها لنرد عنك بدون أن نسألك كل مرة. محفوظة على هذا الهاتف فقط، وأرقام الطوارئ لا تخرج منه أبدًا.':'Badalak uses this to answer for you without asking every time. It stays on this phone only, and your emergency numbers never leave it.',
 'الاسم':'Name','أنا':'I am','ذكر':'Male','أنثى':'Female',
 'صوت بدالك':'Badalak speaks with a voice of',
-'تلقائي: أنثى في المكالمات، ومثلي وجهًا لوجه':'Automatic: female on calls, like me face to face',
+'تلقائي':'Automatic','تلقائي: صوت أنثى في المكالمات، ومثل صوتك وجهًا لوجه.':'Automatic: a female voice on calls, and a voice like yours face to face.',
 
 'سرعة صوت بدالك':'Speed of Badalak\'s voice',
 'هادئ: أوضح لكبار السن':'Calm: clearer for older people','عادي: مناسب لأغلب الناس':'Normal: right for most people','أسرع: لمن يسمع جيدًا':'Faster: for people who hear well','لو طلب الشخص أمامك أن يعيد أو يبطئ، بدالك يعيد الجملة أبطأ تلقائيًا.':'If the person in front of you asks to repeat or slow down, Badalak says it again, slower, by itself.','بدالك بيعيد أبطأ...':'Badalak is repeating, slower...','هادئ':'Calm','عادي':'Normal','أسرع':'Faster',
