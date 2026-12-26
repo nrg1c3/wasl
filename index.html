@@ -3684,9 +3684,10 @@ window.__waslTestAlert=(id)=>fireAlert(GROUPS.find(g=>g.id===id)||GROUPS[0],0.9)
 const SG={mode:'me',open:false,ready:false,cards:[],meta:{},list:[],mineN:{},lib:0,libP:null,metaP:null,seg:null,teach:null,noPose:0,busy:false,shown:false,ui:false};
 function loadS2V(){if(window.WaslS2V)return Promise.resolve(window.WaslS2V);return SG.s2vP||(SG.s2vP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='signs/s2v.js';s.onload=()=>res(window.WaslS2V);s.onerror=()=>{SG.s2vP=null;rej(new Error('s2v'))};document.head.appendChild(s)}))}
 const sgArFirst=s=>String(s||'').split(' / ')[0].replace(/\.\.\.|…/g,'').trim();
+const SG_EN={'BADALAK':'Badalak','WANT-GO':'I want to go','WANT':'I want','NOT-UNDERSTAND':'I do not understand','UNDERSTAND':'I understand','SPEAK-TO-PHONE':'Speak to the phone','CHANGE-DUE':'Change','ATM':'ATM','SIM':'SIM card','ID-CARD':'ID card','ORDER-LATE':'My order is late','ACCOUNT':'Bank account','CALL-MY-FAMILY':'Call my family','HOUR':'Hour','HOW-MANY':'How much?','WHERE':'Where?','WHEN':'When?','WHAT':'What?','STRAIGHT':'Straight ahead','EAT-HERE':'Eat here','PAY':'Pay'}; /* names for the sign pictures whose sign gloss reads badly in English */;
 function sgEnWord(id){id=String(id||'').split('_')[0];return/^\d+$/.test(id)?id:id.split('-').map(w=>w==='I'?'I':w.toLowerCase()).join(' ')}
 /* the word on a card: Arabic (Gulf via tr when listed), English UI → the gloss in plain words; the user's own signs as typed */
-function sgWord(id){const m=SG.meta[id];if(!m)return String(id).replace(/^me:/,'');if(m.mine)return m.ar;const a=sgArFirst(m.ar);return UI==='en'?(EN[a]||sgEnWord(id)):tr(a)}
+function sgWord(id){const m=SG.meta[id];if(!m)return String(id).replace(/^me:/,'');if(m.mine)return m.ar;const a=sgArFirst(m.ar);if(UI!=='en')return tr(a);const w=SG_EN[String(id).split('_')[0]]||EN[a]||sgEnWord(id);return w.charAt(0).toUpperCase()+w.slice(1)}
 function sgIcon(id){const m=SG.meta[id];return(m&&m.icon)||'✋'}
 /* library list: the voice→sign manifest (WaslSigns / signs/index.json), else signs/vocab.csv */
 function sgMeta(){return SG.metaP||(SG.metaP=(async()=>{let man=null;
