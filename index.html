@@ -4129,8 +4129,10 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  /* four small examples under the text box (no wide cards, line icons): a press writes the sentence, the user finishes it */
  const IDEAS=[['steth','حجز كشف','أريد حجز كشف عند الطبيب'],['pill','دواء','أريد أن أسأل إن كان هذا الدواء متوفرًا: '],['box','طلب','أريد أن أسأل عن طلب: '],['clock','مواعيد','أريد معرفة مواعيد العمل']];
  { const n=$('cSetup').querySelector('.cnote');n.textContent=tr('بيتصل من رقم أمريكي لحد الاتفاق مع شركة اتصالات.') } // words only, no flag (its markup line stays: the contact-picker PR edits the line under it)
+ /* a quick button never touches words the user wrote (Mohamed, 26 Dec 2026): it fills an empty box, or takes the place of another ready sentence */
  $('cIdeas').innerHTML=IDEAS.map(x=>`<button class="ci">${svgI(x[0])}<span>${esc(tr(x[1]))}</span></button>`).join('');
- $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal');g.value=tr(IDEAS[i][2]);callErr('cGoalErr','');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
+ $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal'),cur=g.value.trim();
+  if(!cur||cur===cGoalPre.trim()||IDEAS.some(x=>cur===tr(x[2]).trim()||cur===x[2].trim()))g.value=tr(IDEAS[i][2]);callErr('cGoalErr','');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
  $('cDial').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);if(b.dataset.l!==LANG)DIAL_WAS=null;setDialect(b.dataset.l);dialFix()});dialFix();
  $('cGo').onclick=()=>callStart();
  $('cNum').oninput=()=>{$('cNumErr').classList.add('hidden');dialFix()};$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');

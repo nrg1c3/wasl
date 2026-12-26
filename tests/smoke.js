@@ -1409,6 +1409,18 @@ async function pastWelcome(page) {
       r.nets === (ui === 'en' ? 'Vodafone|Orange|Etisalat|WE' : 'فودافون|أورانج|اتصالات|وي') ? pass('full check', ui + ': phone companies are ' + r.nets) : fail('full check', ui + ' nets: ' + r.nets);
       r.nums ? pass('full check', ui + ': emergency numbers stay inside their card') : fail('full check', ui + ': a number sticks out of its card');
     }
+    // a quick button on the call screen never wipes what the user wrote; the call carries the user's own words
+    for (const ui of ['ar', 'en']) {
+      const q = await at(ui, async () => { const wait = ms => new Promise(ok => setTimeout(ok, ms)), pj = postJSON, sent = [], out = {};
+        store.set('wasl_consent_call5', true); callOpen(); const g = $('cGoal'), b = [...$('cIdeas').children];
+        b[1].click(); out.first = g.value; b[3].click(); out.swap = g.value; b[1].click(); out.back = g.value;
+        const mine = UI === 'en' ? 'Ask if they have Panadol Extra' : 'اسأل عندهم بنادول إكسترا'; g.value = mine; out.kept = b.map(x => { x.click(); return g.value === mine }).every(Boolean);
+        g.value = out.back + ' Panadol'; b[2].click(); out.more = g.value === out.back + ' Panadol'; g.value = '  '; b[0].click(); out.empty = g.value.trim().length > 5;
+        g.value = mine; b[1].click(); $('cNum').value = '01001234567'; postJSON = async (u, d) => { if (u === CALL_START_URL) { sent.push(d.goal); throw new Error('stop') } return {} };
+        await callStart(); postJSON = pj; out.sent = sent.join('|') === mine; return out });
+      q.first && q.first === q.back && q.swap && q.swap !== q.first && q.empty ? pass('full check', ui + ': a quick button fills an empty box and replaces another ready sentence') : fail('full check', ui + ' quick buttons: ' + JSON.stringify(q));
+      q.kept && q.more && q.sent ? pass('full check', ui + ': the quick buttons leave typed words alone, and the call is sent with them') : fail('full check', ui + ' typed words: ' + JSON.stringify(q));
+    }
     const to = await at('ar', () => [svcTo('إسعاف'), svcTo('طوارئ الغاز'), svcTo('الدفاع المدني'), svcTo('Ambulance', true)].join('|') + '|' + tr('اتصل {s} {n}، وبدالك يقرأ الرسالة', { s: svcTo(tr('إسعاف')), n: '123' }));
     to === 'بالإسعاف|بطوارئ الغاز|بالدفاع المدني|Ambulance|اتصل بالإسعاف 123، وبدالك يقرأ الرسالة' ? pass('full check', '«اتصل بالإسعاف 123» reads right') : fail('full check', 'SOS wording: ' + to);
     const e = await at('ar', async () => { const wait = ms => new Promise(ok => setTimeout(ok, ms)), pj = postJSON; let bad = null; postJSON = async () => { await wait(400); throw new Error('net') };
