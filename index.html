@@ -3091,14 +3091,14 @@ function flushHeard(){heardTimer=null;if(!T||T.over||!heardBuf.trim())return;con
  /* they asked to repeat or go slower: Badalak slows down for the rest of this task and says its last sentence again, without asking the agent */
  if(T.lastSaid&&slowAsk(t)&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')){T.slow=true;haltListening();setHear(trH('بدالك بيقول'),T.lastSaid,'');setState('talk',tr('بدالك بيعيد أبطأ...'));speak(T.lastSaid,listenForHearing);return}
  if(!$('tDecide').classList.contains('hidden')||!$('tOk').classList.contains('hidden'))return;agent({type:'heard',text:t})}
-async function agent(event){if(!T||T.over)return;const my=++T.seq;
+async function agent(event){if(!T||T.over)return;const my=++T.seq,mine=T; /* the task can end, or a new one start, while the answer is on its way */
  setState('think',tr('بدالك بيفكر...'));$('tDecide').classList.add('hidden');$('tOk').classList.add('hidden');asking(null);
  let d=null;
  try{if(DEMO){await new Promise(r=>setTimeout(r,900));d=demoStep(event)}else{if(event.type==='heard'){fillWanted=true;var ft=setTimeout(playFiller,2800)}
-  d=await postJSON(AGENT_URL,{goal:T.goal,lang:LANG,ui:UI,profile:taskProfile(),memory:taskMemory(),history:T.history.slice(-20),event,name:voiceName(),agender:vg()},20000)}}catch(e){T.lastErr=e;if(e&&e.why==='quota'){if(typeof ft!=='undefined')clearTimeout(ft);fillWanted=false;T.over=true;stopListening();show('home');quotaShow(e.data);return}}
+  d=await postJSON(AGENT_URL,{goal:T.goal,lang:LANG,ui:UI,profile:taskProfile(),memory:taskMemory(),history:T.history.slice(-20),event,name:voiceName(),agender:vg()},20000)}}catch(e){if(T!==mine){if(typeof ft!=='undefined')clearTimeout(ft);return}T.lastErr=e;if(e&&e.why==='quota'){if(typeof ft!=='undefined')clearTimeout(ft);fillWanted=false;T.over=true;stopListening();show('home');quotaShow(e.data);return}}
  if(typeof ft!=='undefined')clearTimeout(ft);fillWanted=false;const filled=!!fillP||Date.now()-lastFill<8000;if(fillP)await fillP;
  if(filled&&d&&typeof d.say==='string')d.say=d.say.replace(/^\s*(لحظة|ثانية) (واحدة|بس)( لو سمحت| من فضلك)?[،,.]\s*/,'').replace(/^\s*(one moment|just a second),? please[.,]\s*/i,''); // don't repeat "one moment" right after the filler
- if(!T||my!==T.seq||T.over)return;
+ if(!T||T!==mine||my!==T.seq||T.over)return;
  if(d&&!d.error&&(heardBuf.trim()||Date.now()-lastVoiceAt<1500)){if(!heardTimer&&heardBuf.trim())heardTimer=setTimeout(flushHeard,2600);setTimeout(()=>{if(T&&!T.over&&my===T.seq&&!heardBuf.trim()&&Date.now()-lastVoiceAt>=1500)agent(event)},3000);return} // the other person is still talking: don't talk over them, answer everything together
  if(!d||d.error){T.fails=(T.fails||0)+1;if(T.fails===2)setHear(trH('لحظة من فضلك'),trH('لحظة واحدة من فضلك'),trH('النت ضعيف شوية.'));const ai=aiDown(d)||aiDown(T.lastErr);T.lastErr=null;if(T.fails>6){setState('think',tr(ai?'الخدمة الذكية واقفة دلوقتي. دوس هنا عشان تجرّب تاني':'النت فاصل. دوس هنا عشان تجرّب تاني'));$('tState').onclick=()=>{$('tState').onclick=null;T.fails=0;agent(event)};return}setState('think',tr(ai?'الخدمة الذكية واقفة دلوقتي، بجرّب تاني...':'النت ضعيف، بجرّب تاني...'));setTimeout(()=>agent(event),1500+T.fails*700);return}
  T.fails=0;
