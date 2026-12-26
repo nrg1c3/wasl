@@ -1361,6 +1361,33 @@ async function pastWelcome(page) {
     await ctx.close();
   });
 
+  // 26 Dec 2026: «متوفرة» had been shown as «not available, no». A sign that could turn the meaning around never shows: the words stay alone.
+  await sect('signs never say the opposite', async () => {
+    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    await page.goto(base + 'index.html'); await page.waitForTimeout(2200); await pastWelcome(page);
+    const r = await page.evaluate(async () => {
+      const wait = ms => new Promise(ok => setTimeout(ok, ms)), seen = id => { const e = $(id); return !!e && e.offsetParent !== null }, out = { bad: [] };
+      await WaslSigns.load(); const S = (t, g) => WaslSigns.safe(t, g ? g.split(' ') : []);
+      [['آه تمام، متوفرة. سعرها 100 جنيه.', 'YES OK NOT-AVAILABLE NO #100 POUND', 0], ['آه تمام، متوفرة. سعرها 100 جنيه.', 'YES OK #100 POUND', 1], ['مش متوفر', 'NOT-AVAILABLE', 1], ['مش متوفر', 'YES', 0],
+        ['موجود', 'NOT-AVAILABLE', 0], ['متاح بكرة', 'TOMORROW', 1], ['مش متاح بكرة', 'TOMORROW', 0], ['ينفع', 'CAN_POSSIBLE', 1], ['ما ينفعش', 'CAN_POSSIBLE', 0], ['مش قبل الأكل', 'BEFORE-FOOD', 0], ['قبل الأكل', 'BEFORE-FOOD', 1],
+        ['نص ساعة والتوصيل مجاني', 'HOUR_O-CLOCK MONEY', 0], ['ربع ساعة', 'HOUR_O-CLOCK', 0], ['الساعة 5', 'HOUR_O-CLOCK #5', 1], ['لا، موجود', 'NO', 0], ['مفيش مشكلة', 'NOT-AVAILABLE', 0], ['لسه ما خلصش', 'NOT-AVAILABLE', 0], ['It is available', 'NOT-AVAILABLE', 0], ["We don't have it", 'NOT-AVAILABLE', 1]]
+        .forEach(([t, g, e]) => { if (S(t, g) !== !!e) out.bad.push(t + ' | ' + g) });
+      store.set('wasl_signview', true); vsDraw(); callOpen(); const pj = postJSON; let gl = [], down = false;
+      postJSON = async u => { if (/wasl-sign/.test(u)) { if (down) throw new Error('x'); return { glosses: gl, missing: [] } } return {} };
+      CL = { cid: 'c1', mode: 'live', goal: 'x', to: '+201000000000', lines: [], linesKey: '', over: false, pendKey: '', summary: '', typeFor: '', fails: 0, asked: 0, opened: false };
+      $('cSetup').classList.add('hidden'); $('cLive').classList.remove('hidden'); $('cFoot').classList.remove('hidden'); callWho();
+      const say = async t => { CL.lines = []; callDraw({ state: 'talking', lines: [{ r: 'callee', t }] }); await wait(500); return [seen('cSg'), $('call').classList.contains('nosign'), $('cHeard').innerText.includes(t.slice(0, 8))] };
+      gl = ['YES', 'NOT-AVAILABLE', 'NO']; out.opp = await say('أيوه متوفرة'); gl = ['YES']; out.good = await say('أيوه متوفرة النهارده');
+      down = true; out.local = await say('مش تمام كده'); down = false; gl = ['NOT-AVAILABLE']; out.no = await say('للأسف مش موجود');
+      out.det = [detVal('address', '12 Garden Street, Dokki،'), detVal('address', '12 شارع جاردن، الدقي'), detVal('name', 'Sara ')]; postJSON = pj; CL = null; return out });
+    !r.bad.length ? pass('safe signs', 'the opposite never passes, the right signs do') : fail('safe signs', JSON.stringify(r.bad));
+    const alone = x => !x[0] && x[1] && x[2], shown = x => x[0] && !x[1];
+    alone(r.opp) && alone(r.local) && shown(r.good) && shown(r.no) ? pass('safe signs', 'an opposite sign: the box goes, the words stay (with the AI and without it); a right one shows') : fail('safe signs', JSON.stringify(r));
+    r.det.join('|') === '12 Garden Street, Dokki|12 شارع جاردن، الدقي|Sara' ? pass('safe signs', 'a comma left at the end of the address is dropped') : fail('safe signs', JSON.stringify(r.det));
+    if (page.errs.length) fail('safe signs', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  });
+
   await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
