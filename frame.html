@@ -2,7 +2,7 @@
 (async()=>{const q=new URLSearchParams(location.search);
 try{localStorage.setItem('wasl_trial',q.get('trial')==='1'?'1':'');localStorage.setItem('wasl_ui',JSON.stringify(q.get('ui')==='en'?'en':'ar'));localStorage.setItem('wasl_welcome','true');sessionStorage.removeItem('wasl_intro')}catch(e){}
 const base=location.href.replace(/frame\.html.*$/,'');const sha=(location.pathname.match(/wasl\/([0-9a-f]{40})\//)||[])[1];let t=await (await fetch('https://raw.githubusercontent.com/nrg1c3/wasl/'+(q.get('sha')||sha)+'/index.html',{cache:'no-store'})).text();
-t=t.replace(/<head>/i,'<head><base href="'+base+'">'+(q.get('intro')?'<script>window.__introhold=1<\/script>':''));
+t=t.replace(/<head>/i,'<head><base href="'+base+'"><script>try{history.replaceState=function(){};history.pushState=function(){};}catch(e){}window.onerror=function(m,u,l){parent.postMessage(String(m)+" @"+l,"*")}<\/script>'+(q.get('intro')?'<script>window.__introhold=1<\/script>':''));
 t=t.replace(/navigator\.serviceWorker\.register\(/g,'(()=>Promise.resolve())(');
-const f=document.createElement('iframe');f.width=q.get('w')||360;f.height=q.get('h')||800;f.srcdoc=t;document.body.appendChild(f)})();
+const f=document.createElement('iframe');f.width=q.get('w')||360;f.height=q.get('h')||800;f.srcdoc=t;document.body.appendChild(f);window.addEventListener('message',e=>{const d=document.createElement('pre');d.textContent=e.data;d.style.cssText='position:fixed;left:365px;top:0;width:130px;white-space:pre-wrap;font-size:10px';document.body.appendChild(d)})})();
 </script></body></html>
