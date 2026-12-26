@@ -761,7 +761,7 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 #intro{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .35s ease}
 #intro.out{opacity:0}#intro .ib{position:relative;width:min(66vw,300px)}
 #intro img{display:block;width:100%;aspect-ratio:1;border-radius:27%}
-#intro p{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(86vw,440px);margin:28px 0 0;text-align:center;line-height:1.5;color:var(--ink)}#intro p b{display:block;font-size:clamp(21px,6.2vw,26px);font-weight:800;text-wrap:balance}#intro p small{text-wrap:balance}#intro p small{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--mute)}
+#intro p{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(86vw,440px);margin:28px 0 0;text-align:center;line-height:1.5;color:var(--ink)}#intro p b{display:block;font-size:clamp(21px,6.2vw,26px);font-weight:800;text-wrap:balance}#intro p small{text-wrap:balance}#intro p b .in1{display:block;font-size:clamp(28px,8.4vw,34px);line-height:1.25}#intro p b .in2{display:block;white-space:nowrap;font-size:clamp(17px,5.8vw,26px)}#intro p small{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){#intro{transition:none}}
 /* «تنبيهات الأصوات» redesign (his call, Dec 17): a clear listening state, sounds as icon tiles, a strong full-screen alert */
 #alerts .alhero{background:radial-gradient(120% 90% at 50% 0%,#2A4A57 0%,#13262F 62%);border-radius:24px;padding:24px 16px 18px;gap:12px;align-items:center;text-align:center}
@@ -822,7 +822,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
  window.GULF_VOICE=g;if(u==='en')g=false;window.GULF=g;if(g)h.classList.add('gulf')})();</script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b>بدالك… سمعك وصوتك</b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
+<div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b><span class="in1">بدالك</span><span class="in2">سمعك وصوتك</span></b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
 <script>/* the opening screen shows once per launch for 1.6 s; never on a shortcut (?go=…, e.g. طوارئ) or a reload in the same session */
 (function(){var e=document.getElementById('intro'),seen=null;try{seen=sessionStorage.getItem('wasl_intro');sessionStorage.setItem('wasl_intro','1')}catch(x){}
  if(/introhold/.test(location.search)||window.__introhold)return;
@@ -1367,7 +1367,7 @@ const EN={
 '(صاحب الموبايل وقّف الجملة دي ومتقالتش: {s})':'(The phone owner stopped this sentence, it was not said: {s})',
 'وقّفت الجملة، ومتقالتش':'You stopped the sentence. It was not said',
 'الجملة متقالتش. اكتب اللي عايز بدالك يقوله':'The sentence was not said. Type what Badalak should say',
-'بدالك':'Badalak',
+'بدالك':'Badalak','سمعك وصوتك':'your ears and your voice',
 'المايك مقفول. اسمح بيه من إعدادات المتصفح':'The microphone is blocked. Allow it in the browser settings',
 'السماع وقف. دوس هنا عشان أسمع تاني':'Listening stopped. Tap here to listen again',
 'اكتب العلامة المميزة (مثلاً: جنب مسجد الحصري، 6 أكتوبر)':'Type a landmark (for example: next to El Hosary Mosque, 6th of October)',
