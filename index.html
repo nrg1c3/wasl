@@ -3985,6 +3985,9 @@ function openDoctor(){try{sessionStorage.setItem('wasl_open','doc')}catch(e){}dr
    and Badalak says it to the cashier in one sentence, the number digit by digit. The number shows big for the cashier to check,
    and the cashier's answers show as text with ready replies. A photo of the bill is only a second choice. */
 Object.assign(EN,{'فودافون كاش':'Vodafone Cash','اتصالات كاش':'Etisalat Cash','أورانج كاش':'Orange Cash','إنستاباي':'InstaPay'});
+/* phone company names in English; «اتصالات» on its own is also the name of the phone-company tile, so it needs its own list */
+const NET_EN={'فودافون':'Vodafone','أورانج':'Orange','اتصالات':'Etisalat','وي':'WE','دو':'du'};
+function payName(o){return UI==='en'&&NET_EN[o]||tr(o)}
 function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF?'درهم':'جنيه';
  const NETS=GULF?['اتصالات','دو']:['فودافون','أورانج','اتصالات','وي'];
  const WALS=GULF?['محفظة إلكترونية','أخرى']:['فودافون كاش','اتصالات كاش','أورانج كاش','إنستاباي','أخرى'];
@@ -3994,7 +3997,7 @@ function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF
  d=document.createElement('div');d.id='payBox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.style.cssText='position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px';
  d.innerHTML=`<div style="background:#fff;color:#13262F;border-radius:22px;padding:18px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px;max-height:92vh;overflow:auto"><b style="font-size:22px">${esc(tr(T0))}</b>
-  <small style="font-weight:700">${esc(tr(optLab))}</small><div class="wchips" id="payOpt">${opts.map((o,i)=>`<button class="chip${i?'':' sel'}" data-v="${esc(o)}">${esc(tr(o))}</button>`).join('')}</div>${kind==='cashout'&&EG?`<p id="payHint" class="hidden" style="margin:0;background:#FFF1E6;color:#8F4612;border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px">${esc(tr('🪪 خلي البطاقة والخط معاك'))}</p>`:''}${kind==='bill'?`<input id="payOther" class="hidden" placeholder="${esc(tr('اكتب نوع الفاتورة'))}" style="width:100%;font-size:20px;padding:10px;border-radius:12px;border:2px solid #ccc">`:''}
+  <small style="font-weight:700">${esc(tr(optLab))}</small><div class="wchips" id="payOpt">${opts.map((o,i)=>`<button class="chip${i?'':' sel'}" data-v="${esc(o)}">${esc(payName(o))}</button>`).join('')}</div>${kind==='cashout'&&EG?`<p id="payHint" class="hidden" style="margin:0;background:#FFF1E6;color:#8F4612;border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px">${esc(tr('🪪 خلي البطاقة والخط معاك'))}</p>`:''}${kind==='bill'?`<input id="payOther" class="hidden" placeholder="${esc(tr('اكتب نوع الفاتورة'))}" style="width:100%;font-size:20px;padding:10px;border-radius:12px;border:2px solid #ccc">`:''}
   <label style="font-weight:700">${esc(tr(kind==='bill'?'رقم الهاتف أو رقم الحساب':'رقم الهاتف'))}<input id="payNum" inputmode="numeric" dir="ltr" style="width:100%;font-size:26px;padding:10px;border-radius:12px;border:2px solid #ccc;margin-top:4px"></label>
   <label style="font-weight:700">${esc(tr(kind==='bill'?'المبلغ (لو تعرفه)':'المبلغ'))} (${esc(tr(cur))})<input id="payAmt" inputmode="decimal" dir="ltr" style="width:100%;font-size:26px;padding:10px;border-radius:12px;border:2px solid #ccc;margin-top:4px"></label>
   ${kind==='bill'?`<button class="btn ghost" id="payCam">📷 ${esc(tr('أو صوّر الفاتورة'))}</button>`:''}
@@ -4006,7 +4009,7 @@ function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF
  $('payGo').onclick=()=>{const num=$('payNum').value.replace(/[^\d٠-٩+]/g,''),amt=$('payAmt').value.replace(/[^\d٠-٩.,]/g,'');
   if(opt==='نوع آخر'){const o=($('payOther')&&$('payOther').value.trim())||'';if(!o){$('payOther').focus();return}opt=o}if(num.length<4){$('payNum').focus();return}if(kind!=='bill'&&!amt){$('payAmt').focus();return}d.remove();payFormSay(kind,opt,num,amt,cur)}}
 function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LANG==='en-US',sa=LANG==='ar-SA';
- if(opt==='أخرى')opt='محفظة إلكترونية';const optE=EN[opt]||opt; /* «أخرى» alone is not a wallet name; the English sentence takes the English name */
+ if(opt==='أخرى')opt='محفظة إلكترونية';const optE=NET_EN[opt]||EN[opt]||opt; /* «أخرى» alone is not a wallet name; the English sentence takes the English name */
  const digits=num.split('').join(' ');let first='';try{if(!sessionStorage.getItem('wasl_payIntro')){sessionStorage.setItem('wasl_payIntro','1');
   first=en?"Hello, I'm Badalak, an assistant speaking for a Deaf customer. ":sa?'السلام عليكم، أنا بدالك، مساعد ذكي وأتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. ':'السلام عليكم، أنا بدالك، مساعد ذكي وبتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. '}}catch(e){}
  const wants=en?'':sa?(uf?'تبي ':'يبي '):(uf?'عايزة ':'عايز '),v=(m,f)=>uf?f:m,money=amt?amt+' '+(en?(GULF?'dirhams':'pounds'):cur):'';
@@ -4019,7 +4022,7 @@ function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LA
  t=first+t;openFreeScreen();fSituation='دفع فواتير وشحن رصيد';
  drawReplies(en?['OK, go ahead','How much is the fee?','Yes, the number is right','No, the number is wrong']:sa?['تمام، كمّل','كم الرسوم؟','إيه، الرقم صحيح','لا، الرقم غلط']:['تمام، كمّل','الرسوم كام؟','أيوه، الرقم صح','لا، الرقم غلط'],false);
  let b=$('payBig');if(b)b.remove();b=document.createElement('div');b.id='payBig';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:50;background:#13262F;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;text-align:center';
- b.innerHTML=`<button aria-label="${esc(tr('إغلاق'))}" style="position:absolute;top:calc(2px + env(safe-area-inset-top));inset-inline-end:4px;min-width:48px;min-height:48px;background:none;border:0;color:#fff;font-size:22px">✕</button><small style="font-size:15px">${esc(tr(opt))}${money?' · '+esc(money):''}</small><b dir="ltr" style="display:block;font-size:40px;line-height:1.25;letter-spacing:3px;overflow-wrap:anywhere">${esc(num)}</b>`;
+ b.innerHTML=`<button aria-label="${esc(tr('إغلاق'))}" style="position:absolute;top:calc(2px + env(safe-area-inset-top));inset-inline-end:4px;min-width:48px;min-height:48px;background:none;border:0;color:#fff;font-size:22px">✕</button><small style="font-size:15px">${esc(payName(opt))}${money?' · '+esc(money):''}</small><b dir="ltr" style="display:block;font-size:40px;line-height:1.25;letter-spacing:3px;overflow-wrap:anywhere">${esc(num)}</b>`;
  document.body.appendChild(b);b.querySelector('button').onclick=()=>b.remove();
  payWalletSteps(kind,opt);
  $('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
