@@ -881,6 +881,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="qgrid hidden" id="quick"></div>
 </details>
 <div style="flex:1"></div>
+<p class="cerr goalnote" id="goalNote" role="status"></p>
 <button class="btn or startbig" id="startTask">▶ ابدأ</button>
 </div>
 </section>
@@ -1328,6 +1329,7 @@ const EN={
 'قوله':'Say it',
 'لأ، استنى':'No, wait',
 'اكتب لبدالك':'Type to Badalak',
+'اختر من الصور، أو اكتب طلبك أولًا':'Pick a picture, or type what you want first',
 'اكتب اللي عايز بدالك يقوله أو يعرفه':'Type what Badalak should say or know',
 'ابعت':'Send',
 '✓ المهمة خلصت':'✓ Task done',
@@ -3148,7 +3150,7 @@ function isAck(t){const w=String(t).replace(/[،.!؟?,]/g,' ').trim().split(/\s+
 let lastTid=null;
 function saveTask(summary){if(DEMO){lastTid=null;return}const t=store.get('wasl_tasks',[]);lastTid=Date.now();t.push({...((T&&T.rate)||{}),id:lastTid,done:!!summary,title:T.title||T.goal,goal:T.goal,summary:summary||'',date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30))}
 
-$('startTask').onclick=async()=>{const goal=$('goal').value.trim();if(!goal){$('goal').focus();return}
+$('startTask').onclick=async()=>{const goal=$('goal').value.trim();if(!goal){const dt=$('goal').closest('details');if(dt)dt.open=true;$('goalNote').textContent=tr('اختر من الصور، أو اكتب طلبك أولًا');buzz([60]);$('goal').scrollIntoView({block:'center'});$('goal').focus({preventScroll:true});return}$('goalNote').textContent='';
  if(!DEMO){const q=await quotaGet(4000);if(q&&q.left===0){quotaShow(q);return}}
  if(!DEMO&&!store.get('wasl_consent2',false)){if(!confirm(tr('قبل أول مهمة:\n\nعشان بدالك يخلّص المهمة، الكلام اللي بيتقال قدامك بيتحول لكتابة بخدمة المتصفح (Google أو Apple)، وبعدها بيتبعت هو وطلبك واسمك والحساسية والتأمين لو كتبتهم لخدمة ذكاء اصطناعي (Claude من Anthropic)، والجمل اللي بدالك هيقولها بتتبعت لخدمة الصوت (خدمة تقنية شريكة).\n\nلو المهمة نجحت، مفيش حاجة من دي بتتحفظ عندنا. لو حصل خطأ، بنحتفظ بالمحادثة 7 أيام عشان نصلّح التطبيق، وبعدها بتتمسح. وتقدر تمسح بياناتك من الموبايل في أي وقت.\n\nموافق؟')))return;store.set('wasl_consent2',true)}
  if(alOn){stopAlerts(true);drawAlChip()}
@@ -3362,7 +3364,8 @@ $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){
  onHeard=t=>{const c=$('cap');c.innerHTML=nums(t);c.scrollTop=c.scrollHeight;docAsk(t);smartReplies(t)};onInterim=t=>{const c=$('cap');if(t==='…'||!t){c.textContent=c.textContent.replace(/\s*…$/,'')+(t?' …':'')}else c.innerHTML=nums(t);c.scrollTop=c.scrollHeight};onListenState=s=>{if(s==='blocked')$('fState').textContent=tr('المايك مقفول. اسمح بيه من إعدادات المتصفح');if(s==='nosr')$('fState').textContent=NOSR_MSG;if(LISTEN_WHY[s]||s==='stuck'){$('fState').textContent=LISTEN_WHY[s]||tr('السماع وقف. دوس هنا');$('fState').onclick=()=>{$('fState').onclick=null;$('fState').textContent=tr('بسمع...');resumeListening()}}};
  startListening()};
 $('freeBack').onclick=()=>{freeOn=false;if($('paySteps'))$('paySteps').remove();haltListening();$('freeGo').textContent=tr('▶ ابدأ');onHeard=onInterim=onListenState=null;show('home')};
-$('fSay').onclick=()=>{const t=$('fInput').value.trim();if(t){$('fInput').value='';fSpeak(t)}};
+$('goal').addEventListener('input',()=>{$('goalNote').textContent=''});
+$('fSay').onclick=()=>{const t=$('fInput').value.trim();if(!t){$('fSaid').textContent=tr('اكتب كلامك الأول');$('fInput').focus({preventScroll:true});$('fSaid').scrollIntoView({block:'nearest'});return}if(t){$('fInput').value='';fSpeak(t)}};
 $('fInput').onkeydown=e=>{if(e.key==='Enter')$('fSay').click()};
 if($('fFlip'))$('fFlip').onclick=()=>{const t=($('fInput').value||$('fSaid').textContent.replace(tr('قيل: '),'')).trim();if(!t){$('fSaid').textContent=tr('اكتب الكلام الأول، وبعدين اضغط «اعرض للي قدامي»');$('fInput').focus();return}$('flip').classList.remove('up');$('flip').textContent=t;$('flip').style.display='flex'};
 $('flip').onclick=()=>{$('flip').style.display='none';$('flip').classList.remove('up')};
@@ -5493,7 +5496,7 @@ const fg=$('freeGo').onclick;$('freeGo').onclick=async function(){const r=await 
 const ofr=openFreeScreen;openFreeScreen=function(){fHeard=[];fixSeq++;$('fFixBox').classList.add('hidden');$('fFix').disabled=false;$('fFix').textContent=tr('✨ صحّح الكلام');drawPhrBtns();return ofr&&ofr.apply(this,arguments)};
 const st=$('startTask').onclick;$('startTask').onclick=function(){drawPhrBtns();return st&&st.apply(this,arguments)};
 function fixKeep(){$('fSaid').textContent=tr('النت ضعيف. سيبت كلامك زي ما هو.')}
-$('fFix').onclick=async()=>{const t=clean($('fInput').value,300),b=$('fFix');if(!t){$('fSaid').textContent=tr('اكتب كلامك الأول');$('fInput').focus();return}
+$('fFix').onclick=async()=>{const t=clean($('fInput').value,300),b=$('fFix');if(!t){$('fSaid').textContent=tr('اكتب كلامك الأول');$('fInput').focus({preventScroll:true});$('fSaid').scrollIntoView({block:'nearest'});return}
  buzz([30]);if(navigator.onLine===false||DEMO){fixKeep();return}
  const my=++fixSeq;b.disabled=true;b.textContent=tr('لحظة...');
  try{const d=await postJSON(REFINE_URL,{text:t,heard:fHeard.slice(-4),lang:LANG,ui:UI,sex:profile().sex==='f'?'f':'m',words:myWords()},8000);
