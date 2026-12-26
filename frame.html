@@ -1,3 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;background:#888}iframe{display:block;border:0;background:#fff}</style></head><body><script>
-const q=new URLSearchParams(location.search);const f=document.createElement('iframe');f.width=q.get('w')||360;f.height=q.get('h')||800;f.src=q.get('src')||'index.html';document.body.appendChild(f);
+(async()=>{const q=new URLSearchParams(location.search);
+try{localStorage.setItem('wasl_trial',q.get('trial')==='1'?'1':'');localStorage.setItem('wasl_ui',JSON.stringify(q.get('ui')==='en'?'en':'ar'));localStorage.setItem('wasl_welcome','true');sessionStorage.removeItem('wasl_intro')}catch(e){}
+const base=location.href.replace(/frame\.html.*$/,'');let t=await (await fetch(base+'index.html',{cache:'no-store'})).text();
+t=t.replace(/<head>/i,'<head><base href="'+base+'">'+(q.get('intro')?'<script>window.__introhold=1<\/script>':''));
+t=t.replace(/navigator\.serviceWorker\.register\(/g,'(()=>Promise.resolve())(');
+const f=document.createElement('iframe');f.width=q.get('w')||360;f.height=q.get('h')||800;f.srcdoc=t;document.body.appendChild(f)})();
 </script></body></html>
