@@ -1501,12 +1501,12 @@ const EN={
 'أنا صماء ومش بقدر أسمع التليفون، كلّموني رسالة.':'I am Deaf and can\'t hear calls. Please text me.',
 'واحدة صماء':'a Deaf woman',
 'In English: {x}':'In English: {x}',
-'اتصل بـ{s} {n}، وبدالك يقرأ الرسالة':'Call {s} {n}, and Badalak reads the message',
+'اتصل {s} {n}، وبدالك يقرأ الرسالة':'Call {s} {n}, and Badalak reads the message',
 'لـ{x}، ومعاها مكانك':'To {x}, with your location',
 ' و':' and ',
 'ضيف أرقام أهلك في بياناتي الأول':'Add your family\'s numbers in My info first',
 'ضيف رقم طوارئ واحد على الأقل في بياناتي.':'Add at least one emergency number in My info.',
-'من فضلك اتصل بـ{s}: {n}':'Please call {s}: {n}',
+'من فضلك اتصل {s}: {n}':'Please call {s}: {n}',
 // ---- sound alerts
 'تنبيهات الأصوات':'Sound alerts',
 'دوس "ابدأ" وسيب الموبايل في مكان واضح.':'Tap "Start" and leave the phone in an open place.',
@@ -1972,11 +1972,11 @@ const GU={
 "لو محتاجين المكان، ابعتوا رسالة على نفس الرقم ونبعتهولكم.": "إذا تحتاجون الموقع أرسلوا رسالة على نفس الرقم ونرسله لكم.",
 "أنا صماء ومش بقدر أسمع التليفون، كلّموني رسالة.": "أنا صمّاء وما أقدر أسمع التليفون، كلّموني برسالة.",
 "واحدة صماء": "وحدة صمّاء",
-"اتصل بـ{s} {n}، وبدالك يقرأ الرسالة": "اتصل بـ{s} {n}، وبدالك يقرا الرسالة",
+"اتصل {s} {n}، وبدالك يقرأ الرسالة": "اتصل {s} {n}، وبدالك يقرا الرسالة",
 "لـ{x}، ومعاها مكانك": "لـ{x}، ومعها موقعك",
 "ضيف أرقام أهلك في بياناتي الأول": "أضف أرقام أهلك في بياناتي أول",
 "ضيف رقم طوارئ واحد على الأقل في بياناتي.": "أضف رقم طوارئ واحد على الأقل في بياناتي.",
-"من فضلك اتصل بـ{s}: {n}": "لو سمحت اتصل بـ{s}: {n}",
+"من فضلك اتصل {s}: {n}": "لو سمحت اتصل {s}: {n}",
 "دوس \"ابدأ\" وسيب الموبايل في مكان واضح.": "اضغط \"ابدأ\" وخلّ الجوال في مكان واضح.",
 "لو جرس بيتك أو التليفون مش بيتعرف عليه، علّمه لبدالك مرة واحدة: اختار الصوت، ودوس \"سجّل\"، وشغّل الصوت جنب الموبايل.": "لو جرس بيتك أو التليفون ما يتعرّف عليه، علّمه لبدالك مرة وحدة: اختر الصوت، واضغط \"سجّل\"، وشغّل الصوت جنب الجوال.",
 "لسه مفيش تنبيهات.": "للحين ما فيه تنبيهات.",
@@ -3470,6 +3470,8 @@ const SOS_TYPES=[
  {id:'lost',icon:'🧭',ar:'تهت ومحتاج حد',need:'pol',say:{eg:'تايه ومحتاج حد يساعده يوصل',gulf:'ضايع ويحتاج أحد يساعده يوصل',msa:'تائه ويحتاج إلى من يساعده'},sayF:{eg:'تايهة ومحتاجة حد يساعدها توصل',gulf:'ضايعة وتحتاج أحد يساعدها توصل',msa:'تائهة وتحتاج إلى من يساعدها'}}
 ];
 const SVC={amb:'إسعاف',pol:'شرطة',fire:'مطافي',gas:'طوارئ الغاز',gen:'الطوارئ'};
+/* «اتصل بالإسعاف», «اتصل بطوارئ الغاز»: the service after «اتصل», with its «الـ»; English takes the plain name */
+const svcTo=(s,en)=>en?s:/^ال/.test(s)?'ب'+s:/ /.test(s)?'ب'+s:'بال'+s;
 /* The number and service name to call for a situation in this country, or null. */
 function sosDial(ty,c){c=c||country();let k=ty.need,n=c[k];if(!n&&c.gen){k='gen';n=c.gen}if(!n&&ty.need==='gas'&&c.fire){k='fire';n=c.fire}
  if(!n)return null;const svc=k==='fire'&&c.d!=='eg'?'الدفاع المدني':ty.id==='lost'&&k==='pol'&&c.d==='eg'?'مساعدة':SVC[k];return{num:n,svc}}
@@ -3526,7 +3528,7 @@ function buildScript(){const d=country().d,s=scriptText(d);let shown=s;
  if(UI!=='en'&&d==='en')shown+='\n\nبالعربي: '+scriptText(GULF?'gulf':'eg');
  $('sosScriptText').textContent=shown;return s}
 function pickSos(ty,redraw){const dl=sosDial(ty);if(!dl)return;sosT=Object.assign({},ty,dl);if(!redraw)buzz([200,100,200]);$('sosStep1').classList.add('hidden');$('sosStep2').classList.remove('hidden');
- $('sosTitle').textContent=ty.icon+' '+tr(ty.ar);$('sosCallT').textContent=tr('اتصل بـ{s} {n}، وبدالك يقرأ الرسالة',{s:tr(sosT.svc),n:sosT.num});
+ $('sosTitle').textContent=ty.icon+' '+tr(ty.ar);$('sosCallT').textContent=tr('اتصل {s} {n}، وبدالك يقرأ الرسالة',{s:svcTo(tr(sosT.svc),UI==='en'),n:sosT.num});
  const p=profile();$('sosFamSub').textContent=p.c1phone?tr('لـ{x}، ومعاها مكانك',{x:[p.c1name||p.c1phone,p.c2phone?(p.c2name||p.c2phone):''].filter(Boolean).join(tr(' و'))}):tr('ضيف أرقام أهلك في بياناتي الأول');
  if(!redraw)$('sosScript').classList.add('hidden');buildScript();if(!redraw)locate()}
 $('sosBtn').onclick=()=>{show('sos');sosT=null;$('sosStep1').classList.remove('hidden');$('sosStep2').classList.add('hidden');try{drawSosCountry()}catch(e){}drawMed()};
@@ -3548,7 +3550,7 @@ $('sosShow').onclick=()=>{const p=profile(),enC=country().d==='en',bi=enC||UI===
  $('sbBig').innerHTML=enC?EN_BIG+'<span class="sb-en" lang="ar" dir="rtl">'+AR_BIG.replace('<br>',' ')+'</span>':AR_BIG+(bi?'<span class="sb-en" lang="en" dir="ltr">'+EN_BIG+'</span>':'');
  const L=enC?[true,false]:bi?[false,true]:[false];
  $('sbWhat').textContent=L.map(en=>(en?'':sosT.icon+' ')+tx(en,sosT.ar,null,GULF)).join('\n');
- const call=en=>tx(en,'من فضلك اتصل بـ{s}: {n}',{s:tx(en,sosT.svc,null,GULF),n:sosT.num},GULF);$('sbCall').textContent=L.map(call).join('\n');
+ const call=en=>tx(en,'من فضلك اتصل {s}: {n}',{s:svcTo(tx(en,sosT.svc,null,GULF),en),n:sosT.num},GULF);$('sbCall').textContent=L.map(call).join('\n');
  const lines=en=>[p.name?tx(en,'الاسم: {x}',{x:p.name}):'',...medLines(p,en),p.c1phone?tx(en,'كلّم {n}: {x}',{n:p.c1name||tx(en,'أهلي'),x:p.c1phone}):'',p.address?tx(en,'العنوان: {x}',{x:p.address}):''].filter(Boolean);
  const info=L.reduce((o,en,i)=>{const l=lines(en);return l.length?o.concat(i&&o.length?['',...l]:l):o},[]);
  $('sbInfo').textContent=info.join('\n');$('sbInfo').classList.toggle('hidden',!info.length);

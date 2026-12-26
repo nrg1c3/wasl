@@ -1409,6 +1409,8 @@ async function pastWelcome(page) {
       r.nets === (ui === 'en' ? 'Vodafone|Orange|Etisalat|WE' : 'فودافون|أورانج|اتصالات|وي') ? pass('full check', ui + ': phone companies are ' + r.nets) : fail('full check', ui + ' nets: ' + r.nets);
       r.nums ? pass('full check', ui + ': emergency numbers stay inside their card') : fail('full check', ui + ': a number sticks out of its card');
     }
+    const to = await at('ar', () => [svcTo('إسعاف'), svcTo('طوارئ الغاز'), svcTo('الدفاع المدني'), svcTo('Ambulance', true)].join('|') + '|' + tr('اتصل {s} {n}، وبدالك يقرأ الرسالة', { s: svcTo(tr('إسعاف')), n: '123' }));
+    to === 'بالإسعاف|بطوارئ الغاز|بالدفاع المدني|Ambulance|اتصل بالإسعاف 123، وبدالك يقرأ الرسالة' ? pass('full check', '«اتصل بالإسعاف 123» reads right') : fail('full check', 'SOS wording: ' + to);
     const e = await at('ar', async () => { const wait = ms => new Promise(ok => setTimeout(ok, ms)), pj = postJSON; let bad = null; postJSON = async () => { await wait(400); throw new Error('net') };
       T = { goal: 'x', history: [], seq: 0, over: false, summary: '' }; const p = agent({ type: 'start' }).catch(x => { bad = String(x) }); await wait(60); T.over = true; T = null; await p; postJSON = pj; return bad });
     e === null ? pass('full check', 'a task ended while Badalak is thinking: no error') : fail('full check', 'end while thinking: ' + e);
