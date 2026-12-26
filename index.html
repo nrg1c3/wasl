@@ -4270,7 +4270,7 @@ async function cenAsk(items){const C=CL;if(!C)return;C.en=C.en||{};C.enN=C.enN||
  if(!need.length||navigator.onLine===false)return;
  const go=need.slice(-14);go.forEach(x=>{C.enN[x.t]=(C.enN[x.t]||0)+1});
  const ctx=(C.lines||[]).filter(l=>!go.some(x=>x.t===l.t.trim())).slice(-4).map(l=>({r:l.r,t:l.t.slice(0,200),e:cenGet(l.t).slice(0,240)}));
- try{const d=await postJSON(CEN_URL,{items:go.map(x=>({w:x.w,t:x.t.slice(0,500)})),ctx,goal:String(C.goal||'').slice(0,300)},6000);
+ try{const d=await postJSON(CEN_URL,{items:go.map(x=>({w:x.w,t:x.t.slice(0,500)})),ctx,goal:String(C.goal||'').slice(0,240)+(!C.incoming&&/[A-Za-z]/.test(profile().name||'')?' (the user is '+profile().name.trim().slice(0,40)+')':'')},6000); // the call says the name in Arabic letters; the English keeps the user's own spelling
   if(d&&d.ok&&Array.isArray(d.en)&&d.en.length===go.length)go.forEach((x,i)=>{const e=String(d.en[i]||'').trim();if(e)C.en[x.t]=e;else C.enN[x.t]=2})}catch(e){if(e&&e.status&&e.status!==429&&e.status<500)go.forEach(x=>{C.enN[x.t]=2})}
  if(CL!==C)return;cenFill();const miss=go.filter(x=>!C.en[x.t]&&C.enN[x.t]<2);if(miss.length)setTimeout(()=>{if(CL===C)cenAsk(miss)},700)}
 function callLog(l){const d=document.createElement('div');d.className='msg '+(l.r==='callee'?'h':l.r==='wasl'?'w':'u');
@@ -4344,7 +4344,7 @@ async function callSignReply(ar,shown){if(!CL||CL.over)return;const my=CL,raw=ar
 const DETS={name:['الاسم','الاسم','name'],address:['العنوان','العنوان','address'],phone:['رقم الهاتف','الرقم','phone']};
 Object.assign(EN,{'المكان يطلب {x}':'The place asks for {x}','{a} و{b}':'{a} and {b}','{a} و{b} و{c}':'{a}, {b} and {c}','رقم الهاتف':'Phone number','عدّل':'Edit','عدّل {x}':'Edit {x}','التعديل هنا لهذه المكالمة فقط.':'Changes here are for this call only.','غير محفوظ. ستكتبه بعدها.':'Not saved. You will type it next.',
 'قلها':'Say it','لا':'No','موافقتك تشمل الاسم والعنوان ورقم الهاتف في هذه المكالمة فقط.':'Your approval covers your name, address and phone number, in this call only.','احفظه في «بياناتي» للمرة القادمة':'Save it in My info for next time','اكتب {x}':'Type {x}'});
-const detVal=(k,v)=>{let s=String(v||'').replace(/[{}<>\[\]\\"]/g,' ').replace(/\s+/g,' ').trim();if(k!=='phone')return s.slice(0,k==='name'?40:160);s=s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^\d+]/g,'');return/^\+?\d{6,15}$/.test(s)?s:''};
+const detVal=(k,v)=>{let s=String(v||'').replace(/[{}<>\[\]\\"]/g,' ').replace(/\s+/g,' ').trim();if(k!=='phone')return s.replace(/[\s،,;؛.:\-]+$/,'').slice(0,k==='name'?40:160);s=s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^\d+]/g,'');return/^\+?\d{6,15}$/.test(s)?s:''};
 const telJoin=t=>String(t).replace(/(زائد )?\d(?:[ ،,-]{1,2}\d){7,}(?!\d)/g,(m,p)=>(p?'+':'')+m.replace(/\D/g,'')); // the voice gets a phone number digit by digit; the screen shows it whole
 function detOf(p){if(!p||!Array.isArray(p.det)||!CL||CL.incoming||(HU&&HU.run))return null;const all=p.det.filter(k=>DETS[k]),me=profile(),v={};Object.keys(DETS).forEach(k=>{const x=detVal(k,me[k]);if(x)v[k]=x});return all.length?{all,v,have:all.filter(k=>v[k])}:null}
 const detNames=a=>{const n=a.map(k=>tr(DETS[k][0]));if(UI==='en')n.forEach((x,i)=>n[i]=(i?'':'your ')+x.toLowerCase());return n.length<2?n[0]:tr(n.length===2?'{a} و{b}':'{a} و{b} و{c}',{a:n[0],b:n[1],c:n[2]})};
@@ -5180,6 +5180,38 @@ window.WaslSigns=(function(){
    let hit=null;for(const p of phr){if(i+p.w.length>toks.length)continue;let ok=true;for(let j=0;j<p.w.length;j++){const a=toks[i+j],b=p.w[j];if(a!==b&&strip(a)!==b&&strip(a)!==strip(b)){ok=false;break}}if(ok){hit=p;break}}
    if(hit){if(/^\d+$/.test(hit.id)){numbers.push(Number(hit.id));out.push('#'+hit.id)}else if(out[out.length-1]!==hit.id)out.push(hit.id);i+=hit.w.length}else i++}
   const q=out.filter(x=>QW.includes(x)),r=out.filter(x=>!QW.includes(x));return{glosses:r.concat(q.filter((x,i)=>q.indexOf(x)===i)),missing:[],numbers}}
+ /* Signs that could turn the meaning around are not shown; the written words stay alone (Mohamed, 26 Dec 2026: «متوفرة» had come out as «not available, no»).
+    Free check on the sentence itself, no AI. The same text runs in «Wasl - Sign Gloss» (node Check Signs): change both. */
+ function safe(text,glosses){const G=(glosses||[]).map(String);if(!G.length)return true;
+  let t=' '+String(text||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/(\d)[,٬](?=\d{3})/g,'$1')
+   .replace(/n[’']t(?![a-z])/g,' not ').replace(/[^ء-يa-z0-9.%]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ';
+  // everyday phrases with a «no» word that is not a no
+  t=t.replace(/ (مفيش|مافيش|ما فيه|ما في|لا) (اي )?(مشكله|مشكل|مانع|باس|شكر|مواخذه)(?= )/g,' ').replace(/ ولا يهمك(?= )/g,' ').replace(/ (ما ?|م)تقلق(ي|و)?ش?(?= )/g,' ').replace(/ مش كده(?= )/g,' ').replace(/ (no|not a) (problem|worries)(?= )/g,' ').replace(/ of course not(?= )/g,' not ');
+  const has=re=>re.test(t),n=re=>(t.match(re)||[]).length,NS=['NO','NOT-AVAILABLE','NOT-UNDERSTAND','DONT-KNOW','WITHOUT','NOT-WORKING'],neg=G.filter(g=>NS.includes(g)).length,hour=G.includes('HOUR_O-CLOCK');
+  // 1) the words that say no: every one needs its sign, and no sign may say no by itself
+  let must=0,may=0;const W=t.trim().split(' ');
+  for(let i=0;i<W.length;i++){const raw=W[i],w=raw.length>2?raw.replace(/^[وف](?=(مش|مو|مب|مفيش|مافيش|ما|م[يتنعاق]|ليس|لم|لن|بدون|بلاش|غير|ممنوع))/,''):raw,x=W[i+1]||'';
+   if(raw==='ولا'){if(/^(حاجه|واحد|واحده|حد|اي|شي)$/.test(x))must++;continue}
+   if(w==='لا'||w==='لاء'||w==='no'||w==='nope'){if(raw==='no'&&/^[a-z]/.test(x))must++;else may++;continue}
+   if(w==='ما'){if(/ش$/.test(x)&&x!=='مش'){must++;i++}else if(/^(في|فيه|عندنا|عندي|عنده|عندهم|عندك|نقدر|اقدر|يقدر|تقدر|ادري|ندري|اعرف|نعرف|فهمت|يصير|يمدي|ابي|نبي|يبي|راح|عاد|توفر|وصل|اخذ|ناخذ)$/.test(x)){must++;i++}continue}
+   if(/^(مش|مو|مب|موب|مهوب|ليس|ليست|لم|لن|غير|بدون|بلا|بلاش|ممنوع|عدم|مستحيل|not|never|without|none|unavailable|nor|neither|cannot)$/.test(w)){must++;continue}
+   if(/^ما?[ء-ي]{2,}ش$/.test(w)&&!/^(معلش|معاش|مفتش|مفرش|مفارش|منعش|مدهش|مشمش|موحش|متوحش|مراكش|مرش|مقاش|ماش)$/.test(w)){must++;continue}
+   if(/^(ال)?(خلص|ناقص|نفد|نفذ|انته|مرفوض|رفض|مقفول|قافل|قافلين|closed|finished|gone)/.test(w))may++}
+  if(neg<must||neg>must+may||(may&&!must&&!neg&&/ (لا|لاء|no|nope) /.test(t)))return false;
+  // 2) «available» has no sign: with a «no» sign beside it nobody could tell which one is meant. «Not sold out» is the opposite of «sold out»
+  const free=t.replace(/ [وف]?(مش|مو|مب|موب|غير|ليس|ليست|مفيش|not) (ه?و |ه?ي )?(موجود|متوفر|متاح|متواجد|available|in stock)[ء-ي]*/g,' ');
+  if(neg&&/ (ال|و|ف)?(موجود|متوفر|متاح|متواجد|available|in stock)/.test(free))return false;
+  if(G.includes('NOT-AVAILABLE')&&has(/ (مش|لسه|مو|ما|not) (ما |مش )?(خلص|ناقص|sold|finished)|خلصش|خلصوش|نقصش/))return false;
+  // 3) half, quarter, «to»; minutes, days, hours (2 hours would look like 2 o'clock); free: the library can't say them, the bare number would mean something else
+  if(has(/ (و|ال|ب|ل)?(نص|نصف|ربع|تلت|ثلث|half|quarter)(?= )| الا (?!لو)/)&&(hour||!G.some(g=>/^#\d+\.\d/.test(g))))return false;
+  if(G.some(g=>g[0]==='#'||hour)&&has(/ (ال|ل|ب|و)?(دقيقه|دقيقتين|دقايق|دقايق|دقاءق|ساعات|ساعتين|يومين|ايام|اسبوع|اسبوعين|اسابيع|شهرين|شهور|شهر|اشهر|سنه|سنتين|سنين|minutes?|hours|days|weeks?|months?|years?)(?= )|%/))return false;
+  if(has(/ (ال|ب)?(مجاني?|مجانا|مجانيه|ببلاش|free)(?= )/))return false;
+  // 4) before / after, right / left: only when that very word was said
+  if((G.includes('BEFORE-FOOD')&&!has(/قبل|before/))||(G.includes('AFTER-FOOD')&&!has(/بعد|after/))||(G.includes('RIGHT')&&!has(/يمين|right/))||(G.includes('LEFT')&&!has(/شمال|يسار|left/)))return false;
+  // 5) a number that was not said (checked only when the sentence has its numbers in digits)
+  const D=t.match(/\d+(\.\d+)?/g)||[],word=/ (و|ال|ب|ل)?(واحد|اتنين|اثنين|تلات|ثلاث|اربع|خمس|ست|سبع|تمان|ثمان|تسع|عشر|حداشر|اتناشر|ميه|ميت|مايه|الف|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand)/;
+  if(D.length&&!has(word)&&G.some(g=>g[0]==='#'&&!D.some(d=>Number(d)===Number(g.slice(1)))))return false;
+  return true}
  // items: 'ID' | '#250' | {w:'بنادول',type:'med'|'name'|'place'|'word'} -> steps to show
  function steps(items,signer){const S=[];(items||[]).forEach(it=>{
   if(it&&typeof it==='object'){const w=String(it.w||'').trim();if(!w)return;S.push({card:true,icon:it.type==='med'?'💊':it.type==='place'?'📍':it.type==='name'?'👤':'📝',big:w,cap:w,small:it.type==='med'?tr('اسم دواء (مكتوب بس)'):''});return}
@@ -5234,7 +5266,7 @@ window.WaslSigns=(function(){
     w.card.querySelector('.ic').textContent=s.icon||'';w.card.querySelector('b').textContent=s.big||'';w.card.querySelector('small').textContent=s.small||'';
     prep(i+1);setTimeout(()=>step(i+1),(s.num||s.big?1800:1300)/r)};
    step(0)})}
- return{load,get,has,clip,numberIds,gloss,play,stop,wait,steps,label,get manifest(){return M}};
+ return{load,get,has,clip,numberIds,gloss,safe,play,stop,wait,steps,label,get manifest(){return M}};
 })();
 
 /* ---------- sign view in the task and translation screens ---------- */
@@ -5255,11 +5287,14 @@ function vsDraw(){const on=signOn();['tSgT','fSgT','hSgT'].forEach(id=>{const b=
 function vsToggle(where){if(!vsReady)return;store.set('wasl_signview',!signOn());vsDraw();if(signOn()&&vsLast[where])signShow(where,vsLast[where])}
 /* The AI turns the sentence into sign IDs from our library (ESL order). Slow or no network: the local word matcher. */
 async function signGloss(text){let man=null;try{man=await WaslSigns.load()}catch(e){return null}
- const local=()=>WaslSigns.gloss(text);
+ const none={glosses:[],missing:[],numbers:[],hid:true}; // a sign here could mean the opposite: no signs, the words stay alone
+ const local=()=>{const g=WaslSigns.gloss(text);return WaslSigns.safe(text,g.glosses)?g:none};
  if(DEMO||navigator.onLine===false)return local();
  try{const d=await postJSON(SIGN_URL,{text:String(text).slice(0,600),lang:LANG,ui:UI},7000);
+  if(d&&d.hid)return none;
   if(d&&Array.isArray(d.glosses)){const g=d.glosses.filter(x=>typeof x==='string'&&(WaslSigns.has(x)||/^#\d+(\.\d+)?$/.test(x)));
    const miss=(Array.isArray(d.missing)?d.missing:[]).filter(m=>m&&typeof m.w==='string'&&m.w.trim()).slice(0,4);
+   if(!WaslSigns.safe(text,g))return none;
    if(g.length||miss.length)return{glosses:g,missing:miss,numbers:Array.isArray(d.numbers)?d.numbers:[]}}}catch(e){}
  return local()}
 function vsNone(box){vsCall='no';WaslSigns.stop(box);cardHold(vsDraw)}
