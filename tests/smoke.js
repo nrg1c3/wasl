@@ -1332,6 +1332,35 @@ async function pastWelcome(page) {
     }
   });
 
+  /* 26 Dec 2026: no empty sign box in a call, the question never opens in Arabic when the app is in English, a waiting card never moves,
+     and the name picked from the phone's contacts shows on the call screen only */
+  await sect('call without signs', async () => {
+    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    await page.goto(base + 'index.html'); await page.waitForTimeout(2200); await pastWelcome(page);
+    const r = await page.evaluate(async () => {
+      const wait = ms => new Promise(ok => setTimeout(ok, ms)), seen = id => { const e = $(id); return !!e && e.offsetParent !== null }, out = {};
+      UI = 'en'; EN['بدالك يحتاج قرارك'] || (out.noEn = 1); store.set('wasl_signview', true); vsDraw(); out.ready = vsReady;
+      callOpen(); const pj = postJSON; let gl = [];
+      postJSON = async (u, b) => /wasl-sign/.test(u) ? { glosses: gl, missing: [] } : /call-en/.test(u) ? (await wait(500), { ok: true, en: b.items.map((x, i) => 'English ' + i) }) : {};
+      CL = { cid: 'c1', mode: 'live', goal: 'x', to: '+201000000000', name: 'Pharmacy', lines: [], linesKey: '', over: false, pendKey: '', summary: '', typeFor: '', fails: 0, asked: 0, opened: false };
+      $('cSetup').classList.add('hidden'); $('cLive').classList.remove('hidden'); $('cFoot').classList.remove('hidden'); callWho();
+      const L = [{ r: 'callee', t: 'أيوه موجود' }]; gl = ['YES']; callDraw({ state: 'talking', lines: L }); await wait(700); out.box = seen('cSg'); out.lab = $('cHeardLab').textContent; out.bar = $('cNow').innerText;
+      const pending = { q: 'تحب تطلبها؟', o: ['أيوه', 'لأ'] }; callDraw({ state: 'talking', lines: L, pending }); await wait(60);
+      out.first = $('cDecide').innerText; await wait(900); out.then = $('cDecide').innerText;
+      const y = () => Math.round($('cOpts').getBoundingClientRect().top), y0 = y(); gl = []; const L2 = L.concat({ r: 'callee', t: 'قولي الرقم' });
+      callDraw({ state: 'talking', lines: L2, pending }); await wait(1200); out.move = Math.abs(y() - y0); out.now = seen('cNew') && $('cNewT').innerText;
+      callDraw({ state: 'talking', lines: L2 }); await wait(300); out.none = [seen('cSg'), $('call').classList.contains('nosign'), seen('cNew')];
+      gl = ['YES']; callDraw({ state: 'talking', lines: L2.concat({ r: 'callee', t: 'أيوه تمام' }) }); await wait(700); out.back = [seen('cSg'), $('call').classList.contains('nosign')];
+      out.kept = JSON.stringify(localStorage).includes('Pharmacy'); postJSON = pj; CL = null; return out });
+    const ar = t => /[\u0621-\u064A]/.test(t);
+    r.box && !r.none[0] && r.none[1] && r.back[0] && !r.back[1] ? pass('call signs', 'no sign: the box goes and the words grow; it comes back with the next signed sentence') : fail('call signs', JSON.stringify(r));
+    !ar(r.first) && /Badalak needs your decision/.test(r.first) && !ar(r.then) && /English/.test(r.then) ? pass('call signs', 'the question opens in English, never in Arabic first') : fail('call signs', JSON.stringify([r.first, r.then]));
+    r.move <= 1 && /قولي الرقم/.test(r.now) && !r.none[2] ? pass('call signs', 'a waiting card stays in its place; the new words show under it') : fail('call signs', JSON.stringify([r.move, r.now, r.none]));
+    /Pharmacy/.test(r.lab) && /Pharmacy/.test(r.bar) && !r.kept ? pass('call signs', 'the picked name shows and is not saved') : fail('call signs', JSON.stringify([r.lab, r.bar, r.kept]));
+    if (page.errs.length) fail('call signs', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  });
+
   await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
