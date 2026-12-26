@@ -799,6 +799,16 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 #baSub{background:rgba(0,0,0,.22);padding:6px 16px;border-radius:999px;font-size:16px}
 #baOk{box-shadow:0 10px 26px rgba(0,0,0,.28)}
 @media (prefers-reduced-motion:reduce){#alerts .ring.on::before,#alerts .ring.on::after,#alerts .ring.on+.albars i,#baIcon::before,#baIcon::after,#bigAlert.on #baIcon{animation:none}}
+/* full check, 26 Dec 2026: small faults found by opening every screen at 360 px in both languages */
+.typebox:not(#cLogBox)>summary{min-height:48px;justify-content:space-between;gap:10px}.typebox:not(#cLogBox)>summary::after{content:'';flex:none;width:9px;height:9px;margin-inline-end:6px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}.typebox[open]:not(#cLogBox)>summary::after{transform:rotate(225deg)}
+.goalnote:empty{display:none}.goalnote{margin:0;text-align:center}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:400px){.nums a{padding:0 10px;gap:6px}}
+.rxcn{text-align:end}html[dir="ltr"] .rxcn{text-align:start}.rxsw>span:first-child{text-align:start}
+#me .row>.field{display:flex;flex-direction:column;justify-content:flex-end}
+@media(max-width:430px){html[lang="en"] #sitGrid button{font-size:18px!important}}@media(max-width:380px){html[lang="en"] #sitGrid button{font-size:17px!important}#home .ghead{gap:8px}#home .ghead .pwrite{padding:0 2px;font-size:14px}#home .ghead .pwrite svg{flex:none}#home .ghead b{white-space:nowrap}}
+#free .typerow{flex-wrap:wrap}#free .typerow input{flex:1 1 100%}#free .typerow button{flex:1 1 0;min-height:52px}
+#call.sim[data-now=ring] .top .back,#call.sim.miss .top .back{background:#F2F4F5;color:var(--ink)}
+.ghead .hback{white-space:nowrap;flex:none}@media(max-width:380px){html[lang="en"] #wEx .ci{font-size:12.5px;padding-inline:2px}}
 </style>
 <script>/* one interface for everyone (#48): the old wasl_pic choice stays in storage but is not read */
 /* حجم الكلام and تباين عالي (بياناتي), before the first paint */
@@ -946,7 +956,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </section>
 
 <!-- ============ TASK ============ -->
-<div id="demoBadge" class="hidden" style="position:fixed;top:8px;left:8px;z-index:50;background:#E4602A;color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none">تجربة</div>
+<div id="demoBadge" class="hidden" style="position:fixed;top:8px;left:8px;z-index:19;background:#E4602A;color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none">تجربة</div>
 <section id="order" class="screen" aria-label="طلب من الصيدلية">
 <div class="top"><button class="back" id="oBack">→ رجوع</button><b style="font-size:18px">اطلب من الصيدلية</b><span style="width:70px"></span></div>
 <div class="body" id="oBody">
