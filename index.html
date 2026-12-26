@@ -821,6 +821,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b>بدالك… سمعك وصوتك</b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
 <script>/* the opening screen shows once per launch for 1.6 s; never on a shortcut (?go=…, e.g. طوارئ) or a reload in the same session */
 (function(){var e=document.getElementById('intro'),seen=null;try{seen=sessionStorage.getItem('wasl_intro');sessionStorage.setItem('wasl_intro','1')}catch(x){}
+ if(/introhold/.test(location.search))return;
  if(seen||/[?&]go=/.test(location.search)){e.remove();return}
  setTimeout(function(){e.classList.add('out');setTimeout(function(){e.remove()},400)},1600)})();</script>
 <div id="offBar" role="status" aria-live="polite"><p><b>مفيش نت.</b> شغّال: الطوارئ (اتصال ورسالة لأهلك)، و«اعرض للناس»، والكتابة.</p><p>مش شغّال: «اتكلم بدالي»، والردود الذكية، والسماع، والصوت المصري.</p></div>
