@@ -168,7 +168,11 @@ nav svg{width:24px;height:24px}
 .hhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 18px 6px}
 .hbrand{display:flex;align-items:center;gap:10px}.hbrand .logo{width:46px;height:46px;flex-shrink:0}
 .hbrand b{display:block;font-size:28px;font-weight:800;line-height:1.1}
-.hbrand{min-width:0}.hname{min-width:0}.hslog{margin:2px 0 0}.hslog span{display:block;font-size:16px;font-weight:800;line-height:1.35;color:var(--ink)}.hslog small{display:block;font-size:13px;font-weight:600;line-height:1.35;color:#5B6870}
+.hbrand{min-width:0}.hname{min-width:0}.hslog{margin:2px 0 0}
+/* logo beside the name on the first line, slogan under both (Mohamed, 26 Dec 2026) */
+.hbrand{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center}.hbrand .logo{width:38px;height:38px}.hname{display:contents}.hname>b{grid-column:2;grid-row:1}.hslog{grid-column:1/-1;grid-row:2;margin:4px 0 0}
+/* language box on the first row too, so the slogan gets the full width (26 Dec 2026) */
+#home .hhead{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:2px;align-items:center}#home .hbrand,#home .hname{display:contents}#home .hbrand .logo{grid-column:1;grid-row:1}#home .hname>b{grid-column:2;grid-row:1;min-width:0}#home .hhead select{grid-column:3;grid-row:1}#home .hslog{grid-column:1/-1;grid-row:2}.hslog span{display:block;font-size:16px;font-weight:800;line-height:1.35;color:var(--ink)}.hslog small{display:block;font-size:13px;font-weight:600;line-height:1.35;color:#5B6870}
 .hhead select{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .hbody{flex:1;display:flex;flex-direction:column;gap:14px;padding:10px 18px;min-height:0;overflow-y:auto}
 @media (max-height:780px){.hbody{gap:10px}.big{min-height:78px;padding:12px 16px;gap:12px;border-radius:22px}.big .ic{width:52px;height:52px;border-radius:16px}.big .ic svg{width:30px;height:30px}.big b{font-size:22px}.big small{font-size:13.5px}}
@@ -315,6 +319,8 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #home .hnav{background:#fff;border-top:1px solid #EDEFF0;padding-top:6px}
 #home .hnav button{background:none;font-size:15px;font-weight:800;min-height:62px}
 @media (max-height:780px){.hbars{height:46px;gap:7px}.hbars i{height:calc(var(--h)*.72)}.hwave b{font-size:20px}.hwave small{font-size:13.5px}#homeMain{gap:10px}#homeMain .hbig{min-height:150px}#homeMain .hbig .si{width:46px;height:46px}#homeMain .hbig .si svg{width:26px;height:26px}}
+/* phones up to 860px tall: the decorative sound bars give their room to the cards, so the red SOS button covers nothing (26 Dec 2026) */
+@media (max-height:860px){.hwave{display:none}}@media (max-height:700px){html.en #homeMain .hbig[data-g="shop"]{min-height:104px}html.en #homeMain .hbig:not([data-g="shop"]) small{font-size:12.5px;line-height:1.25}}
 @media (max-height:780px){#homeMain .hsg{min-height:52px}.hslog span{font-size:15px}}
 @media (max-height:700px){.hwave{display:none}#homeMain .hsg{min-height:48px;font-size:17px}.hwave small{display:none}.hbars{height:36px}.hbars i{height:calc(var(--h)*.55)}#homeMain .hbig{min-height:128px;padding:12px 14px 14px}#homeMain .hbig b{font-size:21px}#homeMain .hbig small{font-size:13.5px}}
 /* «مكالمات» and «رسائل» side by side; inside them, wide doors in the same look */
@@ -755,7 +761,7 @@ html.hc :focus-visible{outline:3px solid #000;outline-offset:2px}
 #intro{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .35s ease}
 #intro.out{opacity:0}#intro .ib{position:relative;width:min(66vw,300px)}
 #intro img{display:block;width:100%;aspect-ratio:1;border-radius:27%}
-#intro p{position:absolute;top:100%;inset-inline:-18vw;margin:28px 0 0;text-align:center;line-height:1.5;color:var(--ink)}#intro p b{display:block;font-size:24px;font-weight:800}#intro p small{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--mute)}
+#intro p{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(86vw,440px);margin:28px 0 0;text-align:center;line-height:1.5;color:var(--ink)}#intro p b{display:block;font-size:clamp(21px,6.2vw,26px);font-weight:800;text-wrap:balance}#intro p small{text-wrap:balance}#intro p b .in1{display:block;font-size:clamp(28px,8.4vw,34px);line-height:1.25}#intro p b .in2{display:block;white-space:nowrap;font-size:clamp(17px,5.8vw,26px)}#intro p small{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){#intro{transition:none}}
 /* «تنبيهات الأصوات» redesign (his call, Dec 17): a clear listening state, sounds as icon tiles, a strong full-screen alert */
 #alerts .alhero{background:radial-gradient(120% 90% at 50% 0%,#2A4A57 0%,#13262F 62%);border-radius:24px;padding:24px 16px 18px;gap:12px;align-items:center;text-align:center}
@@ -816,7 +822,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
  window.GULF_VOICE=g;if(u==='en')g=false;window.GULF=g;if(g)h.classList.add('gulf')})();</script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b>بدالك… سمعك وصوتك</b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
+<div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b><span class="in1">بدالك</span><span class="in2">سمعك وصوتك</span></b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
 <script>/* the opening screen shows once per launch for 1.6 s; never on a shortcut (?go=…, e.g. طوارئ) or a reload in the same session */
 (function(){var e=document.getElementById('intro'),seen=null;try{seen=sessionStorage.getItem('wasl_intro');sessionStorage.setItem('wasl_intro','1')}catch(x){}
  if(seen||/[?&]go=/.test(location.search)){e.remove();return}
@@ -1360,7 +1366,7 @@ const EN={
 '(صاحب الموبايل وقّف الجملة دي ومتقالتش: {s})':'(The phone owner stopped this sentence, it was not said: {s})',
 'وقّفت الجملة، ومتقالتش':'You stopped the sentence. It was not said',
 'الجملة متقالتش. اكتب اللي عايز بدالك يقوله':'The sentence was not said. Type what Badalak should say',
-'بدالك':'Badalak',
+'بدالك':'Badalak','سمعك وصوتك':'your ears and your voice',
 'المايك مقفول. اسمح بيه من إعدادات المتصفح':'The microphone is blocked. Allow it in the browser settings',
 'السماع وقف. دوس هنا عشان أسمع تاني':'Listening stopped. Tap here to listen again',
 'اكتب العلامة المميزة (مثلاً: جنب مسجد الحصري، 6 أكتوبر)':'Type a landmark (for example: next to El Hosary Mosque, 6th of October)',
