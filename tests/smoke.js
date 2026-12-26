@@ -1388,6 +1388,32 @@ async function pastWelcome(page) {
     await ctx.close();
   });
 
+  // 26 Dec 2026: every screen opened at 360 px in both languages. The faults that were found stay fixed.
+  await sect('pages full check', async () => {
+    const at = async (ui, fn) => { const { ctx, page } = await newPage(browser, { width: 360, height: 800 }, base);
+      await page.addInitScript(u => { try { localStorage.setItem('wasl_ui', JSON.stringify(u)) } catch (e) {} }, ui);
+      await page.goto(base + 'index.html'); await page.waitForTimeout(1200); await pastWelcome(page); const r = await page.evaluate(fn); await page.waitForTimeout(1200);
+      if (page.errs.length) fail('full check', ui + ' console errors: ' + page.errs.join(' | ').slice(0, 300)); await ctx.close(); return r };
+    for (const ui of ['ar', 'en']) {
+      const r = await at(ui, async () => { const wait = ms => new Promise(ok => setTimeout(ok, ms)), out = {};
+        typeGoal(''); document.querySelector('#talk .typebox').open = false; $('startTask').click(); await wait(200);
+        out.start = [$('goalNote').textContent.length > 5, document.querySelector('#talk .typebox').open, !document.querySelector('#talk').classList.contains('hidden') && T == null];
+        $('goal').value = 'x'; $('goal').dispatchEvent(new Event('input')); out.clear = $('goalNote').textContent;
+        openFreeScreen(); $('fInput').value = ''; $('fSay').click(); await wait(100); out.say = $('fSaid').textContent; out.box = Math.round($('fInput').getBoundingClientRect().width);
+        payForm('topup'); out.nets = [...document.querySelectorAll('#payOpt .chip')].map(b => b.innerText.trim()).join('|'); document.getElementById('payBox').remove();
+        $('sosBtn').click(); await wait(500); const c = $('sosNums').getBoundingClientRect(); out.nums = [...$('sosNums').children].every(a => { const q = a.getBoundingClientRect(); return q.left >= c.left - 1 && q.right <= c.right + 1 });
+        out.sign = [sgWord('ATM'), typeof SG.meta];
+        return out });
+      r.start.every(Boolean) && r.clear === '' ? pass('full check', ui + ': «ابدأ» with nothing chosen opens the box and says what is missing') : fail('full check', ui + ' start: ' + JSON.stringify(r));
+      /أولًا|first/.test(r.say) && r.box > 240 ? pass('full check', ui + ': «انطق» with nothing typed says so; the reply box is wide') : fail('full check', ui + ' say: ' + r.say + ' ' + r.box);
+      r.nets === (ui === 'en' ? 'Vodafone|Orange|Etisalat|WE' : 'فودافون|أورانج|اتصالات|وي') ? pass('full check', ui + ': phone companies are ' + r.nets) : fail('full check', ui + ' nets: ' + r.nets);
+      r.nums ? pass('full check', ui + ': emergency numbers stay inside their card') : fail('full check', ui + ': a number sticks out of its card');
+    }
+    const e = await at('ar', async () => { const wait = ms => new Promise(ok => setTimeout(ok, ms)), pj = postJSON; let bad = null; postJSON = async () => { await wait(400); throw new Error('net') };
+      T = { goal: 'x', history: [], seq: 0, over: false, summary: '' }; const p = agent({ type: 'start' }).catch(x => { bad = String(x) }); await wait(60); T.over = true; T = null; await p; postJSON = pj; return bad });
+    e === null ? pass('full check', 'a task ended while Badalak is thinking: no error') : fail('full check', 'end while thinking: ' + e);
+  });
+
   await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);
