@@ -1019,7 +1019,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="log" id="tLog"></div>
 <div class="decide hidden" id="tDecide"><div class="q" id="tQ"></div><div class="opts" id="tOpts"></div></div>
 <div class="decide hidden" id="tOk" role="alertdialog" aria-labelledby="tOkQ"><div class="q" id="tOkQ">اتأكد الأول:</div><p class="okline" id="tOkT"></p><div class="opts"><button id="tOkYes"><span class="pi" aria-hidden="true">✓</span>قوله</button><button id="tOkNo"><span class="pi" aria-hidden="true">✋</span>لأ، استنى</button></div></div>
-<div class="typerow hidden" id="tType"><label class="sr" for="tInput">اكتب لبدالك</label><input id="tInput" placeholder="اكتب اللي عايز بدالك يقوله أو يعرفه"><button id="tSend">ابعت</button></div><div class="phr hidden" id="tPhr"></div>
+<div class="typerow hidden" id="tType"><label class="sr" for="tInput">اكتب لبدالك</label><input id="tInput" placeholder="اكتب لبدالك"><button id="tSend">ابعت</button></div><div class="phr hidden" id="tPhr"></div>
 <div class="summary hidden" id="tSum"><b>✓ المهمة خلصت</b><p id="tSumText"></p><div class="rate" id="tRate"><span>بَدالَك ساعدك؟</span><button data-r="up" aria-label="ساعدني">👍</button><button data-r="down" aria-label="ماساعدنيش">👎</button></div><div class="refill hidden" id="tRefill" style="background:var(--orl);border-radius:14px;padding:12px;margin:0 0 10px"><b id="tRefQ" style="display:block;margin-bottom:8px"></b><div class="why" id="tRefOpts" style="margin:0"><button data-d="7">أسبوع</button><button data-d="14">أسبوعين</button><button data-d="30">شهر</button><button data-d="0">مش عايز</button></div><p id="tRefOk" class="hidden" style="margin:8px 0 0;font-weight:700"></p><button class="btn ghost hidden" id="tRefCal" style="min-height:44px;font-size:16px;margin-top:8px;width:100%">📅 ضيفه لتقويم الموبايل</button></div>
 <div class="why hidden" id="tWhy"><button>مفهمش اللي قدامي</button><button>بطيء</button><button>الصوت مش واضح</button><button>قال حاجة غلط</button><button>حاجة تانية</button></div><button class="btn ghost" id="tShare" style="margin-bottom:8px">ابعت الملخص</button><button class="btn" id="tHome">رجوع للرئيسية</button></div>
 </div>
@@ -1254,7 +1254,7 @@ const EN={
 'حساسية من أدوية أو طعام':'Allergy to medicine or food',
 'مثلاً: البنسلين':'Example: penicillin',
 'التأمين الصحي':'Health insurance',
-'مثلًا: لا يوجد، أو اسم الشركة':'Example: none, or the company name',
+'مثلًا: لا يوجد، أو اسم الشركة':'None, or the company name',
 'العنوان':'Address',
 'معلومات يحتاج بدالك أن يعرفها':'Things Badalak should know',
 'بيانات الطوارئ':'Emergency info',
@@ -1531,7 +1531,7 @@ const EN={
 'ابعت الجملة':'Send the sentence',
 'علّم بدالك إشارة جديدة':'Teach Badalak a new sign',
 'معنى الإشارة':'Meaning of the sign',
-'معنى الإشارة، مثلاً: محتاج دكتور':'Meaning of the sign, for example: I need a doctor',
+'مثلًا: أحتاج طبيبًا':'e.g. I need a doctor',
 'سجّل 3 ثواني':'Record 3 seconds',
 'امسح كل الإشارات':'Delete all signs',
 'سجّل كل إشارة 3 مرات على الأقل. الإشارات بتتحفظ على الموبايل ده بس.':'Record each sign at least 3 times. Signs are saved on this phone only.',
@@ -3170,7 +3170,7 @@ let typeFor='';
 function askType(choice){typeFor=choice;$('tDecide').classList.add('hidden');asking(null);const inp=$('tInput');
  inp.placeholder=/علامة|معلم/.test(choice)||/landmark/i.test(choice)?tr('اكتب العلامة المميزة (مثلاً: جنب مسجد الحصري، 6 أكتوبر)'):tr('اكتب العنوان أو اسم المكان والمنطقة (مثلاً: شارع التحرير، الدقي)');
  $('tType').classList.remove('hidden');setState('talk',tr('اكتب وابعت، وبدالك هيقوله'));inp.focus()}
-$('tSend').onclick=()=>{const t=$('tInput').value.trim();if(!t||!T)return;$('tInput').value='';$('tType').classList.add('hidden');$('tInput').placeholder=tr('اكتب اللي عايز بدالك يقوله أو يعرفه');
+$('tSend').onclick=()=>{const t=$('tInput').value.trim();if(!t||!T)return;$('tInput').value='';$('tType').classList.add('hidden');$('tInput').placeholder=tr('اكتب لبدالك');
  const full=typeFor?typeFor+': '+t:t;typeFor='';if(/عنوان|علامة|معلم|شارع|مسجد|جنب|قدام/.test(full)||/address|landmark|street|mosque|next to|near/i.test(full))lastMap=t;
  T.history.push({role:'user',text:full});logMsg('user',full);agent({type:'typed',text:full})};
 $('tInput').onkeydown=e=>{if(e.key==='Enter')$('tSend').click()};
@@ -3725,7 +3725,7 @@ function sgBuild(){if(SG.ui)return;SG.ui=true;const b=$('signs');
 <details id="sTeach"><summary>${tr('علّم بدالك إشارة جديدة')}</summary>
 <p class="note" id="sOld" style="color:#ffd7b0" hidden>${tr('الإشارات القديمة محتاجة تتسجّل تاني بالطريقة الجديدة.')}</p>
 <label for="sLabel" style="display:block;margin:8px 0 4px;font-weight:700">${tr('معنى الإشارة')}</label>
-<input id="sLabel" placeholder="${esc(tr('معنى الإشارة، مثلاً: محتاج دكتور'))}">
+<input id="sLabel" placeholder="${esc(tr('مثلًا: أحتاج طبيبًا'))}">
 <button class="btn" id="sRec" style="margin-top:8px">${tr('سجّلها 3 مرات')}</button>
 <div class="sdots" id="sDots" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="tags" id="sMine"></div>
@@ -5363,7 +5363,7 @@ Object.assign(EN,{
 'تنبيه الكلام':'Speech alert','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام':'A vibration and a light on the screen edge when the other person starts talking',
 'جملي':'My sentences','جملي:':'My sentences:',
 'جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في المحادثة العامة وداخل المهمة. محفوظة على هذا الهاتف فقط.':'Sentences you say often, like your name or address. They show as buttons in General chat and in a task. Saved on this phone only.',
-'جملة جديدة':'New sentence','مثلًا: أنا أصم، اكتب لي من فضلك':"e.g. I'm Deaf, please write it down",'أضف':'Add','احفظ التعديل':'Save change',
+'جملة جديدة':'New sentence','مثلًا: أنا أصم':"e.g. I'm Deaf",'أضف':'Add','احفظ التعديل':'Save change',
 '↑ فوق':'↑ Up','↓ تحت':'↓ Down','✎ عدّل':'✎ Edit','✕ امسح':'✕ Delete',
 'لسه مفيش جمل. اكتب جملة وضيفها، أو اختار واحدة من دول:':'No sentences yet. Type one and add it, or pick one of these:',
 'أنا أصم، اكتبلي لو سمحت':"I'm Deaf. Please write it down for me.",'ممكن تكتبلي العنوان؟':'Could you write the address down for me?',
@@ -5372,7 +5372,7 @@ Object.assign(EN,{
 'الجملة دي موجودة.':'That sentence is already saved.','الكلمة دي موجودة.':'That word is already saved.','اتحفظت ✓':'Saved ✓',
 'كلماتي':'My words',
 'أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.':"Names and words of yours: your doctor, your street, the medicine you take, your family's names. Badalak sends them with requests so the AI spells them right. Saved on this phone.",
-'كلمة جديدة':'New word','مثلاً: د. سامي، شارع التحرير':'e.g. Dr. Samy, Tahrir Street','امسح {w}':'Delete {w}',
+'كلمة جديدة':'New word','مثلًا: د. سامي':'e.g. Dr. Samy','امسح {w}':'Delete {w}',
 '✨ صحّح الكلام':'✨ Polish','بدالك يصحّح الجملة':'Let Badalak polish the sentence',
 'بدالك هيقول كده. تقدر تعدّل:':'Badalak will say this. You can edit it:','رجّع كلامي':'Use my words',
 'النت ضعيف. سيبت كلامك زي ما هو.':'Weak connection. Your words are kept as you typed them.',
@@ -5422,9 +5422,9 @@ const html=`<div class="card" id="viewCard"><b id="fsT">${esc(tr('حجم الك�
 ${sw('hcSw','<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>','تباين عالي','ألوان أقوى، وكلام أبيض على أسود')}
 ${sw('saSw','<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/>','تنبيه الكلام','اهتزاز وضوء على جانب الشاشة عندما يبدأ الشخص أمامك بالكلام')}</div>
 <div class="card" id="phCard"><b>${esc(tr('جملي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('جمل تقولها كثيرًا، مثل اسمك أو عنوانك. تظهر كأزرار في المحادثة العامة وداخل المهمة. محفوظة على هذا الهاتف فقط.'))}</p>
-<div id="phList"></div><div class="field"><label for="phIn">${esc(tr('جملة جديدة'))}</label><div class="addrow"><input id="phIn" maxlength="${PH_LEN}" placeholder="${esc(tr('مثلًا: أنا أصم، اكتب لي من فضلك'))}"><button class="btn" id="phAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="phNote" aria-live="polite"></div></div>
+<div id="phList"></div><div class="field"><label for="phIn">${esc(tr('جملة جديدة'))}</label><div class="addrow"><input id="phIn" maxlength="${PH_LEN}" placeholder="${esc(tr('مثلًا: أنا أصم'))}"><button class="btn" id="phAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="phNote" aria-live="polite"></div></div>
 <div class="card" id="wdCard"><b>${esc(tr('كلماتي'))}</b><p class="lead" style="margin:0;font-size:14px">${esc(tr('أسماء وكلمات تخصك: اسم طبيبك، شارعك، الدواء الذي تأخذه، أسماء أهلك. يرسلها بدالك مع الطلبات للذكاء الاصطناعي ليكتبها صحيحة. محفوظة على هذا الهاتف.'))}</p>
-<div class="wlist" id="wdList"></div><div class="field"><label for="wdIn">${esc(tr('كلمة جديدة'))}</label><div class="addrow"><input id="wdIn" maxlength="${W_LEN}" placeholder="${esc(tr('مثلاً: د. سامي، شارع التحرير'))}"><button class="btn" id="wdAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="wdNote" aria-live="polite"></div></div>`;
+<div class="wlist" id="wdList"></div><div class="field"><label for="wdIn">${esc(tr('كلمة جديدة'))}</label><div class="addrow"><input id="wdIn" maxlength="${W_LEN}" placeholder="${esc(tr('مثلًا: د. سامي'))}"><button class="btn" id="wdAdd" type="button">${esc(tr('أضف'))}</button></div></div><div class="note" id="wdNote" aria-live="polite"></div></div>`;
 $('meViewAt').outerHTML=html;
 /* بياناتي: a coloured icon by each card title (the picture Mohamed approved, 17 Dec 2026) */
 (function(){const I={lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
