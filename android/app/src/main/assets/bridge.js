@@ -21,8 +21,12 @@
   def(navigator, 'standalone', true);
 
   /* ---- speech to text: the phone's own service, the one Chrome uses ----
+     Android's page view shows a webkitSpeechRecognition of its own that never hears anything (seen in versions 113 and 133), so it is
+     always replaced; with no service on the phone it is taken away, and the page then listens through Badalak's server as usual.
+     Android's page view has a webkitSpeechRecognition of its own that hears nothing (seen in versions 113 and 133), so it is always replaced.
      Same behaviour as Chrome on Android: in continuous mode the growing text comes as final results. */
-  if (CFG.sr && !had.sr) {
+  def(window, 'webkitSpeechRecognition', undefined); def(window, 'SpeechRecognition', undefined);
+  if (CFG.sr) {
     let cur = null, n = 0;
     class Rec extends EventTarget {
       constructor() { super(); this.lang = ''; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1; this._on = false; }
@@ -51,7 +55,7 @@
       else if (d.k === 'text') { if (d.t) r._text(d.t, d.c, d.f || r.continuous); }
       else if (d.k === 'end') r._stopNow(d.e || '');
     };
-    window.webkitSpeechRecognition = Rec;
+    def(window, 'webkitSpeechRecognition', Rec);
   }
 
   /* ---- the phone's own voice (used when there is no net) ---- */
@@ -85,7 +89,8 @@
     const f = d.files && d.files[0];
     return ask('share', { title: d.title || '', text: [d.text, d.url].filter(Boolean).join('\n'), name: f ? f.name : '', type: f ? f.type : '', data: f ? await b64(f) : '' });
   });
-  if (!had.contacts) { window.ContactsManager = function ContactsManager() {}; def(navigator, 'contacts', { getProperties: async () => ['name', 'tel'], select: () => ask('contact') }); }
+  /* the page view's own contact picker asks for a permission Badalak does not take, so it is replaced too */
+  { def(window, 'ContactsManager', function ContactsManager() {}); def(navigator, 'contacts', { getProperties: async () => ['name', 'tel'], select: () => ask('contact') }); }
   try {
     if (navigator.clipboard) {
       const w = navigator.clipboard.writeText.bind(navigator.clipboard);

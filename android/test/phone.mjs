@@ -83,7 +83,7 @@ async function run() {
 
   /* place */
   adb('emu', 'geo', 'fix', '31.2357', '30.0444'); sh('settings put secure location_mode 3');
-  const geo = await js("new Promise(k=>navigator.geolocation.getCurrentPosition(p=>k('at '+p.coords.latitude.toFixed(2)),e=>k('error '+e.code+' '+e.message),{timeout:20000}))"); check('place is allowed (code 1 would mean refused)', !/error 1/.test(geo), geo);
+  const fix = setInterval(() => adb('emu', 'geo', 'fix', '31.2357', '30.0444'), 1500); const geo = await js("new Promise(k=>navigator.geolocation.getCurrentPosition(p=>k('at '+p.coords.latitude.toFixed(2)),e=>k('error '+e.code+' '+e.message),{timeout:20000}))"); clearInterval(fix); check('place is allowed (code 1 would mean refused)', !/error 1/.test(geo), geo);
 
   }
   if (PART.includes('B')) {
@@ -101,7 +101,7 @@ async function run() {
   await goes('WhatsApp link leaves the app', "window.open('https://wa.me/?text=test','_blank','noopener')", /./);
   await goes('calendar file leaves the app', "(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['BEGIN:VCALENDAR\\r\\nEND:VCALENDAR'],{type:'text/calendar'}));a.download='badalak-test.ics';a.click()})()", /./);
   check('page still there after all of that', /home|audio|talk/.test(await js("document.querySelector('.screen.on').id")), await js("location.href"));
-  check('copied text can be pasted', await js("navigator.clipboard.writeText('نص تجربة').then(()=>navigator.clipboard.readText()).catch(e=>'ERR '+e.name)") === 'نص تجربة');
+  await home(); await zz(1500); const cb = await js("navigator.clipboard.writeText('نص تجربة').then(()=>navigator.clipboard.readText()).catch(e=>'ERR '+e.name)"); check('copied text can be pasted', cb === 'نص تجربة', cb);
 
   /* shared to Badalak: text */
   note('share text', start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'hello-shared-message').replace(/\n/g, ' ')); await zz(6000); await attach(); await ready(); await zz(1500);
@@ -110,9 +110,9 @@ async function run() {
   const n = 1000044, wav = Buffer.alloc(n); wav.write('RIFF', 0); wav.writeUInt32LE(n - 8, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(16000, 24); wav.writeUInt32LE(32000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n - 44, 40); for (let i = 44; i < n; i++) wav[i] = i * 7 & 255;
   fs.writeFileSync('out/v.wav', wav); adb('push', 'out/v.wav', '/data/local/tmp/v.wav'); sh('chmod 644 /data/local/tmp/v.wav'); fs.unlinkSync('out/v.wav');
   sh(`run-as ${PKG} mkdir -p cache/out`); note('copy', sh(`run-as ${PKG} cp /data/local/tmp/v.wav cache/out/v.wav; run-as ${PKG} ls -l cache/out`));
-  await cdp('Page.enable'); await cdp('Page.addScriptToEvaluateOnNewDocument', { source: "(()=>{const p=caches.open.bind(caches);const P=Cache.prototype.put;Cache.prototype.put=function(k,r){if(String(k).includes('wasl-share/audio')){const c=r.clone();c.arrayBuffer().then(async b=>{const h=new Uint8Array(await crypto.subtle.digest('SHA-256',b));sessionStorage.setItem('__got',b.byteLength+' '+[...h].map(x=>x.toString(16).padStart(2,'0')).join('')+' '+r.headers.get('content-type'))})}return P.call(this,k,r)}})()" });
+  await cdp('Page.enable'); await cdp('Page.addScriptToEvaluateOnNewDocument', { source: "(()=>{const o=Response.prototype.blob;Response.prototype.blob=async function(){const b=await o.call(this);if(b.size>500000){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()));window.__got=b.size+' '+[...h].map(x=>x.toString(16).padStart(2,'0')).join('')+' '+b.type}return b}})()" });
   start('-a', 'android.intent.action.SEND', '-t', 'audio/x-wav', '--eu', 'android.intent.extra.STREAM', `content://${PKG}.files/out/v.wav`); await zz(9000); await ready();
-  const crypto = await import('node:crypto'); const want = n + ' ' + crypto.createHash('sha256').update(wav).digest('hex'); const g2 = await js("sessionStorage.getItem('__got')");
+  const crypto = await import('node:crypto'); const want = n + ' ' + crypto.createHash('sha256').update(wav).digest('hex'); const g2 = await js("window.__got");
   check('shared sound arrives whole', String(g2).startsWith(want), g2); note('screen after it', await js("document.querySelector('.screen.on').id+' '+(document.getElementById('aErr')||{}).textContent")); shot('07-shared-sound');
 
   /* links: a made-up code (the server is blocked, it goes nowhere) */
