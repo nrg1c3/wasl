@@ -142,7 +142,8 @@ async function run() {
 
   /* no net after the first visit */
   await home(); await attach(); await ready(); await zz(8000); note('kept pages', await js("caches.keys().then(k=>k.join())"));
-  sh('svc wifi disable'); sh('svc data disable'); await zz(3000); sh('am force-stop ' + PKG); await zz(500); await home(); await zz(9000); await attach().catch(e => note('offline', e.message)); check('opens with no net after the first visit', await ready(), top()); shot('13-no-net');
+  sh('svc wifi disable'); sh('svc data disable'); await zz(3000); sh('am force-stop ' + PKG); await zz(500); await home(); await zz(9000); if (!top().includes(PKG)) { note('not in front, why', adb('logcat', '-d', '-t', '4000').split('\n').filter(l => /ActivityManager|ActivityTaskManager|AndroidRuntime|libc|DEBUG|WindowManager/.test(l) && /badalak|FATAL|signal/i.test(l)).slice(-25).join('\n       ')); shot('13-not-in-front'); await home(); await zz(9000); note('second try', top()); }
+  await attach().catch(e => note('offline', e.message)); check('opens with no net after the first visit', await ready(), top()); shot('13-no-net');
   sh('am force-stop ' + PKG); sh('pm clear ' + PKG); await home(); await zz(8000); shot('14-no-net-first-time'); sh('svc wifi enable'); sh('svc data enable'); await attach().catch(() => { }); check('opens by itself when the net comes back', await until(() => js("typeof show==='function'"), 30000) === true);
   /* the release file itself: no remote inspection there, so only that it installs, opens and stays open */
   if (fs.existsSync('rel/app.apk')) {
