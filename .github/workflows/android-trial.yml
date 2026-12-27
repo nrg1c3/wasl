@@ -25,7 +25,8 @@ jobs:
       - name: What is inside
         run: |
           AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
-          $AAPT2 dump badging android/app/build/outputs/apk/release/app-release-unsigned.apk | grep -v "^application-label-" | head -60
+          $AAPT2 dump badging android/app/build/outputs/apk/release/app-release-unsigned.apk | grep -v "^application-label-" | tee /tmp/b.txt | head -60
+          ! grep -q "application-debuggable" /tmp/b.txt
       # the machine that signs can read this log but not the download host; the file is unsigned and holds no secret
       - name: The unsigned file as text
         run: |

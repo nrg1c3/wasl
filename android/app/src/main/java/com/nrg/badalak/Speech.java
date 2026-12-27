@@ -7,6 +7,7 @@ import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.speech.RecognitionListener;
 import android.speech.RecognitionService;
 import android.speech.RecognizerIntent;
@@ -56,6 +57,7 @@ class Speech {
         final SpeechRecognizer r = s != null ? SpeechRecognizer.createSpeechRecognizer(c, s) : SpeechRecognizer.createSpeechRecognizer(c);
         rec = r;
         r.setRecognitionListener(new RecognitionListener() {
+            private final long t0 = SystemClock.elapsedRealtime();
             private boolean heard;
             private boolean me() { return rec == r && sid == id; }
             @Override public void onReadyForSpeech(Bundle b) { if (me()) sr(id, "start", null); }
@@ -68,7 +70,9 @@ class Speech {
             @Override public void onResults(Bundle b) { if (me()) { text(b, true); close(null); } }
             @Override public void onError(int e) {
                 if (!me()) return;
-                if (e == SpeechRecognizer.ERROR_RECOGNIZER_BUSY && tries < 3 && !heard) { r.destroy(); rec = null; ui.postDelayed(() -> { if (sid == id && rec == null) begin(id, lang, cont, partial, tries + 1); }, 300); return; }
+                // the service is still closing the listen before this one (busy, client, or 11 = disconnected): try again shortly
+                boolean early = e == SpeechRecognizer.ERROR_RECOGNIZER_BUSY || ((e == SpeechRecognizer.ERROR_CLIENT || e == 11) && SystemClock.elapsedRealtime() - t0 < 1500);
+                if (early && tries < 3 && !heard) { r.destroy(); rec = null; ui.postDelayed(() -> { if (sid == id && rec == null) begin(id, lang, cont, partial, tries + 1); }, 300); return; }
                 close(name(e));
             }
             private void text(Bundle b, boolean fin) {

@@ -16,7 +16,8 @@ const top = () => (sh('dumpsys activity activities').match(/(?:topResumedActivit
 const until = async (f, ms = 15000, step = 400) => { const t = Date.now(); let v; while (Date.now() - t < ms) { try { v = await f(); if (v) return v; } catch (e) { } await zz(step); } return v; };
 
 let ws, mid = 0, pend = {};
-async function attach() {
+async function attach() { for (let i = 0; ; i++) { try { return await attach1(); } catch (e) { if (i > 2) throw e; note('attach again', e.message); await zz(4000); } } }
+async function attach1() {
   if (ws) { try { ws.close(); } catch (e) { } }
   const target = await until(async () => {
     const pid = sh('pidof ' + PKG).split(' ')[0]; if (!/^\d+$/.test(pid)) return null;
@@ -40,6 +41,7 @@ const backToApp = async () => { for (let i = 0; i < 4 && !top().includes(PKG); i
 const goes = async (name, expr, re) => { js(expr).catch(() => { }); const t = await until(() => { const x = top(); return !x.includes(PKG + '/') && x; }, 10000); check(name, re.test(t || ''), t || top()); shot('to-' + name.replace(/[^a-z0-9]+/gi, '-')); await backToApp(); };
 
 async function run() {
+  sh('settings put global hide_error_dialogs 1'); // the emulator's own home app sometimes hangs and its message covers everything
   sh('settings put secure show_ime_with_hard_keyboard 1'); sh('settings put system screen_off_timeout 1800000'); sh('wm dismiss-keyguard');
   note('install', adb('install', '-r', fs.readdirSync('apk').map(f => 'apk/' + f)[0]).split('\n').pop());
   note('net', String(await until(() => /VALIDATED/.test(sh('dumpsys connectivity')), 60000, 2000)));
@@ -76,7 +78,7 @@ async function run() {
   const cap = await js("document.getElementById('cpText').innerText+' / '+document.getElementById('cpNow').innerText"); check('live captions screen writes what the phone heard', /أهلا بحضرتك في الصيدلية/.test(cap), cap); shot('05-captions');
   await js('capStop();show("home");0');
   /* another recogniser right after an abort */
-  const two = await js("new Promise(k=>{const out=[];const a=new webkitSpeechRecognition();a.interimResults=true;a.onend=()=>out.push('a-end');a.start();setTimeout(()=>{a.abort();const b=new webkitSpeechRecognition();b.lang='ar-EG';b.interimResults=true;b.onresult=e=>out.push((e.results[0].isFinal?'F:':'i:')+e.results[0][0].transcript);b.onend=()=>{out.push('b-end');k(out.join('|'))};b.start()},500);setTimeout(()=>k('late '+out.join('|')),9000)})");
+  const two = await js("new Promise(k=>{const out=[];const a=new webkitSpeechRecognition();a.interimResults=true;a.onend=()=>out.push('a-end');a.start();setTimeout(()=>{a.abort();const b=new webkitSpeechRecognition();b.lang='ar-EG';b.interimResults=true;b.onresult=e=>out.push((e.results[0].isFinal?'F:':'i:')+e.results[0][0].transcript);b.onerror=e=>out.push('b-error '+e.error);b.onend=()=>{out.push('b-end');k(out.join('|'))};b.start()},500);setTimeout(()=>k('late '+out.join('|')),9000)})");
   check('stop then listen again', /a-end/.test(two) && /F:أهلا بحضرتك في الصيدلية\|b-end/.test(two), two);
   const tts = await js("new Promise(k=>{const u=new SpeechSynthesisUtterance('Hello');u.lang='en-US';u.onend=()=>k('end');u.onerror=e=>k('error '+e.error);speechSynthesis.speak(u);setTimeout(()=>k('nothing'),15000)})");
   note('phone voice (English)', tts); note('phone voices', await js("speechSynthesis.getVoices().length+' voices, Arabic: '+speechSynthesis.getVoices().filter(v=>/^ar/.test(v.lang)).length"));
@@ -102,7 +104,7 @@ async function run() {
   await goes('WhatsApp link leaves the app', "window.open('https://wa.me/?text=test','_blank','noopener')", /./);
   await goes('calendar file leaves the app', "(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['BEGIN:VCALENDAR\\r\\nEND:VCALENDAR'],{type:'text/calendar'}));a.download='badalak-test.ics';a.click()})()", /./);
   check('page still there after all of that', /home|audio|talk/.test(await js("document.querySelector('.screen.on').id")), await js("location.href"));
-  await home(); await zz(1500); const cb = await js("navigator.clipboard.writeText('نص تجربة').then(()=>navigator.clipboard.readText()).catch(e=>'ERR '+e.name)"); check('copied text can be pasted', cb === 'نص تجربة', cb);
+  await home(); await until(() => /mCurrentFocus[^\n]*MainActivity/.test(sh('dumpsys window')), 10000); await zz(1500); note('in front', (sh('dumpsys window').match(/mCurrentFocus[^\n]*/) || [''])[0]); const cb = await js("navigator.clipboard.writeText('نص تجربة').then(()=>navigator.clipboard.readText()).catch(e=>'ERR '+e.name)"); check('copied text can be pasted', cb === 'نص تجربة', cb);
 
   /* shared to Badalak: text */
   note('share text', start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'hello-shared-message').replace(/\n/g, ' ')); await zz(6000); await attach(); await ready(); await zz(1500);
@@ -129,7 +131,7 @@ async function run() {
   if (PART.includes('C')) {
   /* keyboard */
   await js("wrOpen();0"); await zz(500); const h0 = await js('innerHeight'); const box = await js("(()=>{const r=document.getElementById('wWant').getBoundingClientRect();return [(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio]})()");
-  const bar = Number((sh('dumpsys window').match(/statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]/) || [0, 130])[1]) || 130; sh(`input tap ${Math.round(box[0])} ${Math.round(box[1] + bar)}`); await zz(2500); const h1 = await js('innerHeight'); shot('11-keyboard');
+  const bar = Number((sh('dumpsys window').match(/statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]/) || [0, 130])[1]) || 130; sh(`input tap ${Math.round(box[0])} ${Math.round(box[1] + bar)}`); const h1 = await until(async () => { const h = await js('innerHeight'); if (h < h0) return h; sh(`input tap ${Math.round(box[0])} ${Math.round(box[1] + bar)}`); return 0; }, 25000, 3000) || h0; await zz(800); shot('11-keyboard');
   check('keyboard does not cover the page', h1 < h0, [h0, h1]); sh('input keyevent 4'); await zz(900); await js('document.activeElement.blur();show("home");homeGroup("");0');
 
   /* back */
@@ -146,7 +148,7 @@ async function run() {
   if (fs.existsSync('rel/app.apk')) {
     const R = 'com.nrg.badalak.trial'; await zz(8000); note('release install', adb('install', '-r', 'rel/app.apk').split('\n').pop());
     note('release start', adb('shell', 'am', 'start', '-W', '-n', R + '/com.nrg.badalak.MainActivity').replace(/\n/g, ' ')); await zz(12000); shot('15-release'); check('release file opens and stays open', top().includes(R + '/'), top());
-    sh('input keyevent 3'); await zz(500); adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'shared-to-release', '-n', R + '/com.nrg.badalak.MainActivity'); await zz(8000); shot('16-release-shared'); check('release file has no remote inspection', !new RegExp('webview_devtools_remote_' + sh('pidof ' + R)).test(sh('cat /proc/net/unix')));
+    sh('input keyevent 3'); await zz(500); adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'shared-to-release', '-n', R + '/com.nrg.badalak.MainActivity'); await zz(8000); shot('16-release-shared');
     check('release file did not crash', !adb('logcat', '-d', '-b', 'crash').includes(R + ','));
   }
 
