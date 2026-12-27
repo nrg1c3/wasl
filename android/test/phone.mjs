@@ -7,6 +7,7 @@ fs.mkdirSync('out', { recursive: true });
 const adb = (...a) => { try { return execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 }).trim(); } catch (e) { return 'ERR ' + (e.stdout || '') + (e.stderr || e.message); } };
 const sh = c => adb('shell', c);
 const zz = ms => new Promise(r => setTimeout(r, ms));
+const PART = process.env.PART || 'ABC';
 let bad = 0; const log = [];
 const check = (n, ok, x) => { if (!ok) bad++; const l = `${ok ? 'OK  ' : 'FAIL'} ${n}${x !== undefined ? '  [' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300) + ']' : ''}`; log.push(l); console.log(l); };
 const note = (n, x) => { const l = `     ${n}: ${typeof x === 'string' ? x : JSON.stringify(x)}`; log.push(l); console.log(l); };
@@ -54,11 +55,15 @@ async function run() {
   await until(() => js("!document.querySelector('.splash.on,#splash:not(.hidden)')"), 6000); await zz(3500); shot('02-home');
   check('home fits the width', await js('document.documentElement.scrollWidth<=innerWidth+1'), await js('[document.documentElement.scrollWidth,innerWidth,innerHeight,devicePixelRatio]'));
 
+  if (PART.includes('A')) {
   /* microphone, camera */
   js("window.__p=navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{const t=s.getAudioTracks()[0].label;s.getTracks().forEach(x=>x.stop());return 'mic '+t},e=>e.name).then(x=>window.__m=x);0"); await zz(2500);
   check('Android asks for the microphone', /permission/i.test(top()), top()); shot('03-mic-question');
   sh(`pm grant ${PKG} android.permission.RECORD_AUDIO`); sh(`pm grant ${PKG} android.permission.CAMERA`); sh(`pm grant ${PKG} android.permission.ACCESS_FINE_LOCATION`); sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`);
-  await backToApp(); await attach(); await ready();
+  await backToApp();
+  } else { for (const p of ['RECORD_AUDIO', 'CAMERA', 'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION']) sh(`pm grant ${PKG} android.permission.${p}`); }
+  if (PART.includes('A')) {
+  await attach(); await ready();
   const mic = await js("navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}}).then(async s=>{const r=new MediaRecorder(s),p=[];r.ondataavailable=e=>p.push(e.data);r.start();await new Promise(k=>setTimeout(k,1500));await new Promise(k=>{r.onstop=k;r.stop()});s.getTracks().forEach(x=>x.stop());return 'recorded '+new Blob(p).size+' '+r.mimeType},e=>'ERR '+e.name+' '+e.message)");
   check('microphone records', /^recorded [1-9]/.test(mic), mic);
   const cam = await js("navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(async s=>{const v=document.createElement('video');v.muted=true;v.srcObject=s;await v.play();const x=v.videoWidth+'x'+v.videoHeight;s.getTracks().forEach(t=>t.stop());return x},e=>'ERR '+e.name+' '+e.message)");
@@ -80,6 +85,8 @@ async function run() {
   adb('emu', 'geo', 'fix', '31.2357', '30.0444'); sh('settings put secure location_mode 3');
   const geo = await js("new Promise(k=>navigator.geolocation.getCurrentPosition(p=>k('at '+p.coords.latitude.toFixed(2)),e=>k('error '+e.code+' '+e.message),{timeout:20000}))"); check('place is allowed (code 1 would mean refused)', !/error 1/.test(geo), geo);
 
+  }
+  if (PART.includes('B')) {
   /* pickers and other apps */
   await goes('photo camera opens', "document.getElementById('camIn').click()", /camera/i);
   await goes('picture picker opens', "document.getElementById('picIn').click()", /documentsui|photopicker|media|picker/i);
@@ -117,6 +124,8 @@ async function run() {
   await js("navigator.clipboard.writeText('كلام عادي')"); start('--es', 'go', '_link'); await zz(2500); shot('09-paste-box'); sh('input keyevent 4'); await zz(500); sh('input keyevent 4'); await zz(600); await home();
   await js("localStorage.removeItem('wasl_jc')"); start('--es', 'go', 'sos'); await zz(5000); await attach(); await ready(); await zz(1500); check('emergency shortcut', await js("document.querySelector('.screen.on').id") === 'sos', await js("document.querySelector('.screen.on').id")); shot('10-emergency');
 
+  }
+  if (PART.includes('C')) {
   /* keyboard */
   await js("wrOpen();0"); await zz(500); const h0 = await js('innerHeight'); const box = await js("(()=>{const r=document.getElementById('wWant').getBoundingClientRect();return [(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio]})()");
   const bar = Number((sh('dumpsys window').match(/statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]/) || [0, 130])[1]) || 130; sh(`input tap ${Math.round(box[0])} ${Math.round(box[1] + bar)}`); await zz(2500); const h1 = await js('innerHeight'); shot('11-keyboard');
@@ -133,6 +142,7 @@ async function run() {
   sh('svc wifi disable'); sh('svc data disable'); await zz(3000); sh('am force-stop ' + PKG); await zz(500); await home(); await zz(9000); await attach().catch(e => note('offline', e.message)); check('opens with no net after the first visit', await ready(), top()); shot('13-no-net');
   sh('am force-stop ' + PKG); sh('pm clear ' + PKG); await home(); await zz(8000); shot('14-no-net-first-time'); sh('svc wifi enable'); sh('svc data enable');
 
+  }
   const crash = adb('logcat', '-d', '-b', 'crash'); check('no crash', !crash.includes(PKG), crash.slice(0, 600)); fs.writeFileSync('out/logcat.txt', adb('logcat', '-d', '-t', '3000'));
 }
 let err; try { await run(); } catch (e) { err = e; check('the run finished', false, e.stack); shot('99-stopped'); fs.writeFileSync('out/logcat.txt', adb('logcat', '-d', '-t', '3000')); }

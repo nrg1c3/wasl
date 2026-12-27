@@ -26,6 +26,12 @@ jobs:
         run: |
           AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
           $AAPT2 dump badging android/app/build/outputs/apk/release/app-release-unsigned.apk | grep -v "^application-label-" | head -60
+      # the machine that signs can read this log but not the download host; the file is unsigned and holds no secret
+      - name: The unsigned file as text
+        run: |
+          f=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          echo "SHA $(sha256sum < $f)"
+          base64 -w 20000 $f | sed 's/^/APK64 /'
       - uses: actions/upload-artifact@v4
         with: { name: apk-release-unsigned, path: android/app/build/outputs/apk/release/app-release-unsigned.apk, retention-days: 14 }
       - uses: actions/upload-artifact@v4
@@ -36,7 +42,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: [36, 34, 30] }
+      matrix: { api: [36, 34, 30], part: [A, B, C] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,7 +63,13 @@ jobs:
           disk-size: 4096M
           disable-animations: true
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
-          script: node android/test/phone.mjs
+          script: PART=${{ matrix.part }} node android/test/phone.mjs
+      - name: Pictures as text
+        if: always()
+        run: |
+          command -v convert >/dev/null || command -v magick >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick >/dev/null; }
+          C=$(command -v magick || command -v convert); cd out
+          for f in *.png; do $C "$f" -resize 360x -quality 60 "${f%.png}.jpg" && echo "PIC64 ${f%.png} $(base64 -w0 "${f%.png}.jpg")"; done
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "phone-api${{ matrix.api }}", path: out/, retention-days: 14 }
+        with: { name: "phone-api${{ matrix.api }}-${{ matrix.part }}", path: out/, retention-days: 14 }
