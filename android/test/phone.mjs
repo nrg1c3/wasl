@@ -7,7 +7,7 @@ fs.mkdirSync('out', { recursive: true });
 const adb = (...a) => { try { return execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 }).trim(); } catch (e) { return 'ERR ' + (e.stdout || '') + (e.stderr || e.message); } };
 const sh = c => adb('shell', c);
 const zz = ms => new Promise(r => setTimeout(r, ms));
-const PART = process.env.PART || 'ABC';
+const PART = process.env.PART || 'ADBC';
 let bad = 0; const log = [];
 const check = (n, ok, x) => { if (!ok) bad++; const l = `${ok ? 'OK  ' : 'FAIL'} ${n}${x !== undefined ? '  [' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300) + ']' : ''}`; log.push(l); console.log(l); };
 const note = (n, x) => { const l = `     ${n}: ${typeof x === 'string' ? x : JSON.stringify(x)}`; log.push(l); console.log(l); };
@@ -88,6 +88,40 @@ async function run() {
   adb('emu', 'geo', 'fix', '31.2357', '30.0444'); sh('settings put secure location_mode 3');
   const fix = setInterval(() => adb('emu', 'geo', 'fix', '31.2357', '30.0444'), 1500); const geo = await js("new Promise(k=>navigator.geolocation.getCurrentPosition(p=>k('at '+p.coords.latitude.toFixed(2)),e=>k('error '+e.code+' '+e.message),{timeout:20000}))"); clearInterval(fix); check('place is allowed (code 1 would mean refused)', !/error 1/.test(geo), geo);
 
+
+  }
+  if (PART.includes('D')) {
+  /* the microphone beep: only the media sound, only around opening and closing, always given back */
+  await attach(); await ready();
+  const muted = () => { const m = sh('dumpsys audio').match(/- STREAM_MUSIC:\s*\n\s*Muted: (\w+)/); return m ? m[1] : '?'; };
+  const ear = () => adb('logcat', '-d', '-s', 'FakeEar:I').split('\n').filter(l => /FakeEar\s*:/.test(l)).map(l => l.replace(/^.*FakeEar\s*:\s*/, ''));
+  const clear = () => adb('logcat', '-c');
+  const listen = (lang, ms) => js(`(()=>{const r=new webkitSpeechRecognition();window.__r=r;r.lang='${lang}';r.continuous=true;r.interimResults=true;window.__h=[];r.onresult=e=>__h.push(e.results[e.results.length-1][0].transcript);r.onerror=e=>__h.push('error '+e.error);r.onend=()=>__h.push('end');r.start()})()`).then(() => zz(ms));
+  const others = l => l.every(x => / ring=false note=false alarm=false call=false system=false mode=2/.test(x));
+  sh('cmd media_session volume --stream 3 --set 7'); await zz(500); check('media sound is on to begin with', muted() === 'false', muted());
+  clear(); await js('capOpen();0'); await zz(9500); let l = ear(); note('live captions, beep moments', l.map(x => x.split(' ').slice(0, 2).join(' ')).join(' | '));
+  const opens = l.filter(x => x.startsWith('open')), mids = l.filter(x => x.startsWith('middle')), ends = l.filter(x => x.startsWith('close'));
+  check('several openings in a row were seen', opens.length >= 6 && ends.length >= 3, [opens.length, mids.length, ends.length]);
+  check('media is silent at every opening beep', opens.every(x => /media=true/.test(x)));
+  check('media is silent at every closing beep', ends.every(x => /media=true/.test(x)));
+  check('media is back while the person talks', mids.length && mids.every(x => /media=false/.test(x)));
+  check('ringing, notifications, alarm, calls and the ringer mode never change', others(l), l[0]);
+  const words = await js("document.getElementById('cpText').innerText+' '+document.getElementById('cpNow').innerText"); check('first words are written at every opening', (words.match(/أهلا بحضرتك في الصيدلية/g) || []).length >= ends.length - 1, [(words.match(/أهلا بحضرتك في الصيدلية/g) || []).length, ends.length]);
+  await js('capStop();show("home");0'); await zz(1500); check('media is back after stopping', muted() === 'false', muted());
+  clear(); await listen('qq-ERR', 2600); l = ear(); check('after an error: silent at the beep, then back', /media=true/.test(l.find(x => x.startsWith('close')) || '') && muted() === 'false', [l.map(x => x.split(' ').slice(0, 2).join(' ')).join(' | '), muted(), await js('__h')]);
+  /* a service that never answers */
+  await listen('qq-HOLD', 700); const h1 = muted(); await zz(2800); check('a service that never opens: back by itself', h1 === 'true' && muted() === 'false', [h1, muted()]); await js('__r.abort();0'); await zz(1200);
+  /* Badalak's own voice and siren */
+  clear(); await js("startSiren();0"); await zz(300); await listen('ar-EG', 2600); l = ear(); check('the siren is never silenced', l.length > 3 && l.every(x => /media=false/.test(x)), l.map(x => x.split(' ').slice(0, 2).join(' ')).join(' | ')); await js('stopSiren();__r.abort();0'); await zz(1300);
+  await listen('qq-HOLD', 500); const v0 = muted(); await js("(()=>{const n=8000,b=new Uint8Array(44+n*2),d=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,16000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);for(let i=0;i<n;i++)d.setInt16(44+i*2,8000*Math.sin(i/5),true);const a=window.__a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));return a.play().then(()=>'playing',e=>e.name)})()"); const v1 = muted(); check("Badalak's voice brings the sound back at once", v0 === 'true' && v1 === 'false', [v0, v1]); await js('__r.abort();0'); await zz(1500);
+  clear(); await listen('ar-EG', 900); check('after the voice ends the beep is silenced again', /media=true/.test(ear()[0] || ''), ear()[0]); await js('__r.abort();0'); await zz(1300);
+  /* the user's own mute stays theirs */
+  sh('cmd media_session volume --stream 3 --set 0'); await zz(500); await listen('ar-EG', 3600); const z = sh('cmd media_session volume --stream 3 --get'); check('a sound the user turned off stays off', /volume is 0/.test(z), z.split('\n').pop()); sh('cmd media_session volume --stream 3 --set 7'); await zz(500);
+  /* leaving the screen */
+  await listen('qq-HOLD', 500); const b0 = muted(); sh('input keyevent 3'); await zz(900); check('leaving Badalak brings the sound back', b0 === 'true' && muted() === 'false', [b0, muted()]); await zz(3000);
+  /* killed inside the muted moment */
+  await home(); await zz(1200); await attach(); await ready(); await listen('qq-HOLD', 300); const k0 = muted(); const pid = sh('pidof ' + PKG).split(' ')[0]; sh(`run-as ${PKG} kill -9 ${pid}`); await zz(400); const k1 = muted(), alive = sh('pidof ' + PKG); const k2 = await until(() => muted() === 'false', 60000, 1500);
+  check('killed while muted: the sound comes back with Badalak closed', k0 === 'true' && k2 === true, { before: k0, 'right after the kill': k1, 'old process': pid, now: alive, top: top().slice(0, 90) }); note('rescue', adb('logcat', '-d', '-s', 'Badalak:I').split('\n').pop());
   }
   if (PART.includes('B')) {
   /* pickers and other apps */
@@ -142,9 +176,9 @@ async function run() {
 
   /* no net after the first visit */
   await home(); await attach(); await ready(); await zz(8000); note('kept pages', await js("caches.keys().then(k=>k.join())"));
-  sh('svc wifi disable'); sh('svc data disable'); await zz(3000); sh('am force-stop ' + PKG); await zz(500); await home(); await zz(9000); if (!top().includes(PKG)) { note('not in front, why', adb('logcat', '-d', '-t', '4000').split('\n').filter(l => /ActivityManager|ActivityTaskManager|AndroidRuntime|libc|DEBUG|WindowManager/.test(l) && /badalak|FATAL|signal/i.test(l)).slice(-25).join('\n       ')); shot('13-not-in-front'); await home(); await zz(9000); note('second try', top()); }
+  sh('svc wifi disable'); sh('svc data disable'); await zz(3000); sh('am force-stop ' + PKG); await zz(3000); await home(); await zz(9000); if (!top().includes(PKG)) { note('not in front, why', adb('logcat', '-d', '-t', '4000').split('\n').filter(l => /ActivityManager|ActivityTaskManager|AndroidRuntime|libc|DEBUG|WindowManager/.test(l) && /badalak|FATAL|signal/i.test(l)).slice(-25).join('\n       ')); shot('13-not-in-front'); await home(); await zz(9000); note('second try', top()); }
   await attach().catch(e => note('offline', e.message)); check('opens with no net after the first visit', await ready(), top()); shot('13-no-net');
-  sh('am force-stop ' + PKG); sh('pm clear ' + PKG); await home(); await zz(8000); shot('14-no-net-first-time'); sh('svc wifi enable'); sh('svc data enable'); await attach().catch(() => { }); check('opens by itself when the net comes back', await until(() => js("typeof show==='function'"), 30000) === true);
+  sh('am force-stop ' + PKG); sh('pm clear ' + PKG); await zz(3000); await home(); await zz(8000); shot('14-no-net-first-time'); sh('svc wifi enable'); sh('svc data enable'); await attach().catch(() => { }); check('opens by itself when the net comes back', await until(() => js("typeof show==='function'"), 30000) === true);
   /* the release file itself: no remote inspection there, so only that it installs, opens and stays open */
   if (fs.existsSync('rel/app.apk')) {
     const R = 'com.nrg.badalak.trial'; await zz(8000); note('release install', adb('install', '-r', 'rel/app.apk').split('\n').pop());

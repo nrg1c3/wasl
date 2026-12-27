@@ -80,6 +80,26 @@
     def(window, 'speechSynthesis', syn); window.SpeechSynthesisUtterance = Utt; tell('ttsInit');
   }
 
+  /* ---- Badalak's own sounds (its voice, the siren): the phone is told, so the short mute of the microphone beep never falls on them ---- */
+  {
+    const loud = new Set(); let was = false;
+    const say = () => { const now = loud.size > 0; if (now !== was) { was = now; tell('own', { on: now }); } };
+    const add = x => { loud.add(x); say(); }, del = x => { if (loud.delete(x)) say(); };
+    const play = HTMLMediaElement.prototype.play, seen = new WeakSet();
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.muted && this.volume > 0) {
+        if (!seen.has(this)) { seen.add(this); for (const e of ['pause', 'ended', 'emptied', 'error']) this.addEventListener(e, () => { if (e !== 'emptied' || this.paused) del(this); }); }
+        add(this);
+        const p = play.apply(this, arguments); if (p && p.catch) p.catch(() => del(this)); return p;
+      }
+      return play.apply(this, arguments);
+    };
+    const start = AudioScheduledSourceNode.prototype.start, bstart = AudioBufferSourceNode.prototype.start;
+    const hook = f => function () { if (this.context instanceof AudioContext) { add(this); this.addEventListener('ended', () => del(this)); const c = this.context; if (c.addEventListener) c.addEventListener('statechange', () => { if (c.state === 'closed') del(this); }); } return f.apply(this, arguments); };
+    AudioScheduledSourceNode.prototype.start = hook(start);
+    if (bstart !== start) AudioBufferSourceNode.prototype.start = hook(bstart);
+  }
+
   /* ---- share out, contacts, clipboard ---- */
   const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(f); });
   def(navigator, 'canShare', d => !!(d && (d.text || d.url || d.title || (d.files && d.files.length === 1 && d.files[0].size < 20e6))));

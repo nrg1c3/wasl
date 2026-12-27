@@ -64,6 +64,9 @@
             </intent-filter>
         </activity>
 
+        <!-- gives the media sound back if the app is killed in the moment it mutes the microphone beep -->
+        <receiver android:name=".Beep$Rescue" android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

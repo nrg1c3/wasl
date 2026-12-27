@@ -34,7 +34,9 @@ class Speech {
     private TextToSpeech tts; private boolean ready;
     private final List<Runnable> waiting = new ArrayList<>();
 
-    Speech(Context c, Out out) { this.c = c; this.out = out; }
+    final Beep beep;
+
+    Speech(Context c, Out out) { this.c = c; this.out = out; beep = new Beep(c); }
 
     /* ---- listening ---- */
 
@@ -60,11 +62,11 @@ class Speech {
             private final long t0 = SystemClock.elapsedRealtime();
             private boolean heard;
             private boolean me() { return rec == r && sid == id; }
-            @Override public void onReadyForSpeech(Bundle b) { if (me()) sr(id, "start", null); }
+            @Override public void onReadyForSpeech(Bundle b) { if (me()) { beep.ready(); sr(id, "start", null); } }
             @Override public void onBeginningOfSpeech() { if (me()) sr(id, "speech", null); }
             @Override public void onRmsChanged(float v) { }
             @Override public void onBufferReceived(byte[] b) { }
-            @Override public void onEndOfSpeech() { }
+            @Override public void onEndOfSpeech() { if (me()) beep.closing(); }
             @Override public void onEvent(int t, Bundle b) { }
             @Override public void onPartialResults(Bundle b) { if (me()) text(b, false); }
             @Override public void onResults(Bundle b) { if (me()) { text(b, true); close(null); } }
@@ -82,6 +84,7 @@ class Speech {
             }
             private void close(String err) { drop(); try { sr(id, "end", new JSONObject().put("e", err == null ? "" : err)); } catch (JSONException e) { /* cannot happen */ } }
         });
+        beep.opening();
         r.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, c.getPackageName())
@@ -102,9 +105,9 @@ class Speech {
     }
 
     void refused(int id) { sid = id; try { sr(id, "end", new JSONObject().put("e", "not-allowed")); } catch (JSONException e) { /* cannot happen */ } }
-    void stopListen(int id) { if (id == sid && rec != null) rec.stopListening(); }
+    void stopListen(int id) { if (id == sid && rec != null) { beep.closing(); rec.stopListening(); } }
     void abort(int id) { if (id == sid) drop(); }
-    private void drop() { SpeechRecognizer r = rec; rec = null; sid = 0; if (r != null) { try { r.cancel(); } catch (RuntimeException e) { /* already gone */ } r.destroy(); } }
+    private void drop() { SpeechRecognizer r = rec; rec = null; sid = 0; if (r != null) { beep.closing(); try { r.cancel(); } catch (RuntimeException e) { /* already gone */ } r.destroy(); } }
 
     private void sr(int id, String k, JSONObject x) {
         try { JSONObject o = x == null ? new JSONObject() : x; out.send(o.put("ev", "sr").put("sid", id).put("k", k)); } catch (JSONException e) { /* cannot happen */ }
@@ -127,7 +130,7 @@ class Speech {
         }));
     }
 
-    private void said(String u, String k) { ui.post(() -> { try { out.send(new JSONObject().put("ev", "tts").put("uid", u).put("k", k)); } catch (JSONException e) { /* cannot happen */ } }); }
+    private void said(String u, String k) { ui.post(() -> { if (!"start".equals(k)) beep.reading(tts != null && tts.isSpeaking()); try { out.send(new JSONObject().put("ev", "tts").put("uid", u).put("k", k)); } catch (JSONException e) { /* cannot happen */ } }); }
 
     void voices() {
         withTts(() -> {
@@ -143,11 +146,12 @@ class Speech {
             int ok = tts.setLanguage(Locale.forLanguageTag(lang));
             if (ok == TextToSpeech.LANG_MISSING_DATA || ok == TextToSpeech.LANG_NOT_SUPPORTED) { said(uid, "error"); return; }
             if (!voice.isEmpty() && tts.getVoices() != null) for (Voice v : tts.getVoices()) if (v.getName().equals(voice)) { tts.setVoice(v); break; }
+            beep.reading(true);
             tts.setSpeechRate(rate); tts.setPitch(pitch);
             if (tts.speak(text, TextToSpeech.QUEUE_ADD, null, uid) != TextToSpeech.SUCCESS) said(uid, "error");
         });
     }
 
-    void hush() { if (ready) tts.stop(); }
-    void close() { drop(); if (tts != null) tts.shutdown(); }
+    void hush() { if (ready) tts.stop(); beep.reading(false); }
+    void close() { drop(); beep.shown(false); if (tts != null) tts.shutdown(); }
 }

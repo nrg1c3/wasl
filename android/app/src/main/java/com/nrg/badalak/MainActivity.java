@@ -13,6 +13,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.database.Cursor;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.drawable.Icon;
@@ -124,6 +125,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }
 
+    @Override protected void onStart() { super.onStart(); speech.beep.shown(true); }
+    @Override protected void onStop() { speech.beep.shown(false); super.onStop(); }
+
     @Override protected void onDestroy() {
         speech.close(); netOff();
         if (web != null) { root.removeView(web); web.destroy(); web = null; }
@@ -189,11 +193,12 @@ public class MainActivity extends Activity {
             return true;
         }
         @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) { if (r.isForMainFrame()) showNoNet(); }
+        @Override public void onPageStarted(WebView v, String url, Bitmap icon) { speech.beep.own(false); } // the old page's sounds ended with it
         @Override public void onPageFinished(WebView v, String url) {
             if (mine(Uri.parse(url)) && hasShare()) v.evaluateJavascript("window.__bdlk&&__bdlk.takeShare()", null);
         }
         @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            root.removeView(v); v.destroy(); makeWeb(); web.loadUrl(BASE); // the phone took the memory back: open again
+            speech.beep.own(false); root.removeView(v); v.destroy(); makeWeb(); web.loadUrl(BASE); // the phone took the memory back: open again
             return true;
         }
     }
@@ -332,6 +337,7 @@ public class MainActivity extends Activity {
             }
             case "srStop": speech.stopListen(a.getInt("sid")); break;
             case "srAbort": speech.abort(a.getInt("sid")); break;
+            case "own": speech.beep.own(a.optBoolean("on")); break;
             case "ttsInit": speech.voices(); break;
             case "ttsSpeak": speech.speak(a.getString("uid"), a.optString("text"), a.optString("lang"), a.optString("voice"), (float) a.optDouble("rate", 1), (float) a.optDouble("pitch", 1)); break;
             case "ttsStop": speech.hush(); break;

@@ -8,8 +8,8 @@ android {
         applicationId = "com.nrg.badalak.trial"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1-trial"
+        versionCode = 2
+        versionName = "0.2-trial"
     }
     buildTypes {
         // Unsigned on purpose: the key never comes to GitHub. The file is signed outside (see android/README.md).

@@ -43,7 +43,8 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: [36, 34, 33], part: [A, B, C] }
+      max-parallel: 12
+      matrix: { api: [36, 34, 33], part: [A, B, C, D] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
