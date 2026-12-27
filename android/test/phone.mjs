@@ -142,7 +142,7 @@ async function run() {
 
   /* shared to Badalak: text */
   note('share text', start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'hello-shared-message').replace(/\n/g, ' ')); await zz(6000); await attach(); await ready(); await zz(1500);
-  const got = await js("document.querySelector('.screen.on').id+' '+(document.getElementById('wGot')||{}).value"); check('shared text lands in «explain a message»', got === 'write hello-shared-message', got); shot('06-shared-text');
+  await until(() => js("!!(document.getElementById('wGot')||{}).value"), 20000); const got = await js("document.querySelector('.screen.on').id+' '+(document.getElementById('wGot')||{}).value"); check('shared text lands in «explain a message»', got === 'write hello-shared-message', got); shot('06-shared-text');
   /* shared to Badalak: a voice note (silence) of 1 MB, to see that it arrives whole */
   const n = 1000044, wav = Buffer.alloc(n); wav.write('RIFF', 0); wav.writeUInt32LE(n - 8, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(16000, 24); wav.writeUInt32LE(32000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n - 44, 40); for (let i = 44; i < n; i++) wav[i] = i * 7 & 255;
   fs.writeFileSync('out/v.wav', wav); adb('push', 'out/v.wav', '/data/local/tmp/v.wav'); sh('chmod 644 /data/local/tmp/v.wav'); fs.unlinkSync('out/v.wav');
