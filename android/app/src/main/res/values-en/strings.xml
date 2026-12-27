@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Badalak</string>
+    <string name="sc_sos">Emergency</string>
+    <string name="sc_free">General chat</string>
+    <string name="sc_write">Write me a message</string>
+    <string name="sc_link">Open a copied link</string>
+    <string name="no_net">No internet.\nThe first opening needs internet.</string>
+    <string name="retry">Try again</string>
+    <string name="link_title">Open a Badalak link</string>
+    <string name="link_hint">Paste the link here</string>
+    <string name="link_open">Open</string>
+    <string name="link_bad">This is not a Badalak link.</string>
+    <string name="link_done">Link opened</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="mic_off">The microphone is off. Open settings, then Permissions, then Microphone.</string>
+    <string name="cam_off">The camera is off. Open settings, then Permissions, then Camera.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="no_app">No app on your phone opens this.</string>
+    <string name="too_big">The file is large. Choose a shorter clip.</string>
+    <string name="old_webview">Update \"Android System WebView\" from Google Play, then open Badalak again.</string>
+</resources>

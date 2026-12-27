@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بَدالَك</string>
+    <string name="sc_sos">طوارئ</string>
+    <string name="sc_free">محادثة عامة</string>
+    <string name="sc_write">اكتب لي رسالة</string>
+    <string name="sc_link">افتح لينك منسوخ</string>
+    <string name="no_net">لا يوجد إنترنت.\nأول فتح يحتاج إلى إنترنت.</string>
+    <string name="retry">حاول مرة أخرى</string>
+    <string name="link_title">افتح لينك بدالك</string>
+    <string name="link_hint">الصق اللينك هنا</string>
+    <string name="link_open">افتح</string>
+    <string name="link_bad">هذا ليس لينك بدالك.</string>
+    <string name="link_done">تم فتح اللينك</string>
+    <string name="cancel">إلغاء</string>
+    <string name="ok">موافق</string>
+    <string name="mic_off">المايك مقفول. افتح الإعدادات، ثم «الأذونات»، ثم «الميكروفون».</string>
+    <string name="cam_off">الكاميرا مقفولة. افتح الإعدادات، ثم «الأذونات»، ثم «الكاميرا».</string>
+    <string name="open_settings">افتح الإعدادات</string>
+    <string name="no_app">لا يوجد تطبيق يفتح هذا على هاتفك.</string>
+    <string name="too_big">الملف كبير. اختر مقطعًا أقصر.</string>
+    <string name="old_webview">حدّث «Android System WebView» من متجر Google Play، ثم افتح بدالك من جديد.</string>
+</resources>
