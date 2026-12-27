@@ -42,13 +42,21 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: [36, 34, 31], part: [A, B, C] }
+      matrix: { api: [36, 34, 33], part: [A, B, C] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - uses: actions/download-artifact@v4
         with: { name: apk-debug, path: apk }
+      - uses: actions/download-artifact@v4
+        if: matrix.part == 'C'
+        with: { name: apk-release-unsigned, path: rel }
+      - name: The release file, signed with a throwaway key only for this machine
+        if: matrix.part == 'C'
+        run: |
+          keytool -genkeypair -keystore /tmp/x.jks -storepass throwaway -alias x -keyalg RSA -validity 2 -dname CN=x
+          $(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1) sign --ks /tmp/x.jks --ks-pass pass:throwaway --out rel/app.apk rel/app-release-unsigned.apk
       - name: Room and KVM
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL

@@ -42,6 +42,7 @@ const goes = async (name, expr, re) => { js(expr).catch(() => { }); const t = aw
 async function run() {
   sh('settings put secure show_ime_with_hard_keyboard 1'); sh('settings put system screen_off_timeout 1800000'); sh('wm dismiss-keyguard');
   note('install', adb('install', '-r', fs.readdirSync('apk').map(f => 'apk/' + f)[0]).split('\n').pop());
+  note('net', String(await until(() => /VALIDATED/.test(sh('dumpsys connectivity')), 60000, 2000)));
   note('page view', (sh('dumpsys webviewupdate').match(/Current WebView package[^\n]*/) || [''])[0]);
   note('start', start('-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER').replace(/\n/g, ' '));
   await zz(6000); shot('01-first-open');
@@ -140,7 +141,14 @@ async function run() {
   /* no net after the first visit */
   await home(); await attach(); await ready(); await zz(8000); note('kept pages', await js("caches.keys().then(k=>k.join())"));
   sh('svc wifi disable'); sh('svc data disable'); await zz(3000); sh('am force-stop ' + PKG); await zz(500); await home(); await zz(9000); await attach().catch(e => note('offline', e.message)); check('opens with no net after the first visit', await ready(), top()); shot('13-no-net');
-  sh('am force-stop ' + PKG); sh('pm clear ' + PKG); await home(); await zz(8000); shot('14-no-net-first-time'); sh('svc wifi enable'); sh('svc data enable');
+  sh('am force-stop ' + PKG); sh('pm clear ' + PKG); await home(); await zz(8000); shot('14-no-net-first-time'); sh('svc wifi enable'); sh('svc data enable'); await attach().catch(() => { }); check('opens by itself when the net comes back', await until(() => js("typeof show==='function'"), 30000) === true);
+  /* the release file itself: no remote inspection there, so only that it installs, opens and stays open */
+  if (fs.existsSync('rel/app.apk')) {
+    const R = 'com.nrg.badalak.trial'; await zz(8000); note('release install', adb('install', '-r', 'rel/app.apk').split('\n').pop());
+    note('release start', adb('shell', 'am', 'start', '-W', '-n', R + '/com.nrg.badalak.MainActivity').replace(/\n/g, ' ')); await zz(12000); shot('15-release'); check('release file opens and stays open', top().includes(R + '/'), top());
+    sh('input keyevent 3'); await zz(500); adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'shared-to-release', '-n', R + '/com.nrg.badalak.MainActivity'); await zz(8000); shot('16-release-shared'); check('release file has no remote inspection', !new RegExp('webview_devtools_remote_' + sh('pidof ' + R)).test(sh('cat /proc/net/unix')));
+    check('release file did not crash', !adb('logcat', '-d', '-b', 'crash').includes(R + ','));
+  }
 
   }
   const crash = adb('logcat', '-d', '-b', 'crash'); check('no crash', !crash.includes(PKG), crash.slice(0, 600)); fs.writeFileSync('out/logcat.txt', adb('logcat', '-d', '-t', '3000'));

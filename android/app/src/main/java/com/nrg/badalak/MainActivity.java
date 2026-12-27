@@ -16,6 +16,9 @@ import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.drawable.Icon;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -86,6 +89,7 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private WebView web;
     private View noNet;
+    private ConnectivityManager.NetworkCallback netBack; private int autoTries;
     private Speech speech;
     private JavaScriptReplyProxy page;
 
@@ -121,7 +125,7 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }
 
     @Override protected void onDestroy() {
-        speech.close();
+        speech.close(); netOff();
         if (web != null) { root.removeView(web); web.destroy(); web = null; }
         super.onDestroy();
     }
@@ -145,7 +149,7 @@ public class MainActivity extends Activity {
 
     private void makeWeb() {
         web = new WebView(this);
-        web.setBackgroundColor(getColor(R.color.canvas));
+        web.setBackgroundColor(getColor(R.color.ink)); // same as the opening screen, so nothing white flashes
         root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -173,7 +177,7 @@ public class MainActivity extends Activity {
             });
             String cfg = "{ sr: " + speech.canListen() + " }";
             WebViewCompat.addDocumentStartJavaScript(web, asset("bridge.js").replaceFirst("/\\*CFG\\*/.*?/\\*CFG\\*/", cfg), mine);
-        } else Toast.makeText(this, R.string.old_webview, Toast.LENGTH_LONG).show();
+        } else new AlertDialog.Builder(this).setMessage(R.string.old_webview).setPositiveButton(R.string.ok, null).show(); // the page opens, but hears nothing until the page view is updated
     }
 
     private class Client extends WebViewClient {
@@ -514,9 +518,17 @@ public class MainActivity extends Activity {
         TextView icon = new TextView(this); icon.setText("📶"); icon.setTextSize(56); icon.setGravity(Gravity.CENTER); l.addView(icon);
         TextView t = new TextView(this); t.setText(R.string.no_net); t.setTextColor(Color.WHITE); t.setTextSize(22); t.setGravity(Gravity.CENTER); t.setPadding(0, px(16), 0, px(24)); l.addView(t);
         Button b = new Button(this); b.setText("🔄 " + getString(R.string.retry)); b.setTextSize(20); b.setAllCaps(false); b.setMinHeight(px(60)); b.setPadding(px(28), 0, px(28), 0);
-        b.setOnClickListener(v -> { root.removeView(noNet); noNet = null; web.loadUrl(BASE); }); l.addView(b);
+        b.setOnClickListener(v -> again()); l.addView(b);
         noNet = l; root.addView(l, new FrameLayout.LayoutParams(-1, -1));
+        // and by itself when the net comes back
+        ConnectivityManager cm = getSystemService(ConnectivityManager.class);
+        netBack = new ConnectivityManager.NetworkCallback() {
+            @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) { if (c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) ui.post(() -> { if (noNet != null && ++autoTries <= 3) again(); }); }
+        };
+        cm.registerDefaultNetworkCallback(netBack);
     }
+    private void again() { if (noNet != null) root.removeView(noNet); noNet = null; netOff(); if (web != null) web.loadUrl(BASE); }
+    private void netOff() { if (netBack != null) { getSystemService(ConnectivityManager.class).unregisterNetworkCallback(netBack); netBack = null; } }
 
     private String asset(String n) {
         try (InputStream in = getAssets().open(n)) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[8192]; int k; while ((k = in.read(b)) > 0) o.write(b, 0, k); return new String(o.toByteArray(), StandardCharsets.UTF_8); }

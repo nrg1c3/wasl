@@ -23,7 +23,6 @@
   /* ---- speech to text: the phone's own service, the one Chrome uses ----
      Android's page view shows a webkitSpeechRecognition of its own that never hears anything (seen in versions 113 and 133), so it is
      always replaced; with no service on the phone it is taken away, and the page then listens through Badalak's server as usual.
-     Android's page view has a webkitSpeechRecognition of its own that hears nothing (seen in versions 113 and 133), so it is always replaced.
      Same behaviour as Chrome on Android: in continuous mode the growing text comes as final results. */
   def(window, 'webkitSpeechRecognition', undefined); def(window, 'SpeechRecognition', undefined);
   if (CFG.sr) {
