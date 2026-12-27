@@ -126,6 +126,7 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }
 
     @Override protected void onStart() { super.onStart(); speech.beep.shown(true); }
+    @Override protected void onPause() { speech.beep.back(); super.onPause(); } // at once, not when the leaving animation ends
     @Override protected void onStop() { speech.beep.shown(false); super.onStop(); }
 
     @Override protected void onDestroy() {
