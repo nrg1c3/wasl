@@ -1414,6 +1414,26 @@ async function pastWelcome(page) {
   }
   });
 
+  await sect('places map («أماكن بدالك»)', async () => {
+  for (const lang of ['ar', 'en']) {
+    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    await page.addInitScript(l => { try { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_ui', JSON.stringify(l)); } catch (e) {} }, lang);
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    const pill = await page.evaluate(() => { const r = bplGo.getBoundingClientRect(); return { t: bplGo.textContent.trim(), h: r.height, ov: document.documentElement.scrollWidth - innerWidth }; });
+    pill.t === (lang === 'en' ? 'Badalak places' : 'أماكن بدالك') && pill.h >= 48 && pill.ov <= 0 ? pass('places', lang + ': the button is on the home screen') : fail('places', lang + ' button: ' + JSON.stringify(pill));
+    await page.click('#bplGo'); await page.waitForTimeout(500);
+    const list = await page.evaluate(() => ({ on: document.querySelector('.screen.on').id, rows: document.querySelectorAll('.bplrow').length, off: !bplOff.classList.contains('hidden'), ar: /[\u0621-\u064A]/.test(bpl.innerText), small: [...document.querySelectorAll('#bpl button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 48).length }));
+    list.on === 'bpl' && list.rows === 6 && list.off && !list.small && !(lang === 'en' && list.ar) ? pass('places', lang + ': six places, and without the map the list still works') : fail('places', lang + ' list: ' + JSON.stringify(list));
+    // every place: name, address, its state and the route; a place that has not started never reads as available
+    const all = await page.evaluate(() => BPL.map(p => { bplPick(p.id); const t = document.getElementById('bplBox').innerText, u = new URL(document.getElementById('bplWay').href); return { id: p.id, ok: t.includes(tr(p.n)) && t.includes(tr(p.b)) && t.includes(tr(p.a)) && t.includes(tr(p.on ? 'متاح الآن' : 'قريبًا')) && t.includes(tr(p.on ? 'متاح الآن' : 'قريبًا')) === !t.includes(tr(p.on ? 'قريبًا' : 'متاح الآن')), way: u.host === 'www.google.com' && u.pathname === '/maps/dir/' && !!u.searchParams.get('destination') && (p.g ? u.searchParams.get('destination_place_id') === p.g : u.searchParams.get('destination') === p.ll.join(',')), ar: /[\u0621-\u064A]/.test(t), hs: document.documentElement.scrollWidth - innerWidth }; }));
+    all.every(x => x.ok && x.way && x.hs <= 0 && !(lang === 'en' && x.ar)) ? pass('places', lang + ': each place shows its name, address, state and route') : fail('places', lang + ' place: ' + JSON.stringify(all.filter(x => !x.ok || !x.way || x.hs > 0 || (lang === 'en' && x.ar))));
+    await page.click('#bplBack'); const back1 = await page.evaluate(() => document.querySelectorAll('.bplrow').length); await page.click('#bplBack');
+    back1 === 6 && await page.evaluate(() => document.querySelector('.screen.on').id) === 'home' ? pass('places', lang + ': back goes to the list, then home') : fail('places', lang + ': back is wrong');
+    if (page.errs.length) fail('places', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
+  });
+
   await browser.close(); srv.close();
   console.log(failures ? `\n${failures} problem(s) found.` : '\nAll good.');
   process.exit(failures ? 1 : 0);

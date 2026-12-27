@@ -415,6 +415,27 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #cpSt{display:flex;align-items:center;gap:8px;min-height:26px;font-size:16px;font-weight:700;color:#4A5962}#cpSt button{border:0;background:none;padding:0;min-height:48px;font:inherit;color:#8F2E08;text-decoration:underline;text-align:start}
 #cpStop{min-height:66px;font-size:23px;background:#C5281C;color:#fff;border:0;border-radius:22px;font-weight:800;width:100%}#capt .mrow .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-size:18px;padding:0 10px}#capt .mrow .btn svg{width:22px;height:22px;flex-shrink:0}#capt .mrow.hidden{display:none}
 /* «رسائل» screens: the same white look as the call screen */
+/* «أماكن بدالك»: the places on a map (his ask, 27 Dec 2026). Home: a white button on the counter card, so no card moves. */
+#homeMain .hbig[data-g="shop"]{grid-row:1}
+.bplgo{grid-column:1/-1;grid-row:1;align-self:start;justify-self:end;z-index:1;margin:12px;min-height:48px;display:flex;align-items:center;gap:6px;border:0;border-radius:24px;padding:0 16px 0 14px;background:#fff;color:#1C6F7C;font-family:inherit;font-size:17px;font-weight:800;line-height:1.2;box-shadow:0 4px 12px rgba(19,38,47,.22)}
+.bplgo svg{width:24px;height:24px;stroke:#E4602A;flex-shrink:0}
+#bpl{background:#fff}#bpl .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#bpl .top .back{background:#F2F4F5;color:var(--ink)}
+.bplmap{position:relative;flex:1 1 0;min-height:170px;background:#E9EEF0;z-index:0}.bplmap .leaflet-bottom{bottom:22px}.bplmap .leaflet-control-attribution{font-size:12px}#bpl .bplmap .leaflet-bar a{width:48px;height:48px;line-height:48px;font-size:24px}
+.bploff{position:absolute;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#E9EEF0;color:var(--ink);font-size:18px;font-weight:700}.bploff.hidden{display:none}.bploff svg{width:44px;height:44px}
+.bplpin{position:relative;width:48px;height:58px;filter:drop-shadow(0 4px 5px rgba(19,38,47,.4))}.bplpin svg{display:block;width:48px;height:58px}.bplpin i{position:absolute;top:-6px;inset-inline-end:-8px;min-width:24px;height:24px;border-radius:12px;padding:0 5px;background:#fff;border:2px solid #13262F;color:#13262F;font:800 14px/20px Cairo,sans-serif;text-align:center}
+.bplpin .st{position:absolute;bottom:4px;right:-6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:#8F4612;color:#fff}.bplpin .st svg{width:15px;height:15px}.bplpin.on .st{background:#1F7A4D}
+.bplpin.sel{transform:scale(1.22);transform-origin:50% 100%}.leaflet-marker-icon.bplm{background:none;border:0}
+.bplbox{flex:0 0 auto;max-height:56%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;margin-top:-16px;z-index:1;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(19,38,47,.14);display:flex;flex-direction:column;gap:10px}
+.bplhint{margin:0;font-size:17px;font-weight:700;color:var(--mute);text-align:center}
+.bplrow{flex-shrink:0;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);padding:10px 12px;font-family:inherit;text-align:start}
+.bplic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#E4EAEC;color:#13262F}.bplic.pharm{background:#E1EFF1;color:#1F6F80}.bplic svg{width:27px;height:27px}
+.bplrow .n,.bplcard .n{flex:1;min-width:0}.bplrow b{display:block;font-size:18px;font-weight:800;line-height:1.3}.bplrow small{display:block;font-size:16.5px;font-weight:700;color:var(--mute);line-height:1.4}
+.bplst{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;border-radius:14px;padding:4px 10px;font-size:15px;font-weight:800;background:var(--orl);color:#7A3A0E}.bplst svg{width:17px;height:17px}.bplst.on{background:#DDF1E6;color:#175E3B}
+.bplcard{display:flex;align-items:center;gap:12px}.bplcard b{display:block;font-size:22px;font-weight:800;line-height:1.3;color:var(--ink)}.bplcard small{display:block;font-size:16px;font-weight:700;color:var(--mute)}
+.bplad{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:600;line-height:1.5;color:var(--ink)}.bplad svg{width:24px;height:24px;flex-shrink:0;margin-top:2px;stroke:#E4602A}
+.bplwhy{margin:0;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#7A3A0E}.bplwhy.on{color:#175E3B}.bplwhy svg{width:24px;height:24px;flex-shrink:0}
+.bplway{flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:18px;background:#13262F;color:#fff;text-decoration:none;font-size:20px;font-weight:800;line-height:1.2}.bplway svg{width:28px;height:28px;flex-shrink:0}.bplway small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.bplall{min-height:48px;border:0;border-radius:16px;background:#F2F4F5;color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;flex-shrink:0}
 #audio,#write{background:#fff}#audio .top,#write .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 #EDEFF0}#audio .top .back,#write .top .back{background:#F2F4F5;color:var(--ink)}
 #audio .cbody,#write .cbody{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
 .mcol{display:flex;flex-direction:column;gap:12px}.mcol.hidden{display:none}.mlab,#write .field label{font-size:18px;font-weight:800;color:var(--ink)}
@@ -1054,6 +1075,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <section id="audio" class="screen" aria-label="ترجمة الصوت إلى نص"></section>
 <section id="write" class="screen" aria-label="اكتب لي رسالة"></section>
 <section id="capt" class="screen" aria-label="كتابة فورية"></section>
+<section id="bpl" class="screen" aria-label="أماكن بدالك"></section>
 <section id="hunt" class="screen" aria-label="ابحث لي"></section>
 <section id="rcv" class="screen" aria-label="استقبل مكالمات"></section>
 <section id="trial" class="screen" aria-label="مكالمة تجربة"></section>
@@ -3892,6 +3914,11 @@ function riKey(t){t=String(t||'');
 function optIc(t){return `<span class="ri">${svgI(riKey(t))}</span>`}
 [['tWrite','pen'],['tSign','hand'],['tPay','money'],['tMap','pin'],['tEnd','x'],['fSign','hand'],['fFlip','flip']].forEach(([id,k])=>$(id)&&$(id).insertAdjacentHTML('afterbegin',svgI(k)));
 /* home: ready situations for «اتكلم بدالي», then the other tools. Each starts in one tap. */
+/* «أماكن بدالك» (its code is in its own block near the end) */
+Object.assign(EN,{'أماكن بدالك':'Badalak places','اضغط على علامة بدالك لترى المكان':'Tap a Badalak mark to see the place','بدالك لم يبدأ هنا بعد':'Badalak has not started here yet','بدالك يعمل هنا الآن':'Badalak works here now','متاح الآن':'Open now with Badalak','افتح الطريق':'Show me the way','في خرائط جوجل':'in Google Maps','كل الأماكن':'All places','الخريطة تحتاج إلى إنترنت':'The map needs internet','حاول مرة أخرى':'Try again','{n} أماكن هنا. اضغط للتكبير':'{n} places here. Tap to zoom in',
+ 'بساطة':'Basata','صيدليات الشريف':'El Sherif Pharmacies','فرع المقطم':'Mokattam','فرع صفط اللبن':'Saft El Laban','فرع حلوان':'Helwan','فرع طنطا':'Tanta','فرع النافورة':'El Nafoura','فرع شارع 17':'Street 17',
+ 'محل 1، قطعة 9116، شارع 9، الهضبة العليا. بجوار أسواق العثيم':'Shop 1, Plot 9116, Street 9, Upper Plateau. Next to Othaim Markets','1 شارع محمود عبد الله، من شارع التحرير. بجوار بيم':'1 Mahmoud Abdallah St., off El Tahrir St. Next to the BIM store','155 شارع رياض، مع شارع شريف. بجوار فرع WE':'155 Riad St., corner of Sherif St. Next to the WE branch','سبرباي، أمام موقف طنطا. بجوار مسجد المنسي':'Sabarbay, opposite the Tanta bus station. Next to El Mansy Mosque','قطعة 245، شارع المقطم، ميدان النافورة، المقطم':'Plot 245, El Mokattam St., El Nafoura Square, Mokattam','شارع 17، المقطم':'Street 17, Mokattam'});
+if(!EN['قريبًا'])EN['قريبًا']='Coming soon';
 const SIT=[
  {k:'pill',l:'صيدلية',c:'#1F6F80',t:'#E1EFF1',ph:1},
  {k:'steth',l:'حجز طبيب',c:'#2E7D5B',t:'#E3F1EA',doc:1},
@@ -3912,7 +3939,7 @@ const sitBtn=(x,i)=>`<button data-i="${i}" style="--c:${x.c||'#fff'};--t:${x.t||
 const hBig=(g,k,c,l,sub)=>`<button class="hbig" data-g="${g}" style="--hb:${c[0]};--h1:${c[0]};--h2:${c[1]};--hs:${c[2]}"><span class="hbg" aria-hidden="true">${svgI(k)}</span><span class="si">${svgI(k)}</span><span class="tx"><b>${tr(l)}</b><small>${tr(sub)}</small></span></button>`;
 const HNV=['#1F3D4B','#13262F','rgba(19,38,47,.45)'],HTL=['#2A9AAA','#1C6F7C','rgba(28,111,124,.45)'],HGR=['#3BA776','#23835A','rgba(35,131,90,.45)'],HOR=['#F07B3F','#D94F1C','rgba(217,79,28,.5)'],HPU=['#8C7BD8','#6553B8','rgba(101,83,184,.45)'];
 const gHead=t=>`<div class="ghead"><button class="hback">${tr('→ رجوع')}</button><b>${tr(t)}</b></div>`;
-$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('shop','qr',HTL,'بدالك على الكاونتر','اعرض الكود للموظف وتواصل كتابةً')+hBig('face','deaf',HOR,'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',HNV,'مكالمات','بدالك يتصل ويرد عنك')+hBig('msg','msg',HGR,'رسائل','الصوت إلى نص، واكتب لي رسالة')+`</div>`+
+$('picHome').innerHTML=`<div class="hgo" id="homeMain">`+hBig('shop','qr',HTL,'بدالك على الكاونتر','اعرض الكود للموظف وتواصل كتابةً')+`<button type="button" class="bplgo" id="bplGo">${svgI('pin')}<span>${tr('أماكن بدالك')}</span></button>`+hBig('face','deaf',HOR,'وجهًا لوجه','صيدلية، كاشير، طبيب، أي مكان')+hBig('call','phone',HNV,'مكالمات','بدالك يتصل ويرد عنك')+hBig('msg','msg',HGR,'رسائل','الصوت إلى نص، واكتب لي رسالة')+`</div>`+
  `<div class="hgrp hidden" id="grpCall">${gHead('مكالمات')}<div class="hdoors">`+hBig('out','phone',HNV,'إجراء مكالمة','بدالك يتصل ويتكلم عنك')+hBig('in','phonein',HTL,'استقبال مكالمة','بدالك يرد عنك')+`</div></div>`+
  `<div class="hgrp hidden" id="grpMsg">${gHead('رسائل')}<div class="hdoors">`+hBig('aud','voice',HPU,'ترجمة الصوت إلى نص','رسالة صوتية أو فيديو قصير')+hBig('wrt','pen',HGR,'اكتب لي رسالة','واتساب أو إيميل، وأشرح لك أي رسالة')+`</div></div>`+
  `<div class="hgrp hidden" id="grpIn">${gHead('استقبال مكالمة')}`+
@@ -5518,6 +5545,54 @@ addEventListener('load',()=>setTimeout(()=>{try{if(new URLSearchParams(location.
  if(scr==='talk'){const f={pharm:window.openPharm||(typeof openPharm==='function'&&openPharm),taxi:typeof openTaxi==='function'&&openTaxi,doc:typeof openDoctor==='function'&&openDoctor,bank:typeof openBank==='function'&&openBank,places:typeof openPlaces==='function'&&openPlaces}[op];if(f)f();return}
  const btn={me:'openMe',mytasks:'openTasks',alerts:'openAlerts'}[scr];if(btn&&document.getElementById(btn))document.getElementById(btn).click();
  else if(scr==='free'&&typeof openFreeScreen==='function')openFreeScreen()}catch(e){}},50));
+</script>
+<script>
+/* ===== «أماكن بدالك» (Mohamed, 27 Dec 2026): a map with Badalak's mark on each place; a tap shows the name, the address and the route in Google Maps.
+   ll: only points that were checked (see the PR); a place whose point is not known is left out, never guessed.
+   on:1 only when a Deaf customer can really use Badalak there today (sticker up, staff know it). Until then the place says «قريبًا». */
+const BPL=[
+ {id:'basata-mokattam',k:'pay',n:'بساطة',b:'فرع المقطم',a:'محل 1، قطعة 9116، شارع 9، الهضبة العليا. بجوار أسواق العثيم',ll:[30.0132753,31.3253342],on:0},
+ {id:'basata-saft',k:'pay',n:'بساطة',b:'فرع صفط اللبن',a:'1 شارع محمود عبد الله، من شارع التحرير. بجوار بيم',ll:[30.0299357,31.1795409],on:0},
+ {id:'basata-helwan',k:'pay',n:'بساطة',b:'فرع حلوان',a:'155 شارع رياض، مع شارع شريف. بجوار فرع WE',ll:[29.8498265,31.3367286],on:0},
+ {id:'basata-tanta',k:'pay',n:'بساطة',b:'فرع طنطا',a:'سبرباي، أمام موقف طنطا. بجوار مسجد المنسي',ll:[30.8230199,31.0083338],on:0},
+ {id:'sherif-nafoura',k:'pharm',n:'صيدليات الشريف',b:'فرع النافورة',a:'قطعة 245، شارع المقطم، ميدان النافورة، المقطم',ll:[30.0119688,31.2908689],g:'ChIJASCk9L05WBQR1lUaHOno1mQ',on:0},
+ {id:'sherif-17',k:'pharm',n:'صيدليات الشريف',b:'فرع شارع 17',a:'شارع 17، المقطم',ll:[30.0160263,31.2909937],g:'ChIJIZj3TwA5WBQRCuEYfHcWVcI',on:0}];
+IC.bpay='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>';IC.bway='<path d="M21 3L3 10.5l7.5 3L13.5 21z"/>';
+let bplM=null,bplMk=[],bplSel=null;
+const bplPin=(p,n)=>`<div class="bplpin${p&&p.on?' on':''}${p&&bplSel===p.id?' sel':''}"><svg viewBox="0 0 48 58" aria-hidden="true"><path d="M24 57C20 49 2 41 2 23a22 22 0 0 1 44 0c0 18-18 26-22 34z" fill="#13262F" stroke="#fff" stroke-width="2.5"/><g transform="translate(6.5 5.5) scale(.29)"><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></g></svg>${n?`<i>${n}</i>`:`<span class="st">${svgI(p.on?'ok':'clock')}</span>`}</div>`;
+const bplSt=p=>`<span class="bplst${p.on?' on':''}">${svgI(p.on?'ok':'clock')}${esc(tr(p.on?'متاح الآن':'قريبًا'))}</span>`;
+const bplIc=p=>`<span class="bplic${p.k==='pharm'?' pharm':''}">${svgI(p.k==='pharm'?'pill':'bpay')}</span>`;
+const bplWay=p=>'https://www.google.com/maps/dir/?api=1&destination='+(p.g?encodeURIComponent(p.n+' المقطم')+'&destination_place_id='+p.g:p.ll.join(','));
+function bplBox(){const p=BPL.find(x=>x.id===bplSel),b=$('bplBox');
+ if(!p){b.innerHTML=`<p class="bplhint">${esc(tr('اضغط على علامة بدالك لترى المكان'))}</p>`+BPL.map(x=>`<button type="button" class="bplrow" data-id="${x.id}">${bplIc(x)}<span class="n"><b>${esc(tr(x.n))}</b><small>${esc(tr(x.b))}</small></span>${bplSt(x)}</button>`).join('');
+  b.querySelectorAll('.bplrow').forEach(r=>r.onclick=()=>{buzz([30]);bplPick(r.dataset.id)})}
+ else{b.innerHTML=`<div class="bplcard" tabindex="-1">${bplIc(p)}<span class="n"><b>${esc(tr(p.n))}</b><small>${esc(tr(p.b))}</small></span>${bplSt(p)}</div><p class="bplad">${svgI('pin')}<span>${esc(tr(p.a))}</span></p><p class="bplwhy${p.on?' on':''}">${svgI(p.on?'ok':'clock')}<span>${esc(tr(p.on?'بدالك يعمل هنا الآن':'بدالك لم يبدأ هنا بعد'))}</span></p>
+<a class="bplway" id="bplWay" href="${esc(bplWay(p))}" target="_blank" rel="noopener">${svgI('bway')}<span>${esc(tr('افتح الطريق'))}<small>${esc(tr('في خرائط جوجل'))}</small></span></a><button type="button" class="bplall" id="bplAll">${esc(tr('كل الأماكن'))}</button>`;
+  $('bplAll').onclick=()=>{buzz([30]);bplPick(null)};b.querySelector('.bplcard').focus({preventScroll:true})}
+ b.scrollTop=0;if(bplM)bplM.invalidateSize({pan:false})}
+function bplPick(id){bplSel=id;bplBox();if(!bplM)return;const p=BPL.find(x=>x.id===id);if(p)bplM.setView(p.ll,16,{animate:false});else bplFit();bplDraw()}
+/* first view: Cairo and Giza, where most places are; Tanta is one tap away in the list */
+function bplFit(){const c=BPL[0].ll,near=BPL.filter(p=>Math.abs(p.ll[0]-c[0])<.4&&Math.abs(p.ll[1]-c[1])<.4);bplM.fitBounds(near.map(p=>p.ll),{paddingTopLeft:[34,64],paddingBottomRight:[34,34],maxZoom:15,animate:false})}
+/* marks that would cover each other at this zoom show as one mark with a number; a tap zooms in until they part */
+function bplDraw(){const L=window.L;if(!bplM||!L)return;bplMk.forEach(m=>m.remove());bplMk=[];const gs=[];
+ BPL.forEach(p=>{const q=bplM.project(p.ll),g=gs.find(x=>Math.abs(x.q.x-q.x)<46&&Math.abs(x.q.y-q.y)<54);if(g)g.p.push(p);else gs.push({q,p:[p]})});
+ gs.forEach(g=>{const one=g.p.length===1,p=g.p[0],name=one?tr(p.n)+', '+tr(p.b)+', '+tr(p.on?'متاح الآن':'قريبًا'):tr('{n} أماكن هنا. اضغط للتكبير',{n:g.p.length});
+  const ll=one?p.ll:L.latLngBounds(g.p.map(x=>x.ll)).getCenter();
+  const m=L.marker(ll,{icon:L.divIcon({className:'bplm',html:bplPin(p,one?0:g.p.length),iconSize:[48,58],iconAnchor:[24,58]}),title:name,alt:name,zIndexOffset:one&&bplSel===p.id?1000:0}).addTo(bplM);
+  const el=m.getElement();if(el)el.setAttribute('aria-label',name);
+  m.on('click',()=>{buzz([30]);if(one)bplPick(p.id);else bplM.fitBounds(g.p.map(x=>x.ll),{padding:[70,70],maxZoom:17,animate:false})});bplMk.push(m)})}
+async function bplMap(){const off=$('bplOff');off.classList.add('hidden');
+ if(bplM){bplM.invalidateSize({pan:false});return}
+ let L;try{if(navigator.onLine===false)throw 0;L=await loadLeaflet()}catch(e){off.classList.remove('hidden');return}
+ if(bplM||!$('bpl').classList.contains('on'))return;
+ bplM=L.map('bplMap',{zoomControl:false,attributionControl:true});bplM.attributionControl.setPrefix(false);L.control.zoom({position:UI==='en'?'topright':'topleft'}).addTo(bplM);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(bplM);
+ bplM.on('zoomend',bplDraw);const p=BPL.find(x=>x.id===bplSel);if(p)bplM.setView(p.ll,16);else bplFit();bplDraw()}
+function bplOpen(){if(!$('bplBox')){$('bpl').setAttribute('aria-label',tr('أماكن بدالك'));
+  $('bpl').innerHTML=mTop('bplBack','أماكن بدالك')+`<div class="bplmap"><div id="bplMap" dir="ltr" style="position:absolute;inset:0"></div><div class="bploff hidden" id="bplOff" role="status">${svgI('pin')}<span>${esc(tr('الخريطة تحتاج إلى إنترنت'))}</span><button type="button" class="bplall" id="bplTry" style="padding:0 20px;background:#fff">${esc(tr('حاول مرة أخرى'))}</button></div></div><div class="bplbox" id="bplBox"></div>`;
+  $('bplBack').onclick=()=>{if(bplSel){bplPick(null);return}show('home')};$('bplTry').onclick=()=>{buzz([30]);bplMap()}}
+ bplSel=null;bplBox();show('bpl');if(bplM)bplFit();bplMap()}
+$('bplGo').onclick=gated(bplOpen);
 </script>
 <script>
 /* ===== Judges' trial mode (picture 6, Mohamed 17 Dec 2026). Link ?trial=1 turns it on for this phone, ?trial=0 off.
