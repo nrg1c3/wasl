@@ -1476,6 +1476,25 @@ async function pastWelcome(page) {
   }
   });
 
+  /* health permission: a saved allergy is told to the other person only after «yes» on this phone; the fixed code decides, not the AI's answer */
+  await sect('health', async () => {
+  for (const viewport of PHONES) for (const answer of ['none', 'yes', 'no']) {
+    const { ctx, page } = await newPage(browser, viewport, base);
+    await page.addInitScript(() => { localStorage.setItem('wasl_welcome', 'true'); localStorage.setItem('wasl_consent2', 'true'); localStorage.setItem('wasl_profile', JSON.stringify({ name: 'سارة', sex: 'f', allergies: 'البنسلين' })); });
+    await page.route('**/wasl-agent*', r => { const b = r.request().postDataJSON() || {}; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ action: 'speak', say: (b.event || {}).type === 'start' ? 'سارة عايزة دوا لو سمحت.' : 'سارة عندها حساسية من البنسلين، ممكن بديل؟', question: '', options: [], cards: [], summary: '', step: { n: 1, total: 3 } }) }); });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(500); await pastWelcome(page);
+    await page.evaluate(() => { window.said = []; speak = async (t, d) => { said.push(t); setTimeout(() => d && d(), 20); }; micOk = async () => true; startListening = stopListening = haltListening = prefetchFillers = playFiller = () => {}; document.getElementById('goal').value = 'عايزة دوا من الصيدلية'; document.getElementById('startTask').click(); });
+    await page.waitForTimeout(500); await page.evaluate(() => { heardBuf = 'موجود أوجمنتين'; flushHeard(); }); await page.waitForTimeout(1200);
+    const q = await page.evaluate(() => ({ up: !document.getElementById('tDecide').classList.contains('hidden'), q: document.getElementById('tQ').textContent, foot: document.querySelector('.tfoot').getBoundingClientRect().top, b: [...document.querySelectorAll('#tOpts button')].map(x => x.getBoundingClientRect().bottom), hs: document.documentElement.scrollWidth - innerWidth }));
+    if (answer !== 'none') await page.locator('#tOpts button').nth(answer === 'yes' ? 0 : 1).click(); else await page.evaluate(() => { heardBuf = 'يا فندم؟'; flushHeard(); });
+    await page.waitForTimeout(500);
+    const told = await page.evaluate(() => said.filter(x => /حساسي|بنسلين/.test(x)).length), w = `${viewport.width}x${viewport.height} ${answer}`;
+    q.up && /هل أقول للصيدلي/.test(q.q) && q.b.length === 2 && q.b.every(b => b <= q.foot) && q.hs <= 0 && told === (answer === 'yes' ? 1 : 0) ? pass('health', w + ': asked on the phone, told ' + told + ' time(s)') : fail('health', w + ': ' + JSON.stringify({ q, told }));
+    if (page.errs.length) fail('health', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
+  });
+
   await browser.close(); srv.close();
   console.log(failures ? `\n${failures} problem(s) found.` : '\nAll good.');
   process.exit(failures ? 1 : 0);
