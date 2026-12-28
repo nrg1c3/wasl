@@ -84,41 +84,41 @@ td.n,th.n{text-align:end}
 </header>
 <main>
 <div class="seg" role="group" aria-label="الفترة">
-<button type="button" data-p="this" aria-pressed="true">الشهر ده</button>
-<button type="button" data-p="last" aria-pressed="false">الشهر اللي فات</button>
-<button type="button" data-p="q" aria-pressed="false">آخر 3 شهور</button>
+<button type="button" data-p="this" aria-pressed="true">هذا الشهر</button>
+<button type="button" data-p="last" aria-pressed="false">الشهر الماضي</button>
+<button type="button" data-p="q" aria-pressed="false">آخر 3 أشهر</button>
 </div>
 
-<section id="vMsg" class="card msg hidden" aria-live="polite"><div class="ic" id="msgIc">⏳</div><p id="msgTxt">بيجيب الأرقام...</p><button class="btn hidden" id="retry" type="button">🔄 جرّب تاني</button></section>
+<section id="vMsg" class="card msg hidden" aria-live="polite"><div class="ic" id="msgIc">⏳</div><p id="msgTxt">جارٍ تحميل الأرقام...</p><button class="btn hidden" id="retry" type="button">🔄 حاول مرة أخرى</button></section>
 
 <div id="vData" class="hidden" style="display:flex;flex-direction:column;gap:14px">
-<div class="demo hidden" id="demo">🧪 مثال بأرقام وأسامي مش حقيقية، عشان تشوف شكل الصفحة. لسه مفيش أماكن مشتركة.</div>
+<div class="demo hidden" id="demo">🧪 مثال بأرقام وأسماء غير حقيقية، لترى شكل الصفحة. لا توجد أماكن مشتركة بعد.</div>
 <span class="badge" id="badgeW">🤟 <span id="badge">مكان صديق للصم</span></span>
 
 <section class="card hero" id="hero">
 <div class="ic" aria-hidden="true">✅</div>
-<div><div class="n" id="nDone">0</div><div class="l">مهمة خلصت لعملاء صم</div><p class="note" id="period"></p></div>
+<div><div class="n" id="nDone">0</div><div class="l">مهمة انتهت لعملاء صم</div><p class="note" id="period"></p></div>
 </section>
-<section class="card hidden" id="few"><p class="note">🔒 لسه الزيارات أقل من 5 في الفترة دي. الأرقام بتظهر لما تبقى 5 أو أكتر، عشان محدش يقدر يعرف عميل بعينه.</p></section>
+<section class="card hidden" id="few"><p class="note">🔒 الزيارات في هذه الفترة أقل من 5 حتى الآن. تظهر الأرقام عندما تصبح 5 أو أكثر، حتى لا يستطيع أحد معرفة عميل بعينه.</p></section>
 
 <section class="card rate" id="rate">
 <b id="rateTxt"></b>
 <div class="bar" role="img" id="rateBar"><i id="rateFill"></i></div>
-<p class="note">من العملاء اللي جاوبوا على «مهمتك خلصت؟» في آخر المحادثة.</p>
+<p class="note">من العملاء الذين أجابوا عن سؤال «هل انتهت مهمتك؟» في آخر المحادثة.</p>
 </section>
 
 <div class="kpis" id="kpis">
-<div><i aria-hidden="true">🔳</i><b id="kSes">0</b><small>مرة عميل أصم فتح الكود</small></div>
-<div><i aria-hidden="true">🧑‍💼</i><b id="kJoin">0</b><small>مرة الموظف ردّ عليه</small></div>
-<div><i aria-hidden="true">❌</i><b id="kNo">0</b><small>مهمة ما خلصتش</small></div>
+<div><i aria-hidden="true">🔳</i><b id="kSes">0</b><small>مرة فتح عميل أصم الكود</small></div>
+<div><i aria-hidden="true">🧑‍💼</i><b id="kJoin">0</b><small>مرة ردّ عليه الموظف</small></div>
+<div><i aria-hidden="true">❌</i><b id="kNo">0</b><small>مهمة لم تنتهِ</small></div>
 </div>
 
 <section class="card">
-<h2 id="chT">المصالح اللي خلصت كل يوم</h2>
+<h2 id="chT">المهام التي انتهت كل يوم</h2>
 <div class="chart" id="chart" role="group" aria-labelledby="chT"></div>
 <div class="axis"><span id="axR"></span><span id="axL"></span></div>
-<div class="read" id="read" aria-live="polite">دوس على أي عمود تشوف أرقام اليوم ده.</div>
-<details class="noprint-open"><summary>📋 الأرقام بالأيام</summary><table><thead><tr><th>اليوم</th><th class="n">زيارات</th><th class="n">خلصت</th></tr></thead><tbody id="dayRows"></tbody></table></details>
+<div class="read" id="read" aria-live="polite">اضغط على أي عمود لترى أرقام ذلك اليوم.</div>
+<details class="noprint-open"><summary>📋 الأرقام بالأيام</summary><table><thead><tr><th>اليوم</th><th class="n">زيارات</th><th class="n">انتهت</th></tr></thead><tbody id="dayRows"></tbody></table></details>
 </section>
 
 <section class="card">
@@ -127,7 +127,7 @@ td.n,th.n{text-align:end}
 </section>
 
 <button class="btn ghost noprint" id="print" type="button">🖨️ اطبع أو احفظ PDF</button>
-<p class="foot">أرقام إجمالية بس، من غير أي بيانات عن أي شخص: لا أسماء ولا أرقام ولا كلام من المحادثات.<br>أي يوم أو فرع فيه أقل من 5 زيارات أرقامه مستخبية.<br><span id="upd"></span><br><a href="privacy.html#counter">سياسة الخصوصية</a></p>
+<p class="foot">أرقام إجمالية فقط، بدون أي بيانات عن أي شخص: لا أسماء ولا أرقام هواتف ولا كلام من المحادثات.<br>أي يوم أو فرع فيه أقل من 5 زيارات لا تظهر أرقامه.<br><span id="upd"></span><br><a href="privacy.html#counter">سياسة الخصوصية</a></p>
 </div>
 </main>
 <script>
@@ -143,51 +143,51 @@ const SP=m?m[1].toLowerCase():'',KEY=m?m[2].toLowerCase():'';
 const EN_P={"أرقام بدالك على الكاونتر":"Badalak at the counter: numbers",
 "بَدالَك":"Badalak",
 "الفترة":"Period",
-"الشهر ده":"This month",
-"الشهر اللي فات":"Last month",
-"آخر 3 شهور":"Last 3 months",
-"بيجيب الأرقام...":"Getting the numbers...",
-"🔄 جرّب تاني":"🔄 Try again",
-"🧪 مثال بأرقام وأسامي مش حقيقية، عشان تشوف شكل الصفحة. لسه مفيش أماكن مشتركة.":"🧪 An example with made-up numbers and names, to show what the page looks like. No places have joined yet.",
+"هذا الشهر":"This month",
+"الشهر الماضي":"Last month",
+"آخر 3 أشهر":"Last 3 months",
+"جارٍ تحميل الأرقام...":"Getting the numbers...",
+"🔄 حاول مرة أخرى":"🔄 Try again",
+"🧪 مثال بأرقام وأسماء غير حقيقية، لترى شكل الصفحة. لا توجد أماكن مشتركة بعد.":"🧪 An example with made-up numbers and names, to show what the page looks like. No places have joined yet.",
 "مكان صديق للصم":"Deaf-friendly place",
-"مهمة خلصت لعملاء صم":"tasks done for Deaf customers",
-"🔒 لسه الزيارات أقل من 5 في الفترة دي. الأرقام بتظهر لما تبقى 5 أو أكتر، عشان محدش يقدر يعرف عميل بعينه.":"🔒 There are fewer than 5 visits in this period. The numbers show from 5 visits up, so nobody can recognise a customer.",
-"من العملاء اللي جاوبوا على «مهمتك خلصت؟» في آخر المحادثة.":"Of the customers who answered \"Is your task done?\" at the end of the chat.",
-"مرة عميل أصم فتح الكود":"times a Deaf customer opened the code",
-"مرة الموظف ردّ عليه":"times staff answered",
-"مهمة ما خلصتش":"tasks not done",
-"المصالح اللي خلصت كل يوم":"Tasks done each day",
-"المصالح اللي خلصت كل أسبوع":"Tasks done each week",
-"دوس على أي عمود تشوف أرقام اليوم ده.":"Tap any bar to see that day's numbers.",
-"دوس على أي عمود تشوف أرقامه.":"Tap any bar to see its numbers.",
+"مهمة انتهت لعملاء صم":"tasks done for Deaf customers",
+"🔒 الزيارات في هذه الفترة أقل من 5 حتى الآن. تظهر الأرقام عندما تصبح 5 أو أكثر، حتى لا يستطيع أحد معرفة عميل بعينه.":"🔒 There are fewer than 5 visits in this period. The numbers show from 5 visits up, so nobody can recognise a customer.",
+"من العملاء الذين أجابوا عن سؤال «هل انتهت مهمتك؟» في آخر المحادثة.":"Of the customers who answered \"Is your task done?\" at the end of the chat.",
+"مرة فتح عميل أصم الكود":"times a Deaf customer opened the code",
+"مرة ردّ عليه الموظف":"times staff answered",
+"مهمة لم تنتهِ":"tasks not done",
+"المهام التي انتهت كل يوم":"Tasks done each day",
+"المهام التي انتهت كل أسبوع":"Tasks done each week",
+"اضغط على أي عمود لترى أرقام ذلك اليوم.":"Tap any bar to see that day's numbers.",
+"اضغط على أي عمود لترى أرقامه.":"Tap any bar to see its numbers.",
 "📋 الأرقام بالأيام":"📋 Numbers by day",
 "اليوم":"Day",
 "زيارات":"Visits",
-"خلصت":"Done",
+"انتهت":"Done",
 "الفروع":"Branches",
 "🖨️ اطبع أو احفظ PDF":"🖨️ Print or save as PDF",
-"أرقام إجمالية بس، من غير أي بيانات عن أي شخص: لا أسماء ولا أرقام ولا كلام من المحادثات.":"Totals only, with no data about any person: no names, no phone numbers and no words from the chats.",
-"أي يوم أو فرع فيه أقل من 5 زيارات أرقامه مستخبية.":"Any day or branch with fewer than 5 visits is hidden.",
+"أرقام إجمالية فقط، بدون أي بيانات عن أي شخص: لا أسماء ولا أرقام هواتف ولا كلام من المحادثات.":"Totals only, with no data about any person: no names, no phone numbers and no words from the chats.",
+"أي يوم أو فرع فيه أقل من 5 زيارات لا تظهر أرقامه.":"Any day or branch with fewer than 5 visits is hidden.",
 "سياسة الخصوصية":"Privacy policy",
-"اللينك ناقص. اطلب لينك الأرقام بتاعك من فريق بَدالَك.":"The link is not complete. Ask the Badalak team for your link.",
-"اللينك ده غلط أو اتلغى. اطلب لينك جديد من فريق بَدالَك.":"This link is wrong or was cancelled. Ask the Badalak team for a new one.",
-"فتحت الصفحة مرات كتير. جرّب تاني بعد ساعة.":"You opened the page many times. Try again in an hour.",
-"النت فيه مشكلة. ما قدرناش نجيب الأرقام.":"There is a problem with the internet. We could not get the numbers.",
+"الرابط غير كامل. اطلب رابط أرقامك من فريق بَدالَك.":"The link is not complete. Ask the Badalak team for your link.",
+"هذا الرابط غير صحيح أو تم إلغاؤه. اطلب رابطًا جديدًا من فريق بَدالَك.":"This link is wrong or was cancelled. Ask the Badalak team for a new one.",
+"فتحت الصفحة مرات كثيرة. حاول مرة أخرى بعد ساعة.":"You opened the page many times. Try again in an hour.",
+"توجد مشكلة في الإنترنت. لم نستطع تحميل الأرقام.":"There is a problem with the internet. We could not get the numbers.",
 "فرع":"Branch",
 "مثال":"Example",
 "أرقام بَدالَك":"Badalak numbers",
-"من {a} لـ {b}":"From {a} to {b}",
-"{p} قالوا مهمتهم خلصت":"{p} said their task was done",
+"من {a} إلى {b}":"From {a} to {b}",
+"{p} قالوا إن مهمتهم انتهت":"{p} said their task was done",
 "آخر تحديث: ":"Last update: ",
 "أسبوع {d}":"Week of {d}",
-": أقل من 5 زيارات (مستخبي للخصوصية)":": fewer than 5 visits (hidden for privacy)",
-": {s} زيارة · {d} خلصت":": visits {s} · done {d}",
-" (فيه أيام مستخبية)":" (some days are hidden)",
+": أقل من 5 زيارات (مخفي للخصوصية)":": fewer than 5 visits (hidden for privacy)",
+": الزيارات {s} · انتهت {d}":": visits {s} · done {d}",
+" (بعض الأيام مخفية)":" (some days are hidden)",
 "أقل من 5":"Fewer than 5",
-"🔒 أقل من 5 زيارات. الأرقام مستخبية للخصوصية.":"🔒 Fewer than 5 visits. The numbers are hidden for privacy.",
-"✅ {d} خلصت":"✅ {d} done",
-"{s} زيارة · الموظف ردّ في {j} · {p} من اللي جاوبوا قالوا خلصت":"{s} visits · staff answered in {j} · {p} of those who answered said it was done",
-"لسه مفيش زيارات في الفترة دي.":"No visits in this period yet."};
+"🔒 أقل من 5 زيارات. الأرقام مخفية للخصوصية.":"🔒 Fewer than 5 visits. The numbers are hidden for privacy.",
+"✅ انتهت {d}":"✅ {d} done",
+"الزيارات {s} · ردّ الموظف في {j} · {p} ممن أجابوا قالوا إنها انتهت":"{s} visits · staff answered in {j} · {p} of those who answered said it was done",
+"لا توجد زيارات في هذه الفترة بعد.":"No visits in this period yet."};
 const EN=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q)return q==='en';try{return JSON.parse(localStorage.getItem('wasl_ui'))==='en'}catch(e){return false}})();
 const t=(k,v)=>(EN&&EN_P[k]||k).replace(/\{(\w)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
 {const a=$('lang'),h=document.documentElement;h.lang=EN?'en':'ar';h.dir=EN?'ltr':'rtl';a.textContent=EN?'العربية':'English';a.lang=EN?'ar':'en';a.href='?lang='+(EN?'ar':'en')+location.hash;
@@ -207,16 +207,16 @@ const dayName=d=>new Date(d+'T12:00:00Z').toLocaleDateString(DLOC,{day:'numeric'
 
 function msg(ic,text,retry){$('vData').classList.add('hidden');$('vMsg').classList.remove('hidden');$('msgIc').textContent=ic;$('msgTxt').textContent=text;$('retry').classList.toggle('hidden',!retry)}
 
-async function load(){if(!SP){msg('🔗',t('اللينك ناقص. اطلب لينك الأرقام بتاعك من فريق بَدالَك.'),false);return}
- const my=++busy;msg('⏳',t('بيجيب الأرقام...'),false);const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
+async function load(){if(!SP){msg('🔗',t('الرابط غير كامل. اطلب رابط أرقامك من فريق بَدالَك.'),false);return}
+ const my=++busy;msg('⏳',t('جارٍ تحميل الأرقام...'),false);const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({k:'wasl-nrg-2026',sponsor:SP,key:KEY},period(PER))),signal:ac.signal});
   let j=null;try{j=await r.json()}catch(e){}
   if(my!==busy)return;
-  if(r.status===401)return msg('🔒',t('اللينك ده غلط أو اتلغى. اطلب لينك جديد من فريق بَدالَك.'),false);
-  if(r.status===429)return msg('⏱️',t('فتحت الصفحة مرات كتير. جرّب تاني بعد ساعة.'),true);
+  if(r.status===401)return msg('🔒',t('هذا الرابط غير صحيح أو تم إلغاؤه. اطلب رابطًا جديدًا من فريق بَدالَك.'),false);
+  if(r.status===429)return msg('⏱️',t('فتحت الصفحة مرات كثيرة. حاول مرة أخرى بعد ساعة.'),true);
   if(!r.ok||!j||!j.ok)throw new Error('http '+r.status);
   draw(j)}
- catch(e){if(my===busy)msg('📶',t('النت فيه مشكلة. ما قدرناش نجيب الأرقام.'),true)}
+ catch(e){if(my===busy)msg('📶',t('توجد مشكلة في الإنترنت. لم نستطع تحميل الأرقام.'),true)}
  finally{clearTimeout(to)}}
 
 function draw(j){last=j;sel=-1;$('vMsg').classList.add('hidden');$('vData').classList.remove('hidden');
@@ -224,11 +224,11 @@ function draw(j){last=j;sel=-1;$('vMsg').classList.add('hidden');$('vData').clas
  $('hName').textContent=name;$('badge').textContent=name+' · '+t('مكان صديق للصم');
  const demo=!!(j.sponsor&&j.sponsor.id==='demo');$('demo').classList.toggle('hidden',!demo);$('badgeW').classList.toggle('hidden',demo);
  if(demo)j=Object.assign({},j,{places:(j.places||[]).map((p,i)=>Object.assign({},p,{name:t('فرع')+' '+(i+1)}))}); // the server's example uses the names of real shops: never show them beside made-up numbers
- const p=j.period||period(PER);$('period').textContent=t('من {a} لـ {b}',{a:dayName(p.from),b:dayName(p.to)});
+ const p=j.period||period(PER);$('period').textContent=t('من {a} إلى {b}',{a:dayName(p.from),b:dayName(p.to)});
  const few=T.sessions==null;$('few').classList.toggle('hidden',!few);
  $('nDone').textContent=N(T.done);$('kSes').textContent=N(T.sessions);$('kJoin').textContent=N(T.staff_joined);$('kNo').textContent=N(T.not_done);
  const pct=T.asked?Math.round(100*T.done/T.asked):null;$('rate').classList.toggle('hidden',pct==null);
- if(pct!=null){$('rateTxt').innerHTML=t('{p} قالوا مهمتهم خلصت',{p:'<bdi>'+pct+'%</bdi>'});$('rateFill').style.width=pct+'%';$('rateBar').setAttribute('aria-label',pct+'%')}
+ if(pct!=null){$('rateTxt').innerHTML=t('{p} قالوا إن مهمتهم انتهت',{p:'<bdi>'+pct+'%</bdi>'});$('rateFill').style.width=pct+'%';$('rateBar').setAttribute('aria-label',pct+'%')}
  const today=cairoToday();drawChart((j.by_day||[]).filter(d=>d.day<=today));drawPlaces(j.places||[]);
  $('upd').textContent=j.updated?t('آخر تحديث: ')+new Date(j.updated).toLocaleString(DLOC,{day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}):''}
 
@@ -238,20 +238,20 @@ function buckets(days){if(days.length<=40)return days.map(d=>({label:dayName(d.d
   out.push({label:t('أسبوع {d}',{d:dayName(w[0].day)}),from:w[0].day,sessions:known.length?known.reduce((a,d)=>a+d.sessions,0):null,done:known.length?known.reduce((a,d)=>a+d.done,0):null,small:!known.length,part:hid>0&&known.length>0})}
  return out}
 function drawChart(days){const B=buckets(days),max=Math.max(1,...B.map(b=>b.done||0));
- $('chT').textContent=t(days.length>40?'المصالح اللي خلصت كل أسبوع':'المصالح اللي خلصت كل يوم');
+ $('chT').textContent=t(days.length>40?'المهام التي انتهت كل أسبوع':'المهام التي انتهت كل يوم');
  $('chart').innerHTML='<span class="ymax" aria-hidden="true">'+max+'</span>'+B.map((b,i)=>{const cls=b.small?'small':(!b.done?'zero':'');
   return `<button type="button" class="${cls}" data-i="${i}" aria-pressed="false" aria-label="${esc(b.label)}"><span style="height:${b.small||!b.done?0:Math.max(4,Math.round(100*b.done/max))}%"></span></button>`}).join('');
  $('chart').querySelectorAll('button').forEach(el=>{const show=()=>{const b=B[+el.dataset.i];$('chart').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===el)));
-   $('read').innerHTML=b.small?esc(b.label)+t(': أقل من 5 زيارات (مستخبي للخصوصية)'):esc(b.label)+t(': {s} زيارة · {d} خلصت',{s:'<bdi>'+b.sessions+'</bdi>',d:'<bdi>'+b.done+'</bdi>'})+(b.part?t(' (فيه أيام مستخبية)'):'')};
+   $('read').innerHTML=b.small?esc(b.label)+t(': أقل من 5 زيارات (مخفي للخصوصية)'):esc(b.label)+t(': الزيارات {s} · انتهت {d}',{s:'<bdi>'+b.sessions+'</bdi>',d:'<bdi>'+b.done+'</bdi>'})+(b.part?t(' (بعض الأيام مخفية)'):'')};
   el.onclick=show;el.onmouseenter=show;el.onfocus=show});
- $('read').textContent=B.length>1?t('دوس على أي عمود تشوف أرقامه.'):'';
+ $('read').textContent=B.length>1?t('اضغط على أي عمود لترى أرقامه.'):'';
  $('axR').textContent=B.length?B[0].label:'';$('axL').textContent=B.length>1?B[B.length-1].label:'';
  $('dayRows').innerHTML=days.map(d=>`<tr><td>${esc(dayName(d.day))}</td><td class="n">${d.small?t('أقل من 5'):d.sessions}</td><td class="n">${d.small?'—':d.done}</td></tr>`).join('')}
 
 function drawPlaces(P){const L=P.slice().sort((a,b)=>(b.done||0)-(a.done||0)||(b.sessions||0)-(a.sessions||0));
- $('places').innerHTML=L.length?L.map(p=>{if(p.small)return `<div class="place small"><div class="t"><b>${esc(p.name)}</b></div><small>${t('🔒 أقل من 5 زيارات. الأرقام مستخبية للخصوصية.')}</small></div>`;
+ $('places').innerHTML=L.length?L.map(p=>{if(p.small)return `<div class="place small"><div class="t"><b>${esc(p.name)}</b></div><small>${t('🔒 أقل من 5 زيارات. الأرقام مخفية للخصوصية.')}</small></div>`;
   const pct=p.asked?Math.round(100*p.done/p.asked):0;
-  return `<div class="place"><div class="t"><b>${esc(p.name)}</b><span>${t('✅ {d} خلصت',{d:'<bdi>'+p.done+'</bdi>'})}</span></div><div class="bar" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div><small>${t('{s} زيارة · الموظف ردّ في {j} · {p} من اللي جاوبوا قالوا خلصت',{s:'<bdi>'+p.sessions+'</bdi>',j:'<bdi>'+p.staff_joined+'</bdi>',p:'<bdi>'+pct+'%</bdi>'})}</small></div>`}).join(''):'<p class="note">'+t('لسه مفيش زيارات في الفترة دي.')+'</p>'}
+  return `<div class="place"><div class="t"><b>${esc(p.name)}</b><span>${t('✅ انتهت {d}',{d:'<bdi>'+p.done+'</bdi>'})}</span></div><div class="bar" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div><small>${t('الزيارات {s} · ردّ الموظف في {j} · {p} ممن أجابوا قالوا إنها انتهت',{s:'<bdi>'+p.sessions+'</bdi>',j:'<bdi>'+p.staff_joined+'</bdi>',p:'<bdi>'+pct+'%</bdi>'})}</small></div>`}).join(''):'<p class="note">'+t('لا توجد زيارات في هذه الفترة بعد.')+'</p>'}
 
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(PER===b.dataset.p)return;PER=b.dataset.p;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));load()});
 $('retry').onclick=load;$('print').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);print()};

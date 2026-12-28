@@ -84,8 +84,8 @@
     shownAt[doc.id] = now;
     const en = !!opts.en, b = ensureBox();
     b.setAttribute('aria-label', en ? doc.en : doc.ar);
-    b.innerHTML = `<p class="dq">${en ? 'They are asking for:' : 'بيطلب منك:'}</p><div class="dimg">${doc.svg}</div><p class="dw">${en ? doc.en : doc.ar}</p>` +
-      `<div class="drow"><button type="button" class="dok">✅ ${en ? 'Got it' : 'فاهم'}</button><button type="button" class="dno">❓ ${en ? 'Not clear' : 'مش فاهم'}</button></div>`;
+    b.innerHTML = `<p class="dq">${en ? 'They are asking for:' : 'يطلب منك:'}</p><div class="dimg">${doc.svg}</div><p class="dw">${en ? doc.en : doc.ar}</p>` +
+      `<div class="drow"><button type="button" class="dok">✅ ${en ? 'Got it' : 'فهمت'}</button><button type="button" class="dno">❓ ${en ? 'Not clear' : 'لم أفهم'}</button></div>`;
     b.querySelector('.dok').onclick = hide;
     b.querySelector('.dno').onclick = () => { hide(); if (opts.onUnclear) opts.onUnclear(doc); };
     b.classList.remove('hidden');

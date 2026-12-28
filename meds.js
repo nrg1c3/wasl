@@ -27,7 +27,7 @@
   ];
 
   const T = {
-    ar: { q: '💊 عايز الدواء شكله إيه؟', note: 'اختار شكل واحد. الصيدلي هيشوف اختيارك.', back: 'رجوع', sent: s => `لو ينفع، عايز الدواء ده ${s}.` },
+    ar: { q: '💊 ما شكل الدواء الذي تريده؟', note: 'اختر شكلًا واحدًا. سيرى الصيدلي اختيارك.', back: 'رجوع', sent: s => `لو ينفع، عايز الدواء ده ${s}.` },
     gu: { q: '💊 تبي الدواء بأي شكل؟', note: 'اختر شكل واحد. الصيدلي بيشوف اختيارك.', back: 'رجوع', sent: s => `إذا ممكن، أبي الدواء هذا ${s}.` },
     en: { q: '💊 Which form do you want?', note: 'Pick one. The pharmacist will see your choice.', back: 'Back', sent: s => `If possible, I would like this medicine as ${s}.` }
   };

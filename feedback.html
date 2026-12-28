@@ -10,9 +10,9 @@ function go(){fetch('https://'+l.host+'/manifest.webmanifest',{mode:'no-cors',ca
 <meta name="theme-color" content="#13262F">
 <title>رأيك في بَدالَك</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="قولنا رأيك في بَدالَك بعد ما جربته.">
+<meta name="description" content="أخبرنا برأيك في بَدالَك بعد تجربته.">
 <meta property="og:title" content="رأيك في بَدالَك">
-<meta property="og:description" content="دقيقتين بس، ورأيك بيغيّر التطبيق.">
+<meta property="og:description" content="دقيقتان فقط، ورأيك يحسّن التطبيق.">
 <meta property="og:image" content="https://badalak.nrg-egypt.com/icon-512.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,49 +52,49 @@ textarea{min-height:84px;border:1px solid var(--line);border-radius:12px;padding
 <header>
 <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1E3A47"/><rect x="22" y="44" width="11" height="32" rx="5.5" fill="#E4602A"/><rect x="39" y="30" width="11" height="60" rx="5.5" fill="#E4602A"/><rect x="56" y="48" width="11" height="24" rx="5.5" fill="#E4602A"/><rect x="74" y="40" width="26" height="10" rx="5" fill="#fff"/><rect x="74" y="55" width="19" height="10" rx="5" fill="#fff"/><rect x="74" y="70" width="23" height="10" rx="5" fill="#fff"/></svg><div><b>بَدالَك</b><small>بدالك… سمعك وصوتك</small></div><a href="#en" class="lang" id="lang" lang="en">English</a></div>
 <h1>رأيك في بَدالَك</h1>
-<p>دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.</p>
+<p>دقيقتان فقط. رأيك الصريح، حتى لو كان سلبيًا، هو ما يحسّن التطبيق.</p>
 </header>
 <main>
 <form id="f" novalidate>
 <section class="card">
-<label class="f">رقم الموبايل اللي سجّلت بيه<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
-<div><p class="q">إحنا في:</p><div class="chips" data-k="week"><button type="button" data-v="الأسبوع الأول">الأسبوع الأول</button><button type="button" data-v="الأسبوع التاني">الأسبوع التاني</button><button type="button" data-v="آخر التجربة">آخر التجربة</button></div></div>
-<div><p class="q">استخدمت إيه في بَدالَك؟ (اختار كل اللي ينطبق)</p><div class="chips" data-k="used" data-multi><button type="button" data-v="اتكلم بدالي">اتكلم بدالي</button><button type="button" data-v="ترجمة">ترجمة</button><button type="button" data-v="طلب دوا">طلب دواء</button><button type="button" data-v="الرسايل الصوتية">الرسايل الصوتية</button><button type="button" data-v="طوارئ">طوارئ</button><button type="button" data-v="تنبيهات الأصوات">تنبيهات الأصوات</button><button type="button" data-v="إشارات">إشارات</button></div></div>
+<label class="f">رقم الهاتف الذي سجّلت به<input id="phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" required></label>
+<div><p class="q">أنت الآن في:</p><div class="chips" data-k="week"><button type="button" data-v="الأسبوع الأول">الأسبوع الأول</button><button type="button" data-v="الأسبوع التاني">الأسبوع الثاني</button><button type="button" data-v="آخر التجربة">آخر التجربة</button></div></div>
+<div><p class="q">ماذا استخدمت في بَدالَك؟ (اختر كل ما ينطبق)</p><div class="chips" data-k="used" data-multi><button type="button" data-v="اتكلم بدالي">بدالك يتكلم عنك</button><button type="button" data-v="ترجمة">محادثة عامة</button><button type="button" data-v="طلب دوا">طلب دواء</button><button type="button" data-v="الرسايل الصوتية">الرسائل الصوتية</button><button type="button" data-v="طوارئ">طوارئ</button><button type="button" data-v="تنبيهات الأصوات">تنبيهات الأصوات</button><button type="button" data-v="إشارات">إشارات</button></div></div>
 </section>
 
 <section class="card">
-<h2>بَدالَك فادك؟</h2>
-<div><p class="q">بَدالَك فادك قد إيه؟</p><div class="chips scale" data-k="help"><button type="button" data-v="1">😣<small>خالص</small></button><button type="button" data-v="2">🙁<small>شوية</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙂<small>كتير</small></button><button type="button" data-v="5">😀<small>جداً</small></button></div></div>
-<div><p class="q">المهام اللي جربتها خلصت؟</p><div class="chips" data-k="done"><button type="button" data-v="كلها">كلها</button><button type="button" data-v="بعضها">بعضها</button><button type="button" data-v="ولا واحدة">ولا واحدة</button></div></div>
-<div><p class="q">استخدامه كان سهل؟</p><div class="chips scale" data-k="easy"><button type="button" data-v="1">😣<small>خالص</small></button><button type="button" data-v="2">🙁<small>شوية</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙂<small>كتير</small></button><button type="button" data-v="5">😀<small>جداً</small></button></div></div>
-<div><p class="q">دلوقتي مع بَدالَك، المشاوير زي الصيدلية والتاكسي صعبة قد إيه؟</p><div class="chips scale" data-k="tripHard"><button type="button" data-v="1">😀<small>سهل جداً</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جداً</small></button></div></div>
-<div><p class="q">ومع بَدالَك، المكالمات والرسايل الصوتية صعبة قد إيه؟</p><div class="chips scale" data-k="voiceHard"><button type="button" data-v="1">😀<small>سهل جداً</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جداً</small></button></div></div>
-<div><p class="q">هتكمّل تستخدمه؟</p><div class="chips" data-k="keep"><button type="button" data-v="أيوه">أيوه</button><button type="button" data-v="ممكن">ممكن</button><button type="button" data-v="لأ">لأ</button></div></div>
-<div><p class="q">تنصح صاحبك الأصم بيه؟ (من 0 لـ 10)</p><div class="chips nps" data-k="nps"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button><button type="button" data-v="9">9</button><button type="button" data-v="10">10</button></div><div class="ends"><span>مستحيل</span><span>أكيد</span></div></div>
+<h2>هل ساعدك بَدالَك؟</h2>
+<div><p class="q">كم ساعدك بَدالَك؟</p><div class="chips scale" data-k="help"><button type="button" data-v="1">😣<small>لم يساعدني</small></button><button type="button" data-v="2">🙁<small>قليلًا</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙂<small>كثيرًا</small></button><button type="button" data-v="5">😀<small>كثيرًا جدًا</small></button></div></div>
+<div><p class="q">هل انتهت المهام التي جرّبتها؟</p><div class="chips" data-k="done"><button type="button" data-v="كلها">كلها</button><button type="button" data-v="بعضها">بعضها</button><button type="button" data-v="ولا واحدة">لم تنتهِ أي مهمة</button></div></div>
+<div><p class="q">هل كان استخدامه سهلًا؟</p><div class="chips scale" data-k="easy"><button type="button" data-v="1">😣<small>صعب</small></button><button type="button" data-v="2">🙁<small>صعب قليلًا</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙂<small>سهل</small></button><button type="button" data-v="5">😀<small>سهل جدًا</small></button></div></div>
+<div><p class="q">الآن مع بَدالَك، ما مدى صعوبة المشاوير، مثل الصيدلية والتاكسي؟</p><div class="chips scale" data-k="tripHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
+<div><p class="q">ومع بَدالَك، ما مدى صعوبة المكالمات والرسائل الصوتية؟</p><div class="chips scale" data-k="voiceHard"><button type="button" data-v="1">😀<small>سهل جدًا</small></button><button type="button" data-v="2">🙂<small>سهل</small></button><button type="button" data-v="3">😐<small>متوسط</small></button><button type="button" data-v="4">🙁<small>صعب</small></button><button type="button" data-v="5">😣<small>صعب جدًا</small></button></div></div>
+<div><p class="q">هل ستستمر في استخدامه؟</p><div class="chips" data-k="keep"><button type="button" data-v="أيوه">نعم</button><button type="button" data-v="ممكن">ممكن</button><button type="button" data-v="لأ">لا</button></div></div>
+<div><p class="q">هل تنصح به صديقًا أصم؟ (من 0 إلى 10)</p><div class="chips nps" data-k="nps"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button><button type="button" data-v="9">9</button><button type="button" data-v="10">10</button></div><div class="ends"><span>مستحيل</span><span>أكيد</span></div></div>
 </section>
 
 <section class="card">
-<h2>إيه اللي ما اشتغلش؟</h2>
-<div class="chips" data-k="issues" data-multi><button type="button" data-v="الكلام اتكتب غلط">الكلام اتكتب غلط</button><button type="button" data-v="بطيء">بطيء</button><button type="button" data-v="الصوت مش واضح">الصوت مش واضح</button><button type="button" data-v="النت">النت</button><button type="button" data-v="صعب أفهم">صعب أفهم</button><button type="button" data-v="الناس اتلخبطت">الناس اتلخبطت</button><button type="button" data-v="حاجة تانية">حاجة تانية</button></div>
-<label class="f">احكيلنا المشكلة (لو حابب)<textarea id="issueText" maxlength="400" placeholder="مثلاً: في الصيدلية الكلام ما اتكتبش كله"></textarea></label>
-<label class="f">أكتر حاجة ساعدتك<textarea id="best" maxlength="400"></textarea></label>
+<h2>ما الذي لم يعمل جيدًا؟</h2>
+<div class="chips" data-k="issues" data-multi><button type="button" data-v="الكلام اتكتب غلط">الكلام كُتب خطأ</button><button type="button" data-v="بطيء">بطيء</button><button type="button" data-v="الصوت مش واضح">الصوت غير واضح</button><button type="button" data-v="النت">الإنترنت</button><button type="button" data-v="صعب أفهم">صعب الفهم</button><button type="button" data-v="الناس اتلخبطت">الناس لم يفهموا</button><button type="button" data-v="حاجة تانية">شيء آخر</button></div>
+<label class="f">اكتب لنا المشكلة (إن أردت)<textarea id="issueText" maxlength="400" placeholder="مثلًا: في الصيدلية لم يُكتب الكلام كله"></textarea></label>
+<label class="f">أكثر شيء ساعدك<textarea id="best" maxlength="400"></textarea></label>
 </section>
 
 <section class="card">
-<h2>حصلك موقف مع بَدالَك؟</h2>
-<label class="f">احكيه في سطرين<textarea id="story" maxlength="600" placeholder="مثلاً: طلبت الدواء لوحدي من غير ما أكلم أخويا"></textarea></label>
-<div><p class="q">ينفع نحكي قصتك في عرض المشروع؟</p><div class="chips" data-k="storyOk"><button type="button" data-v="أيوه باسمي">أيوه باسمي</button><button type="button" data-v="أيوه من غير اسمي">أيوه من غير اسمي</button><button type="button" data-v="لأ">لأ</button></div></div>
-<div><p class="q">ينفع نعمل معاك فيديو قصير بلغة الإشارة؟</p><div class="chips" data-k="video"><button type="button" data-v="أيوه">أيوه</button><button type="button" data-v="لأ">لأ</button></div></div>
+<h2>هل لديك قصة مع بَدالَك؟</h2>
+<label class="f">اكتبها في سطرين<textarea id="story" maxlength="600" placeholder="مثلًا: طلبت الدواء وحدي بدون مساعدة أخي"></textarea></label>
+<div><p class="q">هل يمكن أن نحكي قصتك في عرض المشروع؟</p><div class="chips" data-k="storyOk"><button type="button" data-v="أيوه باسمي">نعم، باسمي</button><button type="button" data-v="أيوه من غير اسمي">نعم، بدون اسمي</button><button type="button" data-v="لأ">لا</button></div></div>
+<div><p class="q">هل يمكن أن نصوّر معك فيديو قصيرًا بلغة الإشارة؟</p><div class="chips" data-k="video"><button type="button" data-v="أيوه">نعم</button><button type="button" data-v="لأ">لا</button></div></div>
 <p class="err hidden" id="err"></p>
-<button class="go" id="go" type="submit">ابعت رأيي</button>
-<p class="note">رأيك بيتحفظ عند فريق بَدالَك للتجربة بس. <a href="privacy.html">سياسة الخصوصية</a></p>
+<button class="go" id="go" type="submit">أرسل رأيي</button>
+<p class="note">يحفظ فريق بَدالَك رأيك لهذه التجربة فقط. <a href="privacy.html">سياسة الخصوصية</a></p>
 </section>
 </form>
 
 <section class="card done hidden" id="done">
 <div class="big">💛</div>
-<h2>وصلنا رأيك، شكراً</h2>
-<p class="note" style="font-size:16px">كل رأي بيتقري، وبنصلّح اللي ما اشتغلش.</p>
+<h2>وصلنا رأيك، شكرًا لك</h2>
+<p class="note" style="font-size:16px">نقرأ كل رأي، ونصلح ما لم يعمل.</p>
 </section>
 </main>
 <script>
@@ -107,22 +107,22 @@ try{const ph=localStorage.getItem('wasl_phone');if(ph)$('phone').value=ph}catch(
 /* English: when the link has #en (the app adds it), or the person picked English in the app. The answers keep their Arabic values (data-v), so the results sheet stays one language. */
 const EN_FB={
 'بَدالَك':'Badalak','بدالك… سمعك وصوتك':'Badalak… your ears and your voice','رأيك في بَدالَك':'What do you think of Badalak?',
-'دقيقتين بس. رأيك الصريح، حتى لو وحش، هو اللي بيحسّن التطبيق.':'It takes only two minutes. Your honest opinion, even a bad one, makes the app better.',
-'رقم الموبايل اللي سجّلت بيه':'The mobile number you signed up with','إحنا في:':'You are now in:','الأسبوع الأول':'The first week','الأسبوع التاني':'The second week','آخر التجربة':'The end of the trial',
-'استخدمت إيه في بَدالَك؟ (اختار كل اللي ينطبق)':'What did you use in Badalak? (Choose all that apply)','اتكلم بدالي':'Speak for me','ترجمة':'General chat','طلب دواء':'Order medicine','الرسايل الصوتية':'Voice notes','طوارئ':'Emergency','تنبيهات الأصوات':'Sound alerts','إشارات':'Signs',
-'بَدالَك فادك؟':'Did Badalak help you?','بَدالَك فادك قد إيه؟':'How much did Badalak help you?','خالص':'Not at all','شوية':'A little','متوسط':'So-so','كتير':'A lot','جداً':'Very much',
-'المهام اللي جربتها خلصت؟':'Did the tasks you tried get done?','كلها':'All of them','بعضها':'Some of them','ولا واحدة':'None of them','استخدامه كان سهل؟':'How easy was it to use?',
-'دلوقتي مع بَدالَك، المشاوير زي الصيدلية والتاكسي صعبة قد إيه؟':'Now, with Badalak, how hard are errands like the pharmacy or a taxi?','ومع بَدالَك، المكالمات والرسايل الصوتية صعبة قد إيه؟':'And with Badalak, how hard are calls and voice notes?',
-'سهل جداً':'Very easy','سهل':'Easy','صعب':'Hard','صعب جداً':'Very hard','هتكمّل تستخدمه؟':'Will you keep using it?','أيوه':'Yes','ممكن':'Maybe','لأ':'No',
-'تنصح صاحبك الأصم بيه؟ (من 0 لـ 10)':'Would you recommend it to a Deaf friend? (0 to 10)','مستحيل':'Never','أكيد':'Definitely',
-'إيه اللي ما اشتغلش؟':'What did not work?','الكلام اتكتب غلط':'Words were written wrong','بطيء':'Slow','الصوت مش واضح':'The voice was not clear','النت':'Internet','صعب أفهم':'Hard to understand','الناس اتلخبطت':'People got confused','حاجة تانية':'Something else',
-'احكيلنا المشكلة (لو حابب)':'Tell us about the problem (if you like)','مثلاً: في الصيدلية الكلام ما اتكتبش كله':'For example: at the pharmacy, not everything was written','أكتر حاجة ساعدتك':'What helped you most',
-'حصلك موقف مع بَدالَك؟':'Do you have a story with Badalak?','احكيه في سطرين':'Tell it in two lines','مثلاً: طلبت الدواء لوحدي من غير ما أكلم أخويا':'For example: I ordered my medicine on my own',
-'ينفع نحكي قصتك في عرض المشروع؟':'May we tell your story when we present the project?','أيوه باسمي':'Yes, with my name','أيوه من غير اسمي':'Yes, without my name','ينفع نعمل معاك فيديو قصير بلغة الإشارة؟':'May we film a short sign language video with you?',
-'ابعت رأيي':'Send my feedback','رأيك بيتحفظ عند فريق بَدالَك للتجربة بس.':'The Badalak team keeps your feedback for this trial only.','سياسة الخصوصية':'Privacy policy','وصلنا رأيك، شكراً':'We got your feedback. Thank you!','كل رأي بيتقري، وبنصلّح اللي ما اشتغلش.':'We read every answer, and we fix what did not work.',
-'اكتب رقم الموبايل اللي سجّلت بيه، زي 01012345678':'Write the mobile number you signed up with, like 01012345678','قولنا بَدالَك فادك قد إيه.':'Tell us how much Badalak helped you.','بيتبعت...':'Sending...','رقم الموبايل مش مظبوط.':'The mobile number is not right.','حصلت مشكلة. جرّب تاني بعد دقيقة.':'Something went wrong. Try again in a minute.','النت ضعيف. جرّب تاني.':'The internet is weak. Try again.'};
+'دقيقتان فقط. رأيك الصريح، حتى لو كان سلبيًا، هو ما يحسّن التطبيق.':'It takes only two minutes. Your honest opinion, even a bad one, makes the app better.',
+'رقم الهاتف الذي سجّلت به':'The mobile number you signed up with','أنت الآن في:':'You are now in:','الأسبوع الأول':'The first week','الأسبوع الثاني':'The second week','آخر التجربة':'The end of the trial',
+'ماذا استخدمت في بَدالَك؟ (اختر كل ما ينطبق)':'What did you use in Badalak? (Choose all that apply)','بدالك يتكلم عنك':'Speak for me','محادثة عامة':'General chat','طلب دواء':'Order medicine','الرسائل الصوتية':'Voice notes','طوارئ':'Emergency','تنبيهات الأصوات':'Sound alerts','إشارات':'Signs',
+'هل ساعدك بَدالَك؟':'Did Badalak help you?','كم ساعدك بَدالَك؟':'How much did Badalak help you?','لم يساعدني':'Not at all','قليلًا':'A little','متوسط':'So-so','كثيرًا':'A lot','كثيرًا جدًا':'Very much',
+'هل انتهت المهام التي جرّبتها؟':'Did the tasks you tried get done?','كلها':'All of them','بعضها':'Some of them','لم تنتهِ أي مهمة':'None of them','هل كان استخدامه سهلًا؟':'How easy was it to use?',
+'الآن مع بَدالَك، ما مدى صعوبة المشاوير، مثل الصيدلية والتاكسي؟':'Now, with Badalak, how hard are errands like the pharmacy or a taxi?','ومع بَدالَك، ما مدى صعوبة المكالمات والرسائل الصوتية؟':'And with Badalak, how hard are calls and voice notes?',
+'سهل جدًا':'Very easy','سهل':'Easy','صعب':'Hard','صعب جدًا':'Very hard','هل ستستمر في استخدامه؟':'Will you keep using it?','نعم':'Yes','ممكن':'Maybe','لا':'No',
+'هل تنصح به صديقًا أصم؟ (من 0 إلى 10)':'Would you recommend it to a Deaf friend? (0 to 10)','مستحيل':'Never','أكيد':'Definitely',
+'ما الذي لم يعمل جيدًا؟':'What did not work?','الكلام كُتب خطأ':'Words were written wrong','بطيء':'Slow','الصوت غير واضح':'The voice was not clear','الإنترنت':'Internet','صعب الفهم':'Hard to understand','الناس لم يفهموا':'People got confused','شيء آخر':'Something else',
+'اكتب لنا المشكلة (إن أردت)':'Tell us about the problem (if you like)','مثلًا: في الصيدلية لم يُكتب الكلام كله':'For example: at the pharmacy, not everything was written','أكثر شيء ساعدك':'What helped you most',
+'هل لديك قصة مع بَدالَك؟':'Do you have a story with Badalak?','اكتبها في سطرين':'Tell it in two lines','مثلًا: طلبت الدواء وحدي بدون مساعدة أخي':'For example: I ordered my medicine on my own',
+'هل يمكن أن نحكي قصتك في عرض المشروع؟':'May we tell your story when we present the project?','نعم، باسمي':'Yes, with my name','نعم، بدون اسمي':'Yes, without my name','هل يمكن أن نصوّر معك فيديو قصيرًا بلغة الإشارة؟':'May we film a short sign language video with you?',
+'أرسل رأيي':'Send my feedback','يحفظ فريق بَدالَك رأيك لهذه التجربة فقط.':'The Badalak team keeps your feedback for this trial only.','سياسة الخصوصية':'Privacy policy','وصلنا رأيك، شكرًا لك':'We got your feedback. Thank you!','نقرأ كل رأي، ونصلح ما لم يعمل.':'We read every answer, and we fix what did not work.',
+'اكتب رقم الهاتف الذي سجّلت به، مثل 01012345678':'Write the mobile number you signed up with, like 01012345678','أخبرنا كم ساعدك بَدالَك.':'Tell us how much Badalak helped you.','جارٍ الإرسال...':'Sending...','رقم الهاتف غير صحيح.':'The mobile number is not right.','حدثت مشكلة. حاول مرة أخرى بعد دقيقة.':'Something went wrong. Try again in a minute.','الإنترنت ضعيف. حاول مرة أخرى.':'The internet is weak. Try again.'};
 /* one question reads differently with the same short answers: «سهل؟» */
-const EASY={'خالص':'Not easy','شوية':'A little','متوسط':'So-so','كتير':'Easy','جداً':'Very easy'};
+const EASY={'صعب':'Not easy','صعب قليلًا':'A little','متوسط':'So-so','سهل':'Easy','سهل جدًا':'Very easy'};
 let EN=false;const t=x=>EN&&EN_FB[x]||x;const TX=[];
 (function(){const w=document.createTreeWalker(document.body,4);let x;while(x=w.nextNode()){const a=x.data.trim(),e=x.parentElement;if(!a||!/[\u0621-\u064A]/.test(a)||/SCRIPT|STYLE/.test(e.tagName))continue;TX.push([x,x.data,a,e.closest('[data-k=easy]')?EASY[a]:EN_FB[a]])}})();
 const PH=['issueText','story'].map(i=>[$(i),$(i).placeholder]);
@@ -136,15 +136,15 @@ const n=k=>{const v=Q.get(k);return v!==null&&/^\d{1,3}$/.test(v)?+v:undefined};
 const dev=/iphone|ipad|ipod/i.test(navigator.userAgent)?'آيفون':/android/i.test(navigator.userAgent)?'أندرويد':'';
 $('f').onsubmit=async e=>{e.preventDefault();say('');
  const digits=$('phone').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(0020|20)(?=1\d{9}$)/,'0').replace(/^(?=1\d{9}$)/,'0');
- if(!/^01[0125]\d{8}$/.test(digits))return say(t('اكتب رقم الموبايل اللي سجّلت بيه، زي 01012345678'));
- if(!pick.help)return say(t('قولنا بَدالَك فادك قد إيه.'));
- $('go').disabled=true;$('go').textContent=t('بيتبعت...');
+ if(!/^01[0125]\d{8}$/.test(digits))return say(t('اكتب رقم الهاتف الذي سجّلت به، مثل 01012345678'));
+ if(!pick.help)return say(t('أخبرنا كم ساعدك بَدالَك.'));
+ $('go').disabled=true;$('go').textContent=t('جارٍ الإرسال...');
  const body={k:'wasl-nrg-2026',phone:digits,week:pick.week||'',used:pick.used||[],help:+pick.help,done:pick.done||'',easy:pick.easy?+pick.easy:'',tripHard:pick.tripHard?+pick.tripHard:'',voiceHard:pick.voiceHard?+pick.voiceHard:'',keep:pick.keep||'',nps:pick.nps!==undefined?+pick.nps:'',issues:pick.issues||[],issueText:$('issueText').value.trim(),best:$('best').value.trim(),story:$('story').value.trim(),storyOk:pick.storyOk||'',video:pick.video||'',appTasks:n('t'),appUp:n('u'),appDown:n('d'),device:dev};
  try{const r=await fetch(URL_FB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
   if(r.ok&&d.ok){$('f').classList.add('hidden');$('done').classList.remove('hidden');scrollTo(0,0);try{localStorage.setItem('wasl_phone',digits)}catch(e){}return}
-  say(t(d.why==='phone'?'رقم الموبايل مش مظبوط.':'حصلت مشكلة. جرّب تاني بعد دقيقة.'))}
- catch(e){say(t('النت ضعيف. جرّب تاني.'))}
- $('go').disabled=false;$('go').textContent=t('ابعت رأيي')};
+  say(t(d.why==='phone'?'رقم الهاتف غير صحيح.':'حدثت مشكلة. حاول مرة أخرى بعد دقيقة.'))}
+ catch(e){say(t('الإنترنت ضعيف. حاول مرة أخرى.'))}
+ $('go').disabled=false;$('go').textContent=t('أرسل رأيي')};
 addEventListener('hashchange',draw);draw();
 </script>
 </body>
