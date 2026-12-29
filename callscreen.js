@@ -70,7 +70,7 @@ const css=document.createElement('style');css.textContent=`
 § #fxR[data-m=hp]>:not(#cHp):not(#fxT):not(#cType),§ #fxR[data-m=note]>:not(#cHp):not(#fxT):not(#cType),§ #fxR[data-m=sent]>.decide{display:none!important}
 /* the two buttons at the bottom */
 § .tfoot{background:none;border:0;gap:10px;padding:10px var(--fxp) calc(12px + env(safe-area-inset-bottom));justify-content:stretch}
-§ .tfoot button{flex-direction:row!important;min-height:54px!important;border-radius:14px!important;font-size:18px!important;font-weight:800!important;gap:8px!important;padding:4px 8px!important;color:#fff!important;white-space:nowrap}
+§ .tfoot button{flex-direction:row!important;min-height:56px!important;border-radius:14px!important;font-size:18px!important;font-weight:800!important;gap:8px!important;padding:4px 8px!important;color:#fff!important;white-space:nowrap}
 § .tfoot button>svg{width:24px!important;height:24px!important;padding:0!important;background:none!important;border-radius:0!important}
 § #cOld{display:flex;align-items:center;justify-content:center;flex:1 1 0!important;background:#2C444F!important}§ .tfoot .end{flex:1.18 1 0!important;background:#C92A20!important}
 /* «الكلام السابق» */
@@ -89,6 +89,7 @@ const css=document.createElement('style');css.textContent=`
 §.fam #fxR{display:none}§.fam #fxR[data-m=hp],§.fam #fxR[data-m=note]{display:flex}§.fam #fxR[data-m=hp] #fxB{display:none}§.fam.fending #fxR{display:flex;margin-top:auto;padding:12px}§.fam.fending #fxR>:not(#cFamEnd){display:none!important}§.fam.fending #cHeardB,§.fam.fending #cSg{display:flex!important}§.fam.fending #cSg:not(:has(.full)){display:none!important}
 §.fam #cFamDock.on{padding:10px 14px 2px;background:none}
 @media (max-height:719px){§ #fxR.det #fxT{display:none}§{--fxs:84px}§ #cSg .ws:not(.full){padding:6px}§ #cSg .ws:not(.full) .ws-ctl{gap:4px}§ #cSg .ws:not(.full) .ws-ctl button{min-height:48px}§ #cBody{padding-top:8px}§ #cLive{gap:8px!important}§ .tfoot{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}§ .top{min-height:54px;padding-block:5px}§ #fxS p{display:none}§.fam #cFamDock.on{gap:6px;padding-top:8px}}
+@media (max-height:699px){§{--fxs:58px}§ #cSg .ws:not(.full){grid-template-columns:auto minmax(0,1fr) 164px}§ #cSg .ws:not(.full) .ws-ctl{grid-template-columns:1fr 1fr}§ #cSg .ws:not(.full) .ws-ctl button{font-size:14px}§ #cSg .ws:not(.full) .ws-cap{font-size:18px}}
 @media (min-height:800px){§{--fxs:118px}}
 @media (max-width:350px){§ #fxR .opts button,§ #fxB button{font-size:16px}§ .tfoot button{font-size:16px!important}}
 html.hc §§ #fxR,html.hc §§ #cHeardB{border:2px solid #000}
@@ -118,6 +119,7 @@ const cb=callBuild;callBuild=function(){const r=cb.apply(this,arguments);if(F('f
  F('cFoot').prepend(mk('button','cOld',svgI('older')+esc(tr('الكلام السابق'))),mk('button','fxBack',esc(tr('رجوع إلى المكالمة'))));F('cOld').onclick=()=>hist(true);F('fxBack').onclick=()=>hist(false);
  if(window.ResizeObserver){const o=new ResizeObserver(()=>{if(live())fit()});o.observe(F('cHeardB'))}
  F('cIn').addEventListener('focus',()=>{const p=CL&&CL.p,d=live()&&detOf(p);if(d&&!d.have.length&&!CL.detK)detTick(d.all[0]);setTimeout(view,250)});F('cIn').addEventListener('blur',()=>setTimeout(view,250));
+ const take=F('cTake').onclick;F('cTake').onclick=function(){const r=take.apply(this,arguments);if(live()){F('cIn').blur();paint()}return r};
  const send=F('cSend').onclick;F('cSend').onclick=function(){const had=!!F('cIn').value.trim(),r=send.apply(this,arguments);if(live()&&had)F('cIn').blur();return r};
  return r};
 
@@ -156,23 +158,24 @@ function cuts(){document.querySelectorAll('#fxR .fxmid').forEach(m=>{if(!m._c){m
 
 /* ---------- the same meaning in simple fusha ---------- */
 const nz=t=>String(t||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
-const NW={};[[1,'الواحده'],[2,'اتنين اثنين اثنان اثنتين اثنتان التانيه الثانيه'],[3,'تلات تلاته ثلاث ثلاثه التالته الثالثه'],[4,'اربع اربعه الرابعه'],[5,'خمس خمسه الخامسه'],[6,'ست سته السادسه الساته'],[7,'سبع سبعه السابعه'],[8,'تمن تمان تمانيه ثمان ثماني ثمانيه التامنه الثامنه'],[9,'تسع تسعه التاسعه'],[10,'عشر عشره العاشره'],[11,'حداشر'],[12,'اتناشر اطناشر'],[13,'تلتاشر'],[14,'اربعتاشر'],[15,'خمستاشر خمسطاشر'],[16,'ستاشر'],[17,'سبعتاشر'],[18,'تمنتاشر'],[19,'تسعتاشر'],[20,'عشرين عشرون'],[30,'تلاتين ثلاثين ثلاثون'],[40,'اربعين اربعون'],[50,'خمسين خمسون'],[60,'ستين ستون'],[70,'سبعين سبعون'],[80,'تمانين ثمانين ثمانون'],[90,'تسعين تسعون'],[100,'ميه ميت مئه مائه'],[200,'ميتين مئتين مئتان مائتين مائتان'],[300,'تلتميه ثلاثمئه ثلاثمائه'],[400,'ربعميه اربعمئه اربعمائه'],[500,'خمسميه خمسمئه خمسمائه'],[600,'ستميه ستمئه ستمائه'],[700,'سبعميه سبعمئه سبعمائه'],[800,'تمنميه ثمانمئه ثمانمائه'],[900,'تسعميه تسعمئه تسعمائه'],[1000,'الف'],[2000,'الفين الفان'],[.5,'نص نصف النصف'],[.25,'ربع الربع'],[.33,'تلت ثلث الثلث']].forEach(([n,w])=>w.split(' ').forEach(x=>NW[x]=n));
+const NW={};[[1,'الواحده'],[2,'اثنا اثنتا اتنين اثنين اثنان اثنتين اثنتان التانيه الثانيه'],[3,'تلات تلاته ثلاث ثلاثه التالته الثالثه'],[4,'اربع اربعه الرابعه'],[5,'خمس خمسه الخامسه'],[6,'ست سته السادسه الساته'],[7,'سبع سبعه السابعه'],[8,'تمن تمان تمانيه ثمان ثماني ثمانيه التامنه الثامنه'],[9,'تسع تسعه التاسعه'],[10,'عشر عشره العاشره'],[11,'حداشر'],[12,'اتناشر اطناشر'],[13,'تلتاشر'],[14,'اربعتاشر'],[15,'خمستاشر خمسطاشر'],[16,'ستاشر'],[17,'سبعتاشر'],[18,'تمنتاشر'],[19,'تسعتاشر'],[20,'عشرين عشرون'],[30,'تلاتين ثلاثين ثلاثون'],[40,'اربعين اربعون'],[50,'خمسين خمسون'],[60,'ستين ستون'],[70,'سبعين سبعون'],[80,'تمانين ثمانين ثمانون'],[90,'تسعين تسعون'],[100,'ميه ميت مئه مائه'],[200,'ميتين مئتين مئتان مائتين مائتان'],[300,'تلتميه ثلاثمئه ثلاثمائه'],[400,'ربعميه اربعمئه اربعمائه'],[500,'خمسميه خمسمئه خمسمائه'],[600,'ستميه ستمئه ستمائه'],[700,'سبعميه سبعمئه سبعمائه'],[800,'تمنميه ثمانمئه ثمانمائه'],[900,'تسعميه تسعمئه تسعمائه'],[1000,'الف'],[2000,'الفين الفان'],[.5,'نص نصف النصف نصفا'],[.25,'ربع الربع ربعا'],[.33,'تلت ثلث الثلث ثلثا']].forEach(([n,w])=>w.split(' ').forEach(x=>NW[x]=n));
 const DUO=/^(?:و|ب|ل|في)?(?:ال)?(ساعت|يوم|دقيقت|دقيق|اسبوع|شهر|جنيه|درهم|ريال|علبت|شريط|شريطت|حبت|قرص|مرت|سنت|فرع|نوع)(?:ين|ان)$/;
 /* the numbers a sentence says, as values: «خمسة وعشرين» = 25, «ستة ونص» = 6.5, «ساعتين» = 2 */
-function numsOf(t){const W=nz(t).replace(/(\d)[.,٫](\d)/g,'$1.$2').split(/[^\p{L}\p{N}.:]+/u).map(w=>w.replace(/^\.+|\.+$/g,'')).filter(Boolean),out=[];let run=null;
- const val=w=>{if(/^\d+(\.\d+)?$/.test(w))return Number(w);if(/^\d+:\d+$/.test(w)){const a=w.split(':').map(Number);return a[0]+a[1]/60}const b=NW[w];if(b!=null)return b;const c=w.replace(/^(ب|ل|ال|وال|بال|لل)/,'');return NW[c]!=null&&c!=='ست'&&c!=='ربع'?NW[c]:null};
- W.forEach((w,i)=>{const less=W[i-1]==='الا',and=/^و/.test(w)&&NW[w]==null?w.slice(1):'';let v=val(w);const j=v==null&&and?val(and):null;const du=DUO.exec(w);
+function numsOf(t){const W=nz(t).replace(/(\d)[.,٫](\d)/g,'$1.$2').replace(/([^\d.:\s])(\d)/g,'$1 $2').split(/[^\p{L}\p{N}.:]+/u).map(w=>w.replace(/^\.+|\.+$/g,'')).filter(Boolean),out=[];let run=null;
+ const val=w=>{if(/^\d+(\.\d+)?$/.test(w))return Number(w);if(/^\d+:\d+$/.test(w)){const a=w.split(':').map(Number);return a[0]+a[1]/60}const b=NW[w];if(b!=null)return b;const c=w.replace(/^(بال|لل|ال|ب|ل)/,'');return NW[c]!=null&&c!=='ست'&&c!=='ربع'?NW[c]:null};
+ W.forEach((w,i)=>{if(w==='احد'&&/^عشر/.test(W[i+1]||'')){out.push(1);run=out.length-1;return}if(W[i-1]==='يوم'&&/^ال/.test(w)){run=null;return} // «يوم الأربع» is a day, not four
+  const less=W[i-1]==='الا',and=/^و/.test(w)&&NW[w]==null?w.slice(1):'';let v=val(w);const j=v==null&&and?val(and):null;const du=DUO.exec(w);
   if(du){run=null;out.push(2);return}if(v==null&&j==null){if(w!=='الا'&&w!=='و')run=null;return}
   if(run!=null&&(j!=null||W[i-1]==='و'||less)){const x=j!=null?j:v;out[run]+=less?-x:x;return}
   if(run!=null&&v===100&&out[run]<10){out[run]*=100;return}if(run!=null&&v===1000){out[run]*=1000;return}if(run!=null&&v===10&&out[run]<10&&/^عشر/.test(w)){out[run]+=10;return}
   out.push(v!=null?v:j);run=out.length-1});return out.map(x=>Math.round(x*100)/100)}
 const NEG=/(?:^|\s)[وف]?(?:مش|مو|مب|مفيش|مافيش|ليس|ليست|لم|لن|غير|بدون|بلاش|ممنوع|لا|لأ|لاء|ما|م[ء-ي]{2,}ش|خلص|خلصان|ناقص|نفد|نفدت|انته[يىت]?|انتهت)(?=[\s،,.؟!]|$)/;
-const DAYS=[['today',/النهارده|انهارده|اليوم/],['tom',/(?<!بعد )(بكره|غدا)/],['tom2',/بعد (بكره|غد)/],['yes',/امبارح|امس/],...['السبت','الاحد','الاتنين|الاثنين','التلات|الثلاثاء','الاربع','الخميس','الجمعه'].map((d,i)=>['d'+i,new RegExp('(?:يوم )?(?:'+d+')(?=ا?[^\\p{L}]|ا?$|اء)','u')])],HALF=[['am',/صباح|الصبح|الفجر/],['pm',/مساء|بالليل|ليلا|المغرب|العصر|الضهر|الظهر/]];
+const DAYS=[['today',/النهارده|انهارده|اليوم/],['tom',/(?<!بعد )(بكره|غدا)/],['tom2',/بعد (بكره|غد)/],['yes',/(?<!\p{L})(امبارح|امس)(?!\p{L})/u],...['السبت','الاحد','الاتنين|الاثنين','التلات|الثلاثاء','الاربع','الخميس','الجمعه'].map((d,i)=>['d'+i,new RegExp('(?:يوم )?(?:'+d+')(?=ا?[^\\p{L}]|ا?$|اء)','u')])],HALF=[['am',/صباح|الصبح|الفجر/],['pm',/مساء|بالليل|ليلا|المغرب|العصر|الضهر|الظهر/]];
 /* shown only when it changes nothing that matters: the same numbers, the same day, the same yes or no, and every medicine or English word kept */
 function fushaSafe(a,b,m){b=String(b||'').trim();if(!b||b.length>Math.max(90,a.length*2.4)||!/[ء-ي]/.test(b))return false;const s=x=>numsOf(x).sort((p,q)=>p-q).join(),A=nz(a),B=nz(b);if(s(a)!==s(b))return false;
  if((a.match(/[A-Za-z][A-Za-z\-]+/g)||[]).some(w=>!b.toLowerCase().includes(w.toLowerCase()))||(b.match(/[A-Za-z][A-Za-z\-]+/g)||[]).some(w=>!a.toLowerCase().includes(w.toLowerCase())))return false;
  if((m||[]).some(x=>x.h&&x.c!=='old'&&!B.includes(nz(x.h))))return false;
- if(DAYS.concat(HALF).some(([,r])=>r.test(A)!==r.test(B)))return false;const n=x=>NEG.test(nz(x).replace(/ (مفيش|لا) (مشكله|مانع|باس|شكر)/g,' ').replace(/لا شكر/g,''));return n(' '+a)===n(' '+b)}
+ if(DAYS.concat(HALF).some(([,r])=>r.test(A)!==r.test(B)))return false;const n=x=>NEG.test(nz(x).replace(/ (مفيش|لا) (مشكله|مانع|باس|شكر)/g,' ').replace(/ ولا يهمك/g,' ').replace(/ ولا (?=.*[?؟])/g,' او '));return n(' '+a)===n(' '+b)}
 FUS.safe=fushaSafe;FUS.nums=numsOf;
 const plain=t=>nz(t).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function fushaAsk(g,t){const f=F('fxF'),C=CL;f.className='';f.innerHTML='';if(!FUS.on||UI==='en'||C.fam||!/[ء-ي]/.test(t))return;C.fus=C.fus||{};const m=g.flatMap(l=>l.m||[]);
@@ -187,7 +190,7 @@ function fushaAsk(g,t){const f=F('fxF'),C=CL;f.className='';f.innerHTML='';if(!F
 const clock=()=>Date.now();
 function mode(){const C=CL,h=F('cHp');if(C.tail||C.ending)return'end';if(seen(h))return F('cHpY')?'hp':'note';if(C.p||S().classList.contains('asking'))return'ask';if(C.auto)return'auto';if(C.fxS){if(sentOver(C))C.fxS=null;else return'sent'}return'idle'}
 /* «أنت قلت» stays until the other side answers (or Badalak has said it and nobody answered for a while) */
-function sentOver(C){const x=C.fxS,L=callees(),t=L.length?L[L.length-1].t:'',age=clock()-x.at;if(x.st==='go')return age>20000;return((L.length!==x.n||t!==x.t)&&age>2500)||age>25000}
+function sentOver(C){const x=C.fxS,L=callees(),t=L.length?L[L.length-1].t:'',age=clock()-x.at;if(x.st==='go')return age>20000;if(!x.sd&&C.lines.filter(l=>l.r==='wasl').length>x.w)x.sd=clock();return((L.length!==x.n||t!==x.t)&&age>2500)||(x.sd&&clock()-x.sd>7000)||age>25000}
 function paint(){if(!live())return;const C=CL,s=S(),R=F('fxR'),T=F('fxT'),was=R.dataset.m,m=mode(),st=F('cState').textContent,net=F('cDot').parentNode.classList.contains('net');R.dataset.m=m;
  const err=C.fxE&&clock()-C.fxE<6000,txt=err&&m!=='sent'?tr('لم يصل ردك. حاول مرة أخرى.'):net?st:m==='ask'||m==='hp'?tr('دورك الآن: اختر أو اكتب'):m==='sent'?tr('أنت قلت'):m==='note'?tr('بدالك'):st;
  T.lastElementChild.textContent=txt;T.className=(err||net?'net ':'')+(F('cDot').className.replace('dot','').trim());T.firstElementChild.style.display=m==='idle'||m==='auto'||m==='end'||net?'':'none';
@@ -195,7 +198,7 @@ function paint(){if(!live())return;const C=CL,s=S(),R=F('fxR'),T=F('fxT'),was=R.
  const q=m==='ask'&&C.p&&C.p.type?(UI==='en'&&cenGet(C.p.q)||C.p.q||''):'';if(F('fxQ').textContent!==q)F('fxQ').textContent=q;
  const i=F('cIn');if(!C.detK&&!(C.p&&C.p.type)&&i.placeholder===tr('اكتب اللي عايز بدالك يقوله'))i.placeholder=tr('اكتب ردك هنا');
  if(m==='sent'){const x=C.fxS,said=C.lines.filter(l=>l.r==='wasl').length>x.w,k=[x.l,x.st,said].join('|');if(F('fxS').dataset.k!==k){F('fxS').dataset.k=k;F('fxS').innerHTML=`<div class="fs" role="status"><b>${esc(x.l)}</b><span>${x.st==='go'?'⏳ '+esc(tr('نُرسل ردك...')):'✓ '+esc(tr(said?'قاله بدالك':'بدالك يقوله الآن'))}</span></div><p>${esc(tr('انتظر الرد. سيظهر في الأعلى، في نفس المكان.'))}</p>`}}
- options();room();if(m!==was&&(m==='ask'||m==='hp')){full(false);if(s.classList.contains('hist'))note()}}
+ options();room();if((m!==was||C.fxPk!==C.pendKey)&&(m==='ask'||m==='hp')){full(false);if(s.classList.contains('hist'))note()}C.fxPk=C.pendKey}
 /* the answers under a question: side by side when they are short, and no «I will type» button, since the box to type in is always there */
 const YES=/^\s*(أيوه|ايوه|أيوة|نعم|إيه|ايه)[\s،,.!]*(موافق|تمام)?[\s.!]*$/,NO=/^\s*(لأ|لا|لاء)[\s،,.!]*(شكرًا|شكرا|مش موافق)?[\s.!]*$/,TYPE=/اكتب|هكتب|أكتب|بنفسي|\btype\b|\bwrite\b|myself/i;
 function options(){const O=F('cOpts'),B=[...O.querySelectorAll('button')];if(!B.length||O.classList.contains('two')){O.classList.remove('fx2');return}const p=CL.p;
