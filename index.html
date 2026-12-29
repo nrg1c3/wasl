@@ -4493,7 +4493,7 @@ function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textCont
    said another name after it. What was heard always stays on screen beside the name. No dose or strength is read, and nobody is advised.
    p: 1 = the called place's own name in its greeting. The name saved in the phone's contacts is compared here and is never sent (s = what may be sent). */
 const medM=()=>window.WaslMedNames,medN=x=>String(x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/[\s\-«»"]+/g,'').toLowerCase();
-function medTag(L){const C=CL,M=medM();if(!C||C.incoming||!M||!M.data)return;C.medC=C.medC||{};let ms=[];try{ms=M.whole(M.data,L.map(l=>({r:l.r,t:l.t})),C.goal,C.medC)}catch(e){return}
+function medTag(L){const C=CL,M=medM();if(!C||C.incoming||C.sos||!M||!M.data)return;C.medC=C.medC||{};let ms=[];try{ms=M.whole(M.data,L.map(l=>({r:l.r,t:l.t})),C.goal,C.medC)}catch(e){return}
  let n=0;L.forEach((l,i)=>{l.m=ms[i]||[];if(l.r==='callee'&&n++<2){const p=M.place(l.t,callName(),C.goal);if(p.length)l.m=p.concat(l.m)}})}
 const medBox=t=>t.p?(t.en?`<bdi dir="ltr">${esc(t.en)}</bdi>`:esc(t.ar)):`${esc(t.ar)} <bdi dir="ltr">(${esc(t.en)})</bdi>`;
 function medWalk(t,m,f,g){t=String(t==null?'':t);let out='',at=0;(m||[]).forEach(x=>{const i=x.c==='old'?-1:t.indexOf(x.h,at);if(i<0)return;out+=f(t.slice(at,i))+g(x);at=i+x.h.length});return out+f(t.slice(at))}
@@ -4674,7 +4674,7 @@ function rcOpen(id){const x=rcFind(id);if(!x)return;const r=x.rc,B=$('rcp');B.se
  $('rcD').onclick=()=>{if(!confirm(tr('تحذف هذا الإيصال من هاتفك؟')))return;const a=store.get('wasl_tasks',[]),y=a.find(z=>z.id===id);if(y){delete y.rc;store.set('wasl_tasks',a)}if(CL&&CL.rcId===id)$('cRcp').classList.add('hidden');rcClose();if($('mytasks').classList.contains('on'))drawTasks()};
  B.classList.add('on')}
 /* a medicine name the place has not confirmed yet goes with the user's answer (the name to check, or «?»), so Badalak asks before closing */
-function medTodo(t){const M=medM();if(!M||!M.data||!CL||CL.incoming||/^(لا|لأ|no|مش عايز|لا أريد)(?![ء-يa-z])/i.test(String(t||'').trim()))return undefined;try{return M.todo(CL.lines)||undefined}catch(e){return undefined}}
+function medTodo(t){const M=medM();if(!M||!M.data||!CL||CL.incoming||CL.sos||/^(لا|لأ|no|مش عايز|لا أريد)(?![ء-يa-z])/i.test(String(t||'').trim()))return undefined;try{return M.todo(CL.lines)||undefined}catch(e){return undefined}}
 async function callReply(kind,text){if(!CL||CL.over)return;const rcC=CL,rcP=CL.p;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');cardFree();callState('think',tr('ببعت ردك...'));
  try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||'',med:medTodo(text)},15000);rcNote(rcC,rcP,kind,text);rcC.p=null;callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
