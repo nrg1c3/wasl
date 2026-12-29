@@ -274,3 +274,11 @@ messages,اشرح لي رسالة,EXPLAIN-MESSAGE,both,P2
 messages,إيميل,EMAIL,both,P2
 messages,موعد,APPOINTMENT,both,P1
 messages,اعتذار,APOLOGY,both,P2
+family,أبي,FATHER,both,P1
+family,أختي,SISTER,both,P1
+family,أخي,BROTHER,both,P1
+family,صديقتي,FRIEND-WOMAN,both,P2
+family,صديقي,FRIEND-MAN,both,P2
+family,كيف حالك؟,HOW-ARE-YOU,both,P1
+family,أعد من فضلك,REPEAT-PLEASE,both,P1
+family,أنهِ المكالمة,END-CALL,out,P2
