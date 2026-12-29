@@ -404,6 +404,16 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #cSetup .cdial{display:flex;align-items:center;gap:10px}.cdial b{font-size:16px;white-space:nowrap}.cdial .seg{flex:1;grid-template-columns:repeat(3,1fr);gap:0;background:#F2F4F5;border-radius:24px;padding:3px}.cdial .seg button{border:0;border-radius:21px;background:transparent;color:var(--ink);min-height:48px;padding:0 4px;font-size:15px}.cdial .seg button[aria-pressed="true"]{background:#13262F;color:#fff}
 #cGo{display:flex;align-items:center;justify-content:center;gap:10px}#cGo svg{width:28px;height:28px;stroke:#fff}
 #cSetup .cdial .seg.two{grid-template-columns:repeat(2,1fr)}
+.cdial .seg button svg{width:20px;height:20px;vertical-align:-4px;margin-inline-end:6px}
+.cat{display:flex;flex-direction:column;gap:10px;background:#F2F4F5;border-radius:18px;padding:12px}.cat.hidden{display:none}.cday{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cday button{min-height:52px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font-size:17px;font-weight:800}.cday button[aria-pressed="true"]{border-color:#C9501E;background:var(--orl)}.cat .field input{min-height:56px;font-size:20px;font-weight:700;background:#fff}
+.ctry{display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 2px;line-height:1.5}.ctry input{width:28px;height:28px;flex:none;accent-color:#1F7A4D}.ctry b{display:block;font-size:16px}.ctry small{font-size:14.5px;font-weight:600;color:var(--mute)}
+.cplans{display:flex;flex-direction:column;gap:8px}.cplans:empty{display:none}.cpr{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:start;border:0;border-radius:18px;padding:10px 14px;background:#E1EFF1;color:#13262F;font:inherit}.cpr>svg{width:28px;height:28px;flex:none;stroke:#14505C}.cpr span{flex:1;min-width:0}.cpr b{display:block;font-size:17px;line-height:1.4}.cpr small{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpr.due{background:#1F7A4D;color:#fff}.cpr.due>svg{stroke:#fff}#planHome .cplans{margin-bottom:10px}
+.cwait{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:#fff;background:rgba(255,255,255,.12);border-radius:20px;padding:12px}.cwait.hidden{display:none}.cwt{font-size:20px;font-weight:800;line-height:1.4}.cwt bdi{display:inline-block;min-width:3.1em;font-variant-numeric:tabular-nums}.cwait small{font-size:15.5px;font-weight:600;line-height:1.5;color:#D5E2E6}.cwait button{margin-top:6px;min-height:52px;width:100%;border:2px solid rgba(255,255,255,.5);border-radius:16px;background:none;color:#fff;font:800 17px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}.cwait button svg{width:22px;height:22px}
+#call.fin #cLater{background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}#call.fin #cLater.hidden{display:none}#cLater svg{width:24px;height:24px}#call.miss.waits .cr1{width:96px;height:96px;margin-top:8px}#call.miss.waits .cr1 svg{width:52px;height:52px}
+.cplan{position:fixed;inset:0;z-index:60;overflow-y:auto;background:linear-gradient(#1E3A47,#13262F 55%);color:#fff;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));gap:12px;text-align:center}.cplan.hidden{display:none}.cplan .pic2{width:92px;height:92px;border-radius:50%;margin:min(5vh,36px) auto 0;flex:none;display:grid;place-items:center;background:#2C4B59}.cplan .pic2 svg{width:50px;height:50px}.cplan.due .pic2{background:#1F7A4D;animation:rxpulse 1.1s ease-in-out infinite}
+.cplan h2{margin:0;font-size:26px;font-weight:800;line-height:1.4}.cplan .pt{font-size:22px;font-weight:800;color:#FFA64D;line-height:1.4}.cplan .pn{font-size:22px;font-weight:700}.cplan .pg{margin:0;font-size:18px;font-weight:600;line-height:1.6;background:rgba(0,0,0,.3);border-radius:16px;padding:12px 14px;overflow-wrap:anywhere;max-height:26vh;overflow-y:auto}.cplan .px{margin:0;font-size:17px;font-weight:600;line-height:1.65;color:#D5E2E6}.cplan .pb{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.cplan .pb button{min-height:58px;border:0;border-radius:18px;font:800 18px/1.4 Cairo,sans-serif;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.14);color:#fff}.cplan .pb button svg{width:26px;height:26px;flex:none}.cplan .pb button small{display:block;font-size:14.5px;font-weight:600}.cplan .pb .go{background:#1F7A4D;min-height:70px;font-size:23px}.cplan .pb .or{background:#C9501E}
+@media (max-height:700px){.cplan .pic2{width:70px;height:70px;margin-top:4px}.cplan .pic2 svg{width:38px;height:38px}.cplan h2{font-size:23px}.cplan .pb button{min-height:52px}.cplan .pb .go{min-height:60px}#call.miss.waits .cr1{display:none}}
 .cstop{border:2px solid #C99A2E;background:#FFF8E1;color:#13262F;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}.cstop .sh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;line-height:1.4}.cstop .sh svg{width:30px;height:30px;flex:none;stroke:#5C4300}
 .cstop p{margin:0;font-size:17px;line-height:1.6;font-weight:700}.cstop button{border:2px solid #13262F;border-radius:16px;background:#fff;color:#13262F;min-height:56px;padding:8px 12px;font:800 18px/1.4 Cairo,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}.cstop button small{font-size:14.5px;font-weight:700}
 /* «كتابة فورية» */
@@ -887,6 +897,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div id="coBadge" class="cobadge hidden"></div>
 <div class="stats hidden" id="stats"></div>
 <div id="refills"></div>
+<div id="planHome"></div>
 <div id="orderChip"></div>
 <div id="picHome"></div>
 <button class="big sm" id="sosBtn" style="background:#B3261E"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><span class="tx"><b>طوارئ</b></span></button>
@@ -4116,7 +4127,7 @@ function callNumber(raw){let s=String(raw||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤
  if(s.startsWith('00'))s='+'+s.slice(2);
  if(!s.startsWith('+')){const cc=CALL_CC[countryCode()];if(cc&&/^0\d{6,12}$/.test(s))s=cc+s.slice(1);else if(cc==='+1'&&/^\d{10}$/.test(s))s=cc+s}
  return /^\+\d{8,15}$/.test(s)?s:''}
-const callGoLabel=()=>svgI('phone')+`<span>${esc(tr('📞 اتصل').replace('📞','').trim())}</span>`;
+const callGoLabel=()=>PLAN_AT?svgI('clock')+`<span>${esc(tr('احفظ الموعد'))}</span>`:svgI('phone')+`<span>${esc(tr('📞 اتصل').replace('📞','').trim())}</span>`;
 function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('call').innerHTML=`<div class="top"><button class="back" id="cBack">${tr('→ رجوع')}</button><div class="cnow hidden" id="cNow"></div><b style="font-size:18px" id="cTitle">${tr('مكالمة')}</b><span class="simbadge hidden" id="cBadge">${tr('محاكاة')}</span><span id="cSp" style="width:70px"></span></div>
 <div class="cbody" id="cBody">
@@ -4130,6 +4141,9 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cideas" id="cIdeas"></div>
 <div class="cdial" role="group" aria-labelledby="cDialT"><b id="cDialT">${tr('لهجة بدالك')}</b><div class="seg" id="cDial">${DIALECTS.map(d=>`<button type="button" data-l="${d[0]}">${tr(d[1])}</button>`).join('')}</div></div>
 <p class="cnote hidden" id="cEgN" role="status">${tr('الرقم مصري، فسيتكلم بدالك بالعربية.')}</p>
+<div class="cdial" role="group" aria-labelledby="cWhenT"><b id="cWhenT">${tr('متى نتصل؟')}</b><div class="seg two" id="cWhen"><button type="button" data-w="now" aria-pressed="true">${svgI('phone')}<span>${tr('الآن')}</span></button><button type="button" data-w="at" aria-pressed="false">${svgI('clock')}<span>${tr('في موعد')}</span></button></div></div>
+<div class="cat hidden" id="cAt"><div class="cday" id="cDay" role="group" aria-label="${esc(tr('اليوم'))}"><button type="button" data-d="0" aria-pressed="true">${tr('اليوم')}</button><button type="button" data-d="1" aria-pressed="false">${tr('غدًا')}</button><button type="button" data-d="x" aria-pressed="false">${tr('يوم آخر')}</button></div><div class="field hidden" id="cAtDF"><label for="cAtD">${tr('التاريخ')}</label><input id="cAtD" type="date"></div><div class="field"><label for="cAtT">${tr('الساعة')}</label><input id="cAtT" type="time"></div><p class="cerr hidden" id="cAtErr" role="alert"></p></div>
+<label class="ctry"><input type="checkbox" id="cTryC"><span><b>${tr('إذا لم يردّوا أو كان الخط مشغولًا، نتصل مرة أخرى')}</b><small>${tr('3 مكالمات على الأكثر، وكل واحدة تُحسب من مكالمات اليوم.')}</small></span></label>
 <p class="cnote" id="cConsent">${tr('المكالمة مش بتتسجّل، وبدالك بيقول للطرف التاني إنه مساعد بالذكاء الاصطناعي')}</p>
 <p class="cerr hidden" id="cErr" role="alert"></p>
 <div class="cstop hidden" id="cStop" role="alert"></div>
@@ -4149,7 +4163,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button><label class="csave hidden" id="cSaveL"><input type="checkbox" id="cSaveC"><span>${tr('احفظه في «بياناتي» للمرة القادمة')}</span></label></div>
 <div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p></div>
 <details class="typebox" id="cLogBox"><summary><span class="cl1">${tr('نص المكالمة')}</span><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary><div class="log" id="cLog"></div></details>
-<div class="cact"><button class="btn hidden" id="cAgain">${svgI('phone')}<span>${tr('اتصل مرة أخرى')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
+<div class="cact"><div class="cwait hidden" id="cWait" role="status"><span class="cwt" id="cWaitT"></span><small id="cWaitN"></small><button type="button" id="cWaitX">${svgI('hand')}<span>${tr('لا تتصل مرة أخرى')}</span></button></div><button class="btn hidden" id="cAgain">${svgI('phone')}<span id="cAgainT">${tr('اتصل مرة أخرى')}</span></button><button class="btn hidden" id="cLater">${svgI('clock')}<span>${tr('حدد موعدًا للمكالمة')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
 </div>
 </div>
 <div class="tfoot hidden" id="cFoot"><button id="cSign"><span aria-hidden="true">🤟</span>${tr('إشارة')}</button><button id="cWrite">${svgI('pen')}${tr('اكتب ردك')}</button><button class="end" id="cEnd">${svgI('phone')}${tr('إنهاء المكالمة')}</button></div>`;
@@ -4161,7 +4175,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  $('cIdeas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('cGoal'),cur=g.value.trim();
   if(!cur||cur===cGoalPre.trim()||IDEAS.some(x=>cur===tr(x[2]).trim()||cur===x[2].trim()))g.value=tr(IDEAS[i][2]);callErr('cGoalErr','');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
  $('cDial').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);if(b.dataset.l!==LANG)DIAL_WAS=null;setDialect(b.dataset.l);dialFix()});dialFix();
- $('cGo').onclick=()=>callStart();
+ $('cGo').onclick=()=>PLAN_AT?planSave():callStart();planUi();
  $('cNum').oninput=()=>{$('cNumErr').classList.add('hidden');dialFix()};$('cGoal').oninput=()=>$('cGoalErr').classList.add('hidden');
  /* «اختار من الأسماء» (Mohamed, 23 Dec 2026): the phone's own contact list (Contact Picker API: Android Chrome).
     The picked person's name shows on the call screen in place of the number (PICKED: this page's memory only): it is never saved or sent. Browsers without it (iPhone, desktop) don't show the button. */
@@ -4213,7 +4227,7 @@ function callErr(id,msg){const e=$(id);e.textContent=msg;e.classList.toggle('hid
 /* goal: a sentence to start the request box with (from a place card, #46); the user can change it before calling.
    Opened later without one, a ready sentence the user never touched is cleared, so it is not said to someone else. */
 let cGoalPre='';
-function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;callNow('');const g=$('cGoal');
+function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;planReset();callNow('');const g=$('cGoal');
  $('cTitle').textContent=tr('مكالمة');$('cAuto').classList.add('hidden');$('cQuick').classList.add('hidden');$('cHome').textContent=tr('رجوع للرئيسية');
  if(typeof goal==='string'&&goal){g.value=goal;cGoalPre=goal}else if(cGoalPre&&g.value===cGoalPre){g.value='';cGoalPre=''}
  $('cSetup').classList.remove('hidden');$('cLive').classList.add('hidden');$('cFoot').classList.add('hidden');$('cBadge').classList.add('hidden');$('cSp').classList.remove('hidden');
@@ -4231,11 +4245,14 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
  L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(telShow(w))+'</bdi>':esc(w))}
 let PICKED=null; // {name, to:[numbers]} of the last person picked from the phone's contacts
-async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
+/* the number and the request, checked the same way for a call now and for one at a set time; null = the reason is on the screen */
+function callCheck(){const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
  if(goal.length<3){callErr('cGoalErr',tr('اكتب عايز بدالك يقول إيه في المكالمة.'));bad=true}
- if(bad){buzz([200]);return}
+ if(bad){buzz([200]);return null}
+ return {n,goal}}
+async function callStart(simOk){dialFix();callStop();const ck=callCheck();if(!ck)return;const {n,goal}=ck;
  CALL_WHY='';const q=await quotaGet(4000);if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
  if(!store.get('wasl_consent_call5',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
  if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب، وأثناء المكالمة بيعدّي كمان على خدمة ذكاء اصطناعي شريكة للرد أو الترجمة أو العرض بالإشارة. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. بنمسح كلامها من السيرفر بتاعنا خلال دقيقتين من نهايتها، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه. وشركة الاتصالات ممكن تحتفظ بنسخة منه حسب سياستها.\n\nوبعد المكالمة نفس الخدمة بتكتب لك ملخص قصير، والكلام ممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call5',true)}
@@ -4715,7 +4732,7 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  if(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)huntAfter(st,ok);
  if(CL.fin.hunt)return; // the round keeps one entry of its own (huntSave) and its own reading of the answer
  if(CL.incoming){callSummary(0);return} // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
- const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));callSummary(id)}
+ const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));callSummary(id);tryArm(st,id)}
 /* ================= «استقبل مكالمات (تجريبي)»: calls TO the Deaf user =================
    Badalak gives the user a (US, until a phone company joins) number for 30 minutes. Whoever dials it is answered by the
    assistant, who says first that it is an automatic assistant; the user reads the caller's words and answers with cards, a
@@ -5696,6 +5713,106 @@ $('bplGo').onclick=gated(bplOpen);
   [L1,L2].forEach(t=>{ttsBlob(T_(t),VL,'f',true).catch(()=>{})});
   play()};
 })();
+</script>
+<script>
+/* ================= A call at a set time, and calling again when nobody answers =================
+   (Mohamed, 25 Dec 2026: «scheduled call + retry when busy, 3 at most».)
+   What a web app can really do: it can't dial while the phone is locked or Badalak is closed, and a real call needs the user in front of
+   the screen (a price, a time, the address). So:
+   - A set time is saved on this phone only (wasl_call_plans). The alert on a locked phone comes from the phone's own calendar, if the user
+     adds it; the calendar gets a title with no number and no request. In Badalak, at the time, a big card opens the call with ONE tap.
+     Badalak never dials at the set time by itself.
+   - Calling again: only after «busy» or «no answer», 3 calls at most, only while this screen is open and in front, with a countdown the
+     user can stop. Never after a wrong number, a dropped line, a call somebody answered, a call the user ended, a simulation, or «ابحث لي».
+   Every try goes through callStart, so the consent, the number rules and the day's limit are the same as a normal call. */
+Object.assign(EN,{'متى نتصل؟':'When?','الآن':'Now','في موعد':'Later','احفظ الموعد':'Save the time','اليوم':'Today','غدًا':'Tomorrow','يوم آخر':'Another day','التاريخ':'Date','الساعة':'Time',
+'إذا لم يردّوا أو كان الخط مشغولًا، نتصل مرة أخرى':'If there is no answer or the line is busy, call again','3 مكالمات على الأكثر، وكل واحدة تُحسب من مكالمات اليوم.':'3 calls at most. Each one counts in today\'s calls.',
+'لا تتصل مرة أخرى':'Do not call again','حدد موعدًا للمكالمة':'Set a time for the call','نتصل مرة أخرى بعد {t}':'Calling again in {t}','المكالمة {n} من 3. اترك بدالك مفتوحًا أمامك.':'Call {n} of 3. Keep Badalak open in front of you.','اتصل الآن':'Call now',
+'اتصلنا 3 مرات. يمكنك تحديد موعد آخر.':'We called 3 times. You can set another time.','عدد المكالمات: {n}':'Calls made: {n}',
+'اختر الساعة.':'Choose a time.','هذا الوقت مرّ. اختر وقتًا لاحقًا.':'This time has passed. Choose a later one.','اختر التاريخ.':'Choose a date.','اختر يومًا خلال شهرين.':'Choose a day within two months.','لديك 5 مواعيد محفوظة. احذف واحدًا أولًا.':'You have 5 saved times. Delete one first.',
+'تم حفظ الموعد':'The time is saved','بدالك لا يتصل وحده. في الموعد، افتح بدالك واضغط «اتصل الآن».':'Badalak does not call by itself. At the time, open Badalak and press «Call now».',
+'أضفه إلى تقويم الهاتف لينبّهك':'Add it to the phone calendar to get an alert','التنبيه يصل والهاتف مقفول':'The alert comes even when the phone is locked','في التقويم، اضغط «حفظ» أو «إضافة». قد يصل التنبيه قبل الموعد، حسب إعدادات التقويم.':'In the calendar, press «Save» or «Add». The alert may come before the time, depending on your calendar settings.','تم':'Done',
+'حان موعد المكالمة':'It is time for your call','مرّ موعد المكالمة':'The time of your call has passed','موعد مكالمة':'Planned call','ذكّرني بعد 10 دقائق':'Remind me in 10 minutes','اترك بدالك مفتوحًا':'Keep Badalak open','احذف الموعد':'Delete this time','ليس الآن':'Not now',
+'حُذف الموعد':'The time is deleted','احذفه أيضًا من تقويم الهاتف.':'Delete it from the phone calendar too.','لا يوجد موعد محفوظ هنا':'No saved time here','ربما تمت المكالمة أو حُذف الموعد. وإذا كان بدالك على شاشة هاتفك، فافتحه من هناك.':'The call may be done, or the time deleted. If Badalak is on your home screen, open it from there.',
+'موعد مكالمتك من بدالك':'Your call with Badalak','افتح بدالك: {u}':'Open Badalak: {u}','{d}، الساعة {t}':'{d}, {t}'});
+var PLAN_AT=false,PLAN_D='0',PLAN_SEEN=new Set(),PLAN_BZ=0,PLAN_ID=0; // the form is set to «في موعد»; the picked day; times already shown in this visit
+const PLANS='wasl_call_plans',planAll=()=>store.get(PLANS,[]).filter(p=>p&&p.at&&p.to).sort((a,b)=>a.at-b.at),planPut=a=>store.set(PLANS,a);
+const planClock=d=>d.toLocaleTimeString(UI==='en'?'en-US':'ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'}).replace(/\s*ص$/,' صباحًا').replace(/\s*م$/,' مساءً');
+function planWhen(at){const d=new Date(at),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),n=Math.round((day(d)-day(new Date()))/864e5);
+ return tr('{d}، الساعة {t}',{d:n===0?tr('اليوم'):n===1?tr('غدًا'):d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}),t:planClock(d)})}
+/* ---------- the form ---------- */
+function planUi(){const L=document.createElement('div');L.id='cPlans';L.className='cplans';$('cSetup').prepend(L);
+ $('cWhen').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);planMode(b.dataset.w==='at');if(PLAN_AT)showBox('cAt')});
+ $('cDay').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);planDay(b.dataset.d)});
+ ['cAtD','cAtT'].forEach(i=>$(i).oninput=()=>callErr('cAtErr',''));
+ $('cTryC').onchange=()=>store.set('wasl_call_try',$('cTryC').checked);
+ $('cWaitX').onclick=()=>{buzz([30]);tryStop()};$('cLater').onclick=()=>{const C=CL;if(!C||!C.to)return;buzz([30]);callOpen();$('cNum').value=C.to;$('cGoal').value=C.goal;dialFix();planMode(true);showBox('cAt')}}
+function planDay(d){PLAN_D=d;$('cDay').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===d)));$('cAtDF').classList.toggle('hidden',d!=='x');callErr('cAtErr','')}
+function planMode(on){PLAN_AT=on;$('cWhen').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.w==='at')===on)));$('cAt').classList.toggle('hidden',!on);$('cGo').innerHTML=callGoLabel()}
+function planReset(){tryClear();TRYN=1;PLAN_AT=false;$('cAtT').value='';$('cAtD').value='';planDay('0');planMode(false);$('cTryC').checked=store.get('wasl_call_try',true);planDraw()}
+function planPicked(){const t=/^(\d\d):(\d\d)/.exec($('cAtT').value);let d=new Date();
+ if(PLAN_D==='x'){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec($('cAtD').value);if(!m)return{err:'اختر التاريخ.'};d=new Date(+m[1],+m[2]-1,+m[3])}
+ if(!t)return{err:'اختر الساعة.'};
+ const at=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(PLAN_D==='1'?1:0),+t[1],+t[2]).getTime();
+ return at<=Date.now()?{err:'هذا الوقت مرّ. اختر وقتًا لاحقًا.'}:at>Date.now()+62*864e5?{err:'اختر يومًا خلال شهرين.'}:{at}}
+function planSave(){const ck=callCheck(),w=planPicked(),a=planAll();if(!ck)return;
+ const err=w.err||(a.length>=5?'لديك 5 مواعيد محفوظة. احذف واحدًا أولًا.':'');if(err){callErr('cAtErr',tr(err));buzz([200]);showBox('cAt');return}
+ const p={id:Date.now(),to:ck.n,goal:ck.goal,at:w.at};planPut([...a,p]);buzz([60,40,60]);
+ $('cNum').value='';$('cGoal').value='';planReset();planShow(p,'saved')}
+/* ---------- the list: on the call screen all of them, on the home screen only what is due or less than an hour away ---------- */
+function planRow(p){const due=p.at<=Date.now();return `<button type="button" class="cpr${due?' due':''}" data-p="${p.id}">${svgI(due?'phone':'clock')}<span><b>${esc(due?tr('حان موعد المكالمة'):planWhen(p.at))}</b><small><bdi dir="ltr">${esc(telShow(p.to))}</bdi> · ${esc(p.goal)}</small></span></button>`}
+function planDraw(){const a=planAll(),put=(el,l,wrap)=>{if(!el)return;const h=l.map(planRow).join(''),k=UI+h;if(el._k===k)return;el._k=k;el.innerHTML=wrap&&h?'<div class="cplans">'+h+'</div>':h;el.querySelectorAll('.cpr').forEach(b=>b.onclick=()=>{buzz([30]);const p=planAll().find(x=>x.id===+b.dataset.p);if(p)planShow(p)})};
+ put($('cPlans'),a);put($('planHome'),a.filter(p=>p.at<Date.now()+36e5),true)}
+/* ---------- the card ---------- */
+function planClose(){const e=$('cPlan');if(e){e.classList.add('hidden');e.innerHTML=''}clearInterval(PLAN_BZ);PLAN_ID=0;planDraw()}
+function planShow(p,mode){let e=$('cPlan');if(!e){e=document.createElement('div');e.id='cPlan';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','cPlanH');document.body.appendChild(e)}
+ clearInterval(PLAN_BZ);PLAN_ID=p?p.id:0;const due=!!p&&p.at<=Date.now(),late=due&&Date.now()-p.at>15*6e4,saved=mode==='saved',B=(k,ic,t,c,s)=>`<button type="button" data-k="${k}"${c?` class="${c}"`:''}>${ic?svgI(ic):''}<span>${esc(tr(t))}${s?`<small>${esc(tr(s))}</small>`:''}</span></button>`;
+ e.className='cplan'+(due&&!saved?' due':'');
+ const say=(ic,h,x)=>`<span class="pic2">${svgI(ic)}</span><h2 id="cPlanH">${esc(tr(h))}</h2>${x?`<p class="px">${esc(tr(x))}</p>`:''}`;
+ if(!p){e.innerHTML=(mode==='gone'?say('ok','حُذف الموعد','احذفه أيضًا من تقويم الهاتف.'):say('clock','لا يوجد موعد محفوظ هنا','ربما تمت المكالمة أو حُذف الموعد. وإذا كان بدالك على شاشة هاتفك، فافتحه من هناك.'))+`<div class="pb">${B('no','','تم','or')}</div>`}
+ else{const what=`<div class="pt">${esc(planWhen(p.at))}</div><div class="pn"><bdi dir="ltr">${esc(telShow(p.to))}</bdi></div><p class="pg">${nums(p.goal)}</p>`;
+  if(saved)e.innerHTML=say('ok','تم حفظ الموعد')+what+`<p class="px">${esc(tr('بدالك لا يتصل وحده. في الموعد، افتح بدالك واضغط «اتصل الآن».'))}</p><div class="pb">${B('cal','clock','أضفه إلى تقويم الهاتف لينبّهك','or','التنبيه يصل والهاتف مقفول')}<p class="px">${esc(tr('في التقويم، اضغط «حفظ» أو «إضافة». قد يصل التنبيه قبل الموعد، حسب إعدادات التقويم.'))}</p>${B('no','','تم')}</div>`;
+  else e.innerHTML=say(due?'phone':'clock',late?'مرّ موعد المكالمة':due?'حان موعد المكالمة':'موعد مكالمة')+what+`<div class="pb">${B('go','phone','اتصل الآن','go')}${due?B('zz','clock','ذكّرني بعد 10 دقائق','','اترك بدالك مفتوحًا'):B('cal','clock','أضفه إلى تقويم الهاتف لينبّهك')}${B('del','x','احذف الموعد')}${B('no','','ليس الآن')}</div>`}
+ e.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{buzz([30]);const k=b.dataset.k;
+  if(k==='go'){planClose();planCall(p)}
+  else if(k==='zz'){planPut(planAll().map(x=>x.id===p.id?{...x,at:Date.now()+6e5}:x));PLAN_SEEN.delete(p.id);planClose()}
+  else if(k==='del'){const cal=(planAll().find(x=>x.id===p.id)||p).cal;planPut(planAll().filter(x=>x.id!==p.id));planClose();if(cal)planShow(null,'gone')}
+  else if(k==='cal'){planPut(planAll().map(x=>x.id===p.id?{...x,cal:1}:x));planCal(p)}
+  else planClose()});
+ if(due&&!saved){PLAN_SEEN.add(p.id);let n=0;const z=()=>{if(++n>10||document.hidden){if(n>10)clearInterval(PLAN_BZ);return}buzz([500,200,500])};z();PLAN_BZ=setInterval(z,3000)}
+ e.scrollTop=0;const f=e.querySelector('.go')||e.querySelector('[data-k]');if(f)try{f.focus({preventScroll:true})}catch(x){}}
+/* one tap: the normal call form, filled, and the normal start. The time stays saved until a call really starts (no net, the day's calls used up…). */
+async function planCall(p){callOpen();$('cNum').value=p.to;$('cGoal').value=p.goal;dialFix();await callStart();if(CL&&CL.to===p.to){planPut(planAll().filter(x=>x.id!==p.id));planDraw()}}
+/* the phone's calendar: Android opens Google Calendar with the time filled in; the others get a calendar file. No number and no request in it. */
+function planCal(p){const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',u=location.origin+location.pathname+'?go=plan',T=tr('موعد مكالمتك من بدالك'),D=tr('افتح بدالك: {u}',{u});
+ if(/android/i.test(navigator.userAgent)){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T)+'&dates='+f(p.at)+'/'+f(p.at+9e5)+'&details='+encodeURIComponent(D),'_blank','noopener,noreferrer');return}
+ const al=m=>['BEGIN:VALARM','TRIGGER:-PT'+m+'M','ACTION:DISPLAY','DESCRIPTION:'+T,'END:VALARM'];
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Badalak//AR','BEGIN:VEVENT','UID:badalak-call-'+p.id+'@badalak','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(p.at),'DTEND:'+f(p.at+9e5),'SUMMARY:'+T,'DESCRIPTION:'+D,'URL:'+u,...al(5),...al(0),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='badalak-call.ics';a.click()}
+/* at the time: only over a quiet screen, never over a conversation, a call or the emergency screen. There it waits for the user to come back. */
+function planQuiet(){const s=document.querySelector('.screen.on'),id=s?s.id:'home';if(typeof DEMO!=='undefined'&&DEMO)return false;return id==='home'||id==='mytasks'||(id==='call'&&!CL)}
+function planTick(){planDraw();if(PLAN_ID||document.hidden||!planQuiet())return;const e=$('cPlan');if(e&&!e.classList.contains('hidden'))return;const w=$('welcome');if(w&&!w.classList.contains('hidden'))return;const p=planAll().find(x=>x.at<=Date.now()&&!PLAN_SEEN.has(x.id));if(p)planShow(p)}
+/* ---------- calling again ---------- */
+var TRYN=1,TRY=null; // this call's place in the round (1-3); the wait before the next one {C, at, to, goal, id}
+const TRY_WAIT={busy:60e3,noanswer:120e3},TRY_MAX=3;
+function tryArm(st,id){const C=CL;tryClear();if(!C||!C.over||C.incoming||C.mode!=='live'||C.mine||C.liveAt||C.lines.length||!TRY_WAIT[st]||(C.fin&&C.fin.hunt))return;
+ if(TRYN>1){const t=store.get('wasl_tasks',[]),x=t.find(y=>y.id===id);if(x){x.summary=[x.summary,tr('عدد المكالمات: {n}',{n:TRYN})].filter(Boolean).join('\n');store.set('wasl_tasks',t)}}
+ if(TRYN>=TRY_MAX){$('cRH').textContent=tr('اتصلنا 3 مرات. يمكنك تحديد موعد آخر.');$('cLater').classList.remove('hidden');return}
+ if(!store.get('wasl_call_try',true)){$('cLater').classList.remove('hidden');return}
+ TRY={C,at:Date.now()+TRY_WAIT[st],to:C.to,goal:C.goal,id};$('cRH').textContent='';$('cAgainT').textContent=tr('اتصل الآن');$('cAgain').onclick=tryGo;$('cWaitN').textContent=tr('المكالمة {n} من 3. اترك بدالك مفتوحًا أمامك.',{n:TRYN+1});$('cWait').classList.remove('hidden');$('call').classList.add('waits');
+ TRY.t=setInterval(tryDraw,500);tryDraw()}
+function tryClear(){if(TRY)clearInterval(TRY.t);TRY=null;const w=$('cWait');if(!w)return;w.classList.add('hidden');$('call').classList.remove('waits');$('cLater').classList.add('hidden');$('cAgainT').textContent=tr('اتصل مرة أخرى');$('cAgain').onclick=callAgain}
+function tryStop(){tryClear();$('cRH').textContent=tr('يمكنك المحاولة مرة أخرى بعد قليل.');$('cLater').classList.remove('hidden')}
+function tryDraw(){const t=TRY;if(!t)return;if(CL!==t.C||!$('call').classList.contains('on')){tryClear();return} // the user left the screen: no call by itself
+ if(document.hidden){t.away=true;return} // locked, or another app is in front: never dial there
+ let left=t.at-Date.now();if(t.away){t.away=false;if(left<-6e5){tryStop();return}if(left<8000){t.at=Date.now()+8000;left=8000;buzz([200,100,200])}} // just back: a moment to see it, or to stop it
+ if(left<=0){tryGo();return}
+ if(left<5000&&!t.b){t.b=1;buzz([200,100,200])}
+ $('cWaitT').innerHTML=esc(tr('نتصل مرة أخرى بعد {t}',{t:'@@'})).replace('@@','<bdi dir="ltr">'+mmss(Math.ceil(left/1000))+'</bdi>')}
+function tryGo(){const t=TRY,n=TRYN+1;if(!t)return;buzz([30]);tryClear();store.set('wasl_tasks',store.get('wasl_tasks',[]).filter(x=>x.id!==t.id)); // one line in «مهامي» for the round, not one for each try
+ callOpen();TRYN=n;$('cNum').value=t.to;$('cGoal').value=t.goal;callStart()}
+setInterval(planTick,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){planTick();tryDraw()}});
+if(new URLSearchParams(location.search).get('go')==='plan'){history.replaceState(null,'',location.pathname);setTimeout(()=>{const p=planAll()[0];planShow(p||null)},400)}else setTimeout(planTick,1800);
 </script>
 </body>
 </html>
