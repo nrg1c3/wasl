@@ -8,8 +8,12 @@
    Kept on the phone: who and which number, for the next call. The words are not kept, there is no summary, and nothing goes to «مهامي». */
 (function(){
 const FAM_URL=API_BASE+'wasl-family';
-/* only phones with a real-calls code see it, like the other real calls */
-const famOn=()=>{try{return !window.TRIAL&&!DEMO&&!!localStorage.getItem('wasl_jc')}catch(e){return false}};
+/* only a phone with a real-calls code asks the server whether personal calls are open for that code, each time the call screen opens; the
+   option shows only on a yes. So it can be opened or closed for a code on the server, with no new version of the app. */
+const famCode=()=>{try{return !window.TRIAL&&!DEMO&&!!localStorage.getItem('wasl_jc')}catch(e){return false}},famOn=()=>famCode()&&store.get('wasl_fam_ok',0)>0;
+async function famCan(){if(!famCode())return;let n=store.get('wasl_fam_ok',0);try{const d=await postJSON(FAM_URL,{op:'can'},8000);n=d&&d.ok?Math.max(1,Math.round((Number(d.limit)||300)/60)):0}catch(e){if(e&&e.status)n=0}
+ store.set('wasl_fam_ok',n);if(CL||$$('cSetup').classList.contains('hidden')||F.mode==='fam'&&n)return famNote();$$('cKind').classList.toggle('hidden',!n);if(!n&&F.mode==='fam')famMode('place');famNote()}
+const famNote=()=>{const e=$$('fNote');if(e)e.textContent=tr('بدالك يقول كلامك أنت: لا يضيف خبرًا ولا وعدًا، ولا يقفل من نفسه.')+' '+tr('المكالمة {n} دقائق على الأكثر.',{n:store.get('wasl_fam_ok',0)||5})};
 Object.assign(IC,{family:'<circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2 20a6 6 0 0 1 12 0"/><path d="M15.500 14.200A5 5 0 0 1 22 19"/>'});
 Object.assign(EN,{'نوع المكالمة':'Kind of call','اتصل بمكان':'Call a place','طلب أو حجز أو سؤال':'Order, booking or question','كلّم أهلك وأصحابك':'Call family or friends','أنت تكتب، وبدالك يقول كلامك':'You type, Badalak says it',
 'من ستكلم؟':'Who are you calling?','أمي':'Mom','أبي':'Dad','أختي':'My sister','أخي':'My brother','صديقتي':'My friend (woman)','صديقي':'My friend (man)','الاسم (اختياري)':'Name (optional)','مثلًا: خالد':'e.g. Khaled',
@@ -25,8 +29,7 @@ Object.assign(EN,{'نوع المكالمة':'Kind of call','اتصل بمكان'
 /* the screen's words are simple Arabic; what is said to the family is Egyptian and comes from the server */
 const WHO=[['mom','👩','أمي','f'],['dad','👨','أبي','m'],['sis','👧','أختي','f'],['bro','👦','أخي','m'],['frf','🙋‍♀️','صديقتي','f'],['frm','🙋‍♂️','صديقي','m']];
 const QK=[['yes','✅','نعم'],['no','❌','لا'],['wait','✍️','لحظة، أكتب'],['how','💬','كيف حالك؟'],['again','🔁','أعد من فضلك'],['thanks','🙏','شكرًا']];
-const LIMIT_MIN=5;
-const F={mode:'place',who:'',sex:'',limit:LIMIT_MIN};
+const F={mode:'place',who:'',sex:''};
 const css=document.createElement('style');css.textContent=`
 #cKind{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cKind.hidden{display:none}
 #cKind button{border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-family:inherit;min-height:112px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
@@ -63,7 +66,7 @@ const cb=callBuild;callBuild=function(){const r=cb.apply(this,arguments);
 <div class="field"><label for="fFirst">${esc(tr('أول كلامك (اختياري)'))}</label><textarea id="fFirst" class="goal" rows="2" maxlength="300" placeholder="${esc(tr('مثلًا: وحشتيني يا أمي'))}"></textarea></div>
 <div class="field hidden" id="fMeF"><label for="fMe">${esc(tr('اسمك'))}</label><input id="fMe" maxlength="40" autocomplete="name" placeholder="${esc(tr('ليعرف أهلك من يتصل'))}"><p class="cerr hidden" id="fMeErr" role="alert"></p></div>
 <div class="field hidden" id="fSexF"><div class="fsex" id="fSex" role="group"><button type="button" class="fci" data-s="m" aria-pressed="false">${esc(tr('أنا رجل'))}</button><button type="button" class="fci" data-s="f" aria-pressed="false">${esc(tr('أنا امرأة'))}</button></div><p class="cerr hidden" id="fSexErr" role="alert"></p></div>
-<p class="fnote">${esc(tr('بدالك يقول كلامك أنت: لا يضيف خبرًا ولا وعدًا، ولا يقفل من نفسه.'))} ${esc(tr('المكالمة {n} دقائق على الأكثر.',{n:LIMIT_MIN}))}</p></div>`));
+<p class="fnote" id="fNote"></p></div>`));
  $$('cKind').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);famMode(b.dataset.m)});
  $$('fWho').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);famWho(b.dataset.w)});
  $$('fSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);F.sex=b.dataset.s;famPress('fSex','s',F.sex);callErr('fSexErr','')});
@@ -86,7 +89,7 @@ function famMode(m){F.mode=famOn()&&m==='fam'?'fam':'place';const on=F.mode==='f
  const L=store.get('wasl_fam_recent',[]).filter(x=>x&&x.to&&WHO.some(w=>w[0]===x.w)).slice(0,4);$$('fLastF').classList.toggle('hidden',!L.length);
  $$('fLast').innerHTML=L.map(x=>{const w=WHO.find(y=>y[0]===x.w);return`<button type="button" class="chip"><span aria-hidden="true">${w[1]}</span> ${esc(x.n||tr(w[2]))}</button>`}).join('');
  $$('fLast').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);famWho(L[i].w);$$('fName').value=L[i].n||'';$$('cNum').value=L[i].to;callErr('cNumErr','')})}
-const co=callOpen;callOpen=function(goal){famOff();const r=co.apply(this,arguments);$$('cKind').classList.toggle('hidden',!famOn());famMode(goal?'place':F.mode);return r};
+const co=callOpen;callOpen=function(goal){famOff();const r=co.apply(this,arguments);$$('cKind').classList.toggle('hidden',!famOn());famMode(goal?'place':F.mode);famNote();famCan();return r};
 
 /* ---------- start ---------- */
 async function famStart(){const n=callNumber($$('cNum').value),p=profile(),me=String(p.name||$$('fMe').value).trim().slice(0,40),sex=p.sex==='f'||p.sex==='m'?p.sex:F.sex,w=WHO.find(x=>x[0]===F.who);let bad='';
