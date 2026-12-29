@@ -804,7 +804,7 @@ async function pastWelcome(page) {
     if (errs.length) fail('receive', 'page errors: ' + errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
-  for (const [st, why, re] of [[200, 'busy', /مكالمة جارية/], [409, 'busy', /مكالمة جارية/], [503, 'nonumber', /لا يوجد رقم متاح/], [429, 'rate', /مغلق/]]) {
+  for (const [st, why, re] of [[200, 'busy', /مستخدم الآن على هاتف آخر/], [409, 'busy', /مستخدم الآن على هاتف آخر/], [503, 'nonumber', /لا يوجد رقم متاح/], [429, 'rate', /مغلق/]]) {
     const ctx = await browser.newContext({ viewport: PHONES[0], locale: 'ar-EG', serviceWorkers: 'block' }); const page = await ctx.newPage();
     await page.route('**/*', r => { const u = r.request().url(), H = { 'Access-Control-Allow-Origin': '*' };
       if (u.startsWith(base)) return r.continue();

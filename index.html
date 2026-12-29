@@ -4853,16 +4853,16 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  if(CL.incoming){callSummary(0);return} // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
  const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));callSummary(id)}
 /* ================= «استقبل مكالمات (تجريبي)»: calls TO the Deaf user =================
-   Badalak gives the user a (US, until a phone company joins) number for 30 minutes. Whoever dials it is answered by the
+   Badalak gives the user a (US, until a phone company joins) number while the app is open; the server frees it 5 minutes after the last ping (was 30, until 25 Dec 2026). Whoever dials it is answered by the
    assistant, who says first that it is an automatic assistant; the user reads the caller's words and answers with cards, a
    choice or typed text (mode 'ask'), or lets the assistant answer simple things (mode 'auto') and takes over any time.
    wasl-listen {op:'on'|'off'|'ping', mode, name, sex, lang, ui} -> {ok, number, until} | {error:'blocked', why}
    wasl-inbox  {} -> {cid:''|'c…', state:'ringing'|'active'|'ended'}; the cid then goes on wasl-call like an outgoing call.
    Nothing is recorded; the call text is wiped from the phone when the user taps «تمام» after the summary. */
-const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=120000,RX_POLL=3000,RX_MIN=30;
+const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=120000,RX_POLL=3000,RX_MIN=5;
 let RX=null; // {mode, number, until, on, pingT, pollT, clockT, ringT, cid, busy}
-Object.assign(EN,{'استقبال المكالمات متاح في نسخة التجربة بس.':'Receiving calls is only available in the trial version.'});
-const RX_WHY={code:'استقبال المكالمات متاح في نسخة التجربة بس.',closed:'استقبال المكالمات متاح في نسخة التجربة بس.',quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
+Object.assign(EN,{'استقبال المكالمات متاح في نسخة التجربة بس.':'Receiving calls is only available in the trial version.','رقم الاستقبال مستخدم الآن على هاتف آخر. جرّب مرة أخرى بعد دقائق.':'The number for receiving calls is in use on another phone right now. Please try again in a few minutes.'});
+const RX_WHY={code:'استقبال المكالمات متاح في نسخة التجربة بس.',closed:'استقبال المكالمات متاح في نسخة التجربة بس.',quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'رقم الاستقبال مستخدم الآن على هاتف آخر. جرّب مرة أخرى بعد دقائق.'};
 function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقبل مكالمات'));
  const row=(ic,t,sm)=>`<li><span class="rxi" aria-hidden="true">${ic}</span><span>${esc(tr(t))}${sm?`<small class="rxsm">${esc(tr(sm))}</small>`:''}</span></li>`;
  s.innerHTML=`<div class="top"><button class="back" id="rBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('استقبل مكالمات')}</b><span style="width:70px"></span></div>
