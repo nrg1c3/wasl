@@ -92,7 +92,10 @@ function famMode(m){F.mode=famOn()&&m==='fam'?'fam':'place';const on=F.mode==='f
 const co=callOpen;callOpen=function(goal){famOff();const r=co.apply(this,arguments);$$('cKind').classList.toggle('hidden',!famOn());famMode(goal?'place':F.mode);famNote();famCan();return r};
 
 /* ---------- start ---------- */
-async function famStart(){const n=callNumber($$('cNum').value),p=profile(),me=String(p.name||$$('fMe').value).trim().slice(0,40),sex=p.sex==='f'||p.sex==='m'?p.sex:F.sex,w=WHO.find(x=>x[0]===F.who);let bad='';
+/* one press, one call: the same lock as a call to a place (index.html, CST) */
+async function famStart(){const key='p'+callNumber($$('cNum').value);if(CST&&CST.key===key){callBusy();return}
+ const me=CST={key};callBusy();try{return await famDial(()=>CST===me)}finally{if(CST===me){CST=null;if(!fam()){$$('cGo').disabled=false;$$('cGo').innerHTML=callGoLabel()}}}}
+async function famDial(mine){const n=callNumber($$('cNum').value),p=profile(),me=String(p.name||$$('fMe').value).trim().slice(0,40),sex=p.sex==='f'||p.sex==='m'?p.sex:F.sex,w=WHO.find(x=>x[0]===F.who);let bad='';
  callErr('cErr','');callStop();
  if(!sex){callErr('fSexErr',tr('اختر: رجل أم امرأة.'));bad='fSexF'}
  if(!me){callErr('fMeErr',tr('اكتب اسمك.'));bad='fMeF'}
@@ -102,6 +105,7 @@ async function famStart(){const n=callNumber($$('cNum').value),p=profile(),me=St
  if(!store.get('wasl_consent_fam1',false)){if(!confirm(tr('قبل أول مكالمة شخصية:\n\nبدالك يتصل بالرقم، ويقول في البداية إنه صوت آلي بالذكاء الاصطناعي يتكلم مكانك.\n\nما تكتبه يمر على خدمة ذكاء اصطناعي ترتّب الجملة، ثم على شركة الاتصالات لتُقال بصوت. وكلام الطرف الآخر يصلك مكتوبًا بنفس الطريق. نرسل اسمك، وهل أنت رجل أو امرأة، ومن ستكلم، والرقم. لا نرسل أي بيانات أخرى.\n\nالمكالمة لا تُسجَّل، ولا نكتب لها ملخصًا، ولا نحفظ كلامها على هاتفك. نمسحه من خادمنا خلال دقيقتين من نهايتها. وقد تحتفظ به شركة الاتصالات حسب سياستها، والخدمة 30 يومًا على الأكثر.\n\nنحفظ على هاتفك فقط: من كلمت ورقمه، لتتصل به أسرع.\n\nموافق؟')))return;store.set('wasl_consent_fam1',true)}
  const name=$$('fName').value.trim().slice(0,30),first=$$('fFirst').value.trim().slice(0,300),go=$$('cGo');go.disabled=true;go.textContent=tr('بيتصل...');
  try{const d=await postJSON(FAM_URL,{op:'start',to:n,who:name||w[2],whoSex:w[3],first,voice:sex,ui:UI,profile:{name:me,sex}},30000);if(!d||!d.cid)throw new Error('no call');
+  if(!mine()){postJSON(FAM_URL,{op:'end',cid:d.cid,how:'now'},8000).catch(()=>{});return}
   store.set('wasl_fam_recent',[{w:w[0],n:name,to:n},...store.get('wasl_fam_recent',[]).filter(x=>x&&x.to!==n)].slice(0,4));
   CL={cid:d.cid,fam:1,mode:'live',goal:'',to:n,name:name||tr(w[2]),whoSex:w[3],first,lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false,sent:[]};
   $$('fFirst').value='';$$('cEnd').disabled=false;$$('cLogBox').open=false;$$('cAgain').classList.add('hidden');$$('cQuick').classList.add('hidden');$$('cAuto').classList.add('hidden');
@@ -109,10 +113,9 @@ async function famStart(){const n=callNumber($$('cNum').value),p=profile(),me=St
   $$('cLog').innerHTML='';$$('cHeard').textContent='';drawCards('cCards',[]);$$('cSaid').classList.add('hidden');['cDecide','cOk','cSum','cFamEnd'].forEach(id=>$$(id).classList.add('hidden'));
   try{vsLast.call=vsCall='';if($$('cSg'))WaslSigns.stop($$('cSg'));vsDraw()}catch(e){}
   famDock(true);callWho();callDraw(d);famNext(1200)}
- catch(e){const why=(e&&(e.why||(e.data&&e.data.why)))||'net',W={code:'المكالمات الشخصية غير متاحة الآن.',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
+ catch(e){if(!mine())return;const why=(e&&(e.why||(e.data&&e.data.why)))||'net',W={twice:'المكالمة بدأت بالفعل. انتظر قليلًا.',code:'المكالمات الشخصية غير متاحة الآن.',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(['cap','all','service'].includes(why)){buzz([200]);callStop(Object.assign({},e.data,{why}));const g=$$('cSimGo');if(g)g.remove()}
-  else callErr('cErr',tr(W[why]||'النت ضعيف. جرّب تاني.'))}
- finally{if(!fam()){go.disabled=false;go.innerHTML=callGoLabel()}}}
+  else callErr('cErr',tr(W[why]||'النت ضعيف. جرّب تاني.'))}}
 /* the typing box and the ready answers stay under the thumb for the whole call */
 function famDock(on){const d=$$('cFamDock'),t=$$('cType');if(!d||!t)return;$$('call').classList.toggle('fam',on);d.classList.toggle('on',on);$$('call').classList.remove('fending');
  if(on){d.appendChild(t);t.classList.remove('hidden');detTick(null);$$('cIn').value='';$$('cIn').maxLength=300;$$('cIn').placeholder=tr('اكتب ما تريد قوله');$$('cSend').textContent=tr('أرسل');$$('cFamLeft').classList.add('hidden')}
