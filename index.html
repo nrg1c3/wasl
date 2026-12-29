@@ -674,6 +674,7 @@ html.en:not(.tr) body{visibility:hidden}
 #call.asking .cheard{min-height:0}#call.asking .cheard p{font-size:20px;max-height:22vh}#call.asking .csaid{display:none}
 .cheard p{font-size:clamp(26px,8vw,34px)}#call.asking .cheard p{font-size:22px}
 /* the English line under the Arabic words of a call */
+.mdn{font-weight:800;white-space:normal}.mdn svg{width:.8em;height:.8em;vertical-align:-.06em;margin-inline-end:.25em}.mdq{text-decoration:underline dotted var(--or) .1em;text-underline-offset:.22em}.mdt{display:block;margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--orl);color:var(--ord);font-size:16px;line-height:1.5;font-weight:600;text-align:start}.mdt.ok{background:#E3F4EC;color:#14533A}#cLog .mdt{font-size:14px;padding:6px 10px}.mdb{font-weight:800}.mdc{margin:0}.mdc .mdt{margin-top:0}
 .car,.cen{display:block}.cen:empty{display:none}.car{text-align:start}.cen{margin-top:4px;text-align:left;font-weight:700}#cHeard .car{font-size:.72em;line-height:1.5}#cHeard .cen{line-height:1.35}#call .cheard p:has(.cen:not(:empty)){max-height:none;font-size:clamp(22px,6.8vw,29px)}#call.asking .cheard p:has(.cen:not(:empty)){max-height:30vh;font-size:19px}#cLog .cen,#cSaidT .cen{font-size:1.05em}#cOkT .cen{font-size:1.05em}
 .cenq{display:none;font-size:20px;font-weight:800;line-height:1.4}.cenq small{display:block;margin-top:6px;font-size:16px;font-weight:700;opacity:.8}.decide.cenw .cenq{display:block}.decide.cenw{min-height:150px}.decide.cenw>:not(.cenq){display:none!important}
 /* no sign for the sentence: the written words take the place of the sign box, larger; the newest words under a waiting card */
@@ -1173,6 +1174,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </div></div>
 <script src="docs.js"></script>
 <script src="meds.js"></script>
+<script src="mednames.js" defer></script>
 <script>
 const EN={
 /* the two cards of «رسائل» (home draws them early, so their English is here) */
@@ -4248,7 +4250,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cheard" id="cHeardB" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
 <div class="decide hidden" id="cHp" role="alertdialog" aria-label="${esc(tr('بدالك يحتاج قرارك'))}"></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
-<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="cenq" role="status">${tr('بدالك يحتاج قرارك')}<small>${tr('لحظة...')}</small></div><div class="q" id="cQ"></div><div class="cdet hidden" id="cDet"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
+<div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="cenq" role="status">${tr('بدالك يحتاج قرارك')}<small>${tr('لحظة...')}</small></div><div class="q" id="cQ"></div><p class="mdc hidden" id="cMed" role="note"></p><div class="cdet hidden" id="cDet"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="cenq" role="status">${tr('بدالك يحتاج قرارك')}<small>${tr('لحظة...')}</small></div><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
 <div class="cheard cnew hidden" id="cNew"><small>${tr('قال الآن')}</small><p id="cNewT"></p></div>
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
@@ -4327,7 +4329,7 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;callNow('');const g=
  const rec=store.get('wasl_call_recent',[]);$('cRecent').innerHTML=rec.map(n=>`<button class="chip">${esc(n)}</button>`).join('');
  $('cRecent').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('cNum').value=rec[i];callErr('cNumErr','');dialFix()});
  $('cFind').classList.toggle('hidden',!huntOn());$('cFind').onclick=()=>{buzz([30]);huntOpen(-1)};
- callStop();dialFix();show('call');quotaGet()}
+ callStop();dialFix();show('call');quotaGet();setTimeout(()=>{const M=medM();if(M)M.ready()},400)}
 /* who is talking on the call, by name: the place in «دوّر على دواء», else the number; «المتصل» on a call coming in (Mohamed, 17 Dec 2026) */
 function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(HU&&HU.run&&HU.places&&HU.places[HU.i])w=String(HU.places[HU.i].place||'').trim().slice(0,40);
@@ -4336,6 +4338,8 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(!w){L.textContent=tr('الطرف الآخر يقول');return}
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
  L.innerHTML=t.split('@@').map(esc).join(num?'<bdi dir="ltr">'+esc(telShow(w))+'</bdi>':esc(w))}
+/* the words the listener should expect in this call: the medicine the user asked for and names of the same kind. Only when the call is about one. */
+async function medHear(goal){const M=medM();if(!M)return undefined;try{await Promise.race([M.ready(),new Promise(r=>setTimeout(r,1500))]);return M.data&&M.terms(M.data,goal,900)||undefined}catch(e){return undefined}}
 let PICKED=null; // {name, to:[numbers]} of the last person picked from the phone's contacts
 async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
@@ -4346,7 +4350,7 @@ async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum'
  if(!store.get('wasl_consent_call5',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
  if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب، وأثناء المكالمة بيعدّي كمان على خدمة ذكاء اصطناعي شريكة للرد أو الترجمة أو العرض بالإشارة. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. بنمسح كلامها من السيرفر بتاعنا خلال دقيقتين من نهايتها، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه. وشركة الاتصالات ممكن تحتفظ بنسخة منه حسب سياستها.\n\nوبعد المكالمة نفس الخدمة بتكتب لك ملخص قصير، والكلام ممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call5',true)}
  $('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...');callErr('cErr','');
- try{const d=await postJSON(CALL_START_URL,{to:n,goal,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
+ try{const hear=await medHear(goal),d=await postJSON(CALL_START_URL,{to:n,goal,hear,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
   if(!d||!d.cid)throw new Error('no call');
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
   $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,name:PICKED&&PICKED.to.includes(n)&&!(HU&&HU.run)?PICKED.name:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
@@ -4407,13 +4411,34 @@ function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL
 /* «اتصل مرة أخرى»: the same number and the same request, through the normal start (its checks, limits and consent) */
 function callAgain(){const C=CL;if(!C||!C.over||C.incoming||!C.to)return;buzz([30]);const to=C.to,goal=C.goal;callOpen();$('cNum').value=to;$('cGoal').value=goal;callStart()}
 function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textContent=text}
+/* medicine names (27 Dec 2026, Mohamed's ask): the phone line's speech service writes a medicine's name the way it sounds, so it can look
+   like a person's («سيري طارق» for C-Retard). mednames.js marks the lines of the place: l.m = [{h: as heard, c, ar, en, o}].
+   ok = the place confirmed it · hit = clear, not confirmed yet · ask = near, not sure · none = no name on the list is near · old = the place
+   said another name after it. What was heard always stays on screen beside the name. No dose or strength is read, and nobody is advised.
+   p: 1 = the called place's own name in its greeting. The name saved in the phone's contacts is compared here and is never sent (s = what may be sent). */
+const medM=()=>window.WaslMedNames,medN=x=>String(x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/[\s\-«»"]+/g,'').toLowerCase();
+function medTag(L){const C=CL,M=medM();if(!C||C.incoming||!M||!M.data)return;C.medC=C.medC||{};let ms=[];try{ms=M.whole(M.data,L.map(l=>({r:l.r,t:l.t})),C.goal,C.medC)}catch(e){return}
+ let n=0;L.forEach((l,i)=>{l.m=ms[i]||[];if(l.r==='callee'&&n++<2){const p=M.place(l.t,callName(),C.goal);if(p.length)l.m=p.concat(l.m)}})}
+const medBox=t=>t.p?(t.en?`<bdi dir="ltr">${esc(t.en)}</bdi>`:esc(t.ar)):`${esc(t.ar)} <bdi dir="ltr">(${esc(t.en)})</bdi>`;
+function medWalk(t,m,f,g){t=String(t==null?'':t);let out='',at=0;(m||[]).forEach(x=>{const i=x.c==='old'?-1:t.indexOf(x.h,at);if(i<0)return;out+=f(t.slice(at,i))+g(x);at=i+x.h.length});return out+f(t.slice(at))}
+function medHtml(t,m){return medWalk(t,m,nums,x=>x.c==='ok'||x.c==='hit'?`<span class="mdn ${x.c}">${svgI(x.p?'places':'pill')}${medBox(x)}</span>`:`<span class="mdq">${esc(x.h)}</span>`)}
+/* the same line for a reader that is not the screen. en: to be put into English · sum: for the short summary · sign: for the sign step */
+function medSay(t,m,k){return medWalk(t,m,x=>x,x=>x.p?(x.c==='ok'?x.s:x.h):x.c==='ok'?(k==='en'?x.en:x.ar+' ('+x.en+')'):x.c==='hit'?(k==='en'?x.en:x.ar+' ('+x.en+'، الاسم لم يتأكد)'):k==='en'?'(اسم دواء غير واضح)':x.h+' (اسم دواء غير مؤكد)')}
+function medNote(m){return (m||[]).filter(x=>x.c!=='old').map(x=>{const maybe=[x].concat(x.o||[]).filter(y=>y.ar).map(medBox).join(' '+esc(tr('أو'))+' '),said=medN(x.h)!==medN(x.ar)&&medN(x.h)!==medN(x.en)?esc(tr('سمعناه:'))+' «<bdi>'+esc(x.h)+'</bdi>»':'';
+ const T=x.p?(x.c==='ok'?'':tr('اسم المكان غير واضح. ربما:')):x.c==='ok'?tr('أكّد الطرف الآخر اسم الدواء.'):x.c==='hit'?tr('اسم دواء. لم يؤكده الطرف الآخر بعد.'):x.c==='ask'?tr('اسم الدواء غير مؤكد. ربما:'):tr('اسم الدواء غير واضح.');
+ const b=[T&&esc(T)+(x.c==='ask'?' <span class="mdb">'+maybe+'</span>':''),(x.c==='ok'||x.c==='hit')&&said].filter(Boolean).join(' ');return b?`<span class="mdt ${x.c}">${b}</span>`:''}).join('')}
+const medOpen=()=>((CL&&CL.lines)||[]).flatMap(l=>(l.m||[]).filter(x=>!x.p&&(x.c==='hit'||x.c==='ask'||x.c==='none'))).slice(-1);
+const medAll=()=>((CL&&CL.lines)||[]).flatMap(l=>(l.m||[]).filter(x=>!x.p));
+/* under the question that waits for the user: the name is not confirmed yet, so they know before they say yes */
+function medCard(p){const b=$('cMed');if(!b)return;const o=p&&!p.ok?medOpen():[],q=String((p&&p.q)||'');b.innerHTML=o.length&&(q.includes(o[0].h)||(o[0].ar&&q.includes(o[0].ar))||/دوا|سعر|جنيه|جنيها|توافق|medicine|price/i.test(q))?medNote(o):'';b.classList.toggle('hidden',!b.innerHTML)}
+Object.assign(EN,{'سمعناه:':'We heard:','أو':'or','اسم المكان غير واضح. ربما:':"The place's name is not clear. Maybe:",'أكّد الطرف الآخر اسم الدواء.':'The other person confirmed the medicine name.','اسم دواء. لم يؤكده الطرف الآخر بعد.':'A medicine name. The other person has not confirmed it yet.','اسم الدواء غير مؤكد. ربما:':'Medicine name not confirmed. Maybe:','اسم الدواء غير واضح.':'The medicine name is not clear.','اسم دواء غير مؤكد':'Medicine name not confirmed'});
 /* English under the Arabic words of a call (Mohamed, 25 Dec 2026): only when the app is in English and the words are Arabic.
    The Arabic is drawn at once and never waits; the English comes from «wasl-call-en» (our server, then Claude) about a second later
    and is written into its empty place. No answer, a slow line or a number that differs: the Arabic stays alone, no error.
    Badalak's question and its choices are shown in English, but a tap always sends the Arabic original. Received calls: Arabic only,
    as before. Nothing is kept outside this call (CL.en). */
 const CEN_URL=API_BASE+'wasl-call-en',cenOn=t=>UI==='en'&&!!CL&&!CL.incoming&&/[\u0621-\u064A]/.test(String(t||'')),cenGet=t=>(CL&&CL.en&&CL.en[String(t).trim()])||'';
-const cenSlot=t=>{if(!cenOn(t))return nums(t);const e=cenGet(t);return `<span class="car" lang="ar" dir="rtl">${nums(t)}</span><span class="cen" lang="en" dir="ltr" data-c="${esc(String(t).trim())}">${nums(e)}</span>`};
+const cenSlot=(t,m)=>{const x=medHtml(t,m),n=medNote(m);if(!cenOn(t))return x+n;const k=medSay(t,m,'en').trim(),e=cenGet(k);return `<span class="car" lang="ar" dir="rtl">${x}</span><span class="cen" lang="en" dir="ltr" data-c="${esc(k)}">${nums(e)}</span>`+n};
 function cenFill(){cardHold(cenFillNow)}
 function cenFillNow(){document.querySelectorAll('#call .cen:empty').forEach(x=>{const e=cenGet(x.dataset.c);if(e)x.innerHTML=nums(e)});
  document.querySelectorAll('#call [data-q]').forEach(x=>{const e=cenGet(x.dataset.q);if(e&&x.dataset.d!=='1'){x.dataset.d='1';x.textContent=e;x.lang='en';x.dir='ltr'}});
@@ -4429,45 +4454,47 @@ async function cenAsk(items){const C=CL;if(!C)return;C.en=C.en||{};C.enN=C.enN||
  const need=[];items.forEach(x=>{const t=String(x.t||'').trim();if(!cenOn(t)||C.en[t]||(C.enN[t]||0)>=2||need.some(y=>y.t===t))return;need.push({w:x.w,t})});
  if(!need.length||navigator.onLine===false)return;
  const go=need.slice(-14);go.forEach(x=>{C.enN[x.t]=(C.enN[x.t]||0)+1});
- const ctx=(C.lines||[]).filter(l=>!go.some(x=>x.t===l.t.trim())).slice(-4).map(l=>({r:l.r,t:l.t.slice(0,200),e:cenGet(l.t).slice(0,240)}));
+ const ctx=(C.lines||[]).map(l=>({r:l.r,t:medSay(l.t,l.m,'en')})).filter(l=>!go.some(x=>x.t===l.t.trim())).slice(-4).map(l=>({r:l.r,t:l.t.slice(0,200),e:cenGet(l.t).slice(0,240)}));
  try{const d=await postJSON(CEN_URL,{items:go.map(x=>({w:x.w,t:x.t.slice(0,500)})),ctx,goal:String(C.goal||'').slice(0,240)+(!C.incoming&&/[A-Za-z]/.test(profile().name||'')?' (the user is '+profile().name.trim().slice(0,40)+')':'')},6000); // the call says the name in Arabic letters; the English keeps the user's own spelling
   if(d&&d.ok&&Array.isArray(d.en)&&d.en.length===go.length)go.forEach((x,i)=>{const e=String(d.en[i]||'').trim();if(e)C.en[x.t]=e;else C.enN[x.t]=2})}catch(e){if(e&&e.status&&e.status!==429&&e.status<500)go.forEach(x=>{C.enN[x.t]=2})}
  if(CL!==C)return;cenFill();const miss=go.filter(x=>!C.en[x.t]&&C.enN[x.t]<2);if(miss.length)setTimeout(()=>{if(CL===C)cenAsk(miss)},700)}
 function callLog(l){const d=document.createElement('div');d.className='msg '+(l.r==='callee'?'h':l.r==='wasl'?'w':'u');
- d.innerHTML='<b>'+tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت')+'</b>'+cenSlot(l.t);$('cLog').appendChild(d)}
+ d.innerHTML='<b>'+tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت')+'</b>'+cenSlot(l.t,l.m);$('cLog').appendChild(d)}
 function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode==='sim';$('cBadge').classList.toggle('hidden',!sim);$('cSp').classList.toggle('hidden',sim);
  /* «lines» comes complete with every state, in time order, and a line may change or be added in the middle:
     redraw from it each time. An empty list keeps what the user saw. After the end the server keeps it two minutes at most (callTail). */
- const got=Array.isArray(d.lines)?d.lines.filter(l=>l&&typeof l.t==='string'&&l.t.trim()).map(l=>({...l,t:telJoin(l.t)})):[];
- if(got.length){const key=JSON.stringify(got.map(l=>[l.r,l.t]));
+ const got=Array.isArray(d.lines)?d.lines.filter(l=>l&&typeof l.t==='string'&&l.t.trim()).map(l=>({...l,t:telJoin(l.t),m:undefined})):[];
+ if(got.length)medTag(got);
+ if(got.length){const key=JSON.stringify(got.map(l=>[l.r,l.t,l.m]));
   if(key!==CL.linesKey){const heard=n=>n.filter(l=>l.r==='callee').length,more=heard(got)>heard(CL.lines);
    CL.linesKey=key;CL.lines=got;const box=$('cLog');box.innerHTML='';got.forEach(callLog);if(CL.tail||CALL_FINAL.includes(d.state)){if(box.lastElementChild)box.lastElementChild.scrollIntoView({block:'nearest'})}else if(!cardUp())showBox('cHeardB'); // while the call runs the newest words sit whole under the bar; after it, the end of the text
    if(more)buzz([80])}}
  const L=CL.lines;
  let lc=null,lw=null;L.forEach(l=>{if(l.r==='callee')lc=l;if(l.r==='wasl')lw=l});
- if(lc){$('cHeard').innerHTML=cenSlot(lc.t);drawCards('cCards',lc.k||[]);if(cardUp()&&CL.askT!=null&&lc.t!==CL.askT){$('cNewT').innerHTML=cenSlot(lc.t);$('cNew').classList.remove('hidden')}}
+ if(lc){$('cHeard').innerHTML=cenSlot(lc.t,lc.m);drawCards('cCards',lc.k||[]);if(cardUp()&&CL.askT!=null&&lc.t!==CL.askT){$('cNewT').innerHTML=cenSlot(lc.t,lc.m);$('cNew').classList.remove('hidden')}}
  if(lc&&lc.t!==CL.hpT){CL.hpT=lc.t;L.filter(l=>l.r==='callee').slice(-3).forEach(l=>hpCall(l.t))} // the last few: two sentences can arrive together
  if(lw){$('cSaidT').innerHTML=cenSlot(lw.t);$('cSaid').classList.remove('hidden')}
- if(UI==='en')cenAsk(L.slice(-14).map(l=>({w:l.r,t:l.t})));
+ if(UI==='en')cenAsk(L.slice(-14).map(l=>({w:l.r,t:medSay(l.t,l.m,'en')})));
  if(d.summary)CL.summary=d.summary;
  if(d.state&&!(CL.tail&&!CALL_FINAL.includes(d.state)))callNow(d.state,d);
  const p=d.pending,key=p?JSON.stringify(p):'';
  if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;CL.askT=p?(lc?lc.t:''):null;cardFree();clearTimeout(CL.cenT);clearInterval(CL.autoT);$('cAutoN').classList.add('hidden');$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
-  if(p&&UI==='en')cenAsk(p.ok?[{w:'say',t:p.say}]:[{w:'question',t:p.q}].concat((p.o||[]).map(o=>({w:'choice',t:o}))));
+  const qm=p&&!p.ok?medAll():[],qs=p?medSay(p.q||'',qm,'en'):'';
+  if(p&&UI==='en')cenAsk(p.ok?[{w:'say',t:p.say}]:[{w:'question',t:qs}].concat((p.o||[]).map(o=>({w:'choice',t:o}))));
   $('cDet').classList.add('hidden');$('cDet').innerHTML='';$('cOpts').classList.remove('two');detTick(null);const det=detOf(p);
   $('cQ').removeAttribute('lang');$('cQ').removeAttribute('dir');delete $('cQ').dataset.q;delete $('cQ').dataset.d;delete $('cIn').dataset.p;
   if(p&&p.ok){cenWait('cOk',[p.say]);$('cOkT').innerHTML=cenSlot(p.say);$('cOk').classList.remove('hidden');buzz([200,100,200]);showBox('cOk')}
   else if(p&&p.type){$('cType').classList.remove('hidden');$('cIn').placeholder=cenOn(p.q)&&!cenGet(p.q)?tr('اكتب اللي عايز بدالك يقوله'):p.q||tr('اكتب اللي عايز بدالك يقوله');if(cenOn(p.q))$('cIn').dataset.p=p.q.trim();$('cIn').focus();showBox('cType');cenFill()}
   else if(det&&det.have.length)detCard(det,key)
-  else if(p){$('cQ').textContent=p.q||tr('تختار إيه؟');if(cenOn(p.q))$('cQ').dataset.q=p.q.trim();const opts=(p.o&&p.o.length?p.o.slice():[tr('أيوه'),tr('لأ')]);
+  else if(p){$('cQ').innerHTML=p.q?medHtml(p.q,qm):esc(tr('تختار إيه؟'));if(cenOn(p.q))$('cQ').dataset.q=qs.trim();const opts=(p.o&&p.o.length?p.o.slice():[tr('أيوه'),tr('لأ')]);
    if(!opts.some(o=>/اكتب|هكتب|أكتب|بنفسي/.test(o)||/\btype\b|\bwrite\b|myself/i.test(o)))opts.push(tr('سأكتب بنفسي'));
-   cenWait('cDecide',[p.q].concat(opts));$('cOpts').innerHTML=opts.map(o=>`<button>${optIc(o)}${cenOn(o)?`<span data-q="${esc(o.trim())}">${esc(o)}</span>`:esc(o)}</button>`).join('');cenFill();
+   cenWait('cDecide',[qs].concat(opts));$('cOpts').innerHTML=opts.map(o=>`<button>${optIc(o)}${cenOn(o)?`<span data-q="${esc(o.trim())}">${esc(o)}</span>`:esc(o)}</button>`).join('');cenFill();
    $('cOpts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const c=opts[i];
     if(/اكتب|هكتب|أكتب|بنفسي/.test(c)||/\btype\b|\bwrite\b|myself/i.test(c)){CL.typeFor='';$('cDecide').classList.add('hidden');if(det)detTick(det.all[0]);$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType');return}
     callReply('decision',c)});
    if(p.k&&p.k.length)drawCards('cCards',p.k);
    $('cDecide').classList.remove('hidden');buzz([200,100,200]);showBox('cDecide');huntAuto(key)}}
- $('call').classList.toggle('asking',!!p&&!CL.ending);
+ medCard(p);$('call').classList.toggle('asking',!!p&&!CL.ending);
  if(CL.incoming&&!CL.auto&&!CL.ending)$('cQuick').classList.toggle('hidden',!!p); // a question on screen: its own answers; the ready cards come back after
  const st=d.state||'';
  if(!CL.opened&&st&&st!=='ringing'&&!CALL_FINAL.includes(st)){CL.opened=true;buzz([150,80,150])}
@@ -4519,8 +4546,10 @@ function detCard(d,key){const my=CL;$('cDecide').classList.remove('cenw');const 
 /* typing a detail that isn't saved: a tick saves it on this phone */
 function detTick(k){const L=$('cSaveL'),i=$('cIn');if(!L)return;const on=!!k&&!DEMO&&!detVal(k,profile()[k]);L.classList.toggle('hidden',!on);$('cSaveC').checked=false;if(CL)CL.detK=on?k:'';i.type=k==='phone'?'tel':'text';i.placeholder=k?tr('اكتب {x}',{x:UI==='en'?detNames([k]):tr(DETS[k][0])}):tr('اكتب اللي عايز بدالك يقوله')}
 function detSave(t){if(!CL||!CL.detK||!$('cSaveC').checked)return;const k=CL.detK,x=detVal(k,t);if(!x)return;const p=store.get('wasl_profile',{});p[k]=x;store.set('wasl_profile',p)}
+/* a medicine name the place has not confirmed yet goes with the user's answer (the name to check, or «?»), so Badalak asks before closing */
+function medTodo(t){const M=medM();if(!M||!M.data||!CL||CL.incoming||/^(لا|لأ|no|مش عايز|لا أريد)(?![ء-يa-z])/i.test(String(t||'').trim()))return undefined;try{return M.todo(CL.lines)||undefined}catch(e){return undefined}}
 async function callReply(kind,text){if(!CL||CL.over)return;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');cardFree();callState('think',tr('ببعت ردك...'));
- try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||''},15000);callDraw(d)}
+ try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||'',med:medTodo(text)},15000);callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
 /* «إنهاء المكالمة»: the server asks the assistant to say goodbye and hang up, so the screen waits for the final state
    (polling goes on) and closes by itself; after 12 s with no final state it closes here with «المكالمة اتقفلت». */
@@ -4788,7 +4817,7 @@ function huntDone(){if(!HU)return;HU.run=false;$('hNext').classList.add('hidden'
 /* the end page: the result on top, large, and the whole call one press away, so nothing is said twice (Mohamed, 23 Dec 2026).
    With no summary the call itself is shown, open. */
 function callSumDraw(wait){const C=CL,F=C.fin,had=C.lines.length>0;
- $('cSumT').innerHTML=(C.summary?`<span class="cbig">${nums(C.summary)}</span>`:'')+(wait?`<span class="csl csw" role="status">${tr('نكتب لك ملخصًا قصيرًا...')}</span>`:'')+(F.why&&!F.cut?`<span class="csl">${nums(F.why)}</span>`:'')+(!C.summary&&had?`<span class="csl">${tr(F.cut?'هذا كل ما قيل قبل انقطاع الاتصال:':'هذه المكالمة كاملة:')}</span>`:'')+(had&&!wait&&!F.hunt?`<small class="csl">${tr(C.incoming?'لن نحفظ هذا الكلام.':C.summary?'بنحفظ الملخص ده على موبايلك.':'نحفظ هذا الكلام على هاتفك.')}</small>`:'');
+ $('cSumT').innerHTML=(C.summary?`<span class="cbig">${nums(C.summary)}</span>`:'')+(had?medNote(medOpen()):'')+(wait?`<span class="csl csw" role="status">${tr('نكتب لك ملخصًا قصيرًا...')}</span>`:'')+(F.why&&!F.cut?`<span class="csl">${nums(F.why)}</span>`:'')+(!C.summary&&had?`<span class="csl">${tr(F.cut?'هذا كل ما قيل قبل انقطاع الاتصال:':'هذه المكالمة كاملة:')}</span>`:'')+(had&&!wait&&!F.hunt?`<small class="csl">${tr(C.incoming?'لن نحفظ هذا الكلام.':C.summary?'بنحفظ الملخص ده على موبايلك.':'نحفظ هذا الكلام على هاتفك.')}</small>`:'');
  $('cLogBox').classList.toggle('bare',!C.summary)}
 /* a short summary of a real call (Mohamed, 23 Dec 2026): the phone sends the call's words once, after the end, to «wasl-call-summary»
    (our server, then Claude) and gets one or two sentences back. The server keeps nothing. Too short, slow (9 s), blocked, or a number
@@ -4797,7 +4826,7 @@ const SUM_URL=API_BASE+'wasl-call-summary';
 Object.assign(EN,{'نكتب لك ملخصًا قصيرًا...':'Writing a short summary...','لن نحفظ هذا الكلام.':'We will not keep these words.','نكتب لك ملخصًا قصيرًا بعد المكالمة.':'We write you a short summary after the call.','كلامها المكتوب يذهب إلى خدمة ذكاء اصطناعي شريكة، وقد يبقى عندها 30 يومًا على الأكثر. لا نحفظ الملخص.':'Its written words go to a partner AI service and may stay there for up to 30 days. We do not keep the summary.','نص المكالمة':'Call transcript'});
 async function callSummary(task){const C=CL,F=C.fin;if(C.summary||C.mode==='sim'||F.hunt||C.lines.filter(l=>l.r==='callee').map(l=>l.t).join(' ').trim().split(/\s+/).length<2)return;
  let touched=false;const box=$('cBody'),t=()=>{touched=true},EV=['touchmove','wheel','keydown'];EV.forEach(e=>box.addEventListener(e,t,{passive:true}));callSumDraw(true); // the screen scrolls by itself too, so only the user's own moves count
- let out='';try{const d=await postJSON(SUM_URL,{lines:C.lines.slice(-40).map(l=>({r:l.r,t:l.t})),goal:C.incoming?'':C.goal||'',state:F.st,ui:UI},9000);out=d&&d.ok?String(d.summary||'').trim().slice(0,400):''}catch(e){}
+ let out='';try{const d=await postJSON(SUM_URL,{lines:C.lines.slice(-40).map(l=>({r:l.r,t:medSay(l.t,l.m,'sum')})),goal:C.incoming?'':C.goal||'',state:F.st,ui:UI},9000);out=d&&d.ok?String(d.summary||'').trim().slice(0,400):''}catch(e){}
  EV.forEach(e=>box.removeEventListener(e,t));if(CL!==C)return; // the user left the page; «مهامي» keeps the last words, as before
  C.summary=out;callSumDraw();if(!out)return;
  if(!touched)$('cLogBox').open=false; // reading the words already: don't pull them away
@@ -4818,7 +4847,7 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  ['cHp','cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  $('cLogBox').open=!CL.summary;callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
- const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+l.t)].filter(Boolean).join('\n').slice(0,1200);
+ const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+medSay(l.t,l.m,'sum'))].filter(Boolean).join('\n').slice(0,1200);
  if(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)huntAfter(st,ok);
  if(CL.fin.hunt)return; // the round keeps one entry of its own (huntSave) and its own reading of the answer
  if(CL.incoming){callSummary(0);return} // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
@@ -5376,7 +5405,7 @@ window.WaslSigns=(function(){
   return true}
  // items: 'ID' | '#250' | {w:'بنادول',type:'med'|'name'|'place'|'word'} -> steps to show
  function steps(items,signer){const S=[];(items||[]).forEach(it=>{
-  if(it&&typeof it==='object'){const w=String(it.w||'').trim();if(!w)return;S.push({card:true,icon:it.type==='med'?'💊':it.type==='place'?'📍':it.type==='name'?'👤':'📝',big:w,cap:w,small:it.type==='med'?tr('اسم دواء (مكتوب بس)'):''});return}
+  if(it&&typeof it==='object'){const w=String(it.w||'').trim();if(!w)return;S.push({card:true,icon:it.type==='med'?'💊':it.type==='place'?'📍':it.type==='name'?'👤':'📝',big:w,cap:w,small:it.type==='med'?tr(it.unsure?'اسم دواء غير مؤكد':'اسم دواء (مكتوب بس)'):''});return}
   const s=String(it||'');
   if(s[0]==='#'){const v=s.slice(1),ids=/^\d+$/.test(v)?numberIds(v):null;
    if(ids)ids.forEach(id=>{const c=clip(id,signer);S.push({src:c.src,cap:id,id})});else S.push({card:true,icon:'🔢',big:v,cap:v,small:tr('رقم'),num:true});return}
@@ -5459,13 +5488,16 @@ async function signGloss(text){let man=null;try{man=await WaslSigns.load()}catch
    if(!WaslSigns.safe(text,g))return none;
    if(g.length||miss.length)return{glosses:g,missing:miss,numbers:Array.isArray(d.numbers)?d.numbers:[]}}}catch(e){}
  return local()}
+/* a word the sign step took for a person's name but the call knows as a medicine or as the place: its own card, never a person's */
+function medSign(where,text,miss){if(where!=='call'||!CL)return miss;const l=(CL.lines||[]).filter(x=>x.r==='callee'&&x.t===text).pop(),m=(l&&l.m)||[];if(!m.length)return miss;const seen=[];
+ return miss.map(x=>{const W=String(x.w).split(/\s+/).map(medN).filter(w=>w.length>1),t=m.find(y=>{const H=y.h.split(/\s+/).map(medN);return W.some(w=>H.includes(w))||medN(x.w)===medN(y.en)});if(!t||t.c==='old')return x;if(seen.includes(t))return{w:'',type:'word'};seen.push(t);const sure=t.c==='ok'||t.c==='hit';return t.p?{w:sure?t.ar:x.w,type:'place'}:{w:sure?(UI==='en'?t.en:t.ar):t.h,type:'med',unsure:!sure}})}
 function vsNone(box){vsCall='no';WaslSigns.stop(box);cardHold(vsDraw)}
 async function signShow(where,text){text=String(text||'').trim();if(!text)return;vsLast[where]=text;if(!signOn()){vsDraw();return}
  const box=vsBox(where);if(!box)return;const my=++vsSeq;WaslSigns.wait(box,true);vsDraw();
  const g=await signGloss(text);if(my!==vsSeq||!signOn())return;
  if(!g){WaslSigns.wait(box,false);if(where==='call')vsNone(box);return}
  // medicine names are written, never signed; names and places are written too
- const written=g.missing.filter(m=>m.type!=='word').map(m=>({w:m.w.slice(0,30),type:m.type})),meds=written.filter(m=>m.type==='med'),rest=written.filter(m=>m.type!=='med');
+ const written=medSign(where,text,g.missing).filter(m=>m.type!=='word').map(m=>({w:m.w.slice(0,30),type:m.type,unsure:m.unsure})),meds=written.filter(m=>m.type==='med'),rest=written.filter(m=>m.type!=='med');
  const items=g.glosses.slice(),at=items.indexOf('MEDICINE');items.splice(at>=0?at+1:0,0,...meds);items.push(...rest); // a medicine name comes right after the sign «دواء»
  if(where==='call'){if(!WaslSigns.steps(items).some(s=>s.src)){vsNone(box);return}vsCall='yes';cardHold(()=>{WaslSigns.play(items,box,{});vsDraw()});return}
  WaslSigns.play(items,box,{});vsDraw();
