@@ -64,7 +64,7 @@ function form(){hide();callOpen();const k=document.querySelector('#cKind [data-m
 const after=()=>{CL=null;me.answered?(me.left>0?before():thanks()):quiz()};
 
 /* the call's end: the server says how many calls are left (a call that was not answered or that dropped is not counted) */
-const cf=callFinish;callFinish=function(){const talk=!!(CL&&CL.liveAt),r=cf.apply(this,arguments);if(talk)called++;g('cHome').textContent=me.answered?'تمام':'✅ أجب عن 6 أسئلة قصيرة';g('cHome').onclick=after;g('cAgain').classList.add('hidden');
+const cf=callFinish;callFinish=function(){const talk=!!(CL&&CL.liveAt),r=cf.apply(this,arguments);if(talk)called++;g('cHome').textContent=me.answered?'تمام':called?'✅ أجب عن 6 أسئلة قصيرة':'أجب عن 5 أسئلة قصيرة';g('cHome').onclick=after;g('cAgain').classList.add('hidden');
  const b=g('ttAgain');b.classList.add('hidden');setTimeout(async()=>{try{await ask('me')}catch(e){}b.classList.toggle('hidden',!(me.open&&me.left>0))},1500);return r};
 const s0=show;show=function(id){if(id!=='call'&&id!=='signs'&&!live()){if(window.TT_UP)before();return}return s0.apply(this,arguments)};
 window.onbeforeunload=e=>{if(live()){e.preventDefault();return''}};
