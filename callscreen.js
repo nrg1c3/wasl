@@ -225,11 +225,11 @@ const hc=hpCall;hpCall=function(){const r=hc.apply(this,arguments),b=F('cHp');if
 /* ---------- «الكلام السابق» ---------- */
 function hist(on){if(!live())return;buzz([30]);const s=S(),b=F('cLogBox');s.classList.toggle('hist',on);b.open=on;F('fxN').className='';F('cIn').blur();if(on){b.querySelector('.cl1').textContent=tr('الكلام السابق');const g=F('cLog');requestAnimationFrame(()=>{g.scrollTop=g.scrollHeight})}else{F('cLog').querySelectorAll('.fresh').forEach(x=>x.classList.remove('fresh'));s._r='';room();F('fxWrap')._k='';fit();more()}}
 /* something happened while the old talk is open: it is said on top of the page, with the words, and one press goes back */
-function note(t){const n=F('fxN'),dec=['ask','hp'].includes(F('fxR').dataset.m);if(!t&&!dec)return;const w=t||turn(CL.lines).slice(-1).map(l=>l.t).join('');n.className='on'+(dec?' dec':'');n.innerHTML=`<b>${esc(tr(dec?'بدالك يحتاج قرارك الآن':'كلام جديد'))}</b><span>${esc(UI==='en'&&cenGet(w)||w)}</span><small>${esc(tr('اضغط للرجوع إلى المكالمة'))}</small>`;const h=F('cLog').querySelectorAll('.msg.h');if(h.length)h[h.length-1].classList.add('fresh');buzz([120,60,120])}
+function note(t){const n=F('fxN'),dec=['ask','hp'].includes(F('fxR').dataset.m);if(!t&&!dec)return;const w=t||turn(CL.lines).slice(-1).map(l=>l.t).join('');n._w=w;n.className='on'+(dec?' dec':'');n.innerHTML=`<b>${esc(tr(dec?'بدالك يحتاج قرارك الآن':'كلام جديد'))}</b><span>${esc(UI==='en'&&cenGet(w)||w)}</span><small>${esc(tr('اضغط للرجوع إلى المكالمة'))}</small>`;const h=F('cLog').querySelectorAll('.msg.h');if(h.length)h[h.length-1].classList.add('fresh');buzz([120,60,120])}
 
 const cd=callDraw;callDraw=function(d){const my=CL,g=F('cLog'),at=g&&g.scrollTop,r=cd.apply(this,arguments);if(!my||my!==CL||my.over||!live())return r;if(S().classList.contains('hist')&&g.scrollTop!==at)g.scrollTop=at;buttons();words();paint();return r};
 const cs=callState;callState=function(){const r=cs.apply(this,arguments);if(live())paint();return r};
-const cf=cenFillNow;cenFillNow=function(){const r=cf.apply(this,arguments);if(live()){const p=F('cHeard');p._d=p.innerHTML;fit();paint()}return r};
+const cf=cenFillNow;cenFillNow=function(){const r=cf.apply(this,arguments);if(live()){const p=F('cHeard'),n=F('fxN'),e=n.className&&UI==='en'&&n._w&&cenGet(n._w);if(e)n.querySelector('span').textContent=e;p._d=p.innerHTML;fit();paint()}return r};
 
 /* the sign clip comes or goes a moment after the words: the places are worked out again at once */
 const vd=vsDraw;vsDraw=function(){const r=vd.apply(this,arguments);if(live())room();return r};
