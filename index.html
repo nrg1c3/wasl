@@ -5176,7 +5176,7 @@ async function mvGet(text,lang,gender){let e=null;for(let i=0;i<2;i++){const ac=
  try{const r=await fetch(MV_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:API_K,text,lang,gender}),signal:ac.signal});
   if(r.ok&&(r.headers.get('content-type')||'').includes('audio')){const b=await r.blob();if(b.size>500)return b}
   e=new Error('voice');e.status=r.status;try{e.why=(await r.json()).why}catch(_){}if(mWhy(e))break}catch(x){e=x}finally{clearTimeout(to)}}throw e}
-const mvLib=()=>window.lamejs?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='lame.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.appendChild(s)});
+const mvLib=()=>window.lamejs?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.appendChild(s)});
 async function mvMp3(blobs){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,parts=[];
  for(const b of blobs){const ab=await b.arrayBuffer(),c=new O(1,1,MV_RATE);const u=await new Promise((ok,no)=>{const p=c.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});parts.push(u.getChannelData(0))}
  const gap=Math.round(MV_RATE*.35),n=parts.reduce((s,x)=>s+x.length+gap,gap),all=new Int16Array(n);let o=gap>>1;
@@ -5188,6 +5188,7 @@ function mvStop(){if(mvA)try{mvA.pause()}catch(e){}}
 function mvForget(){mvStop();for(const k in mvMade)URL.revokeObjectURL(mvMade[k].url);mvMade={}}
 const mvTime=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function mvPlayBtn(on){const b=$('mvPlay');b.firstElementChild.outerHTML=svgI(on?'mvStop':'mvGo');b.lastElementChild.textContent=tr(on?'إيقاف مؤقت':'استمع')}
+if(/[?&]pic=1/.test(location.search)){navigator.canShare=()=>true;navigator.share=async()=>{}}/* pictures only: shows the button a phone shows */
 const mvCan=f=>{try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))}catch(e){return false}};
 /* opens the voice pane for the words of the write pane («w») or of the ready message («o») */
 function mvOpen(from){const t=$(from==='w'?'wWant':'wText').value.trim();if(!/[\p{L}\p{N}]/u.test(t)){wrErr(tr('اكتب الكلام الذي تريد تحويله إلى صوت أولًا.'));return}
