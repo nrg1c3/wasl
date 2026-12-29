@@ -158,5 +158,4 @@ const cf=callFinish;callFinish=function(st){const my=CL;if(!my||!my.fam||my.over
  famDock(false);famAsk(false);$$('cSaid').classList.add('hidden');if(my.up){const s=$$('cSumT');s.innerHTML=`<span class="csl">${esc(tr('انتهى وقت المكالمة.'))}</span>`+s.innerHTML}
  postJSON(FAM_URL,{op:'done',cid:my.cid},8000).catch(()=>{})};
 const cs=callSummary;callSummary=async function(){if(fam())return;return cs.apply(this,arguments)};
-window.famCall={on:famOn,mode:famMode};
 })();
