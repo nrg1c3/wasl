@@ -5193,7 +5193,7 @@ const mvCan=f=>{try{return !!(navigator.canShare&&navigator.share&&navigator.can
 function mvOpen(from){const t=$(from==='w'?'wWant':'wText').value.trim();if(!/[\p{L}\p{N}]/u.test(t)){wrErr(tr('اكتب الكلام الذي تريد تحويله إلى صوت أولًا.'));return}
  if(t.length>MV_MAX){wrErr(tr('الرسالة طويلة على الصوت. اختصرها ثم حاول مرة أخرى.'));return}
  if(!store.get('wasl_consent_mv1',false)){if(!confirm(tr('قبل أول مرة:\n\nنص الرسالة يُرسل إلى سيرفر بدالك وخدمة تقنية شريكة لتحويله إلى صوت آلي. لا نحفظ النص ولا الصوت، وبدالك لا يرسل الصوت لأحد: أنت من يرسله.\n\nموافق؟')))return;store.set('wasl_consent_mv1',true)}
- if($('mvText').textContent!==t){mvForget();$('mvText').textContent=t}mvFrom=from;mvG=vg();wrErr('');mHide('wW','wOut','wTab');mShow('wVo');$('write').querySelector('.cbody').scrollTop=0;mvMake()}
+ if($('mvText').textContent!==t){mvForget();$('mvText').textContent=t}mvFrom=from;{const p=profile();mvG=p.voice==='m'||p.voice==='f'?p.voice:p.sex==='m'?'m':'f'}wrErr('');mHide('wW','wOut','wTab');mShow('wVo');$('write').querySelector('.cbody').scrollTop=0;mvMake()}
 function mvBack(){mvRun++;mvStop();mHide('wVo');mShow('wTab');if(mvFrom==='w')mShow('wW');else mShow('wOut')}
 async function mvMake(){const my=++mvRun,g=mvG,t=$('mvText').textContent;mvStop();$('mvG').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===g)));
  mHide('mvErr','mvTry');if(mvMade[g]){mvShow();return}
@@ -5202,7 +5202,7 @@ async function mvMake(){const my=++mvRun,g=mvG,t=$('mvText').textContent;mvStop(
   const vl=mvLangOf(t),P=mvPieces(mvSpoken(t,vl)),B=[];for(let i=0;i<P.length;i+=3){B.push(...await Promise.all(P.slice(i,i+3).map(x=>mvGet(x,vl,g))));if(my!==mvRun)return}
   const m=await mvMp3(B);if(my!==mvRun)return;m.file=new File([m.blob],'badalak-voice.mp3',{type:'audio/mpeg'});m.url=URL.createObjectURL(m.blob);mvMade[g]=m;mvShow();buzz([60,40,60])}
  catch(e){if(my!==mvRun)return;mHide('mvBusy');$('mvErr').textContent=e&&e.off?tr('لا يوجد إنترنت. تأكد من الاتصال، ثم حاول مرة أخرى.'):mWhy(e)?tr('الخدمة مشغولة النهارده. جرّب بكرة.'):tr('لم أستطع تجهيز الصوت الآن. حاول مرة أخرى بعد قليل.');mShow('mvErr','mvTry');buzz([200])}}
-function mvShow(){const m=mvMade[mvG],can=mvCan(m.file);mHide('mvBusy');mShow('mvBar','mvHow');$('mvSave').disabled=false;$('mvSend').classList.toggle('hidden',!can);$('mvHow').textContent=tr(can?'اختر واتساب أو أي تطبيق آخر. أنت من يرسله.':'هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.');
+function mvShow(){const m=mvMade[mvG],can=mvCan(m.file);mHide('mvBusy');mShow('mvBar','mvHow');$('mvSave').disabled=false;$('mvSend').classList.toggle('hidden',!can);$('mvSave').classList.toggle('or',!can);$('mvHow').textContent=tr(can?'اختر واتساب أو أي تطبيق آخر. أنت من يرسله.':'هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.');
  if(!mvA){mvA=new Audio();const line=$('mvLine').firstElementChild;mvA.onplay=()=>mvPlayBtn(true);mvA.onpause=()=>mvPlayBtn(false);mvA.onended=()=>{mvPlayBtn(false);line.style.width='0';$('mvT').textContent=mvTime(mvMade[mvG]?mvMade[mvG].sec:0)};
   mvA.ontimeupdate=()=>{if(!$('mvBar').offsetParent){mvStop();return}const x=mvMade[mvG];if(!x||mvA.paused)return;line.style.width=Math.min(100,mvA.currentTime/x.sec*100)+'%';$('mvT').textContent=mvTime(x.sec-mvA.currentTime)}}
  mvA.src=m.url;$('mvLine').firstElementChild.style.width='0';$('mvT').textContent=mvTime(m.sec);mvPlayBtn(false)}
@@ -5211,7 +5211,7 @@ function mvBind(){$('wSay').onclick=()=>{buzz([30]);mvOpen('w')};$('wSay2').oncl
  $('mvG').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);if(mvG!==b.dataset.g||!mvMade[mvG]){mvG=b.dataset.g;mvMake()}});
  $('mvTry').onclick=()=>{buzz([30]);mvMake()};$('mvPlay').onclick=()=>{buzz([30]);if(mvA.paused)mvA.play().catch(()=>{});else mvA.pause()};
  $('mvSave').onclick=()=>{buzz([30]);mvSaveIt()};$('mvEdit').onclick=()=>{buzz([30]);mvBack();$(mvFrom==='w'?'wWant':'wText').focus()};
- $('mvSend').onclick=async()=>{buzz([30]);mvStop();const m=mvMade[mvG];if(!m)return;try{await navigator.share({files:[m.file]})}catch(e){if(e&&e.name==='AbortError')return;$('mvHow').textContent=tr('هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.');mHide('mvSend')}}}
+ $('mvSend').onclick=async()=>{buzz([30]);mvStop();const m=mvMade[mvG];if(!m)return;try{await navigator.share({files:[m.file]})}catch(e){if(e&&e.name==='AbortError')return;$('mvHow').textContent=tr('هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.');mHide('mvSend');$('mvSave').classList.add('or')}}}
 
 /* ---------- replies shared from WhatsApp (Android share sheet) ---------- */
 async function oTakeShared(){if(new URLSearchParams(location.search).get('shared')!=='1')return;history.replaceState(null,'',location.pathname);
