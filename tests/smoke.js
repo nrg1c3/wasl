@@ -352,6 +352,15 @@ async function pastWelcome(page) {
       const b = sent[0] || {}, warn = await page.isVisible('#wWarn'), before = await page.evaluate(() => window.__open.length); await page.click('#wOpen');
       const o = await page.evaluate(() => window.__open);
       b.op === 'write' && b.kind === 'wa' && !!b.text && warn && before === 0 && o.length === 1 && o[0].startsWith('https://wa.me/?text=') ? pass(tag + ' write', 'reply written, warning shown, WhatsApp opens only on the tap') : fail(tag + ' write', JSON.stringify({ b, warn, before, o }));
+      // the ready message as a voice: one MP3 made on the phone, shared only on the tap; the other voice is a new request, going back is not
+      const vs = []; await page.route(/wasl-tts/, r => { vs.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'audio/wav', body: wav(2).buffer }); });
+      await page.evaluate(() => { navigator.canShare = () => true; navigator.share = async o => { window.__sh = o; }; });
+      await page.click('#wSay2'); await page.waitForSelector('#mvBar:not(.hidden)', { timeout: 15000 });
+      const mv = await page.evaluate(() => ({ t: $('mvText').textContent, want: $('wText').value, sh: !!window.__sh, over: document.documentElement.scrollWidth > innerWidth }));
+      await page.click('#mvG [data-g="' + (vs[0].gender === 'f' ? 'm' : 'f') + '"]'); await page.waitForSelector('#mvBar:not(.hidden)', { timeout: 15000 }); const nv = vs.length; await page.click('#mvG [data-g="' + vs[0].gender + '"]'); await page.click('#mvSend');
+      const shf = await page.evaluate(() => window.__sh && window.__sh.files.map(f => [f.name, f.type, f.size > 3000]));
+      mv.t === mv.want && !mv.sh && !mv.over && nv === 2 && vs.length === 2 && JSON.stringify(shf) === '[["badalak-voice.mp3","audio/mpeg",true]]' ? pass(tag + ' voice', 'words on the screen, two voices, one MP3 shared on the tap') : fail(tag + ' voice', JSON.stringify({ mv, nv, n: vs.length, shf }));
+      await page.click('#wBack');
       // «كتابة فورية»: words show while they are spoken, a break in listening loses nothing, nothing is sent to our server
       await page.evaluate(() => { store.set('wasl_consent_cap', true); micOk = async () => true; capOpen(); }); await page.waitForTimeout(300);
       const cap = await page.evaluate(() => { const o = {}; if (!capOn) return { on: false }; capSt('listening'); capNow('أهلًا'); o.live = document.getElementById('cpNow').textContent; capAdd('أهلًا وسهلًا'); capNow('الموعد'); capStop(); o.t = document.getElementById('cpText').textContent; o.srv = srvCan; o.on = true; o.off = !capOn && !wantListen; capOn = true; o.srv = srvCan(); capOn = false; return o; });

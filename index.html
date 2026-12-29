@@ -445,6 +445,9 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #audio .cambtn svg{width:30px;height:30px;stroke:#7A3A0E;flex-shrink:0}#aPick{font-size:18px;line-height:1.35;padding:8px 12px}#aPick svg{width:26px;height:26px}#audio .cambtn span{display:flex}.mhow{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.6;color:#5B6770}
 #audio .cnote,#write .cnote{background:none;color:#5B6770;padding:0;font-size:14.5px;text-align:center}#audio #aNote,#write #wNote{background:#FFF4DB;color:#5C4300;padding:10px 12px;font-size:16px}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}#audio .mcol .btn,#write .mcol .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-size:16.5px;padding:0 10px}#audio .mcol .btn svg,#write .mcol .btn svg{width:22px;height:22px;flex-shrink:0}#audio .mcol .btn.startbig,#write .mcol .btn.startbig{min-height:64px;font-size:22px}.mgo svg{stroke:#fff;width:26px!important;height:26px!important}
+#mvG button{display:flex;align-items:center;justify-content:center;gap:8px}#mvG svg{width:26px;height:26px;flex-shrink:0}#mvText{max-height:34vh;overflow-y:auto}
+#mvBar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:#E4EAEC;border-radius:20px;padding:10px 12px}#mvBar.hidden{display:none}#mvPlay{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border:0;border-radius:26px;background:#13262F;color:#fff;font-size:17px;font-weight:800}#mvPlay svg{width:24px;height:24px}#mvLine{height:8px;border-radius:4px;background:#C3CDD1;overflow:hidden}#mvLine i{display:block;height:100%;width:0;background:var(--or)}#mvT{font-size:16px;font-weight:700;color:var(--ink)}
+#write .mcol .btn.hidden{display:none}
 .wwarn{margin:0;background:#FDE8E6;color:#8E1B13;border:2px solid #E0332A;border-radius:18px;padding:12px 14px;font-weight:800;font-size:17px;line-height:1.6}.wwarn.hidden{display:none}
 .wtodo{background:#E3F1EA;color:#12402B;border-radius:18px;padding:12px 14px}.wtodo b{font-size:16px}.wtodo p{margin:4px 0 0;font-size:19px;font-weight:700;line-height:1.6}
 .wreply{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:#E4EAEC;border-radius:16px;padding:8px 12px}.wreply.hidden{display:none}.wreply button{min-height:48px;padding:0 14px;border-radius:14px;font-weight:800}.wreply p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
@@ -5095,7 +5098,7 @@ function wrBuild(){$('write').setAttribute('aria-label',tr('اكتب لي رسا
 <div class="cideas" id="wEx">${EX.map(x=>`<button class="ci">${svgI(x[0])}<span>${esc(tr(x[1]))}</span></button>`).join('')}</div>
 <div class="seg" id="wKind" role="group"><button type="button" data-k="wa">${tr('واتساب')}</button><button type="button" data-k="email">${tr('إيميل')}</button></div>
 <p class="cnote">${tr('اكتب ما تريد، أو الصق رسالة كتبتها وبدالك يحسّنها.')}</p>
-<button class="btn or startbig mgo" id="wGo">${svgI('pen')}<span>${tr('اكتب الرسالة')}</span></button></div>
+<button class="btn or startbig mgo" id="wGo">${svgI('pen')}<span>${tr('اكتب الرسالة')}</span></button>${mBtn('wSay','wave','حوّل كلامي إلى صوت')}</div>
 <div id="wX" class="mcol hidden"><div class="field"><label for="wGot">${tr('الصق الرسالة التي وصلتك')}</label><textarea id="wGot" class="goal" rows="5" maxlength="4000"></textarea></div>
 ${mBtn('wPaste','doc','لصق')}<button class="btn or startbig mgo" id="wExp">${svgI('talk')}<span>${tr('اشرحها لي')}</span></button></div>
 <p class="cerr hidden" id="wErr" role="alert"></p>
@@ -5103,11 +5106,18 @@ ${mBtn('wPaste','doc','لصق')}<button class="btn or startbig mgo" id="wExp">${
 <div id="wOut" class="mcol hidden"><b class="mlab">${tr('الرسالة جاهزة')}</b><p class="wwarn hidden" id="wWarn" role="alert"></p>
 <div class="field hidden" id="wSubF"><label for="wSub">${tr('عنوان الإيميل')}</label><input id="wSub"></div>
 <textarea id="wText" class="goal mbox" rows="6" aria-label="${esc(tr('الرسالة جاهزة'))}"></textarea><p class="cnote hidden" id="wNote"></p>
-<button class="btn or startbig mgo" id="wOpen">${svgI('msg')}<span></span></button><p class="cnote">${tr('يمكنك تعديلها قبل الإرسال.')} ${tr('أنت من يرسلها. بدالك لا يرسل شيئًا وحده.')}</p>
+<button class="btn or startbig mgo" id="wOpen">${svgI('msg')}<span></span></button><p class="cnote">${tr('يمكنك تعديلها قبل الإرسال.')} ${tr('أنت من يرسلها. بدالك لا يرسل شيئًا وحده.')}</p>${mBtn('wSay2','wave','حوّلها إلى صوت')}
 <div class="mrow">${mBtn('wCopy','doc','نسخ الرسالة')}${mBtn('wAgain','repeat','صياغة أخرى')}</div>${mBtn('wNew','pen','رسالة جديدة')}</div>
 <div id="wMean" class="mcol hidden"><p class="wwarn hidden" id="wWarn2" role="alert"></p><b class="mlab">${tr('معنى الرسالة')}</b><p class="mbig" id="wMeanT"></p>
-<div class="wtodo"><b>${tr('المطلوب منك')}</b><p id="wTodo"></p></div><div class="mrow">${mBtn('wReply','pen','اكتب ردًا عليها')}${mBtn('wNew2','talk','رسالة جديدة')}</div></div></div>`;
- $('wBack').onclick=()=>{wrRun++;if(!$('wOut').classList.contains('hidden')){wrPane('w');return}if(!$('wMean').classList.contains('hidden')){wrPane('x');return}show('home')};
+<div class="wtodo"><b>${tr('المطلوب منك')}</b><p id="wTodo"></p></div><div class="mrow">${mBtn('wReply','pen','اكتب ردًا عليها')}${mBtn('wNew2','talk','رسالة جديدة')}</div></div>
+<div id="wVo" class="mcol hidden"><b class="mlab">${tr('الرسالة بالصوت')}</b><p class="mbig" id="mvText"></p>
+<div class="seg" id="mvG" role="group" aria-label="${esc(tr('اختر الصوت'))}"><button type="button" data-g="f">${svgI('mvF')}<span>${tr('صوت أنثى')}</span></button><button type="button" data-g="m">${svgI('mvM')}<span>${tr('صوت ذكر')}</span></button></div>
+<div class="state hidden" id="mvBusy" role="status"><span class="dot think"></span><span>${tr('أجهّز الصوت...')}</span></div>
+<div class="hidden" id="mvBar"><button id="mvPlay">${svgI('mvGo')}<span>${tr('استمع')}</span></button><div id="mvLine" aria-hidden="true"><i></i></div><bdi dir="ltr" id="mvT"></bdi></div>
+<p class="cerr hidden" id="mvErr" role="alert"></p><button class="btn hidden" id="mvTry">${svgI('repeat')}<span>${tr('حاول مرة أخرى')}</span></button>
+<button class="btn or startbig mgo hidden" id="mvSend">${svgI('share')}<span>${tr('أرسل الصوت')}</span></button><p class="cnote hidden" id="mvHow"></p>
+<div class="mrow">${mBtn('mvSave','down','احفظه على الهاتف')}${mBtn('mvEdit','pen','عدّل الرسالة')}</div></div></div>`;
+ $('wBack').onclick=()=>{wrRun++;if(!$('wVo').classList.contains('hidden')){mvBack();return}if(!$('wOut').classList.contains('hidden')){wrPane('w');return}if(!$('wMean').classList.contains('hidden')){wrPane('x');return}show('home')};
  $('wTab').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);wrRun++;wrPane(b.dataset.t)});
  $('wKind').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);wrKind=b.dataset.k;wrKinds()});
  $('wEx').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);const g=$('wWant');g.value=tr(EX[i][2]);wrErr('');g.focus();g.setSelectionRange(g.value.length,g.value.length)});
@@ -5117,11 +5127,12 @@ ${mBtn('wPaste','doc','لصق')}<button class="btn or startbig mgo" id="wExp">${
  $('wPaste').onclick=async()=>{buzz([30]);try{const t=await navigator.clipboard.readText();if(t){$('wGot').value=t.slice(0,4000);wrErr('');return}}catch(e){}wrErr(tr('اضغط مطولًا داخل المربع ثم اختر لصق.'));$('wGot').focus()};
  $('wCopy').onclick=()=>mCopy($('wCopy'),(wrKind==='email'&&$('wSub').value?$('wSub').value+'\n\n':'')+$('wText').value);
  $('wOpen').onclick=()=>{buzz([30]);const t=$('wText').value.trim();if(!t)return;if(wrKind==='email')location.href='mailto:?subject='+encodeURIComponent($('wSub').value)+'&body='+encodeURIComponent(t);else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+ mvBind();
  $('wNew').onclick=()=>{buzz([30]);wrReply='';$('wWant').value='';wrPane('w')};$('wNew2').onclick=()=>{buzz([30]);$('wGot').value='';wrPane('x')};
  $('wReply').onclick=()=>{buzz([30]);wrReply=$('wGot').value.trim();$('wWant').value='';wrPane('w');$('wWant').focus()}}
 function wrErr(t){$('wErr').textContent=t;$('wErr').classList.toggle('hidden',!t);if(t)buzz([200])}
 function wrKinds(){$('wKind').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===wrKind)))}
-function wrPane(t){mHide('wOut','wMean','wBusy');mShow('wTab');wrErr('');$('wW').classList.toggle('hidden',t!=='w');$('wX').classList.toggle('hidden',t!=='x');$('wTab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));$('wRep').classList.toggle('hidden',!wrReply);$('wRepT').textContent=wrReply.slice(0,160);wrKinds();$('write').querySelector('.cbody').scrollTop=0}
+function wrPane(t){mvStop();mHide('wOut','wMean','wBusy','wVo');mShow('wTab');wrErr('');$('wW').classList.toggle('hidden',t!=='w');$('wX').classList.toggle('hidden',t!=='x');$('wTab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));$('wRep').classList.toggle('hidden',!wrReply);$('wRepT').textContent=wrReply.slice(0,160);wrKinds();$('write').querySelector('.cbody').scrollTop=0}
 /* opens fresh; {explain:text} opens «اشرح لي رسالة» with the text already in it (shared from another app, or from the sound screen) */
 function wrOpen(o){if(!$('wW'))wrBuild();wrRun++;wrReply='';$('wWant').value='';$('wGot').value=o&&o.explain?String(o.explain).slice(0,4000):'';wrPane(o&&o.explain?'x':'w');show('write')}
 function wrConsent(){if(store.get('wasl_consent_wr1',false))return true;if(!confirm(tr('قبل أول رسالة:\n\nما تكتبه أو تلصقه، مع اسمك والحساسية إن كتبتها في بياناتي، يُرسل إلى خدمة ذكاء اصطناعي (Claude من Anthropic) لتكتب الرسالة أو تشرحها. لا نحفظ الكلام عندنا، وبدالك لا يرسل الرسالة لأحد: أنت من يرسلها.\n\nموافق؟')))return false;store.set('wasl_consent_wr1',true);return true}
@@ -5138,6 +5149,69 @@ async function wrWrite(prev){const want=$('wWant').value.trim();if(want.length<3
 async function wrExplain(){const text=$('wGot').value.trim();if(text.length<2){wrErr(tr('الصق الرسالة أولًا.'));return}
  const d=await wrAsk({op:'explain',text},'بدالك يقرأ الرسالة...',['wX','wTab'],['wX','wTab']);if(!d)return;
  $('wMeanT').textContent=d.explain;$('wTodo').textContent=d.todo||tr('لا يوجد شيء مطلوب منك.');wrSay('wWarn2',d.warn);mShow('wMean');$('write').querySelector('.cbody').scrollTop=0;buzz(d.warn?[300]:[60,40,60])}
+
+/* ---- the written message as a voice (Mohamed, 25 Dec 2026) ----
+   The text goes to wasl-tts (the voice Badalak already uses face to face), in short pieces. The phone joins them and makes one MP3
+   (lame.min.js, loaded only here): the service answers WAV, which WhatsApp does not list among its sound files. The user shares the file
+   from the phone's own share sheet, or saves it. A Deaf user can't check by ear, so the exact words that will be said stay on the screen. */
+const MV_URL=TTS_URL,MV_MAX=1200,MV_PIECE=220,MV_RATE=24000;
+IC.mvF='<circle cx="12" cy="8" r="4"/><path d="M8 7c0 4-1 5-3 6M16 7c0 4 1 5 3 6"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/>';IC.mvM='<circle cx="12" cy="8" r="4"/><path d="M8 7c2 0 5-1 6-2.5 .5 1.5 1 2 2 2.5"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/>';
+IC.mvGo='<path d="M7 5l12 7-12 7z" fill="currentColor"/>';IC.mvStop='<path d="M8 5v14M16 5v14" stroke-width="4"/>';IC.share='<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.700l7.4-4M8.3 13.300l7.4 4"/>';IC.down='<path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/>';
+Object.assign(EN,{'حوّل كلامي إلى صوت':'Turn my words into a voice','حوّلها إلى صوت':'Turn it into a voice','الرسالة بالصوت':'Your message as a voice','اختر الصوت':'Choose the voice','صوت أنثى':'Female voice','صوت ذكر':'Male voice','استمع':'Listen','إيقاف مؤقت':'Pause','أرسل الصوت':'Send the voice','احفظه على الهاتف':'Save to phone','عدّل الرسالة':'Edit the message','تم الحفظ ✓':'Saved ✓','حاول مرة أخرى':'Try again',
+'اختر واتساب أو أي تطبيق آخر. أنت من يرسله.':'Choose WhatsApp or any other app. You send it yourself.','هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.':'This browser can\'t send files. Save the voice, then attach it in WhatsApp.','اكتب الكلام الذي تريد تحويله إلى صوت أولًا.':'First write the words you want to turn into a voice.','الرسالة طويلة على الصوت. اختصرها ثم حاول مرة أخرى.':'The message is too long for a voice. Shorten it, then try again.','لم أستطع تجهيز الصوت الآن. حاول مرة أخرى بعد قليل.':'I could not make the voice now. Try again in a little while.','لا يوجد إنترنت. تأكد من الاتصال، ثم حاول مرة أخرى.':'No internet. Check your connection, then try again.',
+'قبل أول مرة:\n\nنص الرسالة يُرسل إلى سيرفر بدالك وخدمة تقنية شريكة لتحويله إلى صوت آلي. لا نحفظ النص ولا الصوت، وبدالك لا يرسل الصوت لأحد: أنت من يرسله.\n\nموافق؟':'Before the first time:\n\nThe text of the message is sent to Badalak\'s server and to a partner technical service to turn it into a computer voice. We keep neither the text nor the sound, and Badalak never sends the voice to anyone: you send it.\n\nOK?'});
+let mvFrom='w',mvG='f',mvRun=0,mvMade={},mvA=null;
+const mvLangOf=t=>/[؀-ۿ]/.test(t)?(/^ar/.test(LANG)?LANG:'ar-EG'):/[a-zA-Z]/.test(t)?'en-US':LANG;
+/* what the voice gets: no emoji or star marks, and a phone number digit by digit, three at a time with a pause (as on calls) */
+function mvSpoken(t,vl){const W=vl==='ar-SA'?['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة']:/^ar/.test(vl)?['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة']:null;
+ t=String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{20E3}]/gu,'').replace(/[*_~]+/g,'').replace(/\b(\d{1,4})-(\d{1,2})-(\d{1,4})\b/g,'$1/$2/$3');
+ t=t.replace(/\+?\d(?:[ -]?\d){7,}/g,s=>{let d=s.replace(/\D/g,''),pl='';if(/^\+|^00[1-9]/.test(s)){d=d.replace(/^00/,'');if(/^201\d{9}$/.test(d))d='0'+d.slice(2);else pl=W?'زائد، ':'plus '}const g=[];for(let i=0;i<d.length;i+=3)g.push(d.slice(i,i+3));if(g.length>1&&g[g.length-1].length===1){const x=g.pop();g[g.length-1]+=x}
+  return '\n\n'+pl+g.map(x=>[...x].map(c=>W?W[c]:c).join(W?'، ':', ')).join('.\n\n')+'.\n\n'}).replace(/\n\n[.،,؛;:!؟?]+/g,'\n\n').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ return /^ar/.test(vl)?mascTTS(t):t}
+/* short pieces, cut after a sentence, or at a comma or a space when one sentence is very long */
+function mvPieces(t){const out=[];let a='';const add=s=>{if(a&&(a+s).length>MV_PIECE){out.push(a);a=''}a+=s};
+ (t.match(/[^.!?؟\n]+[.!?؟]*\s*|[.!?؟\n]+\s*/g)||[]).forEach(s=>{while(s.length>MV_PIECE){const h=s.slice(0,MV_PIECE);let c=Math.max(h.lastIndexOf('،'),h.lastIndexOf(','));if(c<80)c=h.lastIndexOf(' ');if(c<40)c=MV_PIECE-1;add(s.slice(0,c+1));s=s.slice(c+1)}add(s)});
+ if(a)out.push(a);return out.map(s=>s.trim()).filter(s=>/[\p{L}\p{N}]/u.test(s))}
+async function mvGet(text,lang,gender){let e=null;for(let i=0;i<2;i++){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+ try{const r=await fetch(MV_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:API_K,text,lang,gender}),signal:ac.signal});
+  if(r.ok&&(r.headers.get('content-type')||'').includes('audio')){const b=await r.blob();if(b.size>500)return b}
+  e=new Error('voice');e.status=r.status;try{e.why=(await r.json()).why}catch(_){}if(mWhy(e))break}catch(x){e=x}finally{clearTimeout(to)}}throw e}
+const mvLib=()=>window.lamejs?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='lame.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.appendChild(s)});
+async function mvMp3(blobs){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,parts=[];
+ for(const b of blobs){const ab=await b.arrayBuffer(),c=new O(1,1,MV_RATE);const u=await new Promise((ok,no)=>{const p=c.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});parts.push(u.getChannelData(0))}
+ const gap=Math.round(MV_RATE*.35),n=parts.reduce((s,x)=>s+x.length+gap,gap),all=new Int16Array(n);let o=gap>>1;
+ for(const x of parts){for(let i=0;i<x.length;i++){const v=Math.max(-1,Math.min(1,x[i]));all[o+i]=v<0?v*32768:v*32767}o+=x.length+gap}
+ await mvLib();const enc=new lamejs.Mp3Encoder(1,MV_RATE,64),out=[];
+ for(let i=0,k=0;i<all.length;i+=1152){const d=enc.encodeBuffer(all.subarray(i,i+1152));if(d.length)out.push(new Uint8Array(d));if(++k%24===0)await new Promise(r=>setTimeout(r,0))}
+ const d=enc.flush();if(d.length)out.push(new Uint8Array(d));return{blob:new Blob(out,{type:'audio/mpeg'}),sec:all.length/MV_RATE}}
+function mvStop(){if(mvA)try{mvA.pause()}catch(e){}}
+function mvForget(){mvStop();for(const k in mvMade)URL.revokeObjectURL(mvMade[k].url);mvMade={}}
+const mvTime=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function mvPlayBtn(on){const b=$('mvPlay');b.firstElementChild.outerHTML=svgI(on?'mvStop':'mvGo');b.lastElementChild.textContent=tr(on?'إيقاف مؤقت':'استمع')}
+const mvCan=f=>{try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))}catch(e){return false}};
+/* opens the voice pane for the words of the write pane («w») or of the ready message («o») */
+function mvOpen(from){const t=$(from==='w'?'wWant':'wText').value.trim();if(!/[\p{L}\p{N}]/u.test(t)){wrErr(tr('اكتب الكلام الذي تريد تحويله إلى صوت أولًا.'));return}
+ if(t.length>MV_MAX){wrErr(tr('الرسالة طويلة على الصوت. اختصرها ثم حاول مرة أخرى.'));return}
+ if(!store.get('wasl_consent_mv1',false)){if(!confirm(tr('قبل أول مرة:\n\nنص الرسالة يُرسل إلى سيرفر بدالك وخدمة تقنية شريكة لتحويله إلى صوت آلي. لا نحفظ النص ولا الصوت، وبدالك لا يرسل الصوت لأحد: أنت من يرسله.\n\nموافق؟')))return;store.set('wasl_consent_mv1',true)}
+ if($('mvText').textContent!==t){mvForget();$('mvText').textContent=t}mvFrom=from;mvG=vg();wrErr('');mHide('wW','wOut','wTab');mShow('wVo');$('write').querySelector('.cbody').scrollTop=0;mvMake()}
+function mvBack(){mvRun++;mvStop();mHide('wVo');mShow('wTab');if(mvFrom==='w')mShow('wW');else mShow('wOut')}
+async function mvMake(){const my=++mvRun,g=mvG,t=$('mvText').textContent;mvStop();$('mvG').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===g)));
+ mHide('mvErr','mvTry');if(mvMade[g]){mvShow();return}
+ mHide('mvBar','mvSend','mvHow');$('mvSave').disabled=true;mShow('mvBusy');
+ try{if(navigator.onLine===false){const e=new Error('offline');e.off=1;throw e}
+  const vl=mvLangOf(t),P=mvPieces(mvSpoken(t,vl)),B=[];for(let i=0;i<P.length;i+=3){B.push(...await Promise.all(P.slice(i,i+3).map(x=>mvGet(x,vl,g))));if(my!==mvRun)return}
+  const m=await mvMp3(B);if(my!==mvRun)return;m.file=new File([m.blob],'badalak-voice.mp3',{type:'audio/mpeg'});m.url=URL.createObjectURL(m.blob);mvMade[g]=m;mvShow();buzz([60,40,60])}
+ catch(e){if(my!==mvRun)return;mHide('mvBusy');$('mvErr').textContent=e&&e.off?tr('لا يوجد إنترنت. تأكد من الاتصال، ثم حاول مرة أخرى.'):mWhy(e)?tr('الخدمة مشغولة النهارده. جرّب بكرة.'):tr('لم أستطع تجهيز الصوت الآن. حاول مرة أخرى بعد قليل.');mShow('mvErr','mvTry');buzz([200])}}
+function mvShow(){const m=mvMade[mvG],can=mvCan(m.file);mHide('mvBusy');mShow('mvBar','mvHow');$('mvSave').disabled=false;$('mvSend').classList.toggle('hidden',!can);$('mvHow').textContent=tr(can?'اختر واتساب أو أي تطبيق آخر. أنت من يرسله.':'هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.');
+ if(!mvA){mvA=new Audio();const line=$('mvLine').firstElementChild;mvA.onplay=()=>mvPlayBtn(true);mvA.onpause=()=>mvPlayBtn(false);mvA.onended=()=>{mvPlayBtn(false);line.style.width='0';$('mvT').textContent=mvTime(mvMade[mvG]?mvMade[mvG].sec:0)};
+  mvA.ontimeupdate=()=>{if(!$('mvBar').offsetParent){mvStop();return}const x=mvMade[mvG];if(!x||mvA.paused)return;line.style.width=Math.min(100,mvA.currentTime/x.sec*100)+'%';$('mvT').textContent=mvTime(x.sec-mvA.currentTime)}}
+ mvA.src=m.url;$('mvLine').firstElementChild.style.width='0';$('mvT').textContent=mvTime(m.sec);mvPlayBtn(false)}
+function mvSaveIt(){const m=mvMade[mvG];if(!m)return;const a=document.createElement('a');a.href=m.url;a.download=m.file.name;document.body.appendChild(a);a.click();a.remove();const l=$('mvSave').lastElementChild;l.textContent=tr('تم الحفظ ✓');setTimeout(()=>l.textContent=tr('احفظه على الهاتف'),2500)}
+function mvBind(){$('wSay').onclick=()=>{buzz([30]);mvOpen('w')};$('wSay2').onclick=()=>{buzz([30]);mvOpen('o')};
+ $('mvG').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz([30]);if(mvG!==b.dataset.g||!mvMade[mvG]){mvG=b.dataset.g;mvMake()}});
+ $('mvTry').onclick=()=>{buzz([30]);mvMake()};$('mvPlay').onclick=()=>{buzz([30]);if(mvA.paused)mvA.play().catch(()=>{});else mvA.pause()};
+ $('mvSave').onclick=()=>{buzz([30]);mvSaveIt()};$('mvEdit').onclick=()=>{buzz([30]);mvBack();$(mvFrom==='w'?'wWant':'wText').focus()};
+ $('mvSend').onclick=async()=>{buzz([30]);mvStop();const m=mvMade[mvG];if(!m)return;try{await navigator.share({files:[m.file]})}catch(e){if(e&&e.name==='AbortError')return;$('mvHow').textContent=tr('هذا المتصفح لا يرسل الملفات. احفظ الصوت، ثم أرفقه في واتساب.');mHide('mvSend')}}}
 
 /* ---------- replies shared from WhatsApp (Android share sheet) ---------- */
 async function oTakeShared(){if(new URLSearchParams(location.search).get('shared')!=='1')return;history.replaceState(null,'',location.pathname);
