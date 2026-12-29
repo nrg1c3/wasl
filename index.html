@@ -254,6 +254,8 @@ nav svg{width:24px;height:24px}
 html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #welcome .card{gap:10px}#welcome ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.55}#welcome a{color:#8F4612;font-weight:800}
 .wsos{min-height:48px;border:2px solid #B3261E;border-radius:14px;background:#fff;color:#B3261E;font-size:16px;font-weight:800}
+/* the private note on a health question, and the exact words Badalak would say */
+.hpn{margin:0;font-size:15px;font-weight:700;line-height:1.4}.okline small{display:block;font-size:15px;font-weight:700;opacity:.75}
 .okline{margin:0;font-size:20px;font-weight:800;line-height:1.55;background:var(--orl);border-radius:12px;padding:10px 12px}
 #tOkNo{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .sosnote{margin:0;background:#FBE6D4;color:#5A2A08;border-radius:14px;padding:10px 12px;font-size:15px;font-weight:700;line-height:1.6}
@@ -568,6 +570,9 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 #task .thead,#task .prog{display:none}
 #tCards{flex-wrap:nowrap;overflow-x:auto}#tCards .pcard{flex:0 0 auto;max-width:none}
 #task .tbody{flex:1 1 0;min-height:150px}#task.asking #tLive{min-height:0}.decide #tCards{margin:0}
+/* health question: the two answers sit side by side, so both stay on the screen, also on a short phone */
+#tHpN:not(.hidden)~#tOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tHpN:not(.hidden)~#tOpts button{padding:8px;font-size:18px}
+@media (max-height:720px){#tHpN:not(.hidden)~#tCards,#tHpN:not(.hidden)~.pcards{display:none}#tHpN:not(.hidden)~#tOpts button{font-size:16px;min-height:54px}#tDecide:has(#tHpN:not(.hidden)){gap:7px;padding:10px 12px}#tDecide #tHpN{font-size:14px}#tDecide:has(#tHpN:not(.hidden)) .q{font-size:17px;line-height:1.4}#tDecide #tHpL{font-size:17px}}
 @media (max-height:720px){#tLiveLab{display:none}.live p{font-size:26px}#tCards .pcard{padding:6px 10px;min-width:96px}#tCards .pcard svg{width:38px;height:38px}#tCards .pcard b{font-size:26px}.opts button{min-height:60px;font-size:19px}.opts .ri{width:36px;height:36px}#tOk .opts button{min-height:84px}.okline{font-size:21px}}
 #tCards .pcard{min-width:110px;padding:12px}#tCards .pcard svg{width:44px;height:44px}#tCards .pcard b{font-size:30px}
 .ri{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;background:var(--orl);flex-shrink:0}
@@ -580,7 +585,7 @@ html.trial #homeMain .hbig[data-g="call"]{outline:3px solid #E4602A;outline-offs
 #tOk .opts button{min-height:100px;flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:22px}
 .pi{display:block;font-size:36px;line-height:1}
 #tOkYes{background:#2E7D5B;color:#fff}
-.okline{font-size:24px}
+.okline{font-size:24px}#tHpL,#cHp .okline,#oHpL{font-size:19px;line-height:1.45;padding:8px 12px}
 /* Face to face: a slimmer bottom bar, and while the user decides the top halves shrink so the question, the picture cards and every answer fit on the screen */
 .tfoot{padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:6px}
 .tfoot button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;font-size:12px;padding:4px 2px;border-radius:12px;white-space:nowrap}
@@ -1007,7 +1012,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="ohead"><div><small id="oPhLab">الصيدلية</small><b id="oTitle">طلب</b></div><span class="stepchip" id="oStat">بيجهّز</span></div>
 <div class="log" id="oLog"></div>
 <div class="oexp hidden" id="oExp"><p id="oExpT"></p><div class="cards lg" id="oCards"></div></div>
-<div class="decide hidden" id="oDecide"><div class="q" id="oQ"></div><div class="opts" id="oOpts"></div></div>
+<div class="decide hidden" id="oDecide"><div class="q" id="oQ"></div><p class="okline hidden" id="oHpL"></p><div class="opts" id="oOpts"></div></div>
 <div class="typerow hidden" id="oType"><label class="sr" for="oTypeIn">اكتب ردك</label><input id="oTypeIn" placeholder="اكتب اللي عايز تقوله للصيدلية"><button id="oTypeGo">تمام</button></div>
 <div class="card osend hidden" id="oSend">
 <b>📝 الرسالة جاهزة</b>
@@ -1048,7 +1053,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="state"><span class="dot" id="tDot"></span><span id="tState">بيبدأ...</span></div>
 <p class="note srvnote">الموبايل ده بيسمع عن طريق سيرفر بدالك، فلازم يكون فيه نت، وبيصرف نت أكتر شوية.</p>
 <div class="log" id="tLog"></div>
-<div class="decide hidden" id="tDecide"><div class="q" id="tQ"></div><div class="opts" id="tOpts"></div></div>
+<div class="decide hidden" id="tDecide"><div class="q" id="tQ"></div><p class="okline hidden" id="tHpL"></p><p class="hpn hidden" id="tHpN"></p><div class="opts" id="tOpts"></div></div>
 <div class="decide hidden" id="tOk" role="alertdialog" aria-labelledby="tOkQ"><div class="q" id="tOkQ">اتأكد الأول:</div><p class="okline" id="tOkT"></p><div class="opts"><button id="tOkYes"><span class="pi" aria-hidden="true">✓</span>قوله</button><button id="tOkNo"><span class="pi" aria-hidden="true">✋</span>لأ، استنى</button></div></div>
 <div class="typerow hidden" id="tType"><label class="sr" for="tInput">اكتب لبدالك</label><input id="tInput" placeholder="اكتب لبدالك"><button id="tSend">ابعت</button></div><div class="phr hidden" id="tPhr"></div>
 <div class="summary hidden" id="tSum"><b>✓ المهمة خلصت</b><p id="tSumText"></p><div class="rate" id="tRate"><span>بَدالَك ساعدك؟</span><button data-r="up" aria-label="ساعدني">👍</button><button data-r="down" aria-label="ماساعدنيش">👎</button></div><div class="refill hidden" id="tRefill" style="background:var(--orl);border-radius:14px;padding:12px;margin:0 0 10px"><b id="tRefQ" style="display:block;margin-bottom:8px"></b><div class="why" id="tRefOpts" style="margin:0"><button data-d="7">أسبوع</button><button data-d="14">أسبوعين</button><button data-d="30">شهر</button><button data-d="0">مش عايز</button></div><p id="tRefOk" class="hidden" style="margin:8px 0 0;font-weight:700"></p><button class="btn ghost hidden" id="tRefCal" style="min-height:44px;font-size:16px;margin-top:8px;width:100%">📅 ضيفه لتقويم الموبايل</button></div>
@@ -3104,6 +3109,105 @@ function drawProg(step){const n=Math.max(1,Math.min(step.n||1,step.total||3)),to
  $('tStep').textContent=tr('خطوة {n} من {m}',{n,m:tot});$('tProg').innerHTML=Array.from({length:tot},(_,i)=>`<i class="${i<n-1?'done':i===n-1?'now':''}"></i>`).join('')}
 function listenForHearing(){if(!T||T.over)return;setState('ok',tr('بسمع اللي قدامك...'));setHear(trH('بدالك سامعك · اتكلم عادي'),T.lastSaid||trH('اتفضل، أنا سامعك'),trH('صاحب الموبايل أصم، وأنا مساعده.'));if(DEMO)demoHear();else startListening()}
 
+/* ================= HEALTH PERMISSION (Mohamed, 28 Dec 2026) =================
+   Badalak never tells or hints at a saved health detail (allergy first, then illnesses, medicines and health notes) before the user says yes to
+   that exact sentence on this screen. The rule sits here, right before the words are spoken or sent, so it holds whatever the AI answers.
+   No, or no answer: nothing is said about it for the rest of the task; the warning stays on the user's own screen.
+   What the user types himself is his own words and is passed on. The emergency call (SOS) is separate: it tells the ambulance on purpose. */
+const HP_FAM=[
+ {ar:'البنسلين',en:'penicillin',k:['بنسلين','penicillin'],d:['اموكسيسيلين','اموكسسيلين','اموكسيل','امبيسيلين','اوجمنتين','هاي موكس','فلوموكس','كلافيموكس','ميجاموكس','يونازين','اوجرام','اموكلاوين','ابيكوسيلين','موكسينيل','ايموكس','فاركونسيل','موكسيبين','اموفلوكسين','amoxicillin','ampicillin','augmentin','amoxil','flumox','ogram','amoclawin']},
+ {ar:'السلفا',en:'sulfa',k:['سلفا','سلفوناميد','sulfa','sulfonamide'],d:['سبترين','سيبترين','باكتريم','سلفاميثوكسازول','سيبتازول','سوتريم','septrin','bactrim','sulfamethoxazole']},
+ {ar:'الأسبرين والمسكنات المشابهة',en:'aspirin and similar painkillers',k:['اسبرين','ايبوبروفين','aspirin','nsaid','ibuprofen'],d:['اسبوسيد','ريفو','بروفين','بروفينال','كتافلام','كيتوبريك','فولتارين','ديكلوفيناك','بروكسين','brufen','cataflam','voltaren','diclofenac','naproxen']},
+ {ar:'السيفالوسبورين',en:'cephalosporin',k:['سيفالوسبورين','cephalosporin'],d:['سيفاليكسين','سيفوتاكس','سيفوتاكسيم','سيفترياكسون','سيفاكسيم','سيفاكسون','زينات','سيفادروكسيل','cefalexin','ceftriaxone','cefuroxime','zinnat']}];
+const HP_WORD=/(سكر|ضغط|قلب|ربو|صرع|كلي|كبد|حامل|حمل|سيوله|سرطان|اكتئاب|غده|انيميا|فيروس|مناع|نفسي|diabet|pressure|heart|asthma|epilep|kidney|liver|pregnan|cancer|depress|thyroid|anemia|hiv)/;
+const hpN=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'');
+const hpStem=w=>w.replace(/^(وال|بال|لل|ال)/,'');
+const HP_STOP=/^(من|عن|علي|كل|يوم|مره|مجم|عند|عنده|عندها|عندي|دوا|دواء|ادويه|انواع|نوع|مرض|حبوب|قرص|حساسيه|اكل|طعام|the|and|for|all|medicine|medicines|food|allergy|allergic)$/;
+const hpToks=t=>hpN(t).split(/[^\p{L}\p{N}]+/u).map(hpStem).filter(w=>w.length>2&&!HP_STOP.test(w)&&!/^\d+$/.test(w));
+/* the saved allergies one by one: only the one that matters is ever named */
+function hpItems(){const raw=String(profile().allergies||'').trim();if(!raw||/^(لا|لأ|لا يوجد|مفيش|ما ?في|none|no|nothing)\.?$/i.test(raw))return[];return raw.split(/[،,؛;\/\n]+|\s+(?:و(?=ال)|and\s)/).map(s=>s.trim()).filter(s=>s.length>1).slice(0,8)}
+const hpFam=x=>{const n=hpN(x);return HP_FAM.find(f=>f.k.some(k=>n.includes(k))||f.d.some(d=>n.includes(d)))};
+/* does this text name something the user is allergic to? -> {drug, item, fam} */
+function hpRisk(text){const n=hpN(text);if(!n.trim())return null;for(const item of hpItems()){const fam=hpFam(item),own=hpToks(item).find(w=>w.length>3&&hpToks(text).includes(w));
+  const drug=fam&&[...fam.d].concat(fam.k).sort((a,b)=>b.length-a.length).find(d=>n.includes(d));
+  if(drug)return{drug:(String(text).split(/[\s،,.؟?!]+/).find(w=>hpN(w).includes(drug.split(' ')[0]))||drug).replace(/^(وال|ال)/,''),item,fam};if(own)return{drug:item,item,fam:null}}return null}
+const hpAsks=t=>/حساسي|allerg/i.test(hpN(t));
+/* does Badalak's sentence give away a saved health detail that nobody has said yet? ctx = the task's goal, what the other person said, what the user typed */
+function hpLeak(say,ctx){const n=hpN(say),c=hpN(ctx);if(!n.trim())return null;const items=hpItems(),p=profile();
+ if(items.length){if(/حساسي|allerg/.test(n)&&(!/حساسي|allerg/.test(c)||/(^|\s)حساسيه (من|ضد)\s|(عنده|عندها|لديه|لديها) حساسي|allergic to|has an? .*allerg/.test(n)))return{kind:'allergy',words:['*']};
+  for(const item of items){const fam=hpFam(item),terms=[...new Set([...(fam?fam.k:[]),...hpToks(item).filter(w=>w.length>3)])];
+   for(const t of terms){if(!n.includes(t))continue;const free=new RegExp('(من غير|بدون|خالي من|مفيهوش|مافيهوش|ما فيهوش|ما فيه|ما فيها|لا يحتوي|without|free of|free from|no )[^.؟?]{0,22}'+t+'|'+t+'[ -]free').test(n);if(free||!c.includes(t))return{kind:'allergy',words:['*']}}}}
+ const mine=new Set([...hpToks(p.conditions),...hpToks(p.meds),...hpToks(p.notes).filter(w=>HP_WORD.test(w))]),known=new Set(hpToks(ctx)),bad=hpToks(say).filter(w=>mine.has(w)&&!known.has(w));
+ return bad.length?{kind:'health',words:[...new Set(bad)]}:null}
+/* the sentences Badalak says after the user's choice: fixed here, so nothing is added to them */
+function hpLines(item){const p=profile(),f=p.sex==='f',en=LANG==='en-US',gu=LANG==='ar-SA',who=String(p.name||'').trim().slice(0,40)||(en?'The person I am speaking for':f?'صاحبة الموبايل':'صاحب الموبايل'),fam=hpFam(item||''),x=en&&fam?fam.en:item,h=f?'ها':'ه';
+ if(en)return{wait:"One moment, please. I'll ask "+(f?'her':'him')+' and get back to you.',risk:who+' is allergic to '+x+'. Is there an alternative without it, please?',yes:'Yes, '+who+' is allergic to '+x+'.',other:'Is there another option, please?',drop:"No, thank you, we won't take it now.",skip:(f?'She':'He')+' prefers not to answer that. Thank you.'};
+ if(gu)return{wait:'لحظة لو سمحت، بسأل'+h+' وأرد عليك.',risk:who+' عند'+h+' حساسية من '+x+'. لو سمحت، فيه بديل ما فيه هالمادة؟',yes:'إيه، '+who+' عند'+h+' حساسية من '+x+'.',other:'لو سمحت، فيه بديل ثاني؟',drop:'لا مشكور، ما بناخذه الحين.',skip:'اعذرني، '+(f?'تفضّل ما تجاوب':'يفضّل ما يجاوب')+' على هالسؤال. مشكور.'};
+ return{wait:'لحظة واحدة لو سمحت، هسأل'+h+' وأرد على حضرتك.',risk:who+' عند'+h+' حساسية من '+x+'. لو سمحت، فيه بديل من غير المادة دي؟',yes:'أيوه، '+who+' عند'+h+' حساسية من '+x+'.',other:'لو سمحت، فيه بديل تاني؟',drop:'لأ شكراً، مش هناخده دلوقتي. شكراً لحضرتك.',skip:'معلش، '+(f?'تفضّل ما تجاوبش':'يفضّل ما يجاوبش')+' على السؤال ده. شكراً لحضرتك.'}}
+const hpShow=x=>{const f=hpFam(x);return UI==='en'&&f?f.en:x};
+const HP_YES='نعم، أخبره',HP_NO='لا، لا تخبره';
+function hpWarn(r){return r.fam?tr('«{d}» من عائلة {s}، وعندك حساسية منها.',{d:r.drug,s:UI==='en'?r.fam.en:r.fam.ar}):tr('«{d}» في قائمة الحساسية عندك.',{d:r.drug})}
+function hpQ(r,pharm){return hpWarn(r)+' '+tr(pharm?'هل أقول للصيدلي إن عندك حساسية من {x}؟':'هل أقول له إن عندك حساسية من {x}؟',{x:hpShow(r.item)})}
+const hpPharm=g=>/صيدل|دوا|روشت|علاج|برشام|شريط|مضاد|pharm|medic|prescri|antibio/i.test(hpN(g));
+const hpNote=()=>'<span aria-hidden="true">🔒</span> '+esc(tr('هذا لك وحدك. لم أقل له شيئًا.'));
+/* ---------- face to face: called on every answer of the AI, before anything is spoken ---------- */
+function hpState(){return T.hp||(T.hp={allergy:'',ok:[],no:[]})}
+const hpCtx=()=>[T.goal,T.hpT||'',...T.history.filter(h=>h.role==='hearing').map(h=>h.text)].join(' \n ');
+/* his own typed words about an allergy are his yes, or his no («ما تقولوش») */
+const hpTyped=t=>hpItems().length&&(hpAsks(t)||hpLeak(t,''))?(/(^|\s)(ما|لا|م|بلاش|don'?t|do not|not)\s*(ت?قول|ت?خبر|ت?ذكر|tell|say|mention)/i.test(hpN(t))?'no':'yes'):'';
+function hpType(){const i=$('tInput');i.placeholder=tr('اكتب لبدالك');$('tType').classList.remove('hidden');i.focus()}
+function hpGate(d,event){const S=hpState(),heard=event.type==='heard'?event.text:'',L=hpLines(hpItems()[0]||''),cards=(d.cards||[]).filter(c=>c.k!=='warn').slice(0,2);
+ if(event.type==='typed'){T.hpT=(T.hpT||'')+' \n '+event.text;S.allergy=hpTyped(event.text)||S.allergy}
+ if(event.type==='start'&&/(عندي|لدي|i have|i am|i'm) .*(حساسي|allerg)/i.test(hpN(T.goal)))S.allergy='yes'; // he wrote it in the request himself
+ let r=heard?hpRisk(heard):null;if(heard&&!r&&!S.goalSeen){r=hpRisk(T.goal)}if(heard)S.goalSeen=true;
+ if(r)S.risk=r;const greeted=T.history.some(h=>h.role==='wasl');
+ if(!S.allergy&&r)return{action:'ask_user',say:greeted?L.wait:'',cards:[...cards,{k:'warn',v:hpShow(r.item).slice(0,14)}],step:d.step,task_title:d.task_title,question:hpQ(r,hpPharm(T.goal)),options:[tr(HP_YES),tr(HP_NO)],hp:{line:hpLines(r.item).risk,yes:()=>{S.allergy='yes';hpSay(hpLines(r.item).risk)},no:()=>{S.allergy='no';hpAfterNo(r)}}};
+ if(!S.allergy&&heard&&hpAsks(heard)&&hpItems().length&&!hpAsks(T.goal)){const all=hpItems().join(tr(' و')),l=hpLines(all).yes;return{action:'ask_user',say:L.wait,cards:[{k:'ask',v:tr('حساسية؟')}],step:d.step,question:tr('يسأل عن الحساسية. هل أقول له إن عندك حساسية من {x}؟',{x:hpItems().map(hpShow).join(tr(' و'))}),options:[tr(HP_YES),tr(HP_NO)],hp:{line:l,yes:()=>{S.allergy='yes';hpSay(l)},no:()=>{S.allergy='no';hpAfterNo(null)}}}}
+ /* the AI found the match itself (a brand that is not in the list above) and asks the user: same question, same two answers */
+ if(d.action==='ask_user'&&!S.allergy&&hpItems().length&&hpAsks(d.question)){const it=hpItems().find(x=>hpToks(x).some(w=>hpN(d.question).includes(w)))||hpItems()[0],l=hpLines(it).risk,q=String(d.question).replace(/[^.؟?!]*[؟?]\s*$/,'').trim();
+  return{...d,say:L.wait,question:q+(q?' ':'')+tr(hpPharm(T.goal)?'هل أقول للصيدلي إن عندك حساسية من {x}؟':'هل أقول له إن عندك حساسية من {x}؟',{x:hpShow(it)}),options:[tr(HP_YES),tr(HP_NO)],hp:{line:l,yes:()=>{S.allergy='yes';hpSay(l)},no:()=>{S.allergy='no';hpAfterNo(null,1)}}}}
+ /* after «no» the AI may ask again when the other person asks about allergies: the user is not asked twice, only what to answer */
+ if(d.action==='ask_user'&&S.allergy==='no'&&hpAsks(d.question)&&hpItems().length){const q=heard&&hpAsks(heard);return{action:'ask_user',say:L.wait,cards,step:d.step,question:q?tr('يسأل عن الحساسية. لم أخبره. ماذا أقول له؟'):tr('لم أقل له شيئًا عن صحتك. ماذا أقول له الآن؟'),
+  options:q?[tr('أفضّل ألا أجيب'),tr('سأكتب بنفسي')]:[tr('اسأله عن بديل'),tr('لا أريده، شكرًا'),tr('سأكتب بنفسي')],hp:{pick:q?[()=>hpSay(L.skip),hpType]:[()=>hpSay(L.other),()=>hpSay(L.drop),hpType]}}}
+ const k=hpLeak(d.say,hpCtx());if(!k)return d;
+ const okd=k.kind==='allergy'?S.allergy==='yes':k.words.every(w=>S.ok.includes(w));if(okd)return d;
+ const refused=k.kind==='allergy'?S.allergy==='no':k.words.some(w=>S.no.includes(w));
+ if(refused)return{action:'ask_user',say:'',cards,step:d.step,question:tr('لم أقل له شيئًا عن صحتك. ماذا أقول له الآن؟'),options:[tr('اسأله عن بديل'),tr('لا أريده، شكرًا'),tr('سأكتب بنفسي')],hp:{pick:[()=>hpSay(L.other),()=>hpSay(L.drop),hpType]}};
+ const line=d.say;return{action:'ask_user',say:greeted&&heard?L.wait:'',cards,step:d.step,task_title:d.task_title,question:tr('هذه الجملة فيها معلومة عن صحتك. هل أقولها له؟'),options:[tr('نعم، قلها'),tr('لا، لا تقلها')],
+  hp:{line,yes:()=>{if(k.kind==='allergy')S.allergy='yes';else S.ok.push(...k.words);hpSay(line)},no:()=>{if(k.kind==='allergy')S.allergy='no';else S.no.push(...k.words);const t=tr('(لا تذكر له أي معلومة عن صحتي. أكمل المهمة بدونها.)');T.history.push({role:'user',text:t});agent({type:'decision',text:t})}}}}
+/* «لا»: the user's own next step, each one a fixed sentence with no reason given */
+function hpAfterNo(r,med){const L=hpLines('');T.history.push({role:'user',text:tr('(لا تذكر له أي معلومة عن صحتي. أكمل المهمة بدونها.)')});
+ const g=()=>{const t=tr('أعرف، أكمل الطلب');T.history.push({role:'user',text:t});logMsg('user',t);agent({type:'decision',text:t})};
+ hpCard(r||med?{question:tr('حسنًا، لن أخبره.')+' '+(r?hpWarn(r)+' ':'')+tr('ماذا أقول له؟'),options:[tr('اسأله عن بديل'),tr('لا أريده، شكرًا'),tr('أعرف، أكمل الطلب'),tr('سأكتب بنفسي')],hp:{pick:[()=>hpSay(L.other),()=>hpSay(L.drop),g,hpType]}}
+  :{question:tr('حسنًا، لن أخبره. ماذا أقول له؟'),options:[tr('أفضّل ألا أجيب'),tr('سأكتب بنفسي')],hp:{pick:[()=>hpSay(L.skip),hpType]}})}
+function hpSay(line){if(!T||T.over)return;$('tDecide').classList.add('hidden');asking(null);haltListening();T.history.push({role:'wasl',text:line});T.lastSaid=line;logMsg('wasl',line);setHear(trH('بدالك بيقول'),line,'');setState('talk',tr('بدالك بيتكلم...'));speak(line,listenForHearing)}
+function hpCard(d){const h=d.hp||{};$('tQ').textContent=d.question;$('tHpL').classList.toggle('hidden',!h.line);if(h.line)$('tHpL').innerHTML='<small>'+esc(tr('سأقول له:'))+'</small>'+nums(h.line);$('tHpN').innerHTML=hpNote();$('tHpN').classList.remove('hidden');
+ $('tOpts').innerHTML=d.options.map(o=>`<button>${optIc(o)}${esc(o)}</button>`).join('');const f=h.pick||[h.yes,h.no],my=T;
+ $('tOpts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(T!==my||!T||T.over)return;buzz([40]);hpHide();$('tDecide').classList.add('hidden');asking(null);logMsg('user',d.options[i]);f[i]()});
+ $('tDecide').classList.remove('hidden');asking('tDecide');setState('talk',tr('بدالك محتاج قرارك'));showBox('tDecide');[250,700].forEach(ms=>setTimeout(()=>{if(T===my&&!$('tHpN').classList.contains('hidden')&&!$('tDecide').classList.contains('hidden'))showBox('tDecide')},ms))}
+function hpHide(){$('tHpL').classList.add('hidden');$('tHpN').classList.add('hidden')}
+/* ---------- phone calls: the call's assistant is never given the allergies (only the name and the goal), so it cannot tell. The phone compares
+   what the other side said with the saved allergies, warns the user on this screen only, and passes one sentence on after «نعم». ---------- */
+function hpCall(line){const C=CL;if(!C||C.over||C.ending||!line||C.hp||(HU&&HU.run))return;const r=hpRisk(line),ask=!r&&hpAsks(line)&&hpItems().length&&!hpAsks(C.goal);if(!r&&!ask)return;
+ const x=r?r.item:hpItems().join(tr(' و')),L=hpLines(x),say=r?L.risk:L.yes,box=$('cHp');C.hp='ask';
+ box.innerHTML=`<div class="q">${esc(r?hpQ(r,hpPharm(C.goal)):tr('يسأل عن الحساسية. هل أقول له إن عندك حساسية من {x}؟',{x:hpItems().map(hpShow).join(tr(' و'))}))}</div><p class="okline"><small>${esc(tr('سأقول له:'))}</small>${nums(say)}</p><p class="hpn">${hpNote()}</p><div class="opts"><button id="cHpY">${optIc(tr(HP_YES))}${esc(tr(HP_YES))}</button><button id="cHpN">${optIc(tr(HP_NO))}${esc(tr(HP_NO))}</button></div>`;
+ $('cHpY').onclick=()=>{if(CL!==C||C.over)return;buzz([40]);C.hp='yes';box.classList.add('hidden');callReply('typed',say)};
+ $('cHpN').onclick=()=>{if(CL!==C)return;buzz([40]);C.hp='no';box.innerHTML=`<p class="hpn">${hpNote()}</p>${r?`<div class="q">${esc(hpWarn(r))}</div>`:''}`};
+ box.classList.remove('hidden');buzz([200,100,200]);showBox('cHp')}
+/* ---------- WhatsApp order: the message is checked before it is shown for sending ---------- */
+function hpOrder(d,o){const ctx=[o.goal,...o.thread.filter(m=>m.from!=='me'&&!m.pick).map(m=>m.text)].join(' \n '),k=d.message?hpLeak(d.message,ctx):null;if(!k||o.hp==='yes')return d;
+ const S=String(d.message).match(/[^.!؟?\n]+[.!؟?\n]*/g)||[],cut=S.filter(s=>!hpLeak(s,ctx)).join('').trim();
+ if(o.hp==='no')return cut?{...d,message:cut}:{...d,state:'decide',message:'',question:tr('لم أكتب شيئًا عن صحتك. ماذا أقول لهم؟'),options:[tr('سأكتب بنفسي')]};
+ o.hpMsg={full:d.message,cut,state:d.state};const part=S.filter(s=>hpLeak(s,ctx)).join('').trim();
+ return{...d,state:'decide',message:'',hpLine:part,question:k.kind==='allergy'?tr('هل أكتب للصيدلية عن الحساسية؟'):tr('هل أكتب للصيدلية هذه المعلومة عن صحتك؟'),options:[tr('نعم، اكتبها'),tr('لا، لا تكتبها')]}}
+function hpOrderPick(o,c){if(!o.hpMsg)return false;const m=o.hpMsg,yes=c===tr('نعم، اكتبها');if(!yes&&c!==tr('لا، لا تكتبها'))return false;o.hp=yes?'yes':'no';delete o.hpMsg;o.hpLine='';const msg=yes?m.full:m.cut;
+ Object.assign(o,msg?{state:'send',draft:msg,question:'',options:[]}:{state:'decide',question:tr('لم أكتب شيئًا عن صحتك. ماذا أقول لهم؟'),options:[tr('سأكتب بنفسي')]});oSave(o);oDraw();return true}
+
+Object.assign(EN,{'أوجمنتين':'Augmentin','«{d}» من عائلة {s}، وعندك حساسية منها.':'"{d}" is in the {s} family, and you are allergic to it.','«{d}» في قائمة الحساسية عندك.':'"{d}" is on your allergy list.','هل أقول للصيدلي إن عندك حساسية من {x}؟':'Tell the pharmacist you are allergic to {x}?','هل أقول له إن عندك حساسية من {x}؟':'Tell them you are allergic to {x}?','نعم، أخبره':'Yes, tell them','لا، لا تخبره':'No, don\'t tell them','هذا لك وحدك. لم أقل له شيئًا.':'Only you see this. They were not told.','سأقول له:':'I will say:',' و':' and ','حساسية؟':'Allergy?','يسأل عن الحساسية. هل أقول له إن عندك حساسية من {x}؟':'They are asking about allergies. Tell them you are allergic to {x}?',
+'لم أقل له شيئًا عن صحتك. ماذا أقول له الآن؟':'I said nothing about your health. What should I say now?','هذه الجملة فيها معلومة عن صحتك. هل أقولها له؟':'This sentence has something about your health. Should I say it?','نعم، قلها':'Yes, say it','لا، لا تقلها':'No, don\'t say it','(لا تذكر له أي معلومة عن صحتي. أكمل المهمة بدونها.)':'(Do not mention anything about my health. Go on without it.)','حسنًا، لن أخبره.':'OK, I won\'t tell them.','حسنًا، لن أخبره. ماذا أقول له؟':'OK, I won\'t tell them. What should I say?','ماذا أقول له؟':'What should I say?','يسأل عن الحساسية. لم أخبره. ماذا أقول له؟':'They are asking about allergies. I have not told them. What should I say?','اسأله عن بديل':'Ask for an alternative','لا أريده، شكرًا':'I don\'t want it, thank you','أعرف، أكمل الطلب':'I know, go on with it','أفضّل ألا أجيب':'I prefer not to answer',
+'هل أكتب للصيدلية عن الحساسية؟':'Should I tell the pharmacy about your allergy?','هل أكتب للصيدلية هذه المعلومة عن صحتك؟':'Should I tell the pharmacy this about your health?','نعم، اكتبها':'Yes, write it','لا، لا تكتبها':'No, don\'t write it','لم أكتب شيئًا عن صحتك. ماذا أقول لهم؟':'I wrote nothing about your health. What should I tell them?','سأكتب لهم:':'I will write:',
+'لم تشترِ شيئًا. أوجمنتين من عائلة البنسلين وعندك حساسية منها. لم أخبر الصيدلي بالحساسية.':'You bought nothing. Augmentin is in the penicillin family and you are allergic to it. I did not tell the pharmacist about the allergy.'});
+
 let heardBuf='',heardTimer=null;
 /* A short "one moment" so the other person isn't left in silence while Badalak prepares the reply. At most once every 15 s, never over someone talking. */
 let fillP=null,fillWanted=false,lastFill=0;
@@ -3126,7 +3230,7 @@ function flushHeard(){heardTimer=null;if(!T||T.over||!heardBuf.trim())return;con
  if(T.lastSaid&&slowAsk(t)&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')){T.slow=true;haltListening();setHear(trH('بدالك بيقول'),T.lastSaid,'');setState('talk',tr('بدالك بيعيد أبطأ...'));speak(T.lastSaid,listenForHearing);return}
  if(!$('tDecide').classList.contains('hidden')||!$('tOk').classList.contains('hidden'))return;agent({type:'heard',text:t})}
 async function agent(event){if(!T||T.over)return;const my=++T.seq,mine=T; /* the task can end, or a new one start, while the answer is on its way */
- setState('think',tr('بدالك بيفكر...'));$('tDecide').classList.add('hidden');$('tOk').classList.add('hidden');asking(null);
+ setState('think',tr('بدالك بيفكر...'));$('tDecide').classList.add('hidden');$('tOk').classList.add('hidden');asking(null);hpHide();
  let d=null;
  try{if(DEMO){await new Promise(r=>setTimeout(r,900));d=demoStep(event)}else{if(event.type==='heard'){fillWanted=true;var ft=setTimeout(playFiller,2800)}
   d=await postJSON(AGENT_URL,{goal:T.goal,lang:LANG,ui:UI,profile:taskProfile(),memory:taskMemory(),history:T.history.slice(-20),event,name:voiceName(),agender:vg()},20000)}}catch(e){if(T!==mine){if(typeof ft!=='undefined')clearTimeout(ft);return}T.lastErr=e;if(e&&e.why==='quota'){if(typeof ft!=='undefined')clearTimeout(ft);fillWanted=false;T.over=true;stopListening();show('home');quotaShow(e.data);return}}
@@ -3135,7 +3239,7 @@ async function agent(event){if(!T||T.over)return;const my=++T.seq,mine=T; /* the
  if(!T||T!==mine||my!==T.seq||T.over)return;
  if(d&&!d.error&&(heardBuf.trim()||Date.now()-lastVoiceAt<1500)){if(!heardTimer&&heardBuf.trim())heardTimer=setTimeout(flushHeard,2600);setTimeout(()=>{if(T&&!T.over&&my===T.seq&&!heardBuf.trim()&&Date.now()-lastVoiceAt>=1500)agent(event)},3000);return} // the other person is still talking: don't talk over them, answer everything together
  if(!d||d.error){T.fails=(T.fails||0)+1;if(T.fails===2)setHear(trH('لحظة من فضلك'),trH('لحظة واحدة من فضلك'),trH('النت ضعيف شوية.'));const ai=aiDown(d)||aiDown(T.lastErr);T.lastErr=null;if(T.fails>6){setState('think',tr(ai?'الخدمة الذكية واقفة دلوقتي. دوس هنا عشان تجرّب تاني':'النت فاصل. دوس هنا عشان تجرّب تاني'));$('tState').onclick=()=>{$('tState').onclick=null;T.fails=0;agent(event)};return}setState('think',tr(ai?'الخدمة الذكية واقفة دلوقتي، بجرّب تاني...':'النت ضعيف، بجرّب تاني...'));setTimeout(()=>agent(event),1500+T.fails*700);return}
- T.fails=0;
+ T.fails=0;if(!DEMO)d=hpGate(d,event);
  if(event.type==='heard')drawCards('tCards',d.cards||[]);else drawCards('tCards',(d.cards||[]).filter(c=>c.k==='map'));
  if(d.task_title)$('tTitle').textContent=T.title=d.task_title;
  if(d.step)drawProg(d.step);
@@ -3145,7 +3249,8 @@ async function agent(event){if(!T||T.over)return;const my=++T.seq,mine=T; /* the
  if(d.action==='ask_user'){
   buzz([200,100,200]);
   setHear(trH('لحظة واحدة'),d.say||trH('لحظة واحدة، بسأله'),trH('صاحب الموبايل بيختار دلوقتي.'));
-  $('tQ').textContent=d.question||tr('تختار إيه؟');
+  if(d.hp&&!DEMO){hpCard(d);if(d.say)speak(d.say,()=>{if(T&&!T.over)startListening()});else startListening();return}
+  $('tQ').textContent=d.question||tr('تختار إيه؟');if(d.hp){$('tHpL').innerHTML='<small>'+esc(tr('سأقول له:'))+'</small>'+nums(d.hp.line);$('tHpL').classList.remove('hidden');$('tHpN').innerHTML=hpNote();$('tHpN').classList.remove('hidden')}
   let opts=(d.options&&d.options.length?d.options:[tr('أيوه'),tr('لأ')]);const isT=o=>/هكتب العنوان|بنفسي/.test(o)||/type the address|myself/i.test(o);if(opts.some(isT))opts=[...opts.filter(isT),...opts.filter(o=>!isT(o))];if(!profile().address)opts=opts.filter(o=>!/المحفوظ|saved address/i.test(o));
   $('tOpts').innerHTML=opts.map(o=>`<button>${optIc(o)}${esc(o)}</button>`).join('');
   $('tOpts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const c=opts[i];
@@ -3329,9 +3434,9 @@ const DLG={p1:'m',p2:'m',p3:'m'};
 function demoStep(ev){const D=DEMO;
  const DL=dl(),gu=D.vl==='ar-SA',P=gu?{a:'45',b:'38',c:tr('درهم')}:{a:'180',b:'90',c:tr('جنيه')};
  if(ev.type==='start'){D.st=1;return{say:DL.a0,action:'speak',task_title:tr('صرف مضاد حيوي'),step:{n:1,total:5},cards:[]}}
- if(ev.type==='heard'&&D.st===1){D.st=2;return{say:DL.a1,action:'ask_user',question:tr('أوجمنتين فيه بنسلين، وعندك حساسية منه. هل أسأله عن بديل؟'),options:[tr('نعم، اسأله عن بديل'),tr('لا، خذه')],cards:[{k:'available',v:''},{k:'price',v:P.a},{k:'warn',v:tr('بنسلين')}],step:{n:2,total:5}}}
- if(ev.type==='decision'&&D.st===2){if(/بديل|alternative/i.test(ev.text)){D.st=3;return{say:DL.a2,action:'speak',step:{n:3,total:5}}}
-  D.st=9;return{say:DL.a2no,action:'done',summary:tr('اشتريت أوجمنتين 1 جرام بـ {p} {c}. تنبيه: فيه بنسلين وعندك حساسية منه.',{p:P.a,c:P.c})}}
+ if(ev.type==='heard'&&D.st===1){D.st=2;return{say:DL.a1,action:'ask_user',question:tr('«{d}» من عائلة {s}، وعندك حساسية منها.',{d:tr('أوجمنتين'),s:tr('البنسلين')})+' '+tr('هل أقول للصيدلي إن عندك حساسية من {x}؟',{x:tr('البنسلين')}),options:[tr(HP_YES),tr(HP_NO)],hp:{line:DL.a2},cards:[{k:'available',v:''},{k:'price',v:P.a},{k:'warn',v:tr('بنسلين')}],step:{n:2,total:5}}}
+ if(ev.type==='decision'&&D.st===2){if(/^(نعم|yes)/i.test(ev.text)){D.st=3;return{say:DL.a2,action:'speak',step:{n:3,total:5}}}
+  D.st=9;return{say:DL.a4no,action:'done',summary:tr('لم تشترِ شيئًا. أوجمنتين من عائلة البنسلين وعندك حساسية منها. لم أخبر الصيدلي بالحساسية.')}}
  if(ev.type==='heard'&&D.st===3){D.st=4;return{say:DL.a3,action:'ask_user',question:tr('البديل كلاسيد 500 بـ {p} {c}. قرص كل 12 ساعة لمدة أسبوع. هل نأخذه؟',{p:P.b,c:P.c}),options:[tr('نعم، خذه'),tr('لا، شكرًا')],cards:[{k:'alt',v:tr('كلاسيد 500')},{k:'dose',v:tr('كل 12 ساعة')},{k:'price',v:P.b}],step:{n:4,total:5}}}
  if(ev.type==='decision'&&D.st===4){if(/نعم|أيوه|^إيه|^yes/i.test(ev.text)){D.st=5;return{say:DL.a4,action:'speak',step:{n:5,total:5}}}
   D.st=9;return{say:DL.a4no,action:'done',summary:tr('لم تشترِ شيئًا. اقترح الصيدلي كلاسيد 500 بـ {p} {c} بديلًا عن أوجمنتين.',{p:P.b,c:P.c})}}
@@ -4141,6 +4246,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="state"><span class="dot think" id="cDot"></span><span id="cState">${tr('بيتصل...')}</span></div>
 <div class="cring" aria-hidden="true"><span class="crn" id="cRN"></span><span class="cr2" id="cR2" dir="ltr"></span><span class="crs" id="cRS">${tr('جارٍ الاتصال...')}</span><span class="crh" id="cRH"></span><span class="cr1" id="cRA"></span></div>
 <div class="cheard" id="cHeardB" aria-live="polite"><small id="cHeardLab">${tr('الطرف الآخر يقول')}</small><p id="cHeard"></p><div class="cards" id="cCards"></div></div>
+<div class="decide hidden" id="cHp" role="alertdialog" aria-label="${esc(tr('بدالك يحتاج قرارك'))}"></div>
 <p class="csaid hidden" id="cSaid"><b>${tr('بدالك قال')}</b><span id="cSaidT"></span></p>
 <div class="decide hidden" id="cDecide" role="alertdialog" aria-labelledby="cQ"><div class="cenq" role="status">${tr('بدالك يحتاج قرارك')}<small>${tr('لحظة...')}</small></div><div class="q" id="cQ"></div><div class="cdet hidden" id="cDet"></div><div class="opts" id="cOpts"></div><p class="cnote hidden" id="cAutoN" role="timer"></p></div>
 <div class="decide hidden" id="cOk" role="alertdialog" aria-labelledby="cOkQ"><div class="cenq" role="status">${tr('بدالك يحتاج قرارك')}<small>${tr('لحظة...')}</small></div><div class="q" id="cOkQ">${tr('اتأكد الأول:')}</div><p class="okline" id="cOkT"></p><div class="opts"><button id="cOkYes"><span class="pi" aria-hidden="true">✓</span>${tr('قوله')}</button><button id="cOkNo"><span class="pi" aria-hidden="true">✋</span>${tr('لأ، استنى')}</button></div></div>
@@ -4245,7 +4351,7 @@ async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum'
   store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
   $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,name:PICKED&&PICKED.to.includes(n)&&!(HU&&HU.run)?PICKED.name:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
-  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
+  $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cHp','cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
  catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
@@ -4340,6 +4446,7 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  const L=CL.lines;
  let lc=null,lw=null;L.forEach(l=>{if(l.r==='callee')lc=l;if(l.r==='wasl')lw=l});
  if(lc){$('cHeard').innerHTML=cenSlot(lc.t);drawCards('cCards',lc.k||[]);if(cardUp()&&CL.askT!=null&&lc.t!==CL.askT){$('cNewT').innerHTML=cenSlot(lc.t);$('cNew').classList.remove('hidden')}}
+ if(lc&&lc.t!==CL.hpT){CL.hpT=lc.t;L.filter(l=>l.r==='callee').slice(-3).forEach(l=>hpCall(l.t))} // the last few: two sentences can arrive together
  if(lw){$('cSaidT').innerHTML=cenSlot(lw.t);$('cSaid').classList.remove('hidden')}
  if(UI==='en')cenAsk(L.slice(-14).map(l=>({w:l.r,t:l.t})));
  if(d.summary)CL.summary=d.summary;
@@ -4382,7 +4489,7 @@ function callTail(st,ms){const my=CL,first=!my.tail;my.tail=st;my.ending=true;cl
  if(!(my.tailMs>=ms)){my.tailMs=ms;clearTimeout(my.tailT);my.tailT=setTimeout(()=>{if(CL===my&&!my.over)callFinish(my.tail)},ms)}
  const wait=tr('المكالمة خلصت · بيجيب آخر الكلام...');
  if(!$('cTailN')){const n=document.createElement('p');n.id='cTailN';n.className='cnote';n.textContent='⏳ '+wait;$('cLog').appendChild(n);n.scrollIntoView({block:'nearest'})} // also under the last words, where the user is reading
- if(!first)return;['cDecide','cOk','cType','cQuick','cAuto','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('cEnd').disabled=false;$('call').classList.remove('asking');
+ if(!first)return;['cHp','cDecide','cOk','cType','cQuick','cAuto','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('cEnd').disabled=false;$('call').classList.remove('asking');
  callNow(st);callState('think',wait);buzz([60])}
 /* «إشارة» in a call: the signs the camera read (on the phone) become one sentence by «ظبّطها» (wasl-refine) and wait in the
    reply box. The user checks it and taps «ابعت»; nothing is said to the caller before that. Slow network: the words as they are. */
@@ -4708,7 +4815,7 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  $('cSumH').textContent=ok?tr('✓ المكالمة خلصت'):spoke&&st!=='closed'&&st!=='ended'&&st!=='timeout'?tr('انقطع الاتصال قبل نهاية المكالمة'):tr('المكالمة اتقفلت');
  CL.fin={why,cut:spoke&&!ended&&st!=='closed'&&st!=='timeout',st:st||'',hunt:!!(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)};callSumDraw();
  $('cAgain').classList.toggle('hidden',!again);$('cHome').classList.toggle('ghost',again);
- ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
+ ['cHp','cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  $('cLogBox').open=!CL.summary;callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
  const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+l.t)].filter(Boolean).join('\n').slice(0,1200);
@@ -4836,7 +4943,7 @@ addEventListener('pageshow',()=>{if($('rSetup')&&$('rcv').classList.contains('on
 function callIncoming(cid,mode){if(!$('cSetup'))callBuild();
  $('cEnd').disabled=false;CL={cid,mode:'live',goal:'',to:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,incoming:true,auto:mode==='auto',opened:false};
  callNow('');$('cTitle').textContent=tr('مكالمة جاية');$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
- $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
+ $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cHp','cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
  $('cAuto').classList.toggle('hidden',!CL.auto);$('cQuick').classList.toggle('hidden',CL.auto);$('cHome').textContent=tr('تمام');$('cLogBox').open=true;$('cAgain').classList.add('hidden');
  callState('think',tr('بيرد على المكالمة...'));show('call');buzz([150,80,150]);CL.timer=setTimeout(callPoll,300)}
 if($('openCall'))$('openCall').onclick=()=>{buzz([30]);callOpen()};
@@ -4911,10 +5018,10 @@ function oDraw(){const o=oCur();if(!o){oSetup();return}
   return `<div class="msg ${c}"><b>${who}</b>${nums(m.text)}</div>`}).join('');
  const showExp=!!(o.explain||(o.cards&&o.cards.length))&&o.state!=='done';$('oExp').classList.toggle('hidden',!showExp);$('oExpT').innerHTML=nums(o.explain||'');drawCards('oCards',showExp?(o.cards||[]):[]);
  $('oDecide').classList.toggle('hidden',o.state!=='decide');$('oType').classList.add('hidden');
- if(o.state==='decide'){$('oQ').textContent=o.question||tr('تختار إيه؟');const opts=o.options&&o.options.length?o.options:[tr('أيوه'),tr('لأ، شكراً')];
+ if(o.state==='decide'){$('oQ').textContent=o.question||tr('تختار إيه؟');$('oHpL').classList.toggle('hidden',!o.hpLine);if(o.hpLine)$('oHpL').innerHTML='<small>'+esc(tr('سأكتب لهم:'))+'</small>'+nums(o.hpLine);const opts=o.options&&o.options.length?o.options:[tr('أيوه'),tr('لأ، شكراً')];
   $('oOpts').innerHTML=opts.map(x=>`<button>${optIc(x)}${esc(x)}</button>`).join('');
   $('oOpts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const c=opts[i];if(/بنفسي|هكتب/.test(c)||/myself|\btype\b/i.test(c)){$('oType').classList.remove('hidden');$('oTypeIn').focus();return}
-   o.thread.push({from:'user',text:c,t:Date.now()});oSave(o);oStep({type:'decision',text:c})})}
+   if(hpOrderPick(o,c))return;o.thread.push({from:'user',text:c,pick:1,t:Date.now()});oSave(o);oStep({type:'decision',text:c})})}
  const canSend=o.state==='send'||(o.state==='done'&&!!o.draft);$('oSend').classList.toggle('hidden',!canSend);if(canSend)$('oMsg').value=o.draft||'';
  $('oOpenWa').textContent=tr(o.demo?'ابعت (تجربة من غير واتساب)':'افتح واتساب وابعت');
  $('oReply').classList.toggle('hidden',o.state!=='wait');
@@ -4929,7 +5036,8 @@ async function oStep(ev){const o=oCur();if(!o)return;oBusy(tr(ev.type==='reply'?
   if(qd){oBusy('');o.state='cancel';oSave(o);OD=null;show('home');quotaShow(qd);return}}
  oBusy('');
  if(!d){alert(tr(aiDown(lastE)?AI_DOWN:'النت ضعيف ومقدرتش أكمّل. جرّب تاني.'));oDraw();return}
- Object.assign(o,{state:d.state||'wait',draft:d.message||'',explain:d.explain||'',question:d.question||'',options:d.options||[],cards:d.cards||[]});
+ d=hpOrder(d,o);
+ Object.assign(o,{hpLine:d.hpLine||'',state:d.state||'wait',draft:d.message||'',explain:d.explain||'',question:d.question||'',options:d.options||[],cards:d.cards||[]});
  if(d.title&&ev.type==='start')o.title=d.title;
  if(d.state==='done'){o.summary=d.summary||d.explain||'';o.med=d.med||'';oFinish(o)}
  if(d.state==='decide'||d.state==='done')buzz([200,100,200]);
@@ -4940,7 +5048,7 @@ $('oOpenWa').onclick=()=>{const o=oCur();if(!o)return;const msg=$('oMsg').value.
  o.thread.push({from:'me',text:msg,t:Date.now()});o.draft='';o.explain='';o.cards=[];
  const wasDone=o.state==='done';o.state=wasDone?'done':'wait';oSave(o);oDraw();
  if(o.demo&&!wasDone)oDemoReply(o)};
-$('oTypeGo').onclick=()=>{const o=oCur();const t=$('oTypeIn').value.trim();if(!o||!t)return;$('oTypeIn').value='';o.thread.push({from:'user',text:t,t:Date.now()});oSave(o);oStep({type:'typed',text:t})};
+$('oTypeGo').onclick=()=>{const o=oCur();const t=$('oTypeIn').value.trim();if(!o||!t)return;$('oTypeIn').value='';o.hp=hpTyped(t)||o.hp;o.hpLine='';o.thread.push({from:'user',text:t,t:Date.now()});oSave(o);oStep({type:'typed',text:t})};
 function oGotReply(text,voice){const o=oCur();text=String(text||'').trim();if(!o||!text)return false;if(o.state==='done')return false;
  o.thread.push({from:voice?'voice':'ph',text,t:Date.now()});o.state='wait';oSave(o);oDraw();oStep({type:'reply',text,voice:!!voice});return true}
 $('oPaste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}
