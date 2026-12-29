@@ -5154,7 +5154,7 @@ async function wrExplain(){const text=$('wGot').value.trim();if(text.length<2){w
    The text goes to wasl-tts (the voice Badalak already uses face to face), in short pieces. The phone joins them and makes one MP3
    (lame.min.js, loaded only here): the service answers WAV, which WhatsApp does not list among its sound files. The user shares the file
    from the phone's own share sheet, or saves it. A Deaf user can't check by ear, so the exact words that will be said stay on the screen. */
-const MV_URL=TTS_URL,MV_MAX=1200,MV_PIECE=220,MV_RATE=24000;
+const MV_URL=API_BASE+'badalak-trial-msg-voice',MV_MAX=1200,MV_PIECE=220,MV_RATE=24000;
 IC.mvF='<circle cx="12" cy="8" r="4"/><path d="M8 7c0 4-1 5-3 6M16 7c0 4 1 5 3 6"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/>';IC.mvM='<circle cx="12" cy="8" r="4"/><path d="M8 7c2 0 5-1 6-2.5 .5 1.5 1 2 2 2.5"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/>';
 IC.mvGo='<path d="M7 5l12 7-12 7z" fill="currentColor"/>';IC.mvStop='<path d="M8 5v14M16 5v14" stroke-width="4"/>';IC.share='<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.700l7.4-4M8.3 13.300l7.4 4"/>';IC.down='<path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/>';
 Object.assign(EN,{'حوّل كلامي إلى صوت':'Turn my words into a voice','حوّلها إلى صوت':'Turn it into a voice','الرسالة بالصوت':'Your message as a voice','اختر الصوت':'Choose the voice','صوت أنثى':'Female voice','صوت ذكر':'Male voice','استمع':'Listen','إيقاف مؤقت':'Pause','أرسل الصوت':'Send the voice','احفظه على الهاتف':'Save to phone','عدّل الرسالة':'Edit the message','تم الحفظ ✓':'Saved ✓','حاول مرة أخرى':'Try again',
@@ -5232,6 +5232,7 @@ function oDemoReply(o){const declined=o.thread.some(m=>m.from==='user'&&!/هاخ
  setTimeout(()=>{if(!OD)return;OD.step++;if(OD.step===1)oGotReply('أهلاً يا فندم، للأسف كونكور خمسة مش موجود دلوقتي، بس عندنا بيزوكور خمسة نفس المادة بستين جنيه، والتوصيل خلال ساعة. تحب نبعته؟',true);
   else oGotReply('تمام يا فندم، الطلب خرج مع الطيار وهيوصلك خلال ساعة، والحساب 60 جنيه كاش. ألف سلامة.')},2200)}
 oTakeShared();
+document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;top:0;inset-inline:0;z-index:99;background:#B85F1A;color:#fff;font:700 12px sans-serif;text-align:center;line-height:16px;pointer-events:none">نسخة تجربة · Trial copy</div>');
 {const go=new URLSearchParams(location.search).get('go');if(go==='order')setTimeout(oOpen,300);else if(go==='write')setTimeout(()=>wrOpen(),300);else if(go==='audio')setTimeout(audOpen,300)}
 </script>
 <script>
