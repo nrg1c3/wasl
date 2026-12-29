@@ -1191,6 +1191,41 @@ async function pastWelcome(page) {
   }));
   });
 
+  // one press, one call (29 Dec 2026): two quick presses on «اتصل», «اتصل مرة أخرى» or the family button place one call; another number takes over; «already started» is said plainly
+  await sect('call: a double press calls once', async () => {
+    const vp = PHONES[0], ctx = await browser.newContext({ viewport: vp, locale: 'ar-EG', serviceWorkers: 'block' }), page = await ctx.newPage(), errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const S = { starts: [], ends: [], twice: false };
+    await page.route('**/*', async r => { const u = r.request().url(), J = (o, st) => r.fulfill({ status: st || 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.startsWith(base)) return r.continue();
+      let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
+      if (/wasl-call-start/.test(u)) { S.starts.push(b.to); const n = S.starts.length; await new Promise(z => setTimeout(z, 900)); return S.twice ? J({ ok: false, why: 'twice' }, 429) : J({ cid: 'd' + n, mode: 'live', state: 'ringing' }); }
+      if (/wasl-quota/.test(u)) { await new Promise(z => setTimeout(z, 700)); return J({ ok: true, left: 5, limit: 10 }); }
+      if (/wasl-call\b/.test(u)) { if (b.op === 'end') S.ends.push(b.cid); return J({ state: 'noanswer', mode: 'live', lines: [] }); }
+      if (/api\.nrg-egypt\.com/.test(u)) return J(MOCK);
+      return r.abort(); });
+    await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call5'].forEach(k => localStorage.setItem(k, 'true')); localStorage.setItem('wasl_jc', 'aaaaaaaaaaaaaaaa'); localStorage.setItem('wasl_profile', JSON.stringify({ name: 'سارة', c1name: 'أمي', c1phone: '01000000001' })); } catch (e) {} window.confirm = () => true; });
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600);
+    const go = n => page.evaluate(n => { callOpen(); document.getElementById('cNum').value = n; document.getElementById('cGoal').value = 'عايز الدواء ده'; }, n);
+    const ok = (c, t, x) => c ? pass('one press', t) : fail('one press', t + ': ' + JSON.stringify(x || S));
+    await go('01001234567'); const lab = await page.evaluate(() => { const b = document.getElementById('cGo'); b.click(); const r = [b.disabled, b.textContent]; b.click(); b.onclick(); return r; });
+    await page.waitForTimeout(3600); ok(S.starts.length === 1 && lab[0] && /يتصل|اتصال/.test(lab[1]), 'two quick presses on «اتصل» → one call, the button says so at once', { S, lab });
+    await page.waitForFunction(() => CL && CL.over, null, { timeout: 8000 }).catch(() => {});
+    S.starts = []; await page.evaluate(() => { callAgain(); callAgain(); document.getElementById('cGo').onclick(); }); await page.waitForTimeout(2600); ok(S.starts.length === 1, '«اتصل مرة أخرى» pressed twice → one call');
+    await page.waitForFunction(() => CL && CL.over, null, { timeout: 8000 }).catch(() => {});
+    S.starts = []; await page.evaluate(() => { sosOpenT(); famCall(0); famCall(0); }).catch(() => page.evaluate(() => { famCall(0); famCall(0); }));
+    await page.waitForTimeout(500); const live = await page.evaluate(() => !document.getElementById('cLive').classList.contains('hidden')); await page.waitForTimeout(1800); ok(S.starts.length === 1 && live, 'the family button pressed twice → one call, the ringing screen stays', { S, live });
+    await page.waitForFunction(() => CL && CL.over, null, { timeout: 8000 }).catch(() => {});
+    S.starts = []; S.ends = []; await go('01001234567'); await page.evaluate(() => document.getElementById('cGo').click()); await page.waitForTimeout(1100); await page.evaluate(() => famCall(0)); await page.waitForTimeout(2600);
+    const to = await page.evaluate(() => CL && CL.to); ok(S.starts.length === 2 && S.ends.length === 1 && to === '+201000000001', 'an emergency call to the family takes over a call still being placed, and that one is hung up', { S, to });
+    await page.waitForFunction(() => CL && CL.over, null, { timeout: 8000 }).catch(() => {});
+    S.twice = true; await go('01001234567'); await page.evaluate(() => document.getElementById('cGo').click()); await page.waitForTimeout(2600);
+    const er = await page.evaluate(() => [document.getElementById('cErr').textContent, document.getElementById('cGo').disabled]); ok(/بدأت بالفعل/.test(er[0]) && !er[1], 'the server says it already started → said plainly, and the button is free again', er);
+    await page.evaluate(() => famCall(0)); await page.waitForTimeout(2000); const ft = await page.evaluate(() => document.getElementById('sosFail').textContent); ok(/بدأت بالفعل/.test(ft) && !/لم تتم/.test(ft), 'same for the family call: never «nobody was called»', ft);
+    if (errs.length) fail('one press', 'page errors: ' + errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  });
+
   // the last words reach the server a few seconds after the line closes: state 'ended' + more:true → the screen waits, the new lines
   // appear, and the summary opens with the whole call; then op:end tells the server the phone has it (held:true), once.
   await sect('call: the last words after the line closes', async () => {

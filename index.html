@@ -3703,7 +3703,7 @@ $('sosFamily').onclick=()=>{const p=profile();const nums=[p.c1phone,p.c2phone].f
 /* ---- Badalak calls a family member (Mohamed, 25 Dec 2026): a REAL call, so the button is there only for a phone that has real calls (a code).
    The two people are the emergency contacts saved in «بياناتي». It opens the normal call screen: every word shows as text, and the user can type.
    The simulator is never used here: if the server can't place a real call, the screen says at once that nobody was called. */
-Object.assign(EN,{'بدالك يكلّم {x}':'Badalak calls {x}','رد {x}':'{x} says','يقول ما حدث، والرد يظهر لك مكتوبًا':'It says what happened, and the answer shows to you in writing','أضف شخصًا من أهلك':'Add someone from your family','حتى يتصل به بدالك في الطوارئ':'So Badalak can call them in an emergency',
+Object.assign(EN,{'المكالمة بدأت بالفعل. انتظر قليلًا.':'The call has already started. Please wait a moment.','بدالك يكلّم {x}':'Badalak calls {x}','رد {x}':'{x} says','يقول ما حدث، والرد يظهر لك مكتوبًا':'It says what happened, and the answer shows to you in writing','أضف شخصًا من أهلك':'Add someone from your family','حتى يتصل به بدالك في الطوارئ':'So Badalak can call them in an emergency',
 'لم تتم المكالمة مع {x}':'We did not call {x}','المكالمات الحقيقية غير متاحة الآن.':'Real calls are not available right now.','الإنترنت ضعيف.':'The internet is weak.','لم يعرف أحد بعد أنك تحتاج إلى مساعدة. استخدم زرًا آخر من هنا.':'Nobody knows yet that you need help. Use another button here.',
 'لم يعرف أحد بعد أنك تحتاج إلى مساعدة.':'Nobody knows yet that you need help.','إذا لم تتأكد أن المساعدة قادمة، فاطلبها بنفسك أو ممن حولك.':'If you are not sure that help is coming, ask for it yourself or from people around you.','أرسل رسالة فيها مكانك':'Send a text with your location','اتصل من الهاتف: {s} {n}':'Call from the phone: {s} {n}','رجوع إلى الطوارئ':'Back to SOS'});
 const famList=()=>{const p=profile();return[[p.c1name,p.c1phone],[p.c2name,p.c2phone]].map(([n,t],i)=>({i,name:String(n||'').trim().slice(0,40),to:callNumber(t)})).filter(x=>/^\+(20|971|966|44|1)\d/.test(x.to))};
@@ -3717,8 +3717,8 @@ function famGoal(x){const p=profile(),d=country().d,fem=p.sex==='f',ty=sosT||SOS
  const make=a=>d==='en'?`Emergency call to family (${x.name||'a relative'}). Say at once: ${p.name||'the user'} is Deaf and needs help now: ${tx(true,ty.ar)}. ${a?'Registered address, may be said: '+a+'. ':''}Please ${ty.id==='lost'?'go there now or phone':'go there now and phone'} ${dl.num}, and send a text message, not a call. Ask: what will you do now?`
   :`مكالمة طوارئ مع ${arn(x.name)||'حد من الأهل'}. قول على طول: ${arn(p.name)||(fem?'صاحبة الموبايل':'صاحب الموبايل')} ${(SAY[d]||SAY.eg).replace(/^فيه /,fem?'عندها ':'عنده ')} دلوقتي. ${a?'العنوان المسجل، ومسموح يتقال: '+a+'. ':''}المطلوب: ${ty.id==='lost'?`روحوا هناك حالاً أو كلموا ${svc} ${dl.num}`:`كلموا ${svc} ${dl.num} حالاً وروحوا هناك`}، وابعتوا رسالة مكتوبة مش مكالمة. اسأل: هتعملوا إيه دلوقتي؟`;
  const a=ty.id==='lost'?'':String(p.address||'').replace(/\s+/g,' ').trim(),room=300-make('.').length;return make(a.slice(0,Math.max(0,room))).slice(0,300)}
-function famFail(x,net){buzz([400,150,400]);show('sos');const f=$('sosFail');f.innerHTML=`<b>✕ ${esc(tr('لم تتم المكالمة مع {x}',{x:famName(x)}))}</b><p>${esc(tr(net?'الإنترنت ضعيف.':'المكالمات الحقيقية غير متاحة الآن.'))} ${esc(tr('لم يعرف أحد بعد أنك تحتاج إلى مساعدة. استخدم زرًا آخر من هنا.'))}</p>`;f.classList.remove('hidden');f.scrollIntoView({block:'center'})}
-function famCall(i){const x=famList().find(y=>y.i===i);if(!x||(CL&&!CL.over))return;buzz([80]);$('sosFail').classList.add('hidden');callOpen();callStart(false,{...x,goal:famGoal(x),lang:callVL(country().d)})}
+function famFail(x,net,twice){buzz([400,150,400]);show('sos');const f=$('sosFail');f.innerHTML=twice?`<b>${esc(tr('المكالمة بدأت بالفعل. انتظر قليلًا.'))}</b><p>${esc(tr('إذا لم تتأكد أن المساعدة قادمة، فاطلبها بنفسك أو ممن حولك.'))}</p>`:`<b>✕ ${esc(tr('لم تتم المكالمة مع {x}',{x:famName(x)}))}</b><p>${esc(tr(net?'الإنترنت ضعيف.':'المكالمات الحقيقية غير متاحة الآن.'))} ${esc(tr('لم يعرف أحد بعد أنك تحتاج إلى مساعدة. استخدم زرًا آخر من هنا.'))}</p>`;f.classList.remove('hidden');f.scrollIntoView({block:'center'})}
+function famCall(i){const x=famList().find(y=>y.i===i);if(!x||(CL&&!CL.over)||(CST&&CST.key==='f'+x.to))return;buzz([80]);$('sosFail').classList.add('hidden');callOpen();callStart(false,{...x,goal:famGoal(x),lang:callVL(country().d)})}
 /* the end of such a call: never leaves the user thinking that somebody is coming */
 function famEnd(){const C=CL,b=$('cSosA');if(!b)return;if(!C||!C.sos){b.innerHTML='';return}const x=C.sos,dl=sosT?sosDial(sosT):null,heard=C.lines.some(l=>l.r==='callee');
  b.innerHTML=`<p>${esc(heard?tr('إذا لم تتأكد أن المساعدة قادمة، فاطلبها بنفسك أو ممن حولك.'):tr('لم يعرف أحد بعد أنك تحتاج إلى مساعدة.'))}</p><a class="btn" id="cSosSms" href="${esc(famSms([x.to]))}">💬 ${esc(tr('أرسل رسالة فيها مكانك'))}</a>`+(dl?`<a class="btn" href="tel:${dl.num}">📞 ${esc(tr('اتصل من الهاتف: {s} {n}',{s:tr(dl.svc),n:dl.num}))}</a>`:'')+famList().filter(y=>y.i!==x.i).map(y=>`<button class="btn ghost" data-i="${y.i}" style="background:rgba(255,255,255,.14);color:#fff;border:0">${esc(tr('بدالك يكلّم {x}',{x:famName(y)}))}</button>`).join('');
@@ -4414,18 +4414,26 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
 /* the words the listener should expect in this call: the medicine the user asked for and names of the same kind. Only when the call is about one. */
 async function medHear(goal){const M=medM();if(!M)return undefined;try{await Promise.race([M.ready(),new Promise(r=>setTimeout(r,1500))]);return M.data&&M.terms(M.data,goal,900)||undefined}catch(e){return undefined}}
 let PICKED=null; // {name, to:[numbers]} of the last person picked from the phone's contacts
-async function callStart(simOk,sos){if(!sos)dialFix();callStop();const n=sos?sos.to:callNumber($('cNum').value),goal=sos?sos.goal:$('cGoal').value.trim();let bad=false;
+/* One press, one call (Mohamed, 29 Dec 2026: two quick presses dialled the same place twice). A second press for the same number while the first is
+   still on its way does nothing. A different number, or a family call in an emergency, takes over: the older start is dropped, or hung up if it was already made. */
+let CST=null;const callBusy=()=>{$('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...')};
+async function callStart(simOk,sos){if(!sos)dialFix();const key=(sos?'f':'')+(sos?sos.to:callNumber($('cNum').value));
+ if(CST&&CST.key===key){if(!CL)callBusy();return}
+ const me=CST={key};callBusy();try{return await callDial(simOk,sos,()=>CST===me)}finally{if(CST===me){CST=null;if(!CL){$('cGo').disabled=false;$('cGo').innerHTML=callGoLabel()}}}}
+async function callDial(simOk,sos,mine){callStop();const n=sos?sos.to:callNumber($('cNum').value),goal=sos?sos.goal:$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
  if(goal.length<3){callErr('cGoalErr',tr('اكتب عايز بدالك يقول إيه في المكالمة.'));bad=true}
  if(bad){buzz([200]);return}
- CALL_WHY='';const q=sos?null:await quotaGet(4000);if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
+ CALL_WHY='';const q=sos?null:await quotaGet(4000);if(!mine())return;if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
  if(!store.get('wasl_consent_call5',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
  if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب، وأثناء المكالمة بيعدّي كمان على خدمة ذكاء اصطناعي شريكة للرد أو الترجمة أو العرض بالإشارة. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. بنمسح كلامها من السيرفر بتاعنا خلال دقيقتين من نهايتها، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه. وشركة الاتصالات ممكن تحتفظ بنسخة منه حسب سياستها.\n\nوبعد المكالمة نفس الخدمة بتكتب لك ملخص قصير، والكلام ممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';if(sos)show('sos');return}store.set('wasl_consent_call5',true)}
  $('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...');callErr('cErr','');
  if(sos){$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cNum').value='';$('cGoal').value='';CL=null;$('call').dataset.now='ring';callHead({to:n,name:famName(sos)},famName(sos));$('cRS').textContent=tr('جارٍ الاتصال...');$('cRH').textContent=''}
- try{const hear=sos?undefined:await medHear(goal),d=await postJSON(CALL_START_URL,{to:n,goal,hear,lang:sos?sos.lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
+ try{const hear=sos?undefined:await medHear(goal);if(!mine())return;
+  const d=await postJSON(CALL_START_URL,{to:n,goal,hear,lang:sos?sos.lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
   if(!d||!d.cid)throw new Error('no call');
+  if(!mine()){postJSON(CALL_URL,{op:'end',cid:d.cid},8000).catch(()=>{});return} // another call took its place while it was dialling
   if(sos&&d.mode==='sim'){postJSON(CALL_URL,{op:'end',cid:d.cid},8000).catch(()=>{});callNow('');famFail(sos);return}
   if(sos&&!$('call').classList.contains('on')){postJSON(CALL_URL,{op:'end',cid:d.cid},8000).catch(()=>{});return} // the user left while it was dialling
   if(!sos)store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
@@ -4433,11 +4441,10 @@ async function callStart(simOk,sos){if(!sos)dialFix();callStop();const n=sos?sos
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cHp','cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
- catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';if(sos){callNow('');famFail(sos,CALL_WHY==='net');return}const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
+ catch(e){if(!mine())return;CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';if(sos){callNow('');famFail(sos,CALL_WHY==='net',CALL_WHY==='twice');return}const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.',twice:'المكالمة بدأت بالفعل. انتظر قليلًا.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
   if(['cap','all','service'].includes(CALL_WHY)){buzz([200]);callStop(Object.assign({},e.data,{why:CALL_WHY}));return}
-  callErr('cErr',tr((e&&W[e.why])||(e&&e.data&&W[e.data.why])||'النت ضعيف. جرّب تاني.'))}
- finally{if(!CL){$('cGo').disabled=false;$('cGo').innerHTML=callGoLabel()}}}
+  callErr('cErr',tr((e&&W[e.why])||(e&&e.data&&W[e.data.why])||'النت ضعيف. جرّب تاني.'))}}
 /* a card is waiting for the user's tap: nothing above it may move it (Mohamed, 26 Dec 2026). cardHold runs a change and puts the card back
    where it was on the screen; what the scroll can't take is filled with empty space, which goes with the card. */
 const cardUp=()=>CL&&!CL.over&&['cDecide','cOk'].find(id=>$(id)&&!$(id).classList.contains('hidden'))||'';
