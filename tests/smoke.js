@@ -1428,6 +1428,28 @@ async function pastWelcome(page) {
     e === null ? pass('full check', 'a task ended while Badalak is thinking: no error') : fail('full check', 'end while thinking: ' + e);
   });
 
+  await sect('call receipt and family call', async () => {
+    const { ctx, page } = await newPage(browser, PHONES[0], base);
+    await page.goto(base + 'index.html'); await page.waitForTimeout(800); await pastWelcome(page);
+    const r = await page.evaluate(async () => { const out = {}, q = (a, b) => ({ q: a, a: b });
+      out.price = [rcPrice([q('العلبة بـ90 جنيه؟', 'أيوه'), q('الإجمالي 105 جنيه؟', 'أيوه، موافق')]), rcPrice([q('العلبة بـ90 جنيه؟', 'أيوه'), q('الإجمالي 105 جنيه؟', 'لأ')]), rcPrice([q('العلبة بـ90 جنيه والتوصيل 15 جنيه؟', 'أيوه')])];
+      const C = { to: '+201000000009', name: '', goal: 'علبة بنادول', lines: [{ r: 'callee', t: 'موجود' }], dec: [{ q: 'هيكتب العنوان', det: ['العنوان'] }] };
+      out.no = [rcMake({ ...C, incoming: true }, 'ended'), rcMake({ ...C, sos: { name: 'x' } }, 'ended'), rcMake({ ...C, lines: [] }, 'ended')];
+      store.set('wasl_profile', { name: 'Sara', sex: 'f', address: '12 Garden Street', phone: '01000000000', c1name: 'أمي', c1phone: '01000000001', c2name: 'x', c2phone: '16000' });
+      const jc = localStorage.getItem('wasl_jc'); localStorage.removeItem('wasl_jc'); famDraw(); out.free = $('sosFC').querySelectorAll('button').length;
+      localStorage.setItem('wasl_jc', 'AAAAAAAAAAAAAAAA'); sosT = SOS_TYPES[0]; famDraw(); out.real = $('sosFC').querySelectorAll('button').length;
+      const g = famGoal(famList()[0]); out.goal = g.length <= 300 && g.includes('12 Garden Street');
+      const f = window.fetch; n = []; window.fetch = (...a) => { n.push(String(a[0] && a[0].url || a[0]).split('?')[0]); return f(...a) }; ambOpen(); out.first = document.querySelector('#ambDemo a').getAttribute('href'); out.bar = /ليس مكالمة/.test($('ambDemo').textContent);
+      $('abDemo').click(); await new Promise(z => setTimeout(z, 2500)); out.bar2 = /ليس مكالمة/.test($('ambDemo').textContent); out.sent = n; out.call = !!CL; ambClose(); window.fetch = f;
+      jc ? localStorage.setItem('wasl_jc', jc) : localStorage.removeItem('wasl_jc'); return out });
+    r.price.join('|') === '105 جنيه||' ? pass('receipt', 'a price only when it is the last one asked and approved') : fail('receipt', JSON.stringify(r.price));
+    r.no.every(x => x === null) ? pass('receipt', 'none for a received call, a family call or a silent line') : fail('receipt', JSON.stringify(r.no));
+    r.free === 0 && r.real === 1 && r.goal ? pass('family call', 'only on a phone with real calls, never to a short number, message fits') : fail('family call', JSON.stringify(r));
+    r.first === 'tel:123' && r.bar && r.bar2 && !r.sent.some(u => /wasl-call/.test(u)) && !r.call ? pass('ambulance demo', 'real ways first, always marked, sends nothing') : fail('ambulance demo', JSON.stringify(r));
+    if (page.errs.length) fail('receipt', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  });
+
   await sect('smart service down', async () => {
   {
     const { ctx, page } = await newPage(browser, PHONES[0], base);

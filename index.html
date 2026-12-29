@@ -207,12 +207,31 @@ nav svg{width:24px;height:24px}
 .sosact{display:flex;align-items:center;gap:14px;text-align:start;min-height:76px;border:0;border-radius:16px;background:#A3221A;color:#fff;padding:12px 16px}
 .sosact span{font-size:32px}.sosact b{display:block;font-size:18px}.sosact small{font-size:14px;opacity:.9}
 .sosact:nth-of-type(2){background:#13262F}.sosact:nth-of-type(4){background:#2E7D5B}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .nums a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;text-decoration:none;color:var(--ink);font-weight:700;background:var(--bg)}
-.nums a b{font-size:20px;color:#A3221A}.nums a{gap:10px}.nums a.wide{grid-column:1/-1}.nums a span{line-height:1.3;padding:6px 0}.nums a b{white-space:nowrap;flex:0 0 auto}
+.nums a b{font-size:20px;color:#A3221A}.nums a{gap:6px;padding:0 10px}.nums a.wide{grid-column:1/-1}.nums a span{line-height:1.3;padding:6px 0}.nums a b{white-space:nowrap;flex:0 0 auto}
 .sosc{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:2px solid #E7C3BE;border-radius:14px;background:var(--card,#fff);padding:6px 14px;margin-bottom:12px;font-size:16px;color:var(--ink)}
 .sosc b{font-size:18px}.sosc-ch{flex:0 0 auto;font-weight:800;color:#A3221A;white-space:nowrap}.sosc:focus-within{outline:3px solid var(--or);outline-offset:2px}
 .sosc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+/* a real call by Badalak to a family member (SOS), and the ambulance demo: the demo never looks like the real buttons (white, dashed, yellow badge) */
+#sosFC{display:flex;flex-direction:column;gap:12px}#sosFC:empty{display:none}#sosFC .sosact{background:#7A1610;width:100%}#sosFC .sosact.add{background:none;border:2px solid #A3221A;color:#A3221A}
+#sosFail{background:#FFF;border:3px solid #A3221A;border-radius:16px;padding:14px 16px;color:var(--ink)}#sosFail b{display:block;font-size:21px;color:#A3221A;line-height:1.5}#sosFail p{margin:4px 0 0;font-size:17px;line-height:1.6}
+.ambcard{display:flex;align-items:center;gap:14px;text-align:start;min-height:76px;border:3px dashed #D9B84A;border-radius:16px;background:var(--card,#fff);color:var(--ink);padding:12px 16px;width:100%}.ambcard span.e{font-size:32px}.ambcard b{display:block;font-size:18px}.ambcard small{display:block;font-size:14.5px;line-height:1.55;margin-top:4px}.ambcard .simbadge{display:inline-block;margin-top:4px}
+#ambDemo{position:fixed;inset:0;z-index:46;display:none;flex-direction:column;background:#fff;color:#13262F}#ambDemo.on{display:flex}
+#ambDemo .ab{background:#FFF1C2;color:#5C4300;border-bottom:3px dashed #D9B84A;padding:12px 16px;font-size:18px;font-weight:800;line-height:1.5;text-align:center}
+#ambDemo .am{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}#ambDemo h2{margin:0;font-size:26px;line-height:1.45}#ambDemo p{margin:0;font-size:18px;line-height:1.65}
+#ambDemo .af{padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}#ambDemo a.sosact{text-decoration:none}
+#ambDemo .al{border-radius:16px;padding:10px 14px;font-size:19px;line-height:1.6;font-weight:600;background:#EEF2F3}#ambDemo .al small{display:block;font-size:14px;font-weight:800;color:#46545C}#ambDemo .al.n{background:none;border:2px dashed #C9D3D7;color:#46545C}#ambDemo .al.h{background:#fff;border:2px solid #13262F}
+/* the written receipt after a call: white paper, on this phone only */
+#rcp{position:fixed;inset:0;z-index:44;display:none;flex-direction:column;background:#E9EEF0;color:#13262F}#rcp.on{display:flex}
+#rcp .rt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#13262F;color:#fff}#rcp .rt b{font-size:20px}#rcp .rt button{min-height:48px;min-width:70px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:0 14px}
+#rcp .rm{flex:1;overflow:auto;padding:16px}#rcp .pp{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:14px}
+#rcp dl{margin:0;display:flex;flex-direction:column;gap:12px}#rcp dt{font-size:15px;font-weight:700;color:#46545C}#rcp dd{margin:2px 0 0;font-size:19px;line-height:1.6;font-weight:600;overflow-wrap:anywhere}#rcp dd.amt{font-size:28px;font-weight:800;line-height:1.4}
+#rcp .dq{border-inline-start:4px solid #1F7A4D;padding-inline-start:10px;margin-top:8px}#rcp .dq.n{border-color:#A33B1A}#rcp .dq span{display:block;font-size:17px;font-weight:600}#rcp .dq b{font-size:18px}
+#rcp .rn{margin:0;padding-top:12px;border-top:2px dashed #C9D3D7;font-size:15px;line-height:1.65;color:#46545C;font-weight:600}
+#rcp .rf{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}#rcp .rf button{flex:1 1 40%}#rcp .del{width:100%;margin-top:14px;color:#B3261E;border-color:#B3261E}
+#cRcp{background:#fff;color:#13262F;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px}#cRcp.hidden,#call:not(.fin) #cRcp{display:none}#cRcp svg{width:24px;height:24px}
+#cSosA{display:flex;flex-direction:column;gap:10px}#call:not(.fin) #cSosA,#cSosA:empty{display:none}#cSosA p{margin:0;font-size:18px;line-height:1.6;font-weight:700;color:#fff}#cSosA a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:58px;background:#B3261E;color:#fff}
 #sosBoard{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:#C0261A;color:#fff;padding:16px;gap:12px}
 #sosBoard.on{display:flex}
 #sosBoard.blink{animation:sbflash .7s infinite}
@@ -381,7 +400,7 @@ html.off #offBar{display:block}html.off .screen{top:var(--offh,0px)}
 #call[data-now=ring] #cSign,#call[data-now=ring] #cWrite{display:none}#call[data-now=ring] .tfoot .end>svg{width:78px;height:78px;padding:22px}
 #call.miss .cring{display:flex}#call.miss:not(.sim) .top{background:transparent!important;color:#fff!important}#call.miss .top .back{background:rgba(255,255,255,.14);color:#fff}#call.miss:not(.sim) .cnow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #call.miss #cSum,#call.miss #cLogBox,#call.miss .cheard,#call.miss .csaid{display:none}#call.miss .crs{color:#FF9A8C;font-size:26px;font-weight:800}#call.miss .crs::before{display:none}.crs i{width:34px;height:34px;border-radius:50%;background:#E0362C;color:#fff;display:flex;align-items:center;justify-content:center}.crs i svg{width:20px;height:20px}
-.cring .crh{font-size:17px;font-weight:600;color:#D5E2E6;line-height:1.6}.cring .crh:empty{display:none}#call.miss .cr1{animation:none;box-shadow:none;margin-top:min(6vh,48px)}
+.cring .crh{font-size:17px;font-weight:600;color:#D5E2E6;line-height:1.6}.cring .crh:empty{display:none}#call.miss:has(#cSosA .btn) :is(.cr1,.crh){display:none!important}#call.miss .cr1{animation:none;box-shadow:none;margin-top:min(6vh,48px)}
 .cact{display:none}#call.fin .cact{display:flex;flex-direction:column;gap:10px;position:sticky;bottom:-14px;margin:auto -16px -14px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#13262F 14px)}#call.fin #cLive,#call.fin #cBody{flex:1}
 #call.fin #cAgain{background:#1F7A4D;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;font-size:21px}#call.fin #cAgain.hidden{display:none}#cAgain svg{width:26px;height:26px}#call.fin #cHome{background:#fff;color:#13262F;border:0}#call.fin #cHome.ghost{background:rgba(255,255,255,.14);color:#fff}
 #call.fin .cheard,#call.fin .csaid,#call.fin #cSg{display:none}#call.fin .summary{border-width:0;gap:6px}#cSumT .cbig{display:block;font-size:calc(clamp(22px,6.6vw,27px)*min(var(--fz),1.2));font-weight:800;line-height:1.55}
@@ -953,6 +972,7 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="field"><label for="pMeds">أدوية تأخذها بانتظام</label><input id="pMeds"></div>
 <div class="row"><div class="field"><label for="pC1n">رقم طوارئ 1: الاسم</label><input id="pC1n" placeholder="أمي"></div><div class="field"><label for="pC1p">الرقم</label><input id="pC1p" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div></div>
 <div class="row"><div class="field"><label for="pC2n">رقم طوارئ 2: الاسم</label><input id="pC2n"></div><div class="field"><label for="pC2p">الرقم</label><input id="pC2p" type="tel" inputmode="tel"></div></div>
+<p class="lead hidden" id="pCHint" style="margin:0;font-size:15px">في الطوارئ يمكن لبدالك أن يتصل بهما ويتكلم عنك. المكالمة تأتي من رقم أمريكي، فأخبرهما من الآن حتى يردّا.</p>
 <button class="btn" id="saveMe">احفظ</button>
 <div class="note" id="savedNote"></div>
 </div>
@@ -1109,11 +1129,14 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 </div>
 <div id="sosStep2" class="hidden" style="display:flex;flex-direction:column;gap:12px">
 <div class="card" style="border:2px solid #A3221A"><b id="sosTitle" style="font-size:20px"></b><span class="note" id="sosLoc">بيحدد مكانك...</span></div>
+<div id="sosFail" class="hidden" role="alert"></div>
 <button class="sosact" id="sosShow"><span>🪧</span><div><b>اعرض للناس اللي حواليك</b><small>رسالة كبيرة، وصوت إنذار، وفلاش</small></div></button>
+<div id="sosFC"></div>
 <button class="sosact" id="sosFamily"><span>👨‍👩‍👧</span><div><b>ابعت لأهلي</b><small id="sosFamSub">رسالة فيها مكانك</small></div></button>
 <button class="sosact" id="sosCall"><span>📞</span><div><b id="sosCallT">اتصل، وبدالك يقرأ رسالة الطوارئ</b><small>شغّل السبيكر وارجع هنا ودوس «اتكلم دلوقتي». الرد مش هيتكتب، فابعت لأهلك كمان</small></div></button>
 <button class="sosact" id="sosRC"><span>💬</span><div><b>واتساب الهلال الأحمر</b><small>رسالة مكتوبة من غير مكالمة</small></div></button>
 <div class="card hidden" id="sosScript"><b>اللي بدالك هيقوله:</b><p class="lead" id="sosScriptText" style="color:var(--ink)"></p><button class="btn or" id="sosSpeak">🔊 اتكلم دلوقتي</button><span class="note">لو الكلام ما طلعش في المكالمة، حط الموبايل قريب من السماعة ودوس تاني.</span></div>
+<button class="ambcard hidden" id="sosAmb"><span class="e" aria-hidden="true">🚑</span><div><b>بدالك يتصل بالإسعاف</b><span class="simbadge">عرض فقط</span><small>هذا الزر لا يتصل بأحد، ولن يأتي إسعاف. سيعمل بعد الاتفاق مع شركة الاتصالات.</small></div></button>
 <button class="btn ghost" id="sosAgain">نوع تاني من الطوارئ</button>
 </div>
 <div class="card"><b id="sosNumsT">أرقام الطوارئ في مصر</b><div class="nums" id="sosNums"></div></div>
@@ -1125,6 +1148,9 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
 <div class="sb-main"><div class="sb-big" id="sbBig">أنا أصم<br>ومحتاج مساعدة</div><div class="sb-what" id="sbWhat"></div><div class="sb-call" id="sbCall"></div></div>
 <div class="sb-info" id="sbInfo"></div>
 </div>
+
+<div id="ambDemo" role="dialog" aria-modal="true"></div>
+<div id="rcp" role="dialog" aria-modal="true"></div>
 
 <!-- ============ SOUND ALERTS ============ -->
 <section id="alerts" class="screen" aria-label="تنبيهات الأصوات">
@@ -1481,6 +1507,10 @@ const EN={
 'طريقة الدفع: {p}':'Payment: {p}',
 'هدفع {p}':'I\'ll pay by {p}',
 // ---- SOS
+'بدالك يتصل بالإسعاف':'Badalak calls an ambulance',
+'عرض فقط':'Demo only',
+'هذا الزر لا يتصل بأحد، ولن يأتي إسعاف. سيعمل بعد الاتفاق مع شركة الاتصالات.':'This button calls nobody, and no ambulance will come. It will work once a phone company agrees.',
+'في الطوارئ يمكن لبدالك أن يتصل بهما ويتكلم عنك. المكالمة تأتي من رقم أمريكي، فأخبرهما من الآن حتى يردّا.':'In an emergency Badalak can call them and speak for you. The call comes from a US number, so tell them now so that they answer.',
 'الطوارئ':'SOS',
 'بدالك بيساعدك تطلب المساعدة، لكنه مش بديل عن الإسعاف والشرطة. لو تقدر، اتصل بنفسك أو خلّي حد جنبك يتصل.':'Badalak helps you ask for help, but it does not replace the ambulance or police. If you can, call yourself or ask someone near you to call.',
 'إيه اللي حصل؟':'What happened?',
@@ -2879,7 +2909,7 @@ function slowAsk(t){const n=' '+String(t||'').toLowerCase().replace(/[؟?!.،,]/
 function callVoice(){return profile().voice==='m'?'m':'f'}
 const VNAMES={'ar-EG':['مريم','عمر'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']};
 function voiceName(g){return(VNAMES[LANG]||VNAMES['ar-EG'])[(g||vg())==='m'?1:0]}
-function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m'}
+function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m';$('pCHint').classList.toggle('hidden',DEMO||!huntReal())}
 $('wipeMe').onclick=()=>{if(!confirm(tr('ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
  let done=false;const go=()=>{if(!done){done=true;location.reload()}};try{const r=indexedDB.deleteDatabase('wasl-signs');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,1500)}catch(e){go()}};
 $('saveMe').onclick=()=>{const p={};for(const id in PF)p[PF[id]]=$(id).value.trim();store.set('wasl_profile',p);$('savedNote').textContent=tr('تم الحفظ ✓ سيستخدم بدالك هذه البيانات في المهام.')};
@@ -2898,7 +2928,7 @@ $('quick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('goal').va
 /* ---------- my tasks ---------- */
 function bindRedo(){document.querySelectorAll('#taskList .redo').forEach(b=>b.onclick=()=>{drawPics(null);taskPhoto=null;$('goal').value=b.dataset.g+tr(' (مثل المرة السابقة)');const dt=$('goal').closest('details');if(dt)dt.open=true;show('talk')})}
 function drawTasks(){const t=store.get('wasl_tasks',[]);
- $('taskList').innerHTML=t.length?t.slice().reverse().map(x=>`<div class="task-item"><b>${esc(x.title)}</b><small>${esc(x.date)}</small><p>${esc(x.summary||tr('توقفت قبل أن تنتهي.'))}</p>${x.goal?`<button class="btn ghost redo" data-g="${esc(x.goal)}" style="min-height:44px;font-size:16px">${tr('↻ أعدها مرة أخرى')}</button>`:''}</div>`).join(''):'<div class="empty">'+tr('لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.')+'</div>';bindRedo()}
+ $('taskList').innerHTML=t.length?t.slice().reverse().map(x=>`<div class="task-item"><b>${esc(x.title)}</b><small>${esc(x.date)}</small><p>${esc(x.summary||tr('توقفت قبل أن تنتهي.'))}</p>${x.rc?`<button class="btn ghost" data-rc="${x.id}" style="min-height:48px;font-size:16px">${esc(tr('إيصال المكالمة'))}</button>`:''}${x.goal?`<button class="btn ghost redo" data-g="${esc(x.goal)}" style="min-height:44px;font-size:16px">${tr('↻ أعدها مرة أخرى')}</button>`:''}</div>`).join(''):'<div class="empty">'+tr('لا توجد مهام بعد. ابدأ أول مهمة من الصفحة الرئيسية.')+'</div>';$('taskList').querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>rcOpen(+b.dataset.rc));bindRedo()}
 
 /* ---------- audio: voice out ---------- */
 const AUD=new Audio();AUD.preload='auto';/* Speak a bit faster than the voice's natural pace; pitch stays the same. Every new src starts at this rate. */AUD.defaultPlaybackRate=1.15;AUD.playbackRate=1.15;try{AUD.preservesPitch=true}catch(e){}let audUnlocked=false,player=null;
@@ -3660,16 +3690,56 @@ function buildScript(){const d=country().d,s=scriptText(d);let shown=s;
 function pickSos(ty,redraw){const dl=sosDial(ty);if(!dl)return;sosT=Object.assign({},ty,dl);if(!redraw)buzz([200,100,200]);$('sosStep1').classList.add('hidden');$('sosStep2').classList.remove('hidden');
  $('sosTitle').textContent=ty.icon+' '+tr(ty.ar);$('sosCallT').textContent=tr('اتصل {s} {n}، وبدالك يقرأ الرسالة',{s:svcTo(tr(sosT.svc),UI==='en'),n:sosT.num});
  const p=profile();$('sosFamSub').textContent=p.c1phone?tr('لـ{x}، ومعاها مكانك',{x:[p.c1name||p.c1phone,p.c2phone?(p.c2name||p.c2phone):''].filter(Boolean).join(tr(' و'))}):tr('ضيف أرقام أهلك في بياناتي الأول');
- if(!redraw)$('sosScript').classList.add('hidden');buildScript();if(!redraw)locate()}
+ if(!redraw){$('sosScript').classList.add('hidden');$('sosFail').classList.add('hidden')}buildScript();famDraw();$('sosAmb').classList.toggle('hidden',sosT.need!=='amb');if(!redraw)locate()}
 $('sosBtn').onclick=()=>{show('sos');sosT=null;$('sosStep1').classList.remove('hidden');$('sosStep2').classList.add('hidden');try{drawSosCountry()}catch(e){}drawMed()};
 $('sosBack').onclick=()=>{stopSiren();stopTorch();show('home')};
-$('sosAgain').onclick=()=>{$('sosStep1').classList.remove('hidden');$('sosStep2').classList.add('hidden')};
+$('sosAgain').onclick=()=>{$('sosFail').classList.add('hidden');$('sosStep1').classList.remove('hidden');$('sosStep2').classList.add('hidden')};
 $('sosEdit').onclick=()=>{loadMe();show('me')};
 const intl=n=>{n=String(n||'').replace(/[^\d+]/g,'');if(n.startsWith('+'))return n;if(n.startsWith('00'))return '+'+n.slice(2);if(n.startsWith('0')&&countryCode()==='EG')return '+2'+n;return n}; // other countries: the number as typed (local format works from a local SIM)
 $('sosFamily').onclick=()=>{const p=profile();const nums=[p.c1phone,p.c2phone].filter(Boolean).map(intl);
  if(!nums.length){alert(tr('ضيف رقم طوارئ واحد على الأقل في بياناتي.'));$('sosEdit').click();return}
  const body=encodeURIComponent(sosMessage(UI==='en'));const sep=/iPhone|iPad/.test(navigator.userAgent)?'&':'?';
  location.href='sms:'+nums.join(',')+sep+'body='+body};
+/* ---- Badalak calls a family member (Mohamed, 25 Dec 2026): a REAL call, so the button is there only for a phone that has real calls (a code).
+   The two people are the emergency contacts saved in «بياناتي». It opens the normal call screen: every word shows as text, and the user can type.
+   The simulator is never used here: if the server can't place a real call, the screen says at once that nobody was called. */
+Object.assign(EN,{'بدالك يكلّم {x}':'Badalak calls {x}','رد {x}':'{x} says','يقول ما حدث، والرد يظهر لك مكتوبًا':'It says what happened, and the answer shows to you in writing','أضف شخصًا من أهلك':'Add someone from your family','حتى يتصل به بدالك في الطوارئ':'So Badalak can call them in an emergency',
+'لم تتم المكالمة مع {x}':'We did not call {x}','المكالمات الحقيقية غير متاحة الآن.':'Real calls are not available right now.','الإنترنت ضعيف.':'The internet is weak.','لم يعرف أحد بعد أنك تحتاج إلى مساعدة. استخدم زرًا آخر من هنا.':'Nobody knows yet that you need help. Use another button here.',
+'لم يعرف أحد بعد أنك تحتاج إلى مساعدة.':'Nobody knows yet that you need help.','إذا لم تتأكد أن المساعدة قادمة، فاطلبها بنفسك أو ممن حولك.':'If you are not sure that help is coming, ask for it yourself or from people around you.','أرسل رسالة فيها مكانك':'Send a text with your location','اتصل من الهاتف: {s} {n}':'Call from the phone: {s} {n}','رجوع إلى الطوارئ':'Back to SOS'});
+const famList=()=>{const p=profile();return[[p.c1name,p.c1phone],[p.c2name,p.c2phone]].map(([n,t],i)=>({i,name:String(n||'').trim().slice(0,40),to:callNumber(t)})).filter(x=>/^\+(20|971|966|44|1)\d/.test(x.to))};
+const famName=x=>x.name||telShow(x.to);
+function famDraw(){const b=$('sosFC');if(!b)return;if(!huntReal()||DEMO){b.innerHTML='';return}const L=famList();
+ b.innerHTML=L.length?L.map(x=>`<button class="sosact" data-i="${x.i}"><span aria-hidden="true">🗣️</span><div><b>${esc(tr('بدالك يكلّم {x}',{x:famName(x)}))}</b><small>${esc(tr('يقول ما حدث، والرد يظهر لك مكتوبًا'))}</small></div></button>`).join(''):`<button class="sosact add"><span aria-hidden="true">➕</span><div><b>${esc(tr('أضف شخصًا من أهلك'))}</b><small>${esc(tr('حتى يتصل به بدالك في الطوارئ'))}</small></div></button>`;
+ b.querySelectorAll('button').forEach(x=>x.onclick=()=>x.dataset.i==null?$('sosEdit').click():famCall(+x.dataset.i))}
+/* what Badalak is asked to say. 300 characters reach the call, so the address is the part that gets cut. No word that reads as an order or a booking. */
+function famGoal(x){const p=profile(),d=country().d,fem=p.sex==='f',ty=sosT||SOS_TYPES[0],dl=sosDial(ty)||{num:'',svc:''},svc=dl.svc==='مساعدة'?'الشرطة':/^(ال|طوارئ)/.test(dl.svc)?dl.svc:'ال'+dl.svc,SAY=fem&&ty.sayF?ty.sayF:ty.say;
+ const arn=n=>/[A-Za-z]/.test(n||'')?'':n; // a name in English letters is said wrong inside Arabic words
+ const make=a=>d==='en'?`Emergency call to family (${x.name||'a relative'}). Say at once: ${p.name||'the user'} is Deaf and needs help now: ${tx(true,ty.ar)}. ${a?'Registered address, may be said: '+a+'. ':''}Please ${ty.id==='lost'?'go there now or phone':'go there now and phone'} ${dl.num}, and send a text message, not a call. Ask: what will you do now?`
+  :`مكالمة طوارئ مع ${arn(x.name)||'حد من الأهل'}. قول على طول: ${arn(p.name)||(fem?'صاحبة الموبايل':'صاحب الموبايل')} ${(SAY[d]||SAY.eg).replace(/^فيه /,fem?'عندها ':'عنده ')} دلوقتي. ${a?'العنوان المسجل، ومسموح يتقال: '+a+'. ':''}المطلوب: ${ty.id==='lost'?`روحوا هناك حالاً أو كلموا ${svc} ${dl.num}`:`كلموا ${svc} ${dl.num} حالاً وروحوا هناك`}، وابعتوا رسالة مكتوبة مش مكالمة. اسأل: هتعملوا إيه دلوقتي؟`;
+ const a=ty.id==='lost'?'':String(p.address||'').replace(/\s+/g,' ').trim(),room=300-make('.').length;return make(a.slice(0,Math.max(0,room))).slice(0,300)}
+function famFail(x,net){buzz([400,150,400]);show('sos');const f=$('sosFail');f.innerHTML=`<b>✕ ${esc(tr('لم تتم المكالمة مع {x}',{x:famName(x)}))}</b><p>${esc(tr(net?'الإنترنت ضعيف.':'المكالمات الحقيقية غير متاحة الآن.'))} ${esc(tr('لم يعرف أحد بعد أنك تحتاج إلى مساعدة. استخدم زرًا آخر من هنا.'))}</p>`;f.classList.remove('hidden');f.scrollIntoView({block:'center'})}
+function famCall(i){const x=famList().find(y=>y.i===i);if(!x||(CL&&!CL.over))return;buzz([80]);$('sosFail').classList.add('hidden');callOpen();callStart(false,{...x,goal:famGoal(x),lang:callVL(country().d)})}
+/* the end of such a call: never leaves the user thinking that somebody is coming */
+function famEnd(){const C=CL,b=$('cSosA');if(!b)return;if(!C||!C.sos){b.innerHTML='';return}const x=C.sos,dl=sosT?sosDial(sosT):null,heard=C.lines.some(l=>l.r==='callee');
+ b.innerHTML=`<p>${esc(heard?tr('إذا لم تتأكد أن المساعدة قادمة، فاطلبها بنفسك أو ممن حولك.'):tr('لم يعرف أحد بعد أنك تحتاج إلى مساعدة.'))}</p><a class="btn" id="cSosSms" href="${esc(famSms([x.to]))}">💬 ${esc(tr('أرسل رسالة فيها مكانك'))}</a>`+(dl?`<a class="btn" href="tel:${dl.num}">📞 ${esc(tr('اتصل من الهاتف: {s} {n}',{s:tr(dl.svc),n:dl.num}))}</a>`:'')+famList().filter(y=>y.i!==x.i).map(y=>`<button class="btn ghost" data-i="${y.i}" style="background:rgba(255,255,255,.14);color:#fff;border:0">${esc(tr('بدالك يكلّم {x}',{x:famName(y)}))}</button>`).join('');
+ b.querySelectorAll('[data-i]').forEach(k=>k.onclick=()=>famCall(+k.dataset.i));$('cHome').textContent=tr('رجوع إلى الطوارئ')}
+const famSms=nums=>'sms:'+nums.join(',')+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(sosMessage(UI==='en'));
+/* ---- the ambulance button (Mohamed's decision, 25 Dec 2026: keep it, it works once a phone company agrees). DEMO ONLY: no server, no call, no voice.
+   It opens on the real ways to get help, says it is not a call on every step, and stops before anybody could seem to be sent. */
+Object.assign(EN,{'هذا عرض، وليس مكالمة. لن يأتي أحد.':'This is a demo, not a call. Nobody will come.','هل تحتاج إلى إسعاف الآن؟':'Do you need an ambulance now?','استخدم واحدًا من هذه:':'Use one of these:','اعرض رسالة كبيرة لمن حولك':'Show people around you a big message','أرسل رسالة إلى أهلك':'Send a text to your family','لا، أريد أن أرى العرض':'No, I want to see the demo','مثال':'Example','موظف الإسعاف':'Ambulance operator','بدالك':'Badalak',
+'مرحبًا، أنا مساعد بالذكاء الاصطناعي، وأتكلم بالنيابة عن شخص أصم يحتاج إلى إسعاف.':'Hello, I am an AI assistant, speaking for a Deaf person who needs an ambulance.','ما العنوان؟':'What is the address?','العنوان: 12 شارع الحديقة، الدور الثاني.':'The address is 12 Garden Street, second floor.','هل هو واعٍ ويتنفس؟':'Is the person awake and breathing?','يظهر لك السؤال هنا، وتضغط على الإجابة، فيقولها بدالك.':'The question shows to you here. You press the answer, and Badalak says it.',
+'انتهى العرض. لم يتصل بدالك بأحد، ولن يأتي إسعاف.':'The demo is over. Badalak called nobody, and no ambulance will come.','أحتاج إلى إسعاف الآن':'I need an ambulance now'});
+const AMB=[['b','مرحبًا، أنا مساعد بالذكاء الاصطناعي، وأتكلم بالنيابة عن شخص أصم يحتاج إلى إسعاف.'],['h','ما العنوان؟'],['b','العنوان: 12 شارع الحديقة، الدور الثاني.'],['h','هل هو واعٍ ويتنفس؟'],['n','يظهر لك السؤال هنا، وتضغط على الإجابة، فيقولها بدالك.']];
+let ambT=0;const ambBar=()=>`<div class="ab" role="status">⚠️ ${esc(tr('هذا عرض، وليس مكالمة. لن يأتي أحد.'))}</div>`;
+function ambClose(){clearTimeout(ambT);$('ambDemo').classList.remove('on');$('ambDemo').innerHTML=''}
+function ambOpen(){clearTimeout(ambT);const D=$('ambDemo'),dl=sosDial(sosT||SOS_TYPES[0]);D.setAttribute('aria-label',tr('بدالك يتصل بالإسعاف')+' · '+tr('عرض فقط'));
+ D.innerHTML=ambBar()+`<div class="am"><h2>${esc(tr('هل تحتاج إلى إسعاف الآن؟'))}</h2><p>${esc(tr('استخدم واحدًا من هذه:'))}</p>${dl?`<a class="sosact" style="background:#A3221A" href="tel:${dl.num}"><span aria-hidden="true">📞</span><div><b>${esc(tr('اتصل من الهاتف: {s} {n}',{s:tr(dl.svc),n:dl.num}))}</b></div></a>`:''}<button class="sosact" id="abShow" style="background:#13262F"><span aria-hidden="true">🪧</span><div><b>${esc(tr('اعرض رسالة كبيرة لمن حولك'))}</b></div></button><button class="sosact" id="abFam" style="background:#13262F"><span aria-hidden="true">💬</span><div><b>${esc(tr('أرسل رسالة إلى أهلك'))}</b></div></button></div><div class="af"><button class="btn ghost" id="abDemo">${esc(tr('لا، أريد أن أرى العرض'))}</button><button class="btn ghost" id="abX">${esc(tr('→ رجوع'))}</button></div>`;
+ D.classList.add('on');$('abX').onclick=ambClose;$('abShow').onclick=()=>{ambClose();$('sosShow').click()};$('abFam').onclick=()=>{ambClose();$('sosFamily').click()};$('abDemo').onclick=ambPlay}
+function ambPlay(){const D=$('ambDemo');D.innerHTML=ambBar()+`<div class="am" id="abL" aria-live="polite"><span class="simbadge" style="align-self:center">${esc(tr('عرض فقط'))}</span></div><div class="af"><button class="btn" id="abNow" style="background:#B3261E;color:#fff">${esc(tr('أحتاج إلى إسعاف الآن'))}</button><button class="btn ghost" id="abX">${esc(tr('→ رجوع'))}</button></div>`;
+ $('abNow').onclick=ambOpen;$('abX').onclick=ambClose;const L=$('abL');let i=0;const step=()=>{if(!$('abL')||$('abL')!==L)return;const x=AMB[i++],d=document.createElement('div');
+  if(x){d.className='al '+x[0];d.innerHTML=(x[0]==='n'?'':`<small>${esc(tr('مثال'))} · ${esc(tr(x[0]==='h'?'موظف الإسعاف':'بدالك'))}</small>`)+esc(tr(x[1]))}else{d.innerHTML=`<h2>${esc(tr('انتهى العرض. لم يتصل بدالك بأحد، ولن يأتي إسعاف.'))}</h2>`}
+  L.appendChild(d);L.scrollTop=L.scrollHeight;if(x)ambT=setTimeout(step,2200)};step()}
+$('sosAmb').onclick=()=>{buzz([60]);ambOpen()};
 $('sosRC').onclick=()=>{window.open('https://wa.me/'+RC_WA+'?text='+encodeURIComponent(sosMessage(false)+(UI==='en'?'\n\n'+sosMessage(true):'')),'_blank','noopener')};
 $('sosCall').onclick=()=>{$('sosScript').classList.remove('hidden');buildScript();location.href='tel:'+sosT.num};
 $('sosSpeak').onclick=()=>speak(buildScript(),null,{fast:true,vl:callVL(country().d)});
@@ -4257,6 +4327,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 <div class="cquick hidden" id="cQuick" role="group" aria-label="${esc(tr('ردود جاهزة'))}"></div>
 <div class="typerow hidden" id="cType"><label class="sr" for="cIn">${tr('اكتب ردك')}</label><input id="cIn" placeholder="${esc(tr('اكتب اللي عايز بدالك يقوله'))}"><button id="cSend">${tr('ابعت')}</button><label class="csave hidden" id="cSaveL"><input type="checkbox" id="cSaveC"><span>${tr('احفظه في «بياناتي» للمرة القادمة')}</span></label></div>
 <div class="summary hidden" id="cSum"><b id="cSumH">${tr('✓ المكالمة خلصت')}</b><p id="cSumT"></p></div>
+<div id="cSosA"></div><button class="btn hidden" id="cRcp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12v18.4l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 21.2z"/><path d="M9 8h6M9 12h6"/></svg><span>${tr('إيصال المكالمة')}</span></button>
 <details class="typebox" id="cLogBox"><summary><span class="cl1">${tr('نص المكالمة')}</span><span class="cl2">${tr('عرض المكالمة كاملة')}</span><span class="cl3">${tr('إخفاء المكالمة')}</span></summary><div class="log" id="cLog"></div></details>
 <div class="cact"><button class="btn hidden" id="cAgain">${svgI('phone')}<span>${tr('اتصل مرة أخرى')}</span></button><button class="btn" id="cHome">${tr('رجوع للرئيسية')}</button></div>
 </div>
@@ -4287,7 +4358,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
   const L=$('cPickList');L.innerHTML=nums.map(n=>`<button type="button" class="chip">${esc(n)}</button>`).join('');L.classList.remove('hidden');
   L.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pickSet(nums[i]))};
  $('cBack').onclick=()=>{if(HU&&HU.run){huntStop();return}if(CL&&!CL.over){$('cEnd').click();return}if(CL&&CL.over){$('cHome').click();return}CL=null;show('home');if(dialectNew)location.replace(location.pathname)};
- $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming;if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
+ $('cHome').onclick=()=>{if(HU&&HU.run){huntResume();return}const inc=CL&&CL.incoming,sos=CL&&CL.sos;if(sos){CL=null;callNow('');show('sos');return}if(inc){$('cLog').innerHTML='';$('cHeard').textContent='';$('cSumT').textContent='';$('cSaidT').textContent=''}CL=null;if(inc)rcvAfterCall();else show('home')};
  $('cEnd').onclick=callEnd;
  $('cAgain').onclick=callAgain;
  $('cWrite').onclick=()=>{detTick(null);$('cType').classList.toggle('hidden');if(!$('cType').classList.contains('hidden')){$('cIn').focus();showBox('cType')}};
@@ -4335,6 +4406,7 @@ function callOpen(goal){if(!$('cSetup'))callBuild();CL=null;callNow('');const g=
 function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
  if(HU&&HU.run&&HU.places&&HU.places[HU.i])w=String(HU.places[HU.i].place||'').trim().slice(0,40);
  if(!w&&CL&&CL.incoming){L.textContent=tr('المتصل يقول');return}
+ if(CL&&CL.sos){L.textContent=tr('رد {x}',{x:famName(CL.sos)});return}
  if(!w&&CL&&CL.name)w=CL.name;if(!w&&CL&&CL.to)w=CL.to;
  if(!w){L.textContent=tr('الطرف الآخر يقول');return}
  const num=/^\+?\d+$/.test(w),t=tr(!num&&/^\S+ة(\s|$)/.test(w)?'{x} تقول':'{x} يقول',{x:'@@'});
@@ -4342,23 +4414,26 @@ function callWho(){const L=$('cHeardLab');if(!L)return;let w='';
 /* the words the listener should expect in this call: the medicine the user asked for and names of the same kind. Only when the call is about one. */
 async function medHear(goal){const M=medM();if(!M)return undefined;try{await Promise.race([M.ready(),new Promise(r=>setTimeout(r,1500))]);return M.data&&M.terms(M.data,goal,900)||undefined}catch(e){return undefined}}
 let PICKED=null; // {name, to:[numbers]} of the last person picked from the phone's contacts
-async function callStart(simOk){dialFix();callStop();const n=callNumber($('cNum').value),goal=$('cGoal').value.trim();let bad=false;
+async function callStart(simOk,sos){if(!sos)dialFix();callStop();const n=sos?sos.to:callNumber($('cNum').value),goal=sos?sos.goal:$('cGoal').value.trim();let bad=false;
  if(!n){callErr('cNumErr',tr('الرقم ده مش كامل. اكتبه بالكامل، مثلاً 01001234567 أو +971501234567'));bad=true}
  else if(!/^\+(20|971|966|44|1)\d/.test(n)){callErr('cNumErr',tr('بدالك بيتصل دلوقتي بأرقام مصر والإمارات والسعودية وبريطانيا وأمريكا بس.'));bad=true}
  if(goal.length<3){callErr('cGoalErr',tr('اكتب عايز بدالك يقول إيه في المكالمة.'));bad=true}
  if(bad){buzz([200]);return}
- CALL_WHY='';const q=await quotaGet(4000);if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
+ CALL_WHY='';const q=sos?null:await quotaGet(4000);if(q&&q.left===0){CALL_WHY='quota';quotaShow(q);return}
  if(!store.get('wasl_consent_call5',false)){ // «2»: the wording changed with the live voice assistant; agreed once more
- if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب، وأثناء المكالمة بيعدّي كمان على خدمة ذكاء اصطناعي شريكة للرد أو الترجمة أو العرض بالإشارة. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. بنمسح كلامها من السيرفر بتاعنا خلال دقيقتين من نهايتها، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه. وشركة الاتصالات ممكن تحتفظ بنسخة منه حسب سياستها.\n\nوبعد المكالمة نفس الخدمة بتكتب لك ملخص قصير، والكلام ممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';return}store.set('wasl_consent_call5',true)}
+ if(!confirm(tr('قبل أول مكالمة:\n\nبدالك هيتصل بالرقم ده، ويقول في الأول إنه مساعد بالذكاء الاصطناعي بيتكلم بالنيابة عنك.\n\nالكلام بيعدّي على شركة الاتصالات ومساعدها الصوتي عشان يتقال ويتكتب، وأثناء المكالمة بيعدّي كمان على خدمة ذكاء اصطناعي شريكة للرد أو الترجمة أو العرض بالإشارة. المساعد بياخد اسمك وهدف المكالمة بس، وأي حاجة تانية بيسألك الأول.\n\nالمكالمة مش بتتسجّل. بنمسح كلامها من السيرفر بتاعنا خلال دقيقتين من نهايتها، ولو حصل خطأ بنحتفظ بيه 7 أيام عشان نصلّحه. وشركة الاتصالات ممكن تحتفظ بنسخة منه حسب سياستها.\n\nوبعد المكالمة نفس الخدمة بتكتب لك ملخص قصير، والكلام ممكن يفضل عندها 30 يوم بالكتير. الملخص بنحفظه على موبايلك.\n\nموافق؟'))){CALL_WHY='consent';if(sos)show('sos');return}store.set('wasl_consent_call5',true)}
  $('cGo').disabled=true;$('cGo').textContent=tr('بيتصل...');callErr('cErr','');
- try{const hear=await medHear(goal),d=await postJSON(CALL_START_URL,{to:n,goal,hear,lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
+ if(sos){$('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cNum').value='';$('cGoal').value='';CL=null;$('call').dataset.now='ring';callHead({to:n,name:famName(sos)},famName(sos));$('cRS').textContent=tr('جارٍ الاتصال...');$('cRH').textContent=''}
+ try{const hear=sos?undefined:await medHear(goal),d=await postJSON(CALL_START_URL,{to:n,goal,hear,lang:sos?sos.lang:LANG,ui:UI,profile:taskProfile(),name:voiceName(callVoice()),agender:callVoice(),caps:1,tel:detVal('phone',profile().phone)?1:undefined,sim:simOk===true||undefined},30000);
   if(!d||!d.cid)throw new Error('no call');
-  store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
-  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,name:PICKED&&PICKED.to.includes(n)&&!(HU&&HU.run)?PICKED.name:'',lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
+  if(sos&&d.mode==='sim'){postJSON(CALL_URL,{op:'end',cid:d.cid},8000).catch(()=>{});callNow('');famFail(sos);return}
+  if(sos&&!$('call').classList.contains('on')){postJSON(CALL_URL,{op:'end',cid:d.cid},8000).catch(()=>{});return} // the user left while it was dialling
+  if(!sos)store.set('wasl_call_recent',[n,...store.get('wasl_call_recent',[]).filter(x=>x!==n)].slice(0,4));
+  $('cEnd').disabled=false;CL={cid:d.cid,mode:d.mode,goal,to:n,name:sos?sos.name:PICKED&&PICKED.to.includes(n)&&!(HU&&HU.run)?PICKED.name:'',sos:sos||null,dec:[],lines:[],linesKey:'',over:false,pendKey:'',summary:'',typeFor:'',fails:0,asked:0,opened:false};$('cLogBox').open=true;$('cAgain').classList.add('hidden');
   $('cSetup').classList.add('hidden');$('cLive').classList.remove('hidden');$('cFoot').classList.remove('hidden');
   $('cLog').innerHTML='';$('cHeard').textContent='';drawCards('cCards',[]);$('cSaid').classList.add('hidden');['cHp','cDecide','cOk','cType','cSum'].forEach(id=>$(id).classList.add('hidden'));callWho();
   callDraw(d);CL.timer=setTimeout(callPoll,1500)}
- catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
+ catch(e){CALL_WHY=(e&&(e.why||(e.data&&e.data.why)))||'net';if(sos){callNow('');famFail(sos,CALL_WHY==='net');return}const W={quota:'',number:'الرقم ده مش مسموح. اتأكد منه وجرّب تاني.',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',dial:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.'};
   if(e&&e.why==='quota'){quotaShow(e.data);return}
   if(['cap','all','service'].includes(CALL_WHY)){buzz([200]);callStop(Object.assign({},e.data,{why:CALL_WHY}));return}
   callErr('cErr',tr((e&&W[e.why])||(e&&e.data&&W[e.data.why])||'النت ضعيف. جرّب تاني.'))}
@@ -4410,7 +4485,7 @@ function callNow(st,d){const s=$('call'),box=$('cNow');if(!box)return;const C=CL
  else{const m=MISS[st==='ended'||st==='closed'?(C.mine?'before':'quiet'):st==='timeout'?'cut':st]||MISS.cut;callHead(C,nm);$('cRS').innerHTML='<i>'+svgI('x')+'</i>'+esc(tr(m[0]));$('cRH').textContent=tr(m[1]);nowBar(s,box,'lost',tr(m[0]),nm||telShow(C.to));s.classList.add('miss')}
  if(C.over)s.classList.add('fin')}
 /* «اتصل مرة أخرى»: the same number and the same request, through the normal start (its checks, limits and consent) */
-function callAgain(){const C=CL;if(!C||!C.over||C.incoming||!C.to)return;buzz([30]);const to=C.to,goal=C.goal;callOpen();$('cNum').value=to;$('cGoal').value=goal;callStart()}
+function callAgain(){const C=CL;if(!C||!C.over||C.incoming||!C.to)return;if(C.sos){famCall(C.sos.i);return}buzz([30]);const to=C.to,goal=C.goal;callOpen();$('cNum').value=to;$('cGoal').value=goal;callStart()}
 function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textContent=text}
 /* medicine names (27 Dec 2026, Mohamed's ask): the phone line's speech service writes a medicine's name the way it sounds, so it can look
    like a person's («سيري طارق» for C-Retard). mednames.js marks the lines of the place: l.m = [{h: as heard, c, ar, en, o}].
@@ -4418,7 +4493,7 @@ function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textCont
    said another name after it. What was heard always stays on screen beside the name. No dose or strength is read, and nobody is advised.
    p: 1 = the called place's own name in its greeting. The name saved in the phone's contacts is compared here and is never sent (s = what may be sent). */
 const medM=()=>window.WaslMedNames,medN=x=>String(x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/[\s\-«»"]+/g,'').toLowerCase();
-function medTag(L){const C=CL,M=medM();if(!C||C.incoming||!M||!M.data)return;C.medC=C.medC||{};let ms=[];try{ms=M.whole(M.data,L.map(l=>({r:l.r,t:l.t})),C.goal,C.medC)}catch(e){return}
+function medTag(L){const C=CL,M=medM();if(!C||C.incoming||C.sos||!M||!M.data)return;C.medC=C.medC||{};let ms=[];try{ms=M.whole(M.data,L.map(l=>({r:l.r,t:l.t})),C.goal,C.medC)}catch(e){return}
  let n=0;L.forEach((l,i)=>{l.m=ms[i]||[];if(l.r==='callee'&&n++<2){const p=M.place(l.t,callName(),C.goal);if(p.length)l.m=p.concat(l.m)}})}
 const medBox=t=>t.p?(t.en?`<bdi dir="ltr">${esc(t.en)}</bdi>`:esc(t.ar)):`${esc(t.ar)} <bdi dir="ltr">(${esc(t.en)})</bdi>`;
 function medWalk(t,m,f,g){t=String(t==null?'':t);let out='',at=0;(m||[]).forEach(x=>{const i=x.c==='old'?-1:t.indexOf(x.h,at);if(i<0)return;out+=f(t.slice(at,i))+g(x);at=i+x.h.length});return out+f(t.slice(at))}
@@ -4493,7 +4568,7 @@ function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode
  if(UI==='en')cenAsk(L.slice(-14).map(l=>({w:l.r,t:medSay(l.t,l.m,'en')})));
  if(d.summary)CL.summary=d.summary;
  if(d.state&&!(CL.tail&&!CALL_FINAL.includes(d.state)))callNow(d.state,d);
- const p=d.pending,key=p?JSON.stringify(p):'';
+ const p=d.pending,key=p?JSON.stringify(p):'';CL.p=p||null;
  if(key!==CL.pendKey&&!CL.ending){CL.pendKey=key;CL.askT=p?(lc?lc.t:''):null;cardFree();clearTimeout(CL.cenT);clearInterval(CL.autoT);$('cAutoN').classList.add('hidden');$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');
   const qm=p&&!p.ok?medAll():[],qs=p?medSay(p.q||'',qm,'en'):'';
   if(p&&UI==='en')cenAsk(p.ok?[{w:'say',t:p.say}]:[{w:'question',t:qs}].concat((p.o||[]).map(o=>({w:'choice',t:o}))));
@@ -4562,10 +4637,46 @@ function detCard(d,key){const my=CL;$('cDecide').classList.remove('cenw');const 
 /* typing a detail that isn't saved: a tick saves it on this phone */
 function detTick(k){const L=$('cSaveL'),i=$('cIn');if(!L)return;const on=!!k&&!DEMO&&!detVal(k,profile()[k]);L.classList.toggle('hidden',!on);$('cSaveC').checked=false;if(CL)CL.detK=on?k:'';i.type=k==='phone'?'tel':'text';i.placeholder=k?tr('اكتب {x}',{x:UI==='en'?detNames([k]):tr(DETS[k][0])}):tr('اكتب اللي عايز بدالك يقوله')}
 function detSave(t){if(!CL||!CL.detK||!$('cSaveC').checked)return;const k=CL.detK,x=detVal(k,t);if(!x)return;const p=store.get('wasl_profile',{});p[k]=x;store.set('wasl_profile',p)}
+/* ================= the written receipt after a call (Mohamed, 25 Dec 2026) =================
+   Place, time, what the user asked for, what the user approved (question and answer exactly as pressed, so the price is the one that was
+   approved, not one an AI picked), and the short summary the app already shows. It is built on the phone, from this call only, and kept
+   only there (inside the call's entry in «مهامي»). The user's own address and number are never written in it. Received calls: none. */
+Object.assign(EN,{'إيصال المكالمة':'Call receipt','المكان':'Place','الوقت':'Time','المدة':'Length','طلبك':'You asked for','السعر الذي وافقت عليه':'Price you approved','ما وافقت عليه أو رفضته':'What you approved or refused','ما حدث في المكالمة':'What happened in the call','بيانات قالها بدالك للمكان':'Details Badalak gave the place','كتبه بدالك عن المكالمة، وليس فاتورة من المكان.':'Badalak wrote this about the call. It is not an invoice from the place.','محفوظ على هذا الهاتف فقط.':'Kept on this phone only.','ملخص المكالمة كتبه الذكاء الاصطناعي، فتأكد من التفاصيل المهمة.':'The summary was written by AI, so check the important details.','انقطع الاتصال قبل نهاية المكالمة.':'The call was cut before its end.','محاكاة: لم نتصل بأحد فعلًا.':'Simulation: we did not really call anyone.','شارك الإيصال':'Share receipt','انسخ':'Copy','احذف الإيصال':'Delete receipt','تحذف هذا الإيصال من هاتفك؟':'Delete this receipt from your phone?','إغلاق':'Close','رد مكتوب':'Typed answer'});
+const RC_YES=/^(أيوه|ايوه|أيوة|نعم|موافق|تمام|ماشي|yes|ok)/i,RC_NO=/(^|[\s،,])(لأ|لا|مش|no|not)(?=[\s،,.]|$)/i;
+const RC_CUR=/(\d+(?:[.,]\d+)?)\s*(جنيه(?:ات)?|ج\.?م|درهم|دراهم|ريال(?:ات)?|دولار|EGP|AED|SAR|USD|pounds?|dirhams?|riyals?|dollars?)/gi;
+const rcDig=t=>String(t||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
+/* the last question with an amount: shown only if it has one amount and was answered yes. Refused, or two amounts: no price line, the question itself is in the list */
+function rcPrice(dec){let p='';dec.forEach(x=>{const m=[...rcDig(x.q).matchAll(RC_CUR)];if(!m.length||!x.a)return;p=m.length===1&&RC_YES.test(x.a)&&!RC_NO.test(x.a)?m[0][1]+' '+m[0][2]:''});return p}
+function rcNote(C,p,kind,text){if(!C||!C.dec||!p||p.ok||C.incoming)return;const x={q:String(p.q||'').trim().slice(0,300)};
+ if(kind==='details'){try{x.det=Object.keys(JSON.parse(text).v||{}).filter(k=>DETS[k])}catch(e){x.det=[]}x.det=(p.det||[]).filter(k=>x.det.includes(k))}
+ else if(p.det&&p.det.length&&kind!=='decision')x.det=p.det.slice(0,1); // typed by hand: which detail, never its text
+ else if(kind==='decision')x.a=String(text||'').slice(0,120);else x.a='',x.t=1; // a free typed answer may hold anything private
+ if(x.q)C.dec=C.dec.filter(y=>y.q!==x.q).concat(x).slice(-12)}
+function rcMake(C,st){if(!C||C.incoming||C.sos||!C.lines.some(l=>l.r==='callee'))return null;const en=t=>UI==='en'?cenGet(t):'';
+ return{n:C.name||'',to:C.to,at:C.liveAt||Date.now(),dur:Math.round(C.dur||0),goal:C.goal,dec:(C.dec||[]).map(x=>({...x,qe:en(x.q),ae:x.a?en(x.a):''})),sum:C.summary||'',cut:C.fin&&C.fin.cut?1:0,sim:C.mode==='sim'?1:0}}
+/* rows: [label, value, kind]; the same rows make the screen and the shared text */
+function rcRows(r){const en=UI==='en',R=[],pr=rcPrice(r.dec),det=[...new Set(r.dec.flatMap(x=>x.det||[]))];
+ if(r.sim)R.push(['',tr('محاكاة: لم نتصل بأحد فعلًا.'),'w']);if(r.cut)R.push(['',tr('انقطع الاتصال قبل نهاية المكالمة.'),'w']);
+ R.push([tr('المكان'),[r.n,telShow(r.to)].filter(Boolean).join(' · '),'n']);
+ R.push([tr('الوقت'),new Date(r.at).toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})+(r.dur?' · '+tr('المدة {t}',{t:mmss(r.dur)}):''),'n']);
+ R.push([tr('طلبك'),r.goal]);if(pr){const m=pr.match(/^(\S+) (.+)$/);R.push([tr('السعر الذي وافقت عليه'),en&&/^(جنيه|ج)/.test(m[2])?m[1]+' EGP':en&&/^در/.test(m[2])?m[1]+' AED':en&&/^ريال/.test(m[2])?m[1]+' SAR':pr,'amt'])}
+ if(r.sum)R.push([tr('ما حدث في المكالمة'),r.sum]);
+ const q=r.dec.filter(x=>!x.det);if(q.length)R.push([tr('ما وافقت عليه أو رفضته'),q.map(x=>({q:en&&x.qe||x.q,a:x.t?tr('رد مكتوب'):en&&x.ae||x.a,no:!!x.a&&RC_NO.test(x.a)})),'q']);
+ if(det.length)R.push([tr('بيانات قالها بدالك للمكان'),det.map(k=>tr(DETS[k][0])).join(en?', ':'، ')]);return R}
+const rcFoot=r=>tr('كتبه بدالك عن المكالمة، وليس فاتورة من المكان.')+' '+tr('محفوظ على هذا الهاتف فقط.')+(r.sum?' '+tr('ملخص المكالمة كتبه الذكاء الاصطناعي، فتأكد من التفاصيل المهمة.'):'');
+const rcText=r=>[tr('إيصال المكالمة')+' · '+tr('بدالك'),...rcRows(r).map(([l,v,k])=>k==='q'?l+':\n'+v.map(x=>'- '+x.q+(x.a?' ← '+x.a:'')).join('\n'):(l?l+': ':'')+v),tr('كتبه بدالك عن المكالمة، وليس فاتورة من المكان.')].join('\n').replace(/ ← /g,UI==='en'?' → ':' ← ');
+function rcFind(id){return store.get('wasl_tasks',[]).find(x=>x.id===id&&x.rc)}
+function rcClose(){$('rcp').classList.remove('on');$('rcp').innerHTML=''}
+function rcOpen(id){const x=rcFind(id);if(!x)return;const r=x.rc,B=$('rcp');B.setAttribute('aria-label',tr('إيصال المكالمة'));B.dataset.id=id;
+ B.innerHTML=`<div class="rt"><b>${esc(tr('إيصال المكالمة'))}</b><button id="rcX">${esc(tr('إغلاق'))}</button></div><div class="rm"><div class="pp"><dl>${rcRows(r).map(([l,v,k])=>k==='w'?`<div><span class="simbadge" style="white-space:normal;font-size:16px">${esc(v)}</span></div>`:`<div><dt>${esc(l)}</dt><dd${k==='n'||k==='amt'||k==='q'?'':' dir="auto"'}${k==='amt'?' class="amt"':''}>${k==='q'?v.map(y=>`<div class="dq${y.no?' n':''}" dir="auto"><span>${nums(y.q)}</span>${y.a?`<b>${y.no?'✕':'✓'} ${esc(y.a)}</b>`:''}</div>`).join(''):nums(v)}</dd></div>`).join('')}</dl><p class="rn">${esc(rcFoot(r))}</p></div><button class="btn ghost del" id="rcD">${esc(tr('احذف الإيصال'))}</button></div><div class="rf"><button class="btn" id="rcS">${esc(tr('شارك الإيصال'))}</button><button class="btn ghost" id="rcC">${esc(tr('انسخ'))}</button></div>`;
+ $('rcX').onclick=rcClose;const copy=async()=>{try{await navigator.clipboard.writeText(rcText(r));$('rcC').textContent=tr('اتنسخ ✓')}catch(e){}};$('rcC').onclick=copy;
+ $('rcS').classList.toggle('hidden',!navigator.share);$('rcS').onclick=async()=>{buzz([30]);try{await navigator.share({title:tr('إيصال المكالمة'),text:rcText(r)})}catch(e){}};
+ $('rcD').onclick=()=>{if(!confirm(tr('تحذف هذا الإيصال من هاتفك؟')))return;const a=store.get('wasl_tasks',[]),y=a.find(z=>z.id===id);if(y){delete y.rc;store.set('wasl_tasks',a)}if(CL&&CL.rcId===id)$('cRcp').classList.add('hidden');rcClose();if($('mytasks').classList.contains('on'))drawTasks()};
+ B.classList.add('on')}
 /* a medicine name the place has not confirmed yet goes with the user's answer (the name to check, or «?»), so Badalak asks before closing */
-function medTodo(t){const M=medM();if(!M||!M.data||!CL||CL.incoming||/^(لا|لأ|no|مش عايز|لا أريد)(?![ء-يa-z])/i.test(String(t||'').trim()))return undefined;try{return M.todo(CL.lines)||undefined}catch(e){return undefined}}
-async function callReply(kind,text){if(!CL||CL.over)return;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');cardFree();callState('think',tr('ببعت ردك...'));
- try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||'',med:medTodo(text)},15000);callDraw(d)}
+function medTodo(t){const M=medM();if(!M||!M.data||!CL||CL.incoming||CL.sos||/^(لا|لأ|no|مش عايز|لا أريد)(?![ء-يa-z])/i.test(String(t||'').trim()))return undefined;try{return M.todo(CL.lines)||undefined}catch(e){return undefined}}
+async function callReply(kind,text){if(!CL||CL.over)return;const rcC=CL,rcP=CL.p;$('cDecide').classList.add('hidden');$('cOk').classList.add('hidden');$('call').classList.remove('asking');cardFree();callState('think',tr('ببعت ردك...'));
+ try{const d=await postJSON(CALL_URL,{op:'reply',cid:CL.cid,kind,text:text||'',med:medTodo(text)},15000);rcNote(rcC,rcP,kind,text);rcC.p=null;callDraw(d)}
  catch(e){CL.pendKey='';callState('think',tr('مقدرتش أبعت. جرّب تاني.'))}}
 /* «إنهاء المكالمة»: the server asks the assistant to say goodbye and hang up, so the screen waits for the final state
    (polling goes on) and closes by itself; after 12 s with no final state it closes here with «المكالمة اتقفلت». */
@@ -4846,7 +4957,7 @@ async function callSummary(task){const C=CL,F=C.fin;if(C.summary||C.mode==='sim'
  EV.forEach(e=>box.removeEventListener(e,t));if(CL!==C)return; // the user left the page; «مهامي» keeps the last words, as before
  C.summary=out;callSumDraw();if(!out)return;
  if(!touched)$('cLogBox').open=false; // reading the words already: don't pull them away
- buzz([60]);if(task)callTask(C)}
+ buzz([60]);if(task){callTask(C);const a=store.get('wasl_tasks',[]),x=a.find(y=>y.id===task);if(x&&x.rc){x.rc.sum=out;store.set('wasl_tasks',a);if($('rcp').classList.contains('on')&&$('rcp').dataset.id===String(task))rcOpen(task)}}}
 function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(st))st=CL.tail;CL.over=true;clearTimeout(CL.timer);clearTimeout(CL.endT);clearTimeout(CL.tailT);$('cEnd').disabled=false;if($('cTailN'))$('cTailN').remove();
  // the phone has the whole call: the server wipes its text now (it does so by itself within two minutes)
  if(CL.held)postJSON(CALL_URL,{op:'end',cid:CL.cid},8000).catch(()=>{});
@@ -4863,10 +4974,11 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  ['cHp','cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  $('cLogBox').open=!CL.summary;callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
+ $('cRcp').classList.add('hidden');famEnd();
  if(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)huntAfter(st,ok);
  if(CL.fin.hunt)return; // the round keeps one entry of its own (huntSave) and its own reading of the answer
  if(CL.incoming){callSummary(0);return} // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
- const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:callTaskTxt(CL),date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));CL.taskId=id;callSummary(id)}
+ const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.sos?tr('طوارئ')+' · '+famName(CL.sos):CL.goal}).slice(0,80),goal:'',summary:callTaskTxt(CL),date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});const rc=rcMake(CL,st);if(rc){t[t.length-1].rc=rc;CL.rcId=id}store.set('wasl_tasks',t.slice(-30));CL.taskId=id;$('cRcp').classList.toggle('hidden',!rc);$('cRcp').onclick=()=>rcOpen(id);callSummary(id)}
 /* the entry of a call in «مهامي»: the summary, then the last words. In the English app each line is in English when its English is here; it is written again when a late one comes. */
 function callTaskTxt(C){const who=l=>tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت'),e=l=>{const k=medSay(l.t,l.m,'en').trim();return(UI==='en'&&((C.en||{})[k]||cenFixed(k)))||medSay(l.t,l.m,'sum')};
  return[C.summary||'',...C.lines.slice(-6).map(l=>who(l)+': '+e(l))].filter(Boolean).join('\n').slice(0,1200)}
