@@ -7,7 +7,7 @@
 const G=ui==='en'?'I want to book a check-up with the doctor':'أريد حجز كشف عند الطبيب',P=m=>{M.wasl_call_plans=JSON.stringify([{id:7,to:'+201000000009',goal:G,at:Date.now()+m*6e4}])};if(v==='home')P(40);if(v==='due')P(-1);
 const f={getItem:k=>k in M?M[k]:null,setItem:(k,x)=>{M[k]=String(x)},removeItem:k=>{delete M[k]},clear(){},key:i=>Object.keys(M)[i],get length(){return Object.keys(M).length}};Object.defineProperty(window,'localStorage',{value:f});try{sessionStorage.clear();sessionStorage.setItem('wasl_splash','1')}catch(e){}
 let st={state:'ringing',lines:[]},n=0;const F=window.fetch;window.fetch=async(u,o)=>{u=String(u);const J=b=>new Response(JSON.stringify(b),{status:200,headers:{'Content-Type':'application/json'}});if(/wasl-call-start/.test(u))return J({cid:'c'+(++n),mode:'live',state:'ringing'});if(/wasl-call$/.test(u))return J({mode:'live',...st});if(/api\.nrg/.test(u))return J({ok:true,left:3,limit:30,t:'t'});return new Response('',{status:404})};
-try{Object.defineProperty(navigator,'serviceWorker',{value:undefined})}catch(e){}
+try{Object.defineProperty(navigator,'serviceWorker',{value:{controller:null,addEventListener(){},register:()=>new Promise(()=>{}),ready:new Promise(()=>{})}})}catch(e){}
 addEventListener('load',()=>setTimeout(()=>{const $=i=>document.getElementById(i),fill=()=>{callOpen();$('cNum').value='01000000009';$('cGoal').value=G},at=()=>{document.querySelector('#cWhen [data-w=at]').click();document.querySelector('#cDay [data-d="1"]').click();$('cAtT').value='16:30'};
 if(v==='form'||v==='saved'){fill();at();if(v==='saved')$('cGo').click();else setTimeout(()=>{$('cBody').scrollTop=9999},400)}
 if(v==='form0'){fill()}
