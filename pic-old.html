@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><script>(function(){const S=new URLSearchParams(location.search).get('s')||'';
+const M={},P=Storage.prototype;P.getItem=k=>k in M?M[k]:null;P.setItem=(k,v)=>{M[k]=String(v)};P.removeItem=k=>{delete M[k]};P.clear=()=>{for(const k in M)delete M[k]};
 const L={wasl_ui:'en',wasl_welcome:true,wasl_lang:'ar-EG',wasl_consent2:true,wasl_consent_call5:true,wasl_signview:S==='sign',wasl_tasks:[],wasl_profile:{}};try{localStorage.clear();for(const k in L)localStorage.setItem(k,JSON.stringify(L[k]))}catch(e){}
 window.confirm=()=>true;window.alert=()=>{};
 const E={'ألو، معاك مريم، مساعدة ذكية بترد بالنيابة عن شخص أصم. اتفضل.':"Hello, this is Mariam, an AI assistant answering for a Deaf person. Go ahead.",'أنا مندوب التوصيل، معايا طلبك بـ 250 جنيه. الشقة في الدور الكام؟':"I'm the delivery person. I have your order for 250 pounds. Which floor is the apartment on?",'المندوب بيسأل: الشقة في الدور الكام؟':'The delivery person is asking: which floor is the apartment on?','الدور التالت':'Third floor','هقابله تحت':"I'll meet them downstairs",
