@@ -671,6 +671,7 @@ html.en:not(.tr) body{visibility:hidden}
 /* the English line under the Arabic words of a call */
 .car,.cen{display:block}.cen:empty{display:none}.car{text-align:start}.cen{margin-top:4px;text-align:left;font-weight:700}#cHeard .car{font-size:.72em;line-height:1.5}#cHeard .cen{line-height:1.35}#call .cheard p:has(.cen:not(:empty)){max-height:none;font-size:clamp(22px,6.8vw,29px)}#call.asking .cheard p:has(.cen:not(:empty)){max-height:30vh;font-size:19px}#cLog .cen,#cSaidT .cen{font-size:1.05em}#cOkT .cen{font-size:1.05em}
 .cenq{display:none;font-size:20px;font-weight:800;line-height:1.4}.cenq small{display:block;margin-top:6px;font-size:16px;font-weight:700;opacity:.8}.decide.cenw .cenq{display:block}.decide.cenw{min-height:150px}.decide.cenw>:not(.cenq){display:none!important}
+#tLiveText .car,#cap .car{font-size:.72em;line-height:1.5}#tLiveText .cen,#cap .cen{line-height:1.35}#fSug span{text-align:start}
 /* no sign for the sentence: the written words take the place of the sign box, larger; the newest words under a waiting card */
 #call.nosign:not(.asking) .cheard p{font-size:clamp(34px,10vw,46px);max-height:none}#call.nosign:not(.asking) .cheard p:has(.cen:not(:empty)){font-size:clamp(31px,9.2vw,42px)}#call.nosign.long:not(.asking) .cheard p,#call.nosign.long:not(.asking) .cheard p:has(.cen:not(:empty)){font-size:clamp(27px,8vw,35px)}
 #call.asking .cheard.cnew{min-height:0;border:2px solid var(--or)}.cheard.cnew.hidden,#call:not(.asking) .cnew{display:none}
@@ -3028,7 +3029,7 @@ function docAsk(text){try{if(!window.WaslDocs)return;const d=WaslDocs.find(text)
   if(T&&!T.over&&$('task').classList.contains('on')){const q=tr('مش فاهم أنهي ورقة محتاجها. اطلب منه يورّيهالي.');T.history.push({role:'user',text:q});logMsg('user',q);agent({type:'typed',text:q})}
   else fSpeak(trH('آسف، مش فاهم أنهي ورقة محتاجها. ممكن توريهالي؟'))}})}catch(e){}}
 function logMsg(role,text){if(!text)return;const d=document.createElement('div');d.className='msg '+(role==='hearing'?'h':role==='wasl'?'w':'u');
- d.innerHTML='<b>'+tr(role==='hearing'?'اللي قدامك':role==='wasl'?'بدالك قال':'إنت قررت')+'</b>'+nums(text);
+ d.innerHTML='<b>'+tr(role==='hearing'?'اللي قدامك':role==='wasl'?'بدالك قال':'إنت قررت')+'</b>'+cenSlot(text);if(cenOn(text))cenAsk([{w:role==='hearing'?'callee':role,t:text}]);
  /* no «كلمة اتنطقت غلط؟» button: a Deaf user can't hear a wrong word (his call, Dec 17) */
  const log=$('tLog');log.appendChild(d);while(log.children.length>4)log.removeChild(log.firstChild);$('tbody').scrollTop=$('tbody').scrollHeight}
 /* ---------- tasks: free with no monthly limit since 17 Dec 2026; the server still counts them for stats. ---------- */
@@ -3121,7 +3122,7 @@ function flushHeard(){heardTimer=null;if(!T||T.over||!heardBuf.trim())return;con
  /* not sure what was heard: Badalak asks the person in front to repeat; the Deaf user only sees that it asked */
  const unsure=window.heardUnsure||t.replace(/[^\p{L}\p{N}]/gu,'').length<2;window.heardUnsure=false;
  if(unsure&&!DEMO&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')&&(T.rep||0)<2){T.rep=(T.rep||0)+1;const q=repeatAsk();haltListening();setHear(trH('بدالك بيقول'),q,'');setState('talk',tr('طلبت منه يعيد الجملة'));speak(q,listenForHearing);return}
- T.rep=0;T.history.push({role:'hearing',text:t});logMsg('hearing',t);docAsk(t);
+ T.rep=0;T.history.push({role:'hearing',text:t});if(cenOn(t))$('tLiveText').innerHTML=cenSlot(t);logMsg('hearing',t);docAsk(t);
  /* they asked to repeat or go slower: Badalak slows down for the rest of this task and says its last sentence again, without asking the agent */
  if(T.lastSaid&&slowAsk(t)&&$('tDecide').classList.contains('hidden')&&$('tOk').classList.contains('hidden')){T.slow=true;haltListening();setHear(trH('بدالك بيقول'),T.lastSaid,'');setState('talk',tr('بدالك بيعيد أبطأ...'));speak(T.lastSaid,listenForHearing);return}
  if(!$('tDecide').classList.contains('hidden')||!$('tOk').classList.contains('hidden'))return;agent({type:'heard',text:t})}
@@ -3173,7 +3174,7 @@ function showBox(id){const b=$(id),tb=b&&b.closest('.tbody,.cbody');if(!tb||!b)r
 function needsOk(d){if(DEMO)return false;const t=String(d.say||'');
  return /[0-9\u0660-\u0669%٪]|جنيه|جنية|ج\.م|ريال|درهم|دولار|قرش/.test(t)||/pound|\bEGP\b|\bLE\b|dollar|riyal|dirham/i.test(t)||!!d.med||(d.cards||[]).some(c=>c&&c.k==='dose')}
 function holdSay(t,after){haltListening();buzz([200,100,200]);setHear(trH('لحظة واحدة'),trH('لحظة واحدة من فضلك'),trH('صاحب الموبايل بيراجع الكلام.'));
- $('tOkT').innerHTML=nums(t);$('tOk').classList.remove('hidden');asking('tOk');setState('talk',tr('راجع الجملة، ودوس «قوله»'));showBox('tOk');
+ cenPut($('tOkT'),t,'say');$('tOk').classList.remove('hidden');asking('tOk');setState('talk',tr('راجع الجملة، ودوس «قوله»'));showBox('tOk');
  $('tOkYes').onclick=()=>{$('tOk').classList.add('hidden');asking(null);if(!T||T.over)return;T.history.push({role:'wasl',text:t});T.lastSaid=t;logMsg('wasl',t);setHear(trH('بدالك بيقول'),t,'');setState('talk',tr('بدالك بيتكلم...'));speak(t,after)};
  $('tOkNo').onclick=()=>{$('tOk').classList.add('hidden');asking(null);if(!T||T.over)return;T.history.push({role:'user',text:tr('(صاحب الموبايل وقّف الجملة دي ومتقالتش: {s})',{s:t})});logMsg('user',tr('وقّفت الجملة، ومتقالتش'));
   setHear(trH('بدالك سامعك · اتكلم عادي'),T.lastSaid||trH('لحظة واحدة من فضلك'),trH('صاحب الموبايل أصم، وأنا مساعده.'));$('tType').classList.remove('hidden');setState('ok',tr('الجملة متقالتش. اكتب اللي عايز بدالك يقوله'));if(!DEMO)startListening()}}
@@ -3377,15 +3378,15 @@ const DEFAULT_REPLIES_GU=['ممكن تتكلم أبطأ شوي؟','أنا أصم
 const defaultReplies=()=>LANG==='en-US'?DEFAULT_REPLIES_EN:LANG==='ar-SA'?DEFAULT_REPLIES_GU:DEFAULT_REPLIES_AR;
 function drawReplies(list,smart){let it=list.map(t=>({l:t,say:t,ic:optIc(t)}));
  if(fSituation==='كاشير')it=PAY.map(p=>({l:p.l,say:paySay(p.k),ic:'<i aria-hidden="true">'+p.i+'</i> '})).concat(it);
- $('fSug').innerHTML=it.map(x=>`<button>${x.ic}${esc(x.l)}</button>`).join('');
+ $('fSug').innerHTML=it.map(x=>`<button>${x.ic}${cenOn(x.l)?`<span data-q="${esc(x.l.trim())}">${esc(x.l)}</span>`:esc(x.l)}</button>`).join('');if(UI==='en'){cenAsk(it.map(x=>({w:'user',t:x.l})));cenFill()}
  $('fSug').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fSpeak(it[i].say))}
-function fSpeak(t){$('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(freeOn)startListening()})}
+function fSpeak(t){cenPut($('fSaid'),t,'wasl',tr('قيل: '));speak(t,()=>{if(freeOn)startListening()})}
 async function smartReplies(text){if(fNoSmart)return;const n=++fSeq;$('fState').textContent=tr('✨ بيجهّز ردود...');
  try{const d=await postJSON(REPLY_URL,{text,situation:fSituation,lang:LANG,ui:UI},12000);
   if(n!==fSeq)return;drawCards('fCards',d.cards||[]);if(d.replies&&d.replies.length){drawReplies(d.replies,true);$('fState').textContent=tr('✨ ردود على حسب الكلام')+(d.situation&&d.situation!=='عام'?' · '+tr(d.situation):'')}}catch(e){if(n===fSeq)$('fState').textContent=tr(aiDown(e)?'بسمع... الردود الذكية واقفة دلوقتي':'بسمع...')}}
 /* «ترجمة»: opened from the home tool (TOOLS), the quota box and ?go=free */
 let fSituation='عام';
-let openFreeScreen=()=>{show('free');fSid=null;fNoSmart=false;fSituation='عام';drawReplies(defaultReplies(),false)};
+let openFreeScreen=()=>{FCEN={};show('free');fSid=null;fNoSmart=false;fSituation='عام';drawReplies(defaultReplies(),false)};
 /* «كاشير» (his pick, Dec 17): Badalak doesn't introduce itself or ask to pay. It stays quiet and listens; what the cashier asks
    («معاك فكة؟», «عايز كيس؟») shows as text, and the user answers with a tap or by typing, which Badalak says. */
 function cashierReplies(){return LANG==='en-US'?['I have change','I don\'t have change','I\'ll pay cash','I\'ll pay by card','No bag, thanks','Yes, a bag please']:LANG==='ar-SA'?['معي فكة','ما معي فكة','بدفع كاش','بدفع بالبطاقة','لا، ما أبي كيس','إيه، أبي كيس']:['معايا فكة','مش معايا فكة','هدفع كاش','هدفع بالفيزا','لا، مش عايز كيس','أيوه، عايز كيس']}
@@ -3393,7 +3394,7 @@ function openCashier(){openFreeScreen();fSituation='كاشير';drawReplies(cash
 $('freeGo').onclick=async()=>{if(alOn){stopAlerts(true);drawAlChip()}if(freeOn){freeOn=false;haltListening();$('freeGo').textContent=tr('▶ ابدأ');$('fState').textContent=tr('متوقف');$('fDot').className='dot';return}
  const ok=await micOk();if(ok!==true){$('fState').textContent=tr('المايك مقفول ({e}). اسمح بيه من إعدادات المتصفح',{e:ok});return}
  freeOn=true;bumpStat('free');if(!fSid){fSid=Date.now().toString(36);freeCount()}$('freeGo').textContent=tr('⏸ وقف');$('fDot').className='dot';$('fState').textContent=fNoSmart?tr('خلصت مهام الشهر: الكلام هيفضل يتكتب، من غير ردود ذكية'):tr('بسمع...');
- onHeard=t=>{const c=$('cap');c.innerHTML=nums(t);c.scrollTop=c.scrollHeight;docAsk(t);smartReplies(t)};onInterim=t=>{const c=$('cap');if(t==='…'||!t){c.textContent=c.textContent.replace(/\s*…$/,'')+(t?' …':'')}else c.innerHTML=nums(t);c.scrollTop=c.scrollHeight};onListenState=s=>{if(s==='blocked')$('fState').textContent=tr('المايك مقفول. اسمح بيه من إعدادات المتصفح');if(s==='nosr')$('fState').textContent=NOSR_MSG;if(LISTEN_WHY[s]||s==='stuck'){$('fState').textContent=LISTEN_WHY[s]||tr('السماع وقف. دوس هنا');$('fState').onclick=()=>{$('fState').onclick=null;$('fState').textContent=tr('بسمع...');resumeListening()}}};
+ onHeard=t=>{const c=$('cap');cenPut(c,t,'callee');c.scrollTop=c.scrollHeight;docAsk(t);smartReplies(t)};onInterim=t=>{const c=$('cap');if(t==='…'||!t){const a=c.querySelector('.car');if(a)c.textContent=a.textContent;c.textContent=c.textContent.replace(/\s*…$/,'')+(t?' …':'')}else c.innerHTML=nums(t);c.scrollTop=c.scrollHeight};onListenState=s=>{if(s==='blocked')$('fState').textContent=tr('المايك مقفول. اسمح بيه من إعدادات المتصفح');if(s==='nosr')$('fState').textContent=NOSR_MSG;if(LISTEN_WHY[s]||s==='stuck'){$('fState').textContent=LISTEN_WHY[s]||tr('السماع وقف. دوس هنا');$('fState').onclick=()=>{$('fState').onclick=null;$('fState').textContent=tr('بسمع...');resumeListening()}}};
  startListening()};
 $('freeBack').onclick=()=>{freeOn=false;if($('paySteps'))$('paySteps').remove();haltListening();$('freeGo').textContent=tr('▶ ابدأ');onHeard=onInterim=onListenState=null;show('home')};
 $('goal').addEventListener('input',()=>{$('goalNote').textContent=''});
@@ -4019,7 +4020,7 @@ const QSAY={fare:{'ar-EG':'الأجرة كام لو سمحت؟','ar-SA':'كم ا
  where:{'ar-EG':'لو سمحت، ألاقي ده فين؟','ar-SA':'لو سمحت، وين ألقى هذا؟','en-US':'Excuse me, where can I find this?',sit:'محل'},
  price:{'ar-EG':'الدواء ده بكام لو سمحت؟','ar-SA':'كم سعر هالدواء لو سمحت؟','en-US':'How much is this medicine, please?',sit:'صيدلية'}};
 function quickSay(k){const q=QSAY[k];if(!q)return;const t=q[LANG]||q['ar-EG'];openFreeScreen();fSituation=q.sit;
- $('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
+ cenPut($('fSaid'),t,'wasl',tr('قيل: '));speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
 function openDoctor(){try{sessionStorage.setItem('wasl_open','doc')}catch(e){}drawPics(PICS.find(c=>c.rx),true);taskPhoto=null;$('goal').value='';show('talk');quotaGet()}
 /* «فلوس وفواتير» (his pick, Dec 17): like a payments counter (Basata). Pick the service, type the number and the amount,
    and Badalak says it to the cashier in one sentence, the number digit by digit. The number shows big for the cashier to check,
@@ -4065,7 +4066,7 @@ function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LA
  b.innerHTML=`<button aria-label="${esc(tr('إغلاق'))}" style="position:absolute;top:calc(2px + env(safe-area-inset-top));inset-inline-end:4px;min-width:48px;min-height:48px;background:none;border:0;color:#fff;font-size:22px">✕</button><small style="font-size:15px">${esc(payName(opt))}${money?' · '+esc(money):''}</small><b dir="ltr" style="display:block;font-size:40px;line-height:1.25;letter-spacing:3px;overflow-wrap:anywhere">${esc(num)}</b>`;
  document.body.appendChild(b);b.querySelector('button').onclick=()=>b.remove();
  payWalletSteps(kind,opt);
- $('fSaid').textContent=tr('قيل: ')+t;speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
+ cenPut($('fSaid'),t,'wasl',tr('قيل: '));speak(t,()=>{if(!freeOn)$('freeGo').click();else startListening()})}
 /* Wallet steps after «قل للكاشير» (his call, Dec 17): Vodafone Cash withdrawal at a counter like Basata.
    The cashier starts it, a request reaches her phone, she approves it there with her wallet PIN, takes the cash,
    and an SMS says the amount left the wallet. Badalak never asks for the PIN and never shows a box for it.
@@ -4189,7 +4190,7 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
  /* ready answers (incoming calls): a big picture card each; the sentence is said to the caller as typed text */
  const QUICK=[['✅','أيوه','أيوه'],['❌','لأ','لأ'],['✋','استنى لحظة','استنى لحظة من فضلك'],['💬','ابعت رسالة','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟'],['🔁','اتصل بعدين','ممكن تتصل بعدين؟']];
  $('cQuick').innerHTML=QUICK.map(x=>`<button><span class="pi" aria-hidden="true">${x[0]}</span>${esc(tr(x[1]))}</button>`).join('');
- $('cQuick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);callReply('typed',trS(QUICK[i][2]))});
+ $('cQuick').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{buzz([30]);callReply('typed',trH(QUICK[i][2]))});
  /* «أنا أكمل»: the user takes over from the assistant on this phone (ready answers and typing come back) */
  $('cTake').onclick=()=>{buzz([30]);if(CL)CL.auto=false;$('cAuto').classList.add('hidden');$('cQuick').classList.remove('hidden');$('cType').classList.remove('hidden');$('cIn').focus();showBox('cType')}}
 /* An Egyptian number (25 Dec 2026): people there answer in Arabic, so English speech is not offered and Badalak starts on مصري by itself.
@@ -4304,29 +4305,44 @@ function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textCont
 /* English under the Arabic words of a call (Mohamed, 25 Dec 2026): only when the app is in English and the words are Arabic.
    The Arabic is drawn at once and never waits; the English comes from «wasl-call-en» (our server, then Claude) about a second later
    and is written into its empty place. No answer, a slow line or a number that differs: the Arabic stays alone, no error.
-   Badalak's question and its choices are shown in English, but a tap always sends the Arabic original. Received calls: Arabic only,
-   as before. Nothing is kept outside this call (CL.en). */
-const CEN_URL=API_BASE+'wasl-call-en',cenOn=t=>UI==='en'&&!!CL&&!CL.incoming&&/[\u0621-\u064A]/.test(String(t||'')),cenGet=t=>(CL&&CL.en&&CL.en[String(t).trim()])||'';
+   Badalak's question and its choices are shown in English, but a tap always sends the Arabic original.
+   29 Dec 2026: received calls, face to face and general chat too. Nothing is kept outside this call or conversation (cenC().en),
+   but for the English of a call's last lines in «مهامي» (callTask). */
+const CEN_URL=API_BASE+'wasl-call-en';let FCEN={};
+const cenC=()=>CL||(T&&!T.over?T:$('free').classList.contains('on')?FCEN:null);
+const cenOn=t=>UI==='en'&&!!cenC()&&/[\u0621-\u064A]/.test(String(t||'')),cenGet=t=>{const C=cenC(),k=String(t).trim();return(C&&C.en&&C.en[k])||cenFixed(k)};
+/* Badalak's own ready sentences and the offline demo have their English written here: no request at all */
+let CENF=null;
+function cenFixed(k){if(UI!=='en')return'';if(!CENF){CENF=Object.assign({},CEN_READY);const two=(a,b)=>a.forEach((x,i)=>CENF[x]=b[i]);two(DEFAULT_REPLIES_AR,DEFAULT_REPLIES_EN);two(DEFAULT_REPLIES_GU,DEFAULT_REPLIES_EN);
+  ['eg','gulf'].forEach(d=>Object.keys(PAY_SAY[d]).forEach(x=>CENF[PAY_SAY[d][x]]=PAY_SAY.en[x]));Object.values(QSAY).forEach(q=>{CENF[q['ar-EG']]=CENF[q['ar-SA']]=q['en-US']});
+  Object.keys(DL).forEach(x=>{CENF[DL[x]]=DL_EN[x].replace('Jessica','Mariam');CENF[DL_GU[x]]=DL_EN[x].replace('Jessica','Mona').replace('180 pounds','45 dirhams').replace('90 pounds','38 dirhams')})}
+ return CENF[k]||''}
+const CEN_READY={'معايا فكة':'I have change','معي فكة':'I have change','مش معايا فكة':"I don't have change",'ما معي فكة':"I don't have change",'هدفع كاش':"I'll pay cash",'بدفع كاش':"I'll pay cash",'هدفع بالفيزا':"I'll pay by card",'بدفع بالبطاقة':"I'll pay by card",'لا، مش عايز كيس':'No bag, thanks','لا، ما أبي كيس':'No bag, thanks','أيوه، عايز كيس':'Yes, a bag please','إيه، أبي كيس':'Yes, a bag please',
+'تمام، كمّل':'OK, go ahead','الرسوم كام؟':'How much is the fee?','كم الرسوم؟':'How much is the fee?','أيوه، الرقم صح':'Yes, the number is right','إيه، الرقم صحيح':'Yes, the number is right','لا، الرقم غلط':'No, the number is wrong',
+'أيوه':'Yes','لأ':'No','استنى لحظة من فضلك':'One moment, please','ممكن تبعتلي رسالة مكتوبة على الرقم ده؟':'Could you send me a text message on this number?','ممكن تتصل بعدين؟':'Could you call back later?',
+'معلش، ممكن حضرتك تعيد الكلام تاني؟':'Sorry, could you say that again, please?','لو سمحت، ممكن تعيد الكلام مرة ثانية؟':'Sorry, could you say that again, please?','مش عايز أقول الاسم':"I'd rather not give my name",'مش عايز أقول العنوان':"I'd rather not give my address",'مش عايز أقول الرقم':"I'd rather not give my number"};
+/* face to face: t with its English under it in e, asked for once */
+function cenPut(e,t,w,pre){e.innerHTML=(pre?esc(pre):'')+cenSlot(t);if(cenOn(t))cenAsk([{w,t}])}
 const cenSlot=t=>{if(!cenOn(t))return nums(t);const e=cenGet(t);return `<span class="car" lang="ar" dir="rtl">${nums(t)}</span><span class="cen" lang="en" dir="ltr" data-c="${esc(String(t).trim())}">${nums(e)}</span>`};
 function cenFill(){cardHold(cenFillNow)}
-function cenFillNow(){document.querySelectorAll('#call .cen:empty').forEach(x=>{const e=cenGet(x.dataset.c);if(e)x.innerHTML=nums(e)});
- document.querySelectorAll('#call [data-q]').forEach(x=>{const e=cenGet(x.dataset.q);if(e&&x.dataset.d!=='1'){x.dataset.d='1';x.textContent=e;x.lang='en';x.dir='ltr'}});
+function cenFillNow(){document.querySelectorAll('.cen:empty').forEach(x=>{const e=cenGet(x.dataset.c);if(e)x.innerHTML=nums(e)});
+ document.querySelectorAll('#call [data-q],#fSug [data-q]').forEach(x=>{const e=cenGet(x.dataset.q);if(e&&x.dataset.d!=='1'){x.dataset.d='1';x.textContent=e;x.lang='en';x.dir='ltr'}});
  if(CL&&CL.cenL&&!CL.cenL()){clearTimeout(CL.cenT);CL.cenL=null;['cDecide','cOk'].forEach(x=>$(x).classList.remove('cenw'))}
- const i=$('cIn');if(i&&i.dataset.p){const e=cenGet(i.dataset.p);if(e){i.placeholder=e;i.dataset.p=''}}}
+ const i=$('cIn');if(i&&i.dataset.p){const e=cenGet(i.dataset.p);if(e){i.placeholder=e;i.dataset.p=''}}if(window.WaslSigns)WaslSigns.fresh()}
 /* the app in English: the question card opens at once with «Badalak needs your decision», and its words and buttons come in when their
    English is here (about a second), never in Arabic first. No English after CEN_MAX ms, or an answer without it: the Arabic shows. */
 const CEN_MAX=3000;
 function cenWait(id,ts){const D=$(id),C=CL,k=CL.pendKey,left=()=>ts.some(t=>cenOn(t)&&!cenGet(t)&&((C.enN||{})[String(t).trim()]||0)<2);['cDecide','cOk'].forEach(x=>$(x).classList.remove('cenw'));if(!left())return;
  D.classList.add('cenw');clearTimeout(C.cenT);C.cenT=setTimeout(()=>{if(CL===C&&C.pendKey===k)D.classList.remove('cenw')},CEN_MAX);C.cenL=left}
 /* items: [{w,t}] w = callee | wasl | user | question | choice | say. Each text is asked for once, twice at most. */
-async function cenAsk(items){const C=CL;if(!C)return;C.en=C.en||{};C.enN=C.enN||{};
- const need=[];items.forEach(x=>{const t=String(x.t||'').trim();if(!cenOn(t)||C.en[t]||(C.enN[t]||0)>=2||need.some(y=>y.t===t))return;need.push({w:x.w,t})});
+async function cenAsk(items){const C=cenC();if(!C||DEMO)return;C.en=C.en||{};C.enN=C.enN||{};
+ const need=[];items.forEach(x=>{const t=String(x.t||'').trim();if(!cenOn(t)||cenGet(t)||(C.enN[t]||0)>=2||need.some(y=>y.t===t))return;need.push({w:x.w,t})});
  if(!need.length||navigator.onLine===false)return;
  const go=need.slice(-14);go.forEach(x=>{C.enN[x.t]=(C.enN[x.t]||0)+1});
- const ctx=(C.lines||[]).filter(l=>!go.some(x=>x.t===l.t.trim())).slice(-4).map(l=>({r:l.r,t:l.t.slice(0,200),e:cenGet(l.t).slice(0,240)}));
+ const ctx=(C.lines||(C.history||[]).map(h=>({r:h.role==='hearing'?'callee':h.role,t:String(h.text||'')}))).filter(l=>!go.some(x=>x.t===l.t.trim())).slice(-4).map(l=>({r:l.r,t:l.t.slice(0,200),e:cenGet(l.t).slice(0,240)}));
  try{const d=await postJSON(CEN_URL,{items:go.map(x=>({w:x.w,t:x.t.slice(0,500)})),ctx,goal:String(C.goal||'').slice(0,240)+(!C.incoming&&/[A-Za-z]/.test(profile().name||'')?' (the user is '+profile().name.trim().slice(0,40)+')':'')},6000); // the call says the name in Arabic letters; the English keeps the user's own spelling
   if(d&&d.ok&&Array.isArray(d.en)&&d.en.length===go.length)go.forEach((x,i)=>{const e=String(d.en[i]||'').trim();if(e)C.en[x.t]=e;else C.enN[x.t]=2})}catch(e){if(e&&e.status&&e.status!==429&&e.status<500)go.forEach(x=>{C.enN[x.t]=2})}
- if(CL!==C)return;cenFill();const miss=go.filter(x=>!C.en[x.t]&&C.enN[x.t]<2);if(miss.length)setTimeout(()=>{if(CL===C)cenAsk(miss)},700)}
+ if(C.taskId)callTask(C);if(cenC()!==C)return;cenFill();const miss=go.filter(x=>!C.en[x.t]&&C.enN[x.t]<2);if(miss.length)setTimeout(()=>{if(cenC()===C)cenAsk(miss)},700)}
 function callLog(l){const d=document.createElement('div');d.className='msg '+(l.r==='callee'?'h':l.r==='wasl'?'w':'u');
  d.innerHTML='<b>'+tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت')+'</b>'+cenSlot(l.t);$('cLog').appendChild(d)}
 function callDraw(d){if(!d||!CL)return;CL.mode=d.mode||CL.mode;const sim=CL.mode==='sim';$('cBadge').classList.toggle('hidden',!sim);$('cSp').classList.toggle('hidden',sim);
@@ -4694,12 +4710,12 @@ async function callSummary(task){const C=CL,F=C.fin;if(C.summary||C.mode==='sim'
  EV.forEach(e=>box.removeEventListener(e,t));if(CL!==C)return; // the user left the page; «مهامي» keeps the last words, as before
  C.summary=out;callSumDraw();if(!out)return;
  if(!touched)$('cLogBox').open=false; // reading the words already: don't pull them away
- buzz([60]);if(task){const a=store.get('wasl_tasks',[]),x=a.find(y=>y.id===task);if(x){x.summary=(out+'\n'+x.summary).slice(0,1200);store.set('wasl_tasks',a)}}}
+ buzz([60]);if(task)callTask(C)}
 function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(st))st=CL.tail;CL.over=true;clearTimeout(CL.timer);clearTimeout(CL.endT);clearTimeout(CL.tailT);$('cEnd').disabled=false;if($('cTailN'))$('cTailN').remove();
  // the phone has the whole call: the server wipes its text now (it does so by itself within two minutes)
  if(CL.held)postJSON(CALL_URL,{op:'end',cid:CL.cid},8000).catch(()=>{});
  const W={ended:'المكالمة خلصت.',cut:'الخط اتقطع.',empty:'المكالمة اتقفلت قبل أي كلام.',failed:'المكالمة ماتمّتش. اتأكد من الرقم وجرّب تاني.',noanswer:'محدش رد على المكالمة.',busy:'الخط كان مشغول.',canceled:'المكالمة اتلغت.',timeout:'الخط اتقفل عشان الرد اتأخر، وبدالك قالهم إننا هنكلمهم تاني.'};
- const who=l=>tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت'),last=CL.lines.slice(-6),had=CL.lines.length>0;
+ const had=CL.lines.length>0;
  // «✓ done» only when the call really ended; a cut, a timeout or no answer says why, above the last words
  const ended=st==='ended'||(!st&&!!CL.summary),ok=ended&&(!!CL.summary||had);
  // the reason never contradicts the title: a lost call (no state) «اتقطع»; an ended call with no words «اتقفلت قبل أي كلام»
@@ -4711,11 +4727,14 @@ function callFinish(st){if(!CL||CL.over)return;if(CL.tail&&!CALL_FINAL.includes(
  ['cDecide','cOk','cType','cFoot'].forEach(id=>$(id).classList.add('hidden'));$('call').classList.remove('asking');$('cSum').classList.remove('hidden');
  $('cLogBox').open=!CL.summary;callNow(st||(CL.summary?'ended':'cut'));callState('ok',tr('المكالمة اتقفلت'));buzz([300]);showBox('cSum');
  // local: shown in «مهامي», never in the memory sent with «اتكلم بدالي» (taskMemory skips local tasks)
- const sumTxt=[CL.summary||'',...last.map(l=>who(l)+': '+l.t)].filter(Boolean).join('\n').slice(0,1200);
  if(HU&&HU.run&&HU.cid&&HU.cid===CL.cid)huntAfter(st,ok);
  if(CL.fin.hunt)return; // the round keeps one entry of its own (huntSave) and its own reading of the answer
  if(CL.incoming){callSummary(0);return} // an incoming call keeps nothing on the phone: the caller never agreed, and «تمام» wipes the screen (review #85)
- const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:sumTxt,date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));callSummary(id)}
+ const t=store.get('wasl_tasks',[]),id=Date.now();t.push({id,local:true,done:ok,title:tr('مكالمة: {g}',{g:CL.goal}).slice(0,80),goal:'',summary:callTaskTxt(CL),date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30));CL.taskId=id;callSummary(id)}
+/* the entry of a call in «مهامي»: the summary, then the last words. In the English app each line is in English when its English is here; it is written again when a late one comes. */
+function callTaskTxt(C){const who=l=>tr(l.r==='callee'?'الطرف التاني':l.r==='wasl'?'بدالك قال':'إنت'),e=t=>(UI==='en'&&((C.en||{})[t.trim()]||cenFixed(t.trim())))||t;
+ return[C.summary||'',...C.lines.slice(-6).map(l=>who(l)+': '+e(l.t))].filter(Boolean).join('\n').slice(0,1200)}
+function callTask(C){const a=store.get('wasl_tasks',[]),x=a.find(y=>y.id===C.taskId);if(x){x.summary=callTaskTxt(C);store.set('wasl_tasks',a)}}
 /* ================= «استقبل مكالمات (تجريبي)»: calls TO the Deaf user =================
    Badalak gives the user a (US, until a phone company joins) number for 30 minutes. Whoever dials it is answered by the
    assistant, who says first that it is an automatic assistant; the user reads the caller's words and answers with cards, a
@@ -4727,11 +4746,13 @@ const LISTEN_URL=API_BASE+'wasl-listen',INBOX_URL=API_BASE+'wasl-inbox',RX_PING=
 let RX=null; // {mode, number, until, on, pingT, pollT, clockT, ringT, cid, busy}
 Object.assign(EN,{'استقبال المكالمات متاح في نسخة التجربة بس.':'Receiving calls is only available in the trial version.'});
 const RX_WHY={code:'استقبال المكالمات متاح في نسخة التجربة بس.',closed:'استقبال المكالمات متاح في نسخة التجربة بس.',quota:'',calls:'خلصت مكالماتك المجانية الشهر ده (3 مكالمات). ممكن تخلّصها واتساب أو «بدالك على الكاونتر».',daily:'خدمة المكالمات مشغولة النهارده. جرّب بكرة.',number:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',nonumber:'مفيش رقم متاح دلوقتي. جرّب بعد شوية.',none:'الاستقبال مش متاح دلوقتي. جرّب بعد شوية.',busy:'فيه مكالمة شغالة دلوقتي. استنى لما تخلص.'};
+/* the English app also shows a received call in English (29 Dec 2026): one more line in the consent list, so it is agreed to again there; the Arabic app is as before */
+const RX_EN=['If the caller speaks Arabic, you see their words in English too.','During the call, the written words go to the same partner AI service to be translated.'],RX_OK=UI==='en'?'wasl_consent_rx3':'wasl_consent_rx2';
 function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقبل مكالمات'));
  const row=(ic,t,sm)=>`<li><span class="rxi" aria-hidden="true">${ic}</span><span>${esc(tr(t))}${sm?`<small class="rxsm">${esc(tr(sm))}</small>`:''}</span></li>`;
  s.innerHTML=`<div class="top"><button class="back" id="rBack">${tr('→ رجوع')}</button><b style="font-size:18px">${tr('استقبل مكالمات')}</b><span style="width:70px"></span></div>
 <div class="cbody" id="rBody">
-<div id="rConsent" class="hidden rxcol"><p class="lead">${tr('قبل أول مرة:')}</p><ul class="rxlist">${row('🇺🇸','المكالمة على رقم أمريكي.')}${row('📞','التطبيق بيرد بالنيابة عنك.')}${row('🤖','المتصل بيتقاله إنه مساعد آلي.')}${row('💬','كلامه بيظهر لك مكتوب.')}${row('🎙️','من غير تسجيل صوت.')}${row('🧹','نمسح النص من خادمنا خلال دقيقتين من انتهاء المكالمة.')}${row('📝','نكتب لك ملخصًا قصيرًا بعد المكالمة.','كلامها المكتوب يذهب إلى خدمة ذكاء اصطناعي شريكة، وقد يبقى عندها 30 يومًا على الأكثر. لا نحفظ الملخص.')}${row('📱','سيب التطبيق مفتوح والشاشة صاحية.','لو فتحت حاجة تانية، الاستقبال بيقف.')}</ul>
+<div id="rConsent" class="hidden rxcol"><p class="lead">${tr('قبل أول مرة:')}</p><ul class="rxlist">${row('🇺🇸','المكالمة على رقم أمريكي.')}${row('📞','التطبيق بيرد بالنيابة عنك.')}${row('🤖','المتصل بيتقاله إنه مساعد آلي.')}${row('💬','كلامه بيظهر لك مكتوب.')}${row('🎙️','من غير تسجيل صوت.')}${row('🧹','نمسح النص من خادمنا خلال دقيقتين من انتهاء المكالمة.')}${row('📝','نكتب لك ملخصًا قصيرًا بعد المكالمة.','كلامها المكتوب يذهب إلى خدمة ذكاء اصطناعي شريكة، وقد يبقى عندها 30 يومًا على الأكثر. لا نحفظ الملخص.')}${UI==='en'?row('🌐',RX_EN[0],RX_EN[1]):''}${row('📱','سيب التطبيق مفتوح والشاشة صاحية.','لو فتحت حاجة تانية، الاستقبال بيقف.')}</ul>
 <p class="cnote">${tr('إذا حدث خطأ نحتفظ به 7 أيام لنصلحه. وقد تحتفظ شركة الاتصالات بنسخة منه حسب سياستها.')}</p>
 <div class="rxtwo"><button class="btn or" id="rAgree"><span aria-hidden="true">✅</span> ${tr('موافق')}</button><button class="btn" id="rNo"><span aria-hidden="true">↩</span> ${tr('لأ')}</button></div></div>
 <div id="rSetup" class="hidden rxcol"><p class="cnote">🇺🇸 ${tr('بيستقبل على رقم أمريكي لحد الاتفاق مع شركة اتصالات.')}</p>
@@ -4753,7 +4774,7 @@ function rcvBuild(){const s=$('rcv');s.setAttribute('aria-label',tr('استقب�
 <button class="btn or startbig" id="rSee"><span aria-hidden="true">👀</span> ${tr('شوف')}</button></div>
 </div>`;
  $('rBack').onclick=()=>{rcvStop(true);show('home')};
- $('rAgree').onclick=()=>{buzz([30]);store.set('wasl_consent_rx2',true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('in');$('rxSw').click();return}rcvPane('rSetup')};
+ $('rAgree').onclick=()=>{buzz([30]);store.set(RX_OK,true);if(window.rxFromCard){window.rxFromCard=false;show('home');homeGroup('in');$('rxSw').click();return}rcvPane('rSetup')};
  $('rNo').onclick=()=>{buzz([30]);window.rxFromCard=false;show('home')};
  s.querySelectorAll('.rxmode').forEach(b=>b.onclick=()=>{buzz([30]);s.querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x===b));store.set('wasl_rx_mode',b.dataset.m)});
  $('rGo').onclick=rcvStart;$('rStop').onclick=()=>{buzz([30]);rcvStop(true);rcvPane('rSetup')};
@@ -4764,11 +4785,11 @@ function rcvPane(id){['rConsent','rSetup','rOn','rRing'].forEach(x=>$(x).classLi
  if(id==='rSetup'){const m=store.get('wasl_rx_mode','ask');$('rcv').querySelectorAll('.rxmode').forEach(x=>x.classList.toggle('on',x.dataset.m===m));rcvFail('');$('rGo').disabled=false}}
 function rcvOpen(){if(!$('rSetup'))rcvBuild();show('rcv');
  if(RX&&RX.on){rcvPane(RX.cid?'rRing':'rOn');return}
- rcvPane(store.get('wasl_consent_rx2',false)?'rSetup':'rConsent');$('rLeft').classList.add('hidden');rcvLeftNotice();quotaGet()}
+ rcvPane(store.get(RX_OK,false)?'rSetup':'rConsent');$('rLeft').classList.add('hidden');rcvLeftNotice();quotaGet()}
 /* receiving stopped by itself when the user left the app (pagehide / reload): say so once, with «ابدأ تاني» */
 function rcvLeftNotice(){const at=store.get('wasl_rx_left',0);if(!at)return;store.set('wasl_rx_left',0);
  if(typeof at!=='number'||Date.now()-at>36e5)return; // only a recent stop (within an hour) is worth telling (review #86)
- if(!store.get('wasl_consent_rx2',false))return;rcvPane('rSetup');$('rLeft').classList.remove('hidden');buzz([200])}
+ if(!store.get(RX_OK,false))return;rcvPane('rSetup');$('rLeft').classList.remove('hidden');buzz([200])}
 function rcvErrText(e){const w=(e&&(e.why||(e.data&&e.data.why)))||'';if(RX_WHY[w])return tr(RX_WHY[w]);
  if(e&&e.status===429)return tr('الاستقبال مقفول دلوقتي. جرّب بعدين.');if(e&&e.status===404)return tr('الاستقبال خلص.');return tr('النت ضعيف. جرّب تاني.')}
 /* an error in the start pane: one short sentence + «حاول تاني» */
@@ -4822,7 +4843,7 @@ window.rxSync=rxSync;
 if($('rxSw')){$('rxTipOk').onclick=()=>{buzz([30]);store.set('wasl_rx_tip',true);$('rxTip').classList.add('hidden')};
  $('rxSw').onclick=gated(async()=>{$('rxEr').classList.add('hidden');
   if(RX&&RX.on){rcvStop(true);rxSync();return}
-  if(!store.get('wasl_consent_rx2',false)){window.rxFromCard=true;rcvOpen();return}
+  if(!store.get(RX_OK,false)){window.rxFromCard=true;rcvOpen();return}
   if(!$('rSetup'))rcvBuild();$('rxSw').disabled=true;await rcvStart();$('rxSw').disabled=false;
   if(!(RX&&RX.on)){const t=($('rErr')&&$('rErr').textContent)||tr('النت ضعيف. جرّب تاني.');$('rxEr').textContent=t;$('rxEr').classList.remove('hidden')}
   else if(!store.get('wasl_rx_tip',false)){$('rxTip').classList.remove('hidden');$('rxTip').scrollIntoView({block:'center'})}
@@ -5216,7 +5237,7 @@ window.WaslSigns=(function(){
  const get=id=>byId[String(id)]||null;
  const has=id=>!!byId[String(id)];
  const clip=(id,signer)=>{const s=get(id);if(!s||!s.clips||!s.clips.length)return null;return(signer&&s.clips.find(c=>c.signer===signer))||s.clips[0]};
- const label=s=>{if(!s)return'';if(typeof UI!=='undefined'&&UI==='en')return String(s.id).replace(/_/g,' / ').replace(/-/g,' ').toLowerCase();
+ const label=s=>{if(!s)return'';if(typeof UI!=='undefined'&&UI==='en')return String(s.id).replace(/_/g,' / ').replace(/-/g,' ').toLowerCase().replace(/\bdont\b/,"don't").replace('o clock',"o'clock").replace(/^i\b/,'I').replace('deaf','Deaf').replace('badalak','Badalak');
   const t=tr(String(s.ar||'')),f=t.split('/')[0].replace(/\.\.\.|…/g,'').trim();return f||t};
  // 250 -> ['200','50'] when every part has a clip, else null (the number is then shown big).
  function numberIds(n){n=Math.floor(Number(n));if(!isFinite(n)||n<0||n>999999)return null;const ok=id=>!!clip(String(id));
@@ -5268,12 +5289,17 @@ window.WaslSigns=(function(){
   return true}
  // items: 'ID' | '#250' | {w:'بنادول',type:'med'|'name'|'place'|'word'} -> steps to show
  function steps(items,signer){const S=[];(items||[]).forEach(it=>{
-  if(it&&typeof it==='object'){const w=String(it.w||'').trim();if(!w)return;S.push({card:true,icon:it.type==='med'?'💊':it.type==='place'?'📍':it.type==='name'?'👤':'📝',big:w,cap:w,small:it.type==='med'?tr('اسم دواء (مكتوب بس)'):''});return}
+  if(it&&typeof it==='object'){const w=String(it.w||'').trim();if(!w)return;const m=it.type==='med'?tr('اسم دواء (مكتوب بس)'):'',s={card:true,icon:it.type==='med'?'💊':it.type==='place'?'📍':it.type==='name'?'👤':'📝',word:w};
+   /* in the English app: the English name when it is here (cenGet), with the Arabic that was said small under it */
+   s.fit=()=>{const e=typeof cenOn==='function'&&cenOn(w)?cenGet(w):'';s.big=s.cap=e||w;s.small=[m,e?w:''].filter(Boolean).join(' · ')};s.fit();S.push(s);return}
   const s=String(it||'');
   if(s[0]==='#'){const v=s.slice(1),ids=/^\d+$/.test(v)?numberIds(v):null;
    if(ids)ids.forEach(id=>{const c=clip(id,signer);S.push({src:c.src,cap:id,id})});else S.push({card:true,icon:'🔢',big:v,cap:v,small:tr('رقم'),num:true});return}
   const g=get(s);if(!g)return;const c=clip(s,signer);
   if(c)S.push({src:c.src,cap:label(g),id:s});else S.push({card:true,icon:g.icon||'🤟',cap:label(g),id:s})});return S}
+ /* a late English name: the chips, and the card if it is the one showing */
+ function fresh(){const w=cur&&cur.__ws,S=w&&w.S;if(!S)return;S.forEach((s,i)=>{if(!s.word)return;const o=s.big;s.fit();if(o===s.big)return;const c=w.seq.querySelector('[data-i="'+i+'"]');if(c)c.lastChild.textContent=' '+s.cap;
+  if(w.i===i&&w.card.classList.contains('on')){w.card.querySelector('b').textContent=s.big;w.card.querySelector('small').textContent=s.small;w.cap.textContent=s.cap;w.stage.setAttribute('aria-label',s.cap)}})}
  function blobUrl(src){if(!blobs.has(src))blobs.set(src,fetch(src).then(r=>{if(!r.ok)throw new Error('clip '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{blobs.delete(src);throw e}));return blobs.get(src)}
  function rateNow(){try{const v=Number(localStorage.getItem('wasl_sign_rate'));return v===0.75?0.75:1}catch(e){return 1}}
  function ui(el){if(el.__ws)return el.__ws;el.innerHTML=`<div class="ws"><div class="ws-stage" role="img"><video playsinline muted preload="auto"></video><video playsinline muted preload="auto"></video><div class="ws-card"><span class="ic" aria-hidden="true"></span><b></b><small></small></div><div class="ws-wait">${esc(tr('لحظة...'))}</div></div>
@@ -5292,14 +5318,14 @@ window.WaslSigns=(function(){
  function wait(el,on){const w=ui(el);w.root.classList.toggle('busy',!!on)}
  /* Plays the steps one after another in two stacked <video>s: while one plays, the next clip is already loaded in the other. */
  function play(items,el,opts){opts=opts||{};if(!el)return Promise.resolve();if(cur&&cur!==el)stop(cur);else stop(el);const my=++gen;cur=el;
-  const w=ui(el);w.last=items;w.opts=opts;w.root.classList.remove('busy');const S=steps(items,opts.signer);
+  const w=ui(el);w.last=items;w.opts=opts;w.root.classList.remove('busy');const S=w.S=steps(items,opts.signer);w.i=-1;
   w.seq.innerHTML=S.map((s,i)=>`<span data-i="${i}">${s.icon&&!s.src?`<i aria-hidden="true">${esc(s.icon)}</i> `:''}${esc(s.cap)}</span>`).join('');
   if(!S.length){w.v.forEach(v=>v.classList.remove('on'));w.card.classList.add('on');w.card.querySelector('.ic').textContent='🤟';w.card.querySelector('b').textContent='';w.card.querySelector('small').textContent='';w.cap.textContent=tr('مفيش إشارة للكلام ده لسه');return Promise.resolve()}
   S.forEach(s=>{if(s.src)blobUrl(s.src).catch(()=>{})}); // fetch every clip of the sentence now
   return new Promise(res=>{el.__wsDone=res;let k=0;
    const done=()=>{if(my!==gen)return;el.__wsDone=null;w.seq.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));if(opts.onEnd)opts.onEnd();res()};
    const prep=i=>{const s=S[i];if(!s||!s.src)return;const v=w.v[k%2];blobUrl(s.src).then(u=>{if(my!==gen)return;if(v.dataset.src!==s.src){v.dataset.src=s.src;v.src=u;v.load()}}).catch(()=>{})};
-   const step=async i=>{if(my!==gen)return;if(i>=S.length)return done();const s=S[i];
+   const step=async i=>{if(my!==gen)return;if(i>=S.length)return done();const s=S[i];w.i=i;
     w.seq.querySelectorAll('span').forEach(x=>x.classList.toggle('now',+x.dataset.i===i));
     w.cap.textContent=s.cap;w.stage.setAttribute('aria-label',s.cap);if(opts.onStep)try{opts.onStep(i,s)}catch(e){}
     const r=rateNow();
@@ -5320,7 +5346,7 @@ window.WaslSigns=(function(){
     w.card.querySelector('.ic').textContent=s.icon||'';w.card.querySelector('b').textContent=s.big||'';w.card.querySelector('small').textContent=s.small||'';
     prep(i+1);setTimeout(()=>step(i+1),(s.num||s.big?1800:1300)/r)};
    step(0)})}
- return{load,get,has,clip,numberIds,gloss,safe,play,stop,wait,steps,label,get manifest(){return M}};
+ return{load,get,has,clip,numberIds,gloss,safe,play,stop,wait,steps,label,fresh,get manifest(){return M}};
 })();
 
 /* ---------- sign view in the task and translation screens ---------- */
@@ -5358,6 +5384,7 @@ async function signShow(where,text){text=String(text||'').trim();if(!text)return
  if(!g){WaslSigns.wait(box,false);if(where==='call')vsNone(box);return}
  // medicine names are written, never signed; names and places are written too
  const written=g.missing.filter(m=>m.type!=='word').map(m=>({w:m.w.slice(0,30),type:m.type})),meds=written.filter(m=>m.type==='med'),rest=written.filter(m=>m.type!=='med');
+ if(UI==='en'&&typeof cenAsk==='function')cenAsk(written.map(m=>({w:'choice',t:m.w})));
  const items=g.glosses.slice(),at=items.indexOf('MEDICINE');items.splice(at>=0?at+1:0,0,...meds);items.push(...rest); // a medicine name comes right after the sign «دواء»
  if(where==='call'){if(!WaslSigns.steps(items).some(s=>s.src)){vsNone(box);return}vsCall='yes';cardHold(()=>{WaslSigns.play(items,box,{});vsDraw()});return}
  WaslSigns.play(items,box,{});vsDraw();
@@ -5485,7 +5512,7 @@ $('meViewAt').outerHTML=html;
  document.querySelectorAll('#me .card>b:first-child').forEach(b=>{const t=b.textContent.trim();for(const k in by)if(t===k||t===tr(k)){const v=by[k];add(b,v[0],v[1],v[2])}})})();
 
 function setFs(v){const h=document.documentElement;h.classList.remove('fsl','fsx');if(v==='l'||v==='x')h.classList.add('fs'+v);store.set('wasl_fs',v==='l'||v==='x'?v:'n');drawView();try{fitHear()}catch(e){}}
-function setSw(id,on){$(id).setAttribute('aria-checked',String(on));$(id+'L').textContent=tr(on?'مفعّل':'متوقف')}
+function setSw(id,on){$(id).setAttribute('aria-checked',String(on));$(id+'L').textContent=UI==='en'?(on?'On':'Off'):tr(on?'مفعّل':'متوقف')}
 function drawView(){const v=store.get('wasl_fs','n');['fsN','fsL','fsX'].forEach(id=>$(id).setAttribute('aria-pressed',String($(id).dataset.v===v||(id==='fsN'&&v!=='l'&&v!=='x'))));
  setSw('hcSw',document.documentElement.classList.contains('hc'));setSw('saSw',!!store.get('wasl_alert',true))}
 ['fsN','fsL','fsX'].forEach(id=>$(id).onclick=()=>{buzz([30]);setFs($(id).dataset.v)});
