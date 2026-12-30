@@ -498,16 +498,16 @@ async function pastWelcome(page) {
     await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز أحجز كشف'; });
     await page.click('#cGo'); await page.waitForTimeout(4500);
     const r = await page.evaluate(() => { const d = document.getElementById('cDecide'), f = document.getElementById('cFoot'), top = document.querySelector('#call .top').getBoundingClientRect().bottom;
-      const fr = f.classList.contains('hidden') ? innerHeight : f.getBoundingClientRect().top, b = [...d.querySelectorAll('button')].map(x => x.getBoundingClientRect());
-      return { shown: !d.classList.contains('hidden'), heard: document.getElementById('cHeard').textContent.length > 0, n: b.length,
+      const fr = f.classList.contains('hidden') ? innerHeight : f.getBoundingClientRect().top, b = [...d.querySelectorAll('button')].map(x => x.getBoundingClientRect()).filter(x => x.height), typing = document.getElementById('cIn').getBoundingClientRect().height;
+      return { shown: !d.classList.contains('hidden') && typing >= 48, heard: document.getElementById('cHeard').textContent.length > 0, n: b.length,
         vis: b.filter(x => x.top >= top - 1 && x.bottom <= fr + 1).length, minH: Math.min(...b.map(x => x.height)), hs: document.documentElement.scrollWidth - innerWidth }; });
-    r.shown && r.heard && r.n === 4 && r.vis === 4 && r.minH >= 48 && r.hs <= 0 ? pass(tag + ' call', 'question + 4 choices on screen, 48px+, no sideways scroll') : fail(tag + ' call', JSON.stringify(r));
-    // the user scrolled down to read the whole call; a new question still comes into view (showBox scrolls the call, #65)
-    await page.evaluate(() => { document.getElementById('cLogBox').open = true; const c = document.querySelector('#call .cbody'); c.scrollTop = c.scrollHeight; });
-    round = 2; await page.waitForTimeout(3000);
+    r.shown && r.heard && r.n === 3 && r.vis === 3 && r.minH >= 48 && r.hs <= 0 ? pass(tag + ' call', 'question + 3 choices + the box to type in on screen, 48px+, no sideways scroll') : fail(tag + ' call', JSON.stringify(r));
+    // the user is reading «الكلام السابق»; a new question is announced there, and one press goes back to it (30 Dec 2026)
+    await page.click('#cOld');
+    round = 2; await page.waitForTimeout(3000); await page.click('#fxN.dec', { timeout: 3000 });
     const q2 = await page.evaluate(() => { const q = document.getElementById('cQ'), top = document.querySelector('#call .top').getBoundingClientRect().bottom, f = document.getElementById('cFoot');
       const fr = f.classList.contains('hidden') ? innerHeight : f.getBoundingClientRect().top, rc = q.getBoundingClientRect(); return { t: q.textContent, top: Math.round(rc.top), vis: rc.top >= top - 1 && rc.bottom <= fr + 1 }; });
-    /توافق/.test(q2.t) && q2.vis ? pass(tag + ' call', 'new question scrolled into view after reading the log') : fail(tag + ' call', 'question hidden: ' + JSON.stringify(q2));
+    /توافق/.test(q2.t) && q2.vis ? pass(tag + ' call', 'new question announced on the old talk, and one press shows it') : fail(tag + ' call', 'question hidden: ' + JSON.stringify(q2));
     if (page.errs.length) fail(tag + ' call', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
   }
@@ -776,23 +776,23 @@ async function pastWelcome(page) {
     const c = await page.evaluate(() => ({ title: document.getElementById('cTitle').textContent, auto: !document.getElementById('cAuto').classList.contains('hidden'),
       quick: document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length, opts: [...document.querySelectorAll('#cOpts button')].map(b => b.textContent),
       bubbles: document.querySelectorAll('#cLog .msg').length, open: document.getElementById('cLogBox').open, end: document.getElementById('cEnd').getBoundingClientRect().height, hs: document.documentElement.scrollWidth - innerWidth }));
-    /مكالمة واردة/.test(c.title) && c.bubbles >= 1 && c.open && c.end >= 56 && c.hs <= 0
+    /مكالمة واردة/.test(c.title) && c.bubbles >= 1 && !c.open && c.end >= 56 && c.hs <= 0
       ? pass('receive', `${tag}: «مكالمة جاية (تجريبي)»: live bubbles, big «إنهاء», no sideways scroll`) : fail('receive', `${tag} call: ` + JSON.stringify(c));
     if (mode === 'ask') {
       c.opts.some(o => /كتب بنفسي/.test(o)) && !c.quick ? pass('receive', `${tag}: question + options + «هكتب بنفسي»`) : fail('receive', `${tag} options: ` + JSON.stringify(c));
-      await page.evaluate(() => [...document.querySelectorAll('#cOpts button')].find(b => /أيوه/.test(b.textContent)).click()); await page.waitForTimeout(1800);
-      const q = await page.evaluate(() => document.getElementById('cQuick').classList.contains('hidden') ? 0 : document.querySelectorAll('#cQuick button').length);
-      q === 5 ? pass('receive', `${tag}: 5 ready-answer cards after the question`) : fail('receive', `${tag} ready cards: ${q}`);
+      await page.evaluate(() => [...document.querySelectorAll('#cOpts button')].find(b => /أيوه|نعم/.test(b.textContent)).click()); await page.waitForTimeout(9500);
+      const q = await page.evaluate(() => [...document.querySelectorAll('#fxB button')].filter(b => b.offsetParent).length);
+      q === 6 ? pass('receive', `${tag}: 6 ready answers after the question`) : fail('receive', `${tag} ready cards: ${q}`);
     } else {
       c.auto && !c.quick ? pass('receive', `${tag}: «المساعد بيرد لوحده» bar`) : fail('receive', `${tag} auto: ` + JSON.stringify(c));
       await page.click('#cTake'); await page.waitForTimeout(200);
-      const t = await page.evaluate(() => ({ quick: !document.getElementById('cQuick').classList.contains('hidden'), auto: !document.getElementById('cAuto').classList.contains('hidden') }));
+      const t = await page.evaluate(() => ({ quick: !!document.getElementById('fxB').offsetParent && !!document.getElementById('cIn').offsetParent, auto: !document.getElementById('cAuto').classList.contains('hidden') }));
       t.quick && !t.auto ? pass('receive', `${tag}: «أنا أكمل» → ready cards + typing`) : fail('receive', `${tag} take over: ` + JSON.stringify(t));
     }
-    await page.evaluate(() => [...document.querySelectorAll('#cQuick button')].find(b => /انتظر لحظة/.test(b.textContent)).click()); await page.waitForTimeout(400);
+    await page.evaluate(() => [...document.querySelectorAll('#fxB button')].find(b => /انتظر لحظة/.test(b.textContent)).click()); await page.waitForTimeout(400);
     const rep = sent.call.filter(x => x.op === 'reply').pop();
     rep && rep.kind === 'typed' && rep.text === 'استنى لحظة من فضلك' && rep.cid === 'c123' ? pass('receive', `${tag}: card «استنى لحظة» → wasl-call reply kind:'typed'`) : fail('receive', `${tag} reply: ` + JSON.stringify(rep));
-    if (mode === 'auto') { await page.evaluate(() => [...document.querySelectorAll('#cQuick button')].find(b => /نعم/.test(b.textContent)).click()); }
+    if (mode === 'auto') { await page.evaluate(() => [...document.querySelectorAll('#fxB button')].find(b => /نعم/.test(b.textContent)).click()); }
     await page.waitForTimeout(3500);
     const sm = await page.evaluate(() => ({ sum: !document.getElementById('cSum').classList.contains('hidden'), txt: document.getElementById('cSumT').textContent, btn: document.getElementById('cHome').textContent }));
     sm.sum && /الطلب جاهز/.test(sm.txt) && /تمام/.test(sm.btn) ? pass('receive', `${tag}: summary + «تمام»`) : fail('receive', `${tag} summary: ` + JSON.stringify(sm));
@@ -1131,7 +1131,7 @@ async function pastWelcome(page) {
   const L = [{ r: 'wasl', t: 'أهلاً، عندكم الدواء؟' }, { r: 'callee', t: 'موجود يا فندم.' }];
   const RING = { state: 'ringing', lines: [] }, ON = { state: 'active', lines: L };
   const RUNS = [ // [name, server states in order (the last one repeats), mode, expected bar, expected words, count on the bar]
-    ['ringing', [RING], 'live', 'ring', /^جارٍ الاتصال\.\.\.010 0123 4567$/, /^$/, { btn: ['cEnd'], big: '010 0123 4567' }], ['live', [RING, ON], 'live', 'live', /^010 0123 4567مكالمة جارية$/, /^00:\d\d$/, { btn: ['cSign', 'cWrite', 'cEnd'] }],
+    ['ringing', [RING], 'live', 'ring', /^جارٍ الاتصال\.\.\.010 0123 4567$/, /^$/, { btn: ['cEnd'], big: '010 0123 4567' }], ['live', [RING, ON], 'live', 'live', /^010 0123 4567مكالمة جارية$/, /^00:\d\d$/, { btn: ['cEnd', 'cOld', 'cIn'] }],
     ['ended', [RING, ON, { state: 'ended', lines: L, duration: 84 }], 'live', 'over', /^انتهت المكالمة.*01:24/, /^$/, { btn: ['cHome'], open: true, sum: /هذه المكالمة كاملة/ }],
     ['ended with a summary', [RING, ON, { state: 'ended', lines: L, summary: 'الدواء موجود.', duration: 84 }], 'live', 'over', /^انتهت المكالمة/, /^$/, { btn: ['cHome'], open: false, sum: /الدواء موجود/ }],
     ['disconnected', [RING, ON, { state: 'failed', lines: L, duration: 41 }], 'live', 'lost', /^انقطع الاتصال.*00:41/, /^$/, { btn: ['cAgain', 'cHome'], open: true, sum: /هذا كل ما قيل قبل انقطاع الاتصال/ }],
@@ -1149,7 +1149,7 @@ async function pastWelcome(page) {
     await page.addInitScript(() => { try { ['wasl_welcome', 'wasl_consent_call5'].forEach(k => localStorage.setItem(k, 'true')); } catch (e) {} window.confirm = () => true; });
     await page.goto(base + 'index.html'); await page.waitForTimeout(600);
     await page.evaluate(() => { callOpen(); document.getElementById('cNum').value = '01001234567'; document.getElementById('cGoal').value = 'عايز الدواء ده'; }); await page.click('#cGo'); await page.waitForTimeout(8000);
-    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: getComputedStyle(n).position === 'absolute' ? 0 : n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, btn: ['cSign', 'cWrite', 'cEnd', 'cAgain', 'cHome'].filter(id => document.getElementById(id).offsetHeight >= 48), big: document.getElementById('cRN').offsetHeight ? document.getElementById('cRN').textContent : '', open: document.getElementById('cLogBox').open, sum: document.getElementById('cSum').offsetHeight ? document.getElementById('cSumT').textContent : '', hs: document.documentElement.scrollWidth - innerWidth }; });
+    const v = await page.evaluate(() => { const c = document.getElementById('call'), n = document.getElementById('cNow'); return { now: c.dataset.now, sim: c.classList.contains('sim'), badge: !document.getElementById('cBadge').classList.contains('hidden'), words: n.querySelector('.cw').textContent, count: n.querySelector('.ct').textContent, clip: getComputedStyle(n).position === 'absolute' ? 0 : n.querySelector('b').scrollWidth - n.querySelector('b').clientWidth, btn: ['cEnd', 'cAgain', 'cHome', 'cOld', 'cIn'].filter(id => document.getElementById(id).offsetHeight >= 48), big: document.getElementById('cRN').offsetHeight ? document.getElementById('cRN').textContent : '', open: document.getElementById('cLogBox').open, sum: document.getElementById('cSum').offsetHeight ? document.getElementById('cSumT').textContent : '', hs: document.documentElement.scrollWidth - innerWidth }; });
     v.now === want && words.test(v.words) && count.test(v.count) && v.sim === (mode === 'sim') && v.badge === (mode === 'sim') && v.clip <= 0 && v.hs <= 0 && !errs.length
       && (!X.btn || v.btn.join() === X.btn.join()) && v.big === (X.big || '') && (X.open == null || v.open === X.open) && (!X.sum || X.sum.test(v.sum))
       ? pass('call state', `${tag}: ${v.now} «${v.words}» ${v.count}`) : fail('call state', tag + ': ' + JSON.stringify({ v, errs }));
@@ -1383,14 +1383,14 @@ async function pastWelcome(page) {
       const pending = { q: 'تحب تطلبها؟', o: ['أيوه', 'لأ'] }; callDraw({ state: 'talking', lines: L, pending }); await wait(60);
       out.first = $('cDecide').innerText; await wait(900); out.then = $('cDecide').innerText;
       const y = () => Math.round($('cOpts').getBoundingClientRect().top), y0 = y(); gl = []; const L2 = L.concat({ r: 'callee', t: 'قولي الرقم' });
-      callDraw({ state: 'talking', lines: L2, pending }); await wait(1200); out.move = Math.abs(y() - y0); out.now = seen('cNew') && $('cNewT').innerText;
+      callDraw({ state: 'talking', lines: L2, pending }); await wait(1200); out.move = Math.abs(y() - y0); out.now = $('cHeard').innerText;
       callDraw({ state: 'talking', lines: L2 }); await wait(300); out.none = [seen('cSg'), $('call').classList.contains('nosign'), seen('cNew')];
       gl = ['YES']; callDraw({ state: 'talking', lines: L2.concat({ r: 'callee', t: 'أيوه تمام' }) }); await wait(700); out.back = [seen('cSg'), $('call').classList.contains('nosign')];
       out.kept = JSON.stringify(localStorage).includes('Pharmacy'); postJSON = pj; CL = null; return out });
     const ar = t => /[\u0621-\u064A]/.test(t);
     r.box && !r.none[0] && r.none[1] && r.back[0] && !r.back[1] ? pass('call signs', 'no sign: the box goes and the words grow; it comes back with the next signed sentence') : fail('call signs', JSON.stringify(r));
     !ar(r.first) && /Badalak needs your decision/.test(r.first) && !ar(r.then) && /English/.test(r.then) ? pass('call signs', 'the question opens in English, never in Arabic first') : fail('call signs', JSON.stringify([r.first, r.then]));
-    r.move <= 1 && /قولي الرقم/.test(r.now) && !r.none[2] ? pass('call signs', 'a waiting card stays in its place; the new words show under it') : fail('call signs', JSON.stringify([r.move, r.now, r.none]));
+    r.move <= 1 && /قولي الرقم/.test(r.now) && !r.none[2] ? pass('call signs', 'a waiting card stays in its place; the new words show on top') : fail('call signs', JSON.stringify([r.move, r.now, r.none]));
     /Pharmacy/.test(r.lab) && /Pharmacy/.test(r.bar) && !r.kept ? pass('call signs', 'the picked name shows and is not saved') : fail('call signs', JSON.stringify([r.lab, r.bar, r.kept]));
     if (page.errs.length) fail('call signs', 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
