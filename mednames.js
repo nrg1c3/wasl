@@ -49,6 +49,10 @@ const MED = (() => {
     return n.length > 4 && /(ها|هم|كم|نا|ني|ك|ه|ين|ات|وا)$/.test(n) && DAY.has(n.replace(/(ها|هم|كم|نا|ني|ك|ه|ين|ات|وا)$/, '')); };
   // other Arabic words that sound like some name on the list: only a word like «اسمه» before them makes them a name
   const BLK = new Set((typeof MED_BLOCK === 'string' ? MED_BLOCK : '').split(' '));
+  // words that say what a box is like, not what it is called: «العلبة الأصلية», «الشريط المستورد». Right after such a word they are never a medicine's name;
+  // after «اسمه» the name itself follows, so nothing changes there (30 Dec 2026)
+  const PLAIN = new Set('اصلي اصليه مستورد مستورده محلي محليه اجنبي اجنبيه قديم قديمه جديد جديده عادي عاديه رخيص رخيصه غالي غاليه ارخص اغلي كامل كامله نفسها نفسه بتاعتها بتاعته بتاعت بتاعه اول اولي اخير اخيره وحيد وحيده سليم سليمه مقفول مقفوله مفتوح مفتوحه جاهز جاهزه ناقص ناقصه الماني المانيه فرنساوي فرنسي فرنسيه سويسري سويسريه تركي تركيه هندي هنديه مصري مصريه رجالي حريمي سايب سايبه مغلف مغلفه معقم معقمه قوي قويه خفيف خفيفه مركز مركزه مخفف مخففه تمنها ثمنها لوحدها لوحده ده دي بس ازرق زرقا زرقاء احمر حمرا حمراء اخضر خضرا خضراء ابيض بيضا بيضاء اصفر صفرا صفراء اسود سودا سوداء دهبي دهبيه ذهبي ذهبيه فضي فضيه'.split(' '));
+  const plain = w => { const n = norm(w); return PLAIN.has(n) || /^[بلو]?[0-9٠-٩]+$/.test(n) || (/^(و|ب|ف)?ال/.test(n) && PLAIN.has(n.replace(/^(و|ب|ف)?ال/, ''))); };
   // a word that comes right before a medicine's name
   const CUE = /^(و|ف|ب|ال|وال|بال)?(اسم(ه|ها)|دوا(ء|ه)?|بديل(ه|ها)?|نوع(ه)?|ماركه|علبه|علبتين|شريط|حقن(ه)?|كريم|مرهم|شراب|قطره|نقط|فوار|كبسول(ات)?|اقراص|حبوب|برشام)$/;
   const WHO = /^(دكتور|دكتوره|د|استاذ|استاذه|ا|انسه|مدام|باشمهندس|معاك|معاكي|انا|اسمي|شارع|ميدان|عماره|اسمك|باسم)$/; // a person's name or a street follows, not a medicine
@@ -97,7 +101,7 @@ const MED = (() => {
     for (let i = 0; i < W.length; i++) for (let n = 1; n <= 4 && i + n <= W.length; n++) {
       const S = W.slice(i, i + n); if (S.some(x => /^[0-9٠-٩]+/.test(x.w))) break; if (n > 1 && /[.،,؟?!:]/.test(T.slice(S[n - 2].b, S[n - 1].a))) break;
       const D1 = S.map(x => day(x.w)), p1 = W[i - 1] ? norm(W[i - 1].w) : '', prev = W[i - 2] && /^(بتاع(ه|ها)|من|هو|هي|هوه)$/.test(p1) && CUE.test(norm(W[i - 2].w)) ? norm(W[i - 2].w) : p1, touch = W[i - 1] && !/[.؟?!]/.test(T.slice(W[i - 1].b, W[i].a));
-      if (touch && WHO.test(prev)) continue; if (D1.every(Boolean)) continue; if (D1[0] && !(n > 1 && /^(سي|بي|دي|ايه|ام|هاي|تي)$/.test(norm(S[0].w)))) continue; if (D1[n - 1] && n > 1 && !(touch && CUE.test(prev))) continue;
+      if (touch && WHO.test(prev)) continue; if (D1.every(Boolean)) continue; if (plain(S[0].w) && !/^[0-9بلو]*[0-9]/.test(norm(S[0].w)) && !/اسم(ه|ها)$/.test(prev) && S.every((x, q) => D1[q] || plain(x.w))) continue; if (D1[0] && !(n > 1 && /^(سي|بي|دي|ايه|ام|هاي|تي)$/.test(norm(S[0].w)))) continue; if (D1[n - 1] && n > 1 && !(touch && CUE.test(prev))) continue;
       const cue = !!(touch && CUE.test(prev)) || !!(opt.reply && W.slice(0, i).every(x => day(x.w))), key = squeeze(S.map(x => wordKey(x.w)).join('')), al = /^ال/.test(norm(S[0].w)) ? squeeze([arWord(norm(S[0].w).slice(2))].concat(S.slice(1).map(x => wordKey(x.w))).join('')) : ''; // «الكونجستال»
       if (key.length < 4) continue;
       const max = Math.min(2.4, key.length * (cue ? .24 : .12)), hits = [];
