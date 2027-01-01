@@ -4379,10 +4379,11 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
    Only for this call: the dialect that was picked before comes back with another number, or when the user leaves the call screen (show). */
 var DIAL_WAS;
 function dialFix(){const B=$('cDial');if(!B)return;const eg=callNumber($('cNum').value).startsWith('+20');
- if(eg&&LANG==='en-US'){DIAL_WAS=LANG;LANG='ar-EG'}else if(!eg)dialBack();
- B.classList.toggle('two',eg);B.querySelectorAll('button').forEach(b=>{b.classList.toggle('hidden',eg&&b.dataset.l==='en-US');b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});
+ if(eg&&LANG==='en-US'&&!window.WASL_EN_EG){DIAL_WAS=LANG;LANG='ar-EG'}else if(!eg)dialBack();
+ B.classList.toggle('two',eg&&!window.WASL_EN_EG);B.querySelectorAll('button').forEach(b=>{b.classList.toggle('hidden',eg&&!window.WASL_EN_EG&&b.dataset.l==='en-US');b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});
  $('cEgN').classList.toggle('hidden',!(eg&&DIAL_WAS))}
 function dialBack(){if(DIAL_WAS){LANG=DIAL_WAS;DIAL_WAS=null}}
+/* WASL_EN_EG: set only by the trial page of 1 Jan 2027 (one real English call to an Egyptian number). The app itself never sets it. */
 /* The server refused a real call for a reason that is not the number: today's real calls are used up («cap» for this code, «all» for the
    service; the simulator opens only if the user asks for it), or the phone service itself is stopped («service»). */
 function callStop(d){const S=$('cStop');if(!d){S.classList.add('hidden');S.innerHTML='';return}
