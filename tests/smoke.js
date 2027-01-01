@@ -703,7 +703,9 @@ async function pastWelcome(page) {
     await page.locator('#oOpenWa').click(); await page.locator('#oDecide:not(.hidden)').waitFor({ timeout: 9000 });
     await page.locator('#oOpts button').first().click(); await page.locator('#oOpenWa').click(); await page.locator('#oSum:not(.hidden)').waitFor({ timeout: 9000 });
     const r = await page.evaluate(() => ({ msgs: document.querySelectorAll('#oLog .msg.w,#oLog .msg.h').length, en: [...document.querySelectorAll('#oLog .oen')].filter(x => x.textContent.length > 20 && !/[\u0600-\u06FF]/.test(x.textContent)).length, hs: document.documentElement.scrollWidth - innerWidth }));
-    (en ? r.msgs === 4 && r.en === 4 : r.en === 0) ? pass(w, `order demo: ${r.en} English line(s) under ${r.msgs} message(s)`) : fail(w, 'order demo: ' + JSON.stringify(r));
+    const yes = await page.evaluate(() => { const m = [...document.querySelectorAll('#oLog .msg.w')]; return { said: m[m.length - 1].textContent, end: document.getElementById('oSumT').textContent }; });
+    /هاخد بيزوكور/.test(yes.said) && !/مش هاخده/.test(yes.said) && (en ? /on its way/ : /خرجت/).test(yes.end) ? pass(w, '«take the alternative» is sent as a yes, and the order goes out') : fail(w, 'took the alternative, but: ' + JSON.stringify(yes));
+    (en ? r.msgs === 4 && r.en === 4 : r.msgs === 4 && r.en === 0) ? pass(w, `order demo: ${r.en} English line(s) under ${r.msgs} message(s)`) : fail(w, 'order demo: ' + JSON.stringify(r));
     r.hs > 0 ? fail(w, `scrolls sideways by ${r.hs}px`) : pass(w, 'no sideways scroll');
     if (page.errs.length) fail(w, 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
