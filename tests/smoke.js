@@ -701,11 +701,18 @@ async function pastWelcome(page) {
     await page.locator('#docPop .dok').click();
     await page.evaluate(() => { oSetup(); show('order'); document.getElementById('oDemo').click(); });
     await page.locator('#oOpenWa').click(); await page.locator('#oDecide:not(.hidden)').waitFor({ timeout: 9000 });
+    const two = await page.locator('#oOpts button').allInnerTexts(); // the scripted pharmacy has an answer for these two only
+    two.length === 2 ? pass(w, 'two answers: ' + two.map(x => x.trim()).join(' / ')) : fail(w, 'answers: ' + two.join(' / '));
     await page.locator('#oOpts button').first().click(); await page.locator('#oOpenWa').click(); await page.locator('#oSum:not(.hidden)').waitFor({ timeout: 9000 });
     const r = await page.evaluate(() => ({ msgs: document.querySelectorAll('#oLog .msg.w,#oLog .msg.h').length, en: [...document.querySelectorAll('#oLog .oen')].filter(x => x.textContent.length > 20 && !/[\u0600-\u06FF]/.test(x.textContent)).length, hs: document.documentElement.scrollWidth - innerWidth }));
     const yes = await page.evaluate(() => { const m = [...document.querySelectorAll('#oLog .msg.w')]; return { said: m[m.length - 1].textContent, end: document.getElementById('oSumT').textContent }; });
     /هاخد بيزوكور/.test(yes.said) && !/مش هاخده/.test(yes.said) && (en ? /on its way/ : /خرجت/).test(yes.end) ? pass(w, '«take the alternative» is sent as a yes, and the order goes out') : fail(w, 'took the alternative, but: ' + JSON.stringify(yes));
     (en ? r.msgs === 4 && r.en === 4 : r.msgs === 4 && r.en === 0) ? pass(w, `order demo: ${r.en} English line(s) under ${r.msgs} message(s)`) : fail(w, 'order demo: ' + JSON.stringify(r));
+    await page.evaluate(() => { oSetup(); show('order'); document.getElementById('oDemo').click(); });
+    await page.locator('#oOpenWa').click(); await page.locator('#oDecide:not(.hidden)').waitFor({ timeout: 9000 });
+    await page.locator('#oOpts button').last().click(); await page.locator('#oOpenWa').click(); await page.locator('#oSum:not(.hidden)').waitFor({ timeout: 9000 });
+    const no = await page.evaluate(() => { const m = [...document.querySelectorAll('#oLog .msg.w')]; return { said: m[m.length - 1].textContent, end: document.getElementById('oSumT').textContent }; });
+    /مش هاخده/.test(no.said) && (en ? /cancelled/ : /أُلغي/).test(no.end) ? pass(w, '«no, thank you» is sent as a no, and the order is cancelled') : fail(w, 'said no, but: ' + JSON.stringify(no));
     r.hs > 0 ? fail(w, `scrolls sideways by ${r.hs}px`) : pass(w, 'no sideways scroll');
     if (page.errs.length) fail(w, 'console errors: ' + page.errs.join(' | ').slice(0, 300));
     await ctx.close();
