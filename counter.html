@@ -1444,7 +1444,7 @@ const W={
   qs:[['⏳','One moment'],['✅','We have it'],['❌','Not available'],['💳','Cash or card?'],['🪪','ID please'],['👉','This way please'],['🔁','Could you repeat?'],['🙏','You\'re welcome']]}
 };
 const t=k=>(W[LANG]||W['ar-EG'])[k];
-function applyLang(){const en=LANG==='en-US';document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+function applyLang(){const en=LANG==='en-US';document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';if(en)document.title=t('title');
  $('hTitle').textContent=t('title');$('hSub').textContent=ROLE==='d'?t('subD'):t('subS');$('endBtn').textContent=t('end');$('doneQ').textContent=t('doneQ');$('doneY').textContent=t('doneY');$('doneN').textContent=t('doneN');
  $('qrHint').firstChild.textContent=t('hint');$('qrHint2').textContent=t('hint2');$('shareBtn').textContent=t('share');$('backBtn').textContent=t('back');
  $('typeIn').placeholder=t('type');$('sendBtn').textContent=t('send');$('micTxt').textContent=t('mic');$('chatHint').textContent=ROLE==='d'?'':t('hintS');
