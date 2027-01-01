@@ -2918,7 +2918,7 @@ function slowAsk(t){const n=' '+String(t||'').toLowerCase().replace(/[’`]/g,"'
 function callVoice(){return profile().voice==='m'?'m':'f'}
 const VNAMES={'ar-EG':['مريم','عمر'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']};
 function voiceName(g){return(VNAMES[LANG]||VNAMES['ar-EG'])[(g||vg())==='m'?1:0]}
-function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m';$('pCHint').classList.toggle('hidden',DEMO||!huntReal())}
+function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(UI==='en'&&!$('pSex').querySelector('[value=""]')){$('pSex').insertAdjacentHTML('afterbegin','<option value="">Not set</option>');$('pSex').value=p.sex||''}if(UI!=='en'&&!$('pSex').value)$('pSex').value='m';$('pCHint').classList.toggle('hidden',DEMO||!huntReal())}
 $('wipeMe').onclick=()=>{if(!confirm(tr('ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
  let done=false;const go=()=>{if(!done){done=true;location.reload()}};try{const r=indexedDB.deleteDatabase('wasl-signs');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,1500)}catch(e){go()}};
 $('saveMe').onclick=()=>{const p={};for(const id in PF)p[PF[id]]=$(id).value.trim();store.set('wasl_profile',p);$('savedNote').textContent=tr('تم الحفظ ✓ سيستخدم بدالك هذه البيانات في المهام.')};
@@ -3185,7 +3185,8 @@ function hpLeak(say,ctx){const n=hpN(say),c=hpN(ctx);if(!n.trim())return null;co
  return bad.length?{kind:'health',words:[...new Set(bad)]}:null}
 /* the sentences Badalak says after the user's choice: fixed here, so nothing is added to them */
 function hpLines(item){const p=profile(),f=p.sex==='f',en=LANG==='en-US',gu=LANG==='ar-SA',who=String(p.name||'').trim().slice(0,40)||(en?'The person I am speaking for':f?'صاحبة الموبايل':'صاحب الموبايل'),fam=hpFam(item||''),x=en&&fam?fam.en:item,h=f?'ها':'ه';
- if(en)return{wait:"One moment, please. I'll ask "+(f?'her':'him')+' and get back to you.',risk:who+' is allergic to '+x+'. Is there an alternative without it, please?',yes:'Yes, '+who+' is allergic to '+x+'.',other:'Is there another option, please?',drop:"No, thank you, we won't take it now.",skip:(f?'She':'He')+' prefers not to answer that. Thank you.'};
+ /* English with nothing set: no «he» (1 Jan 2027) */const nos=!p.sex,cu=String(p.name||'').trim().slice(0,40)||'the customer';
+ if(en)return{wait:"One moment, please. I'll ask "+(nos?cu:f?'her':'him')+' and get back to you.',risk:who+' is allergic to '+x+'. Is there an alternative without it, please?',yes:'Yes, '+who+' is allergic to '+x+'.',other:'Is there another option, please?',drop:"No, thank you, we won't take it now.",skip:(nos?cu.replace(/^the /,'The '):f?'She':'He')+' prefers not to answer that. Thank you.'};
  if(gu)return{wait:'لحظة لو سمحت، بسأل'+h+' وأرد عليك.',risk:who+' عند'+h+' حساسية من '+x+'. لو سمحت، فيه بديل ما فيه هالمادة؟',yes:'إيه، '+who+' عند'+h+' حساسية من '+x+'.',other:'لو سمحت، فيه بديل ثاني؟',drop:'لا مشكور، ما بناخذه الحين.',skip:'اعذرني، '+(f?'تفضّل ما تجاوب':'يفضّل ما يجاوب')+' على هالسؤال. مشكور.'};
  return{wait:'لحظة واحدة لو سمحت، هسأل'+h+' وأرد على حضرتك.',risk:who+' عند'+h+' حساسية من '+x+'. لو سمحت، فيه بديل من غير المادة دي؟',yes:'أيوه، '+who+' عند'+h+' حساسية من '+x+'.',other:'لو سمحت، فيه بديل تاني؟',drop:'لأ شكراً، مش هناخده دلوقتي. شكراً لحضرتك.',skip:'معلش، '+(f?'تفضّل ما تجاوبش':'يفضّل ما يجاوبش')+' على السؤال ده. شكراً لحضرتك.'}}
 const hpShow=x=>{const f=hpFam(x);return UI==='en'&&f?f.en:x};
@@ -3693,6 +3694,7 @@ function scriptText0(m){const p=profile(),d=country().d,fem=p.sex==='f',SAY=fem&
  const en=m==='en',f=(s,v)=>tx(en,s,v);const who=p.name||'';
  const nm=en?({'مريم':'Maryam','عمر':'Omar','منى':'Mona','بندر':'Bandar'}[an]||an):an;
  const addr=p.address?f('العنوان: {x}.',{x:p.address}):(sosPos?f('لو محتاجين المكان، ابعتوا رسالة على نفس الرقم ونبعتهولكم.'):'');
+ if(en&&!p.sex)return fill("Hello, I'm {n}, a voice assistant for a Deaf person named {w}. This person {s}. {a}{al} Please send someone quickly. This person can't hear you; if you need anything, send a text message to this same number.",{n:nm,w:who,s:f(SAY.eg).replace('help him get','help them get'),a:addr,al:p.allergies?' This person is allergic to '+p.allergies+'.':''});
  return f(fem?'ألو، أنا {n}، مساعد صوتي لواحدة صماء اسمها {w}. هي {s}. {a}{al} من فضلكم ابعتوا حد بسرعة. هي مش هتقدر تسمعكم، ولو محتاجين حاجة ابعتوا رسالة على نفس الرقم.':'ألو، أنا {n}، مساعد صوتي لشخص أصم اسمه {w}. هو {s}. {a}{al} من فضلكم ابعتوا حد بسرعة. هو مش هيقدر يسمعكم، ولو محتاجين حاجة ابعتوا رسالة على نفس الرقم.',{n:nm,w:who,s:f(SAY.eg),a:addr,al:p.allergies?f(fem?' عندها حساسية من {x}.':' عنده حساسية من {x}.',{x:p.allergies}):''})}
 function buildScript(){const d=country().d,s=scriptText(d);let shown=s;
  if(UI==='en'&&d!=='en')shown+='\n\n'+tr('In English: {x}',{x:scriptText('en')});
