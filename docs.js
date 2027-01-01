@@ -1,7 +1,7 @@
 /* Badalak document cards (issue #19).
    When the other person asks for a paper («هات البطاقة», «الباسبور لو سمحت»), the Deaf user sees a big drawing of it
    with one word under it. The words are matched on the phone itself, in the text that is already on the screen:
-   no new request to the server, nothing stored. The drawings are ours, all marked «نموذج»: never a real person's ID.
+   no new request to the server, nothing stored. The drawings are ours, all marked «نموذج» (SAMPLE on an English screen): never a real person's ID.
    Used by index.html and counter.html:
      WaslDocs.find(text)            -> doc or null
      WaslDocs.show(doc, {en, onUnclear(doc), buzz})   big card on top until the user closes it */
@@ -73,6 +73,9 @@
     return box;
   }
 
+  /* the stamp follows the screen language, so an English reader also sees that the paper is not real */
+  const enStamp = svg => svg.replace(/font-size="15"([^>]*)>نموذج</g, 'font-size="14"$1>SAMPLE<');
+
   function hide() { if (box) box.classList.add('hidden'); }
 
   /* opts: en (English screen), onUnclear(doc) (tell the other person), buzz(pattern) */
@@ -84,7 +87,7 @@
     shownAt[doc.id] = now;
     const en = !!opts.en, b = ensureBox();
     b.setAttribute('aria-label', en ? doc.en : doc.ar);
-    b.innerHTML = `<p class="dq">${en ? 'They are asking for:' : 'يطلب منك:'}</p><div class="dimg">${doc.svg}</div><p class="dw">${en ? doc.en : doc.ar}</p>` +
+    b.innerHTML = `<p class="dq">${en ? 'They are asking for:' : 'يطلب منك:'}</p><div class="dimg">${en ? enStamp(doc.svg) : doc.svg}</div><p class="dw">${en ? doc.en : doc.ar}</p>` +
       `<div class="drow"><button type="button" class="dok">✅ ${en ? 'Got it' : 'فهمت'}</button><button type="button" class="dno">❓ ${en ? 'Not clear' : 'لم أفهم'}</button></div>`;
     b.querySelector('.dok').onclick = hide;
     b.querySelector('.dno').onclick = () => { hide(); if (opts.onUnclear) opts.onUnclear(doc); };
