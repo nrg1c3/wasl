@@ -714,7 +714,7 @@ html.en:not(.tr) body{visibility:hidden}
 .sgt{float:left;margin:0 8px 4px 0;min-height:44px;display:inline-flex;align-items:center;gap:6px;border:1px solid #4A5A62;background:#1B2A31;color:#FFD7B0;border-radius:999px;padding:0 8px 0 12px;font-size:15px;font-weight:800}
 .sgt i{display:inline-block;width:36px;height:22px;border-radius:999px;background:#59656B;position:relative;flex:0 0 auto}
 .sgt i::after{content:'';position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff}
-.sgt[aria-pressed=true]{border-color:var(--or)}.sgt[aria-pressed=true] i{background:var(--or)}.sgt[aria-pressed=true] i::after{right:17px}
+.sgt[aria-pressed=true]{border-color:var(--or)}.sgt[aria-pressed=true] i{background:var(--or)}.sgt[aria-pressed=true] i::after{right:17px}html[dir="ltr"] .sgt i::after{right:17px}html[dir="ltr"] .sgt[aria-pressed=true] i::after{right:3px}
 .sgt:focus-visible,.ws-ctl button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 #homeMain .hsg{grid-column:1/-1;float:none;margin:0;width:100%;min-height:56px;justify-content:space-between;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0 16px;font-size:18px}
 #homeMain .hsg span{font-size:22px}#homeMain .hsg .hsgt{flex:1;text-align:start;font-size:18px}
@@ -878,7 +878,12 @@ try{var fz=JSON.parse(localStorage.getItem('wasl_fs'));if(fz==='l'||fz==='x')doc
  var g=false;if(u!=='en'||window.EN_CALLS){var L=null,c=null;try{L=JSON.parse(localStorage.getItem('wasl_lang'))}catch(e){}if(L==='ar-AE')L='ar-SA';
   if(L)g=L==='ar-SA';else{try{c=JSON.parse(localStorage.getItem('wasl_country'))}catch(e){}window.GULF_CC=['SA','AE','KW','QA','BH','OM'];
    if(c)g=window.GULF_CC.indexOf(c)>=0;else{try{g=/^Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}catch(e){}}}}
- window.GULF_VOICE=g;if(u==='en')g=false;window.GULF=g;if(g)h.classList.add('gulf')})();</script>
+ window.GULF_VOICE=g;if(u==='en')g=false;window.GULF=g;if(g)h.classList.add('gulf');
+ /* GULF_MAP: money, wallets and the first point of the map follow the place. In the Arabic app it is GULF itself; the English app has no Gulf wording,
+    so it looks at the country (بياناتي / SOS), else the phone's time zone. */
+ var m=g;if(u==='en'){var k=null;try{k=JSON.parse(localStorage.getItem('wasl_country'))}catch(e){}window.GULF_CC=['SA','AE','KW','QA','BH','OM'];
+  if(k)m=window.GULF_CC.indexOf(k)>=0;else{m=false;try{m=/^Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}catch(e){}}}
+ window.GULF_MAP=m})();</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="ib"><img src="icon-maskable-512.png" alt=""><p><b><span class="in1">بدالك</span><span class="in2">سمعك وصوتك</span></b><small>مساعد ذكي للصم وضعاف السمع</small></p></div></div>
@@ -1506,7 +1511,7 @@ const EN={
 'هتدفع إزاي؟':'How will you pay?',
 'بدالك هيقول طريقة الدفع للي قدامك':'Badalak will tell them how you pay',
 'إلغاء':'Cancel',
-'كاش':'Cash','فيزا':'Card','بطاقة':'Card','أبل باي':'Apple Pay','محفظة إلكترونية':'Mobile wallet','إنستا باي':'InstaPay',
+'كاش':'Cash','فيزا':'Card','أبل باي':'Apple Pay','محفظة إلكترونية':'Mobile wallet','إنستا باي':'InstaPay',
 'طريقة الدفع: {p}':'Payment: {p}',
 'هدفع {p}':'I\'ll pay by {p}',
 // ---- SOS
@@ -2734,7 +2739,7 @@ if(UI!=='en'){store.set('wasl_lang',LANG);try{if((LANG==='ar-SA')!==GULF&&!sessi
    call screen; going back to Arabic brings back the Arabic dialect that was used before. */
 $('lang').onchange=()=>{const u=$('lang').value;if(u===UI)return;
  if(u==='en'){store.set('wasl_ar_dialect',LANG==='en-US'?null:LANG);store.set('wasl_lang','en-US')}else store.set('wasl_lang',store.get('wasl_ar_dialect',null));
- store.set('wasl_ui',u);location.replace(location.pathname)};
+ store.set('wasl_ui',u);location.replace(location.pathname+(u==='en'&&new URLSearchParams(location.search).has('demo')?'?demo':''))};
 /* the dialect Badalak speaks (call screen): مصري / خليجي / English. The page is rebuilt when the user leaves the call screen (currency, voices). */
 const DIALECTS=[['ar-EG','مصري'],['ar-SA','خليجي'],['en-US','English']];
 let dialectNew=false;
@@ -2766,7 +2771,7 @@ const PICS=[
   {i:'📄',l:'تحويل من طبيب',cam:'ورقة تحويل من دكتور',pick:1},{i:'🪪',l:'تأمين صحي',g:'عندي تأمين صحي، أعمل إيه؟'},{i:'📋',l:'نتيجة',g:'عايز أستلم نتيجة التحليل أو الأشعة'}]},
  {i:'🚕',l:'مواصلات',taxi:1,sub:[{i:'🏠',l:'إلى البيت',g:'عايز أروح البيت'},{i:'🗺️',l:'المكان على الخريطة',dest:1},{i:'📷',l:'صوّر ورقة العنوان',cam:'صورة عنوان مكتوب'},{i:'💵',l:'كم الأجرة؟',qs:'fare'},{i:'✋',l:'النزول هنا',qs:'drop'}]},
  {i:'🛒',l:'محل',sub:[{i:'📷',l:'شيء مثل هذا',cam:'حاجة عايز أشتريها'},{i:'🏷️',l:'كم السعر؟',qs:'item'},{i:'🔄',l:'تبديل أو إرجاع',g:'عايز أبدّل أو أرجّع حاجة اشتريتها'},{i:'❓',l:'أين مكانه؟',qs:'where'},{i:'🧾',l:'الدفع عند الكاشير',cash:1}]},
- {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'فواتير',pay:'bill'},{i:'📱',l:'شحن رصيد',pay:'topup'},...(GULF?[]:[{i:'👛',l:'محافظ إلكترونية',sub:[{i:'💵',l:'سحب',pay:'cashout'},{i:'💸',l:'إيداع',pay:'deposit'}]}])]},
+ {i:'💳',l:'فلوس وفواتير',sub:[{i:'🧾',l:'فواتير',pay:'bill'},{i:'📱',l:'شحن رصيد',pay:'topup'},...(GULF_MAP?[]:[{i:'👛',l:'محافظ إلكترونية',sub:[{i:'💵',l:'سحب',pay:'cashout'},{i:'💸',l:'إيداع',pay:'deposit'}]}])]},
  /* telecom (#46): the errand only, no fees or steps invented; the bill card reads a photo like the other photo cards */
  {i:'📶',l:'اتصالات',sub:[{i:'🆕',l:'خط جديد',g:'عايز أطلع خط جديد'},{i:'🚫',l:'الخط توقف أو ضاع',g:'الخط بتاعي اتقفل أو ضاع، عايز أرجّعه'},{i:'🧾',l:'فاتورة',cam:'فاتورة موبايل',pick:1},
   {i:'🌐',l:'باقة',g:'عايز أغيّر الباقة'},{i:'⚠️',l:'الخط أو الإنترنت لا يعمل',g:'الخط أو النت مش شغّال كويس'},{i:'📢',l:'شكوى',g:'عايز أقدّم شكوى'}]},
@@ -2904,15 +2909,16 @@ function vg(){const p=profile();return p.voice==='m'||p.voice==='f'?p.voice:(p.s
 /* How fast Badalak speaks, picked in بياناتي. Pitch stays the same. */
 function vRate(){const r=parseFloat(profile().rate),b=r>=0.8&&r<=1.6?r:1.15;let sl=false;try{sl=!!(T&&T.slow)}catch(e){}return sl?Math.max(0.85,Math.round(b*0.82*100)/100):b}
 /* The hearing person asked Badalak to repeat or slow down («معلش تاني», «مش سامع», «براحة», «على مهلك»…). Short lines only, whole words only (Mohamed, 17 Dec 2026). */
-const SLOW_W=['معلش','معليش','مش سامع','ما سمعت','ماسمعت','مسمعتش','ما سمعتك','مش فاهم','ما فهمت','مافهمت','براحة','براحه','بالراحة','بالراحه','بشويش','شوي شوي','شوية شوية','على مهلك','ع مهلك','عيد تاني','عيدها','عيد','كرر','كررها','مرة تانية','مرة ثانية','أعد','اعد','again','repeat','slowly','slow down','pardon'],
- SLOW_ALONE=['تاني','ثاني','نعم','أفندم','افندم','ايش','إيش','ايه','إيه','عفوا','عفوًا','sorry','what'];
-function slowAsk(t){const n=' '+String(t||'').toLowerCase().replace(/[؟?!.،,]/g,' ').replace(/\s+/g,' ').trim()+' ';if(n.length>42)return false;
+const SLOW_W=['معلش','معليش','مش سامع','ما سمعت','ماسمعت','مسمعتش','ما سمعتك','مش فاهم','ما فهمت','مافهمت','براحة','براحه','بالراحة','بالراحه','بشويش','شوي شوي','شوية شوية','على مهلك','ع مهلك','عيد تاني','عيدها','عيد','كرر','كررها','مرة تانية','مرة ثانية','أعد','اعد','again','repeat','slowly','slower','slow down','pardon',
+  "can't hear","cannot hear","couldn't hear","could not hear","didn't hear","did not hear","didn't catch","did not catch","didn't get that","didn't understand","did not understand","don't understand",'once more','one more time','come again','say that again'],
+ SLOW_ALONE=['تاني','ثاني','نعم','أفندم','افندم','ايش','إيش','ايه','إيه','عفوا','عفوًا','sorry','what','huh','excuse me'];
+function slowAsk(t){const n=' '+String(t||'').toLowerCase().replace(/[’`]/g,"'").replace(/[؟?!.،,]/g,' ').replace(/\s+/g,' ').trim()+' ';if(n.length>42)return false;
  return SLOW_ALONE.includes(n.trim())||SLOW_W.some(w=>n.includes(' '+w+' '))}
 /* On phone calls Badalak is مريم for everyone; عمر only if the user picked a man's voice in «بياناتي» (Mohamed, 25 Dec 2026). Face to face the voice still matches the user. */
 function callVoice(){return profile().voice==='m'?'m':'f'}
 const VNAMES={'ar-EG':['مريم','عمر'],'ar-SA':['منى','بندر'],'en-US':['Jessica','Mark']};
 function voiceName(g){return(VNAMES[LANG]||VNAMES['ar-EG'])[(g||vg())==='m'?1:0]}
-function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(!$('pSex').value)$('pSex').value='m';$('pCHint').classList.toggle('hidden',DEMO||!huntReal())}
+function loadMe(){const p=profile();for(const id in PF)$(id).value=p[PF[id]]||'';if(!$('pVoice').value)$('pVoice').value='auto';if(!$('pRate').value)$('pRate').value='1.15';if(!$('pMem').value)$('pMem').value='on';if(UI==='en'&&!$('pSex').querySelector('[value=""]')){$('pSex').insertAdjacentHTML('afterbegin','<option value="">Not set</option>');$('pSex').value=p.sex||''}if(UI!=='en'&&!$('pSex').value)$('pSex').value='m';$('pCHint').classList.toggle('hidden',DEMO||!huntReal())}
 $('wipeMe').onclick=()=>{if(!confirm(tr('ستُمسح بياناتك ومهامك وإشاراتك من هذا الهاتف. هل أنت متأكد؟')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('wasl_')||k==='signs').forEach(k=>localStorage.removeItem(k))}catch(e){}
  let done=false;const go=()=>{if(!done){done=true;location.reload()}};try{const r=indexedDB.deleteDatabase('wasl-signs');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,1500)}catch(e){go()}};
 $('saveMe').onclick=()=>{const p={};for(const id in PF)p[PF[id]]=$(id).value.trim();store.set('wasl_profile',p);$('savedNote').textContent=tr('تم الحفظ ✓ سيستخدم بدالك هذه البيانات في المهام.')};
@@ -3151,21 +3157,23 @@ function listenForHearing(){if(!T||T.over)return;setState('ok',tr('بسمع ال
    No, or no answer: nothing is said about it for the rest of the task; the warning stays on the user's own screen.
    What the user types himself is his own words and is passed on. The emergency call (SOS) is separate: it tells the ambulance on purpose. */
 const HP_FAM=[
- {ar:'البنسلين',en:'penicillin',k:['بنسلين','penicillin'],d:['اموكسيسيلين','اموكسسيلين','اموكسيل','امبيسيلين','اوجمنتين','هاي موكس','فلوموكس','كلافيموكس','ميجاموكس','يونازين','اوجرام','اموكلاوين','ابيكوسيلين','موكسينيل','ايموكس','فاركونسيل','موكسيبين','اموفلوكسين','amoxicillin','ampicillin','augmentin','amoxil','flumox','ogram','amoclawin']},
- {ar:'السلفا',en:'sulfa',k:['سلفا','سلفوناميد','sulfa','sulfonamide'],d:['سبترين','سيبترين','باكتريم','سلفاميثوكسازول','سيبتازول','سوتريم','septrin','bactrim','sulfamethoxazole']},
- {ar:'الأسبرين والمسكنات المشابهة',en:'aspirin and similar painkillers',k:['اسبرين','ايبوبروفين','aspirin','nsaid','ibuprofen'],d:['اسبوسيد','ريفو','بروفين','بروفينال','كتافلام','كيتوبريك','فولتارين','ديكلوفيناك','بروكسين','brufen','cataflam','voltaren','diclofenac','naproxen']},
- {ar:'السيفالوسبورين',en:'cephalosporin',k:['سيفالوسبورين','cephalosporin'],d:['سيفاليكسين','سيفوتاكس','سيفوتاكسيم','سيفترياكسون','سيفاكسيم','سيفاكسون','زينات','سيفادروكسيل','cefalexin','ceftriaxone','cefuroxime','zinnat']}];
-const HP_WORD=/(سكر|ضغط|قلب|ربو|صرع|كلي|كبد|حامل|حمل|سيوله|سرطان|اكتئاب|غده|انيميا|فيروس|مناع|نفسي|diabet|pressure|heart|asthma|epilep|kidney|liver|pregnan|cancer|depress|thyroid|anemia|hiv)/;
+ {ar:'البنسلين',en:'penicillin',k:['بنسلين','penicillin'],d:['اموكسيسيلين','اموكسسيلين','اموكسيل','امبيسيلين','اوجمنتين','هاي موكس','فلوموكس','كلافيموكس','ميجاموكس','يونازين','اوجرام','اموكلاوين','ابيكوسيلين','موكسينيل','ايموكس','فاركونسيل','موكسيبين','اموفلوكسين','amoxicillin','ampicillin','augmentin','amoxil','flumox','ogram','amoclawin','amoclav','co-amoxiclav','hibiotic','hi-biotic','megamox','curam','clavimox','clavulan','unasyn','unasin','epicocillin','amoxycillin','emox','farconcil','e-moxclav','flucloxacillin','cloxacillin','piperacillin','benzathine']},
+ {ar:'السلفا',en:'sulfa',k:['سلفا','سلفوناميد','sulfa','sulfonamide'],d:['سبترين','سيبترين','باكتريم','سلفاميثوكسازول','سيبتازول','سوتريم','septrin','bactrim','sulfamethoxazole','co-trimoxazole','cotrimoxazole','septazole','sutrim','sulfadiazine','sulphamethoxazole']},
+ {ar:'الأسبرين والمسكنات المشابهة',en:'aspirin and similar painkillers',k:['اسبرين','ايبوبروفين','aspirin','nsaid','ibuprofen'],d:['اسبوسيد','ريفو','بروفين','بروفينال','كتافلام','كيتوبريك','فولتارين','ديكلوفيناك','بروكسين','brufen','cataflam','voltaren','diclofenac','naproxen','aspocid','advil','motrin','nurofen','ketoprofen','ketofan','naprosyn','indomethacin','piroxicam','feldene','olfen']},
+ {ar:'السيفالوسبورين',en:'cephalosporin',k:['سيفالوسبورين','cephalosporin'],d:['سيفاليكسين','سيفوتاكس','سيفوتاكسيم','سيفترياكسون','سيفاكسيم','سيفاكسون','زينات','سيفادروكسيل','cefalexin','ceftriaxone','cefuroxime','zinnat','cephalexin','keflex','cefotax','cefotaxime','cefixime','cefaxone','cefadroxil','duricef','suprax','ceclor','cefaclor','cefdinir','curisafe']}];
+const HP_WORD=/(سكر|ضغط|قلب|ربو|صرع|كلي|كبد|حامل|حمل|سيوله|سرطان|اكتئاب|غده|انيميا|فيروس|مناع|نفسي|diabet|pressure|heart|asthma|epilep|kidney|liver|pregnan|cancer|depress|thyroid|anemia|hiv|hypertens|sugar|insulin|virus|hepatit|immun|psych|mental|anxiety|bipolar|blood thinner|anticoag|seizure|cardiac|renal|tumou?r)/;
 const hpN=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'');
 const hpStem=w=>w.replace(/^(وال|بال|لل|ال)/,'');
 const HP_STOP=/^(من|عن|علي|كل|يوم|مره|مجم|عند|عنده|عندها|عندي|دوا|دواء|ادويه|انواع|نوع|مرض|حبوب|قرص|حساسيه|اكل|طعام|the|and|for|all|medicine|medicines|food|allergy|allergic)$/;
 const hpToks=t=>hpN(t).split(/[^\p{L}\p{N}]+/u).map(hpStem).filter(w=>w.length>2&&!HP_STOP.test(w)&&!/^\d+$/.test(w));
 /* the saved allergies one by one: only the one that matters is ever named */
 function hpItems(){const raw=String(profile().allergies||'').trim();if(!raw||/^(لا|لأ|لا يوجد|مفيش|ما ?في|none|no|nothing)\.?$/i.test(raw))return[];return raw.split(/[،,؛;\/\n]+|\s+(?:و(?=ال)|and\s)/).map(s=>s.trim()).filter(s=>s.length>1).slice(0,8)}
-const hpFam=x=>{const n=hpN(x);return HP_FAM.find(f=>f.k.some(k=>n.includes(k))||f.d.some(d=>n.includes(d)))};
+/* a name in English letters has to start a word («ogram» is not in «program»); Arabic names as before */
+const hpHas=(n,d)=>/^[a-z]/.test(d)?new RegExp('(^|[^a-z])'+d.replace(/-/g,'[- ]?')).test(n):n.includes(d);
+const hpFam=x=>{const n=hpN(x);return HP_FAM.find(f=>f.k.some(k=>n.includes(k))||f.d.some(d=>hpHas(n,d)))};
 /* does this text name something the user is allergic to? -> {drug, item, fam} */
 function hpRisk(text){const n=hpN(text);if(!n.trim())return null;for(const item of hpItems()){const fam=hpFam(item),own=hpToks(item).find(w=>w.length>3&&hpToks(text).includes(w));
-  const drug=fam&&[...fam.d].concat(fam.k).sort((a,b)=>b.length-a.length).find(d=>n.includes(d));
+  const drug=fam&&[...fam.d].concat(fam.k).sort((a,b)=>b.length-a.length).find(d=>hpHas(n,d));
   if(drug)return{drug:(String(text).split(/[\s،,.؟?!]+/).find(w=>hpN(w).includes(drug.split(' ')[0]))||drug).replace(/^(وال|ال)/,''),item,fam};if(own)return{drug:item,item,fam:null}}return null}
 const hpAsks=t=>/حساسي|allerg/i.test(hpN(t));
 /* does Badalak's sentence give away a saved health detail that nobody has said yet? ctx = the task's goal, what the other person said, what the user typed */
@@ -3177,7 +3185,8 @@ function hpLeak(say,ctx){const n=hpN(say),c=hpN(ctx);if(!n.trim())return null;co
  return bad.length?{kind:'health',words:[...new Set(bad)]}:null}
 /* the sentences Badalak says after the user's choice: fixed here, so nothing is added to them */
 function hpLines(item){const p=profile(),f=p.sex==='f',en=LANG==='en-US',gu=LANG==='ar-SA',who=String(p.name||'').trim().slice(0,40)||(en?'The person I am speaking for':f?'صاحبة الموبايل':'صاحب الموبايل'),fam=hpFam(item||''),x=en&&fam?fam.en:item,h=f?'ها':'ه';
- if(en)return{wait:"One moment, please. I'll ask "+(f?'her':'him')+' and get back to you.',risk:who+' is allergic to '+x+'. Is there an alternative without it, please?',yes:'Yes, '+who+' is allergic to '+x+'.',other:'Is there another option, please?',drop:"No, thank you, we won't take it now.",skip:(f?'She':'He')+' prefers not to answer that. Thank you.'};
+ /* English with nothing set: no «he» (1 Jan 2027) */const nos=!p.sex,cu=String(p.name||'').trim().slice(0,40)||'the customer';
+ if(en)return{wait:"One moment, please. I'll ask "+(nos?cu:f?'her':'him')+' and get back to you.',risk:who+' is allergic to '+x+'. Is there an alternative without it, please?',yes:'Yes, '+who+' is allergic to '+x+'.',other:'Is there another option, please?',drop:"No, thank you, we won't take it now.",skip:(nos?cu.replace(/^the /,'The '):f?'She':'He')+' prefers not to answer that. Thank you.'};
  if(gu)return{wait:'لحظة لو سمحت، بسأل'+h+' وأرد عليك.',risk:who+' عند'+h+' حساسية من '+x+'. لو سمحت، فيه بديل ما فيه هالمادة؟',yes:'إيه، '+who+' عند'+h+' حساسية من '+x+'.',other:'لو سمحت، فيه بديل ثاني؟',drop:'لا مشكور، ما بناخذه الحين.',skip:'اعذرني، '+(f?'تفضّل ما تجاوب':'يفضّل ما يجاوب')+' على هالسؤال. مشكور.'};
  return{wait:'لحظة واحدة لو سمحت، هسأل'+h+' وأرد على حضرتك.',risk:who+' عند'+h+' حساسية من '+x+'. لو سمحت، فيه بديل من غير المادة دي؟',yes:'أيوه، '+who+' عند'+h+' حساسية من '+x+'.',other:'لو سمحت، فيه بديل تاني؟',drop:'لأ شكراً، مش هناخده دلوقتي. شكراً لحضرتك.',skip:'معلش، '+(f?'تفضّل ما تجاوبش':'يفضّل ما يجاوبش')+' على السؤال ده. شكراً لحضرتك.'}}
 const hpShow=x=>{const f=hpFam(x);return UI==='en'&&f?f.en:x};
@@ -3312,13 +3321,13 @@ function asking(box){$('task').classList.toggle('asking',!!box);setTimeout(()=>{
 /* bring a question box into view inside its own scroller: the task (.tbody) or the call (.cbody), even if the user had scrolled away */
 function showBox(id){const b=$(id),tb=b&&b.closest('.tbody,.cbody');if(!tb||!b)return;requestAnimationFrame(()=>{tb.scrollTop+=b.getBoundingClientRect().top-tb.getBoundingClientRect().top-8})}
 function needsOk(d){if(DEMO)return false;const t=String(d.say||'');
- return /[0-9\u0660-\u0669%٪]|جنيه|جنية|ج\.م|ريال|درهم|دولار|قرش/.test(t)||/pound|\bEGP\b|\bLE\b|dollar|riyal|dirham/i.test(t)||!!d.med||(d.cards||[]).some(c=>c&&c.k==='dose')}
+ return /[0-9\u0660-\u0669%٪]|جنيه|جنية|ج\.م|ريال|درهم|دولار|قرش/.test(t)||/pound|\bEGP\b|\bLE\b|\bAED\b|\bSAR\b|\bDhs?\b|piast|dollar|riyal|dirham|dinar/i.test(t)||!!d.med||(d.cards||[]).some(c=>c&&c.k==='dose')}
 function holdSay(t,after){haltListening();buzz([200,100,200]);setHear(trH('لحظة واحدة'),trH('لحظة واحدة من فضلك'),trH('صاحب الموبايل بيراجع الكلام.'));
  cenPut($('tOkT'),t,'say');$('tOk').classList.remove('hidden');asking('tOk');setState('talk',tr('راجع الجملة، ودوس «قوله»'));showBox('tOk');
  $('tOkYes').onclick=()=>{$('tOk').classList.add('hidden');asking(null);if(!T||T.over)return;T.history.push({role:'wasl',text:t});T.lastSaid=t;logMsg('wasl',t);setHear(trH('بدالك بيقول'),t,'');setState('talk',tr('بدالك بيتكلم...'));speak(t,after)};
  $('tOkNo').onclick=()=>{$('tOk').classList.add('hidden');asking(null);if(!T||T.over)return;T.history.push({role:'user',text:tr('(صاحب الموبايل وقّف الجملة دي ومتقالتش: {s})',{s:t})});logMsg('user',tr('وقّفت الجملة، ومتقالتش'));
   setHear(trH('بدالك سامعك · اتكلم عادي'),T.lastSaid||trH('لحظة واحدة من فضلك'),trH('صاحب الموبايل أصم، وأنا مساعده.'));$('tType').classList.remove('hidden');setState('ok',tr('الجملة متقالتش. اكتب اللي عايز بدالك يقوله'));if(!DEMO)startListening()}}
-function isAck(t){const w=String(t).replace(/[،.!؟?,]/g,' ').trim().split(/\s+/);return w.length<=4&&w.every(x=>/^(ماشي|تمام|طيب|اتفضل|اتفضلي|كمل|كملي|كمّل|أوكي|اوكي|اه|آه|أيوه|ايوه|حاضر|معاك|معاكي|سامعك|سامعاك|و|يا|فندم|حضرتك|ok|okay|sure|go|on)$/i.test(x))}
+function isAck(t){const w=String(t).replace(/[،.!؟?,]/g,' ').trim().split(/\s+/);return w.length<=4&&w.every(x=>/^(ماشي|تمام|طيب|اتفضل|اتفضلي|كمل|كملي|كمّل|أوكي|اوكي|اه|آه|أيوه|ايوه|حاضر|معاك|معاكي|سامعك|سامعاك|و|يا|فندم|حضرتك|ok|okay|sure|go|on|alright|right|great|i'm|listening|ahead|sir|madam)$/i.test(x.replace(/’/g,"'")))}
 
 let lastTid=null;
 function saveTask(summary){if(DEMO){lastTid=null;return}const t=store.get('wasl_tasks',[]);lastTid=Date.now();t.push({...((T&&T.rate)||{}),id:lastTid,done:!!summary,title:T.title||T.goal,goal:T.goal,summary:summary||'',date:new Date().toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'})});store.set('wasl_tasks',t.slice(-30))}
@@ -3380,7 +3389,7 @@ async function pinPick(){let d=document.createElement('div');d.id='pinBox';d.set
  d.innerHTML=`<b style="padding:14px;font-size:19px;text-align:center">${esc(tr('حرّك الخريطة حتى يكون الدبوس على المكان'))}</b><div style="position:relative;flex:1"><div id="pinMap" style="position:absolute;inset:0"></div><div aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:44px;z-index:500;pointer-events:none">📍</div></div><div style="display:flex;gap:10px;padding:12px"><button class="btn ghost" id="pinNo" style="flex:1">${esc(tr('إغلاق'))}</button><button class="btn or" id="pinOk" style="flex:1">${esc(tr('هذا هو المكان'))}</button></div>`;
  document.body.appendChild(d);$('pinNo').onclick=()=>d.remove();
  let L;try{L=await loadLeaflet()}catch(e){d.remove();destPick();return}
- const start=GULF?[25.2048,55.2708]:[30.0444,31.2357];const m=L.map('pinMap',{zoomControl:true}).setView(start,13);
+ const start=GULF_MAP?[25.2048,55.2708]:[30.0444,31.2357];const m=L.map('pinMap',{zoomControl:true}).setView(start,13);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
  try{navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>m.setView([p.coords.latitude,p.coords.longitude],16),()=>{},{timeout:8000})}catch(e){}
  $('pinOk').onclick=async()=>{const c=m.getCenter(),ll=c.lat.toFixed(6)+','+c.lng.toFixed(6);$('pinOk').disabled=true;const n=await revName(ll);d.remove();destGo(n||tr('المكان على الخريطة'),{ll})}}
@@ -3433,7 +3442,7 @@ const DL={
  a4no:'لأ شكراً، مش هناخده دلوقتي. شكراً لحضرتك.'};
 /* The same scene in English, for an English conversation (LANG en-US). */
 const DL_EN={
- a0:"Good morning, I'm Jessica, Mohamed's assistant. He is Deaf, and I'm speaking on his behalf. We need the antibiotic on this prescription, please.",
+ a0:"Good morning, I'm Badalak, a smart assistant speaking on behalf of Mohamed, who is Deaf. We need the antibiotic on this prescription, please.",
  p1:"Yes, that's Augmentin 1 gram. We have it, and the box is 180 pounds.",
  a1:"One moment, please. I'll ask him.",
  a2:"Mohamed is allergic to penicillin. Is there a suitable alternative without penicillin?",
@@ -3545,7 +3554,7 @@ $('flip').onclick=()=>{$('flip').style.display='none';$('flip').classList.remove
 $('fSign').onclick=()=>openSigns('free');
 
 /* ================= PAYMENT STAMPS ================= */
-const PAY=(GULF?[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'بطاقة'},{k:'apple',i:'📱',l:'أبل باي'}]:[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'فيزا'},{k:'wallet',i:'📱',l:'محفظة إلكترونية'},{k:'instapay',i:'⚡',l:'إنستا باي'}]);PAY.forEach(p=>p.l=tr(p.l));
+const PAY=(GULF_MAP?[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'بطاقة'},{k:'apple',i:'📱',l:'أبل باي'}]:[{k:'cash',i:'💵',l:'كاش'},{k:'card',i:'💳',l:'فيزا'},{k:'wallet',i:'📱',l:'محفظة إلكترونية'},{k:'instapay',i:'⚡',l:'إنستا باي'}]);PAY.forEach(p=>p.l=tr(UI==='en'&&p.k==='card'?'فيزا':p.l));/* in English «بطاقة» is the ID card */
 const PAY_SAY={eg:{cash:'الدفع هيكون كاش، لو سمحت.',card:'الدفع هيكون بالفيزا، لو سمحت.',wallet:'الدفع هيكون بمحفظة إلكترونية زي فودافون كاش، لو سمحت.',instapay:'الدفع هيكون بإنستا باي. ممكن رقم أو حساب إنستا باي بتاعكم؟'},
  gulf:{cash:'الدفع بيكون كاش، لو سمحت.',card:'الدفع بيكون بالبطاقة، لو سمحت.',apple:'الدفع بيكون بأبل باي، لو سمحت.',wallet:'الدفع بيكون بمحفظة إلكترونية، لو سمحت.',instapay:'الدفع بيكون تحويل بنكي. ممكن رقم الحساب؟'},
  lev:{cash:'رح يكون الدفع كاش، لو سمحت.',card:'رح يكون الدفع بالبطاقة، لو سمحت.',wallet:'رح يكون الدفع بمحفظة إلكترونية، لو سمحت.',instapay:'رح يكون الدفع تحويل. ممكن رقم الحساب؟'},
@@ -3655,7 +3664,7 @@ function drawSosCountry(){const c=country(),eg=countryCode()==='EG';
  if(sosT&&!$('sosStep2').classList.contains('hidden')){if(sosDial(sosT,c))pickSos(sosT,true);else $('sosAgain').click()}}
 $('sosCty').onchange=()=>setCountry($('sosCty').value);
 if($('pCountry')){countryOptions($('pCountry'));$('pCountry').onchange=()=>{setCountry($('pCountry').value);$('savedNote').textContent=tr('تم الحفظ ✓ أرقام الطوارئ الآن حسب {c}.',{c:cName(country())});
- if(UI!=='en'&&store.get('wasl_lang',null)==null&&(window.GULF_CC||['SA','AE','KW','QA','BH','OM']).includes(countryCode())!==GULF){try{const d={};for(const id in PF)d[id]=$(id).value;sessionStorage.setItem('wasl_me_draft',JSON.stringify(d));sessionStorage.setItem('wasl_me_cty','1')}catch(e){}location.replace(location.pathname+'?go=me')}}}
+ if((UI==='en'||store.get('wasl_lang',null)==null)&&(window.GULF_CC||['SA','AE','KW','QA','BH','OM']).includes(countryCode())!==GULF_MAP){try{const d={};for(const id in PF)d[id]=$(id).value;sessionStorage.setItem('wasl_me_draft',JSON.stringify(d));sessionStorage.setItem('wasl_me_cty','1')}catch(e){}location.replace(location.pathname+'?go=me')}}}
 drawSosCountry();
 function mapLink(){return sosPos?`https://maps.google.com/?q=${sosPos.lat.toFixed(6)},${sosPos.lng.toFixed(6)}`:''}
 /* en: English labels (the app is in English); otherwise Arabic. */
@@ -3685,6 +3694,7 @@ function scriptText0(m){const p=profile(),d=country().d,fem=p.sex==='f',SAY=fem&
  const en=m==='en',f=(s,v)=>tx(en,s,v);const who=p.name||'';
  const nm=en?({'مريم':'Maryam','عمر':'Omar','منى':'Mona','بندر':'Bandar'}[an]||an):an;
  const addr=p.address?f('العنوان: {x}.',{x:p.address}):(sosPos?f('لو محتاجين المكان، ابعتوا رسالة على نفس الرقم ونبعتهولكم.'):'');
+ if(en&&!p.sex)return fill("Hello, I'm {n}, a voice assistant for a Deaf person named {w}. This person {s}. {a}{al} Please send someone quickly. This person can't hear you; if you need anything, send a text message to this same number.",{n:nm,w:who,s:f(SAY.eg).replace('help him get','help them get'),a:addr,al:p.allergies?' This person is allergic to '+p.allergies+'.':''});
  return f(fem?'ألو، أنا {n}، مساعد صوتي لواحدة صماء اسمها {w}. هي {s}. {a}{al} من فضلكم ابعتوا حد بسرعة. هي مش هتقدر تسمعكم، ولو محتاجين حاجة ابعتوا رسالة على نفس الرقم.':'ألو، أنا {n}، مساعد صوتي لشخص أصم اسمه {w}. هو {s}. {a}{al} من فضلكم ابعتوا حد بسرعة. هو مش هيقدر يسمعكم، ولو محتاجين حاجة ابعتوا رسالة على نفس الرقم.',{n:nm,w:who,s:f(SAY.eg),a:addr,al:p.allergies?f(fem?' عندها حساسية من {x}.':' عنده حساسية من {x}.',{x:p.allergies}):''})}
 function buildScript(){const d=country().d,s=scriptText(d);let shown=s;
  if(UI==='en'&&d!=='en')shown+='\n\n'+tr('In English: {x}',{x:scriptText('en')});
@@ -4205,13 +4215,13 @@ function openDoctor(){try{sessionStorage.setItem('wasl_open','doc')}catch(e){}dr
 /* «فلوس وفواتير» (his pick, Dec 17): like a payments counter (Basata). Pick the service, type the number and the amount,
    and Badalak says it to the cashier in one sentence, the number digit by digit. The number shows big for the cashier to check,
    and the cashier's answers show as text with ready replies. A photo of the bill is only a second choice. */
-Object.assign(EN,{'فودافون كاش':'Vodafone Cash','اتصالات كاش':'Etisalat Cash','أورانج كاش':'Orange Cash','إنستاباي':'InstaPay'});
+Object.assign(EN,{'درهم':'dirhams','ريال':'riyals','دينار':'dinars','فودافون كاش':'Vodafone Cash','اتصالات كاش':'Etisalat Cash','أورانج كاش':'Orange Cash','إنستاباي':'InstaPay'});
 /* phone company names in English; «اتصالات» on its own is also the name of the phone-company tile, so it needs its own list */
 const NET_EN={'فودافون':'Vodafone','أورانج':'Orange','اتصالات':'Etisalat','وي':'WE','دو':'du'};
 function payName(o){return UI==='en'&&NET_EN[o]||tr(o)}
-function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF?'درهم':'جنيه';
- const NETS=GULF?['اتصالات','دو']:['فودافون','أورانج','اتصالات','وي'];
- const WALS=GULF?['محفظة إلكترونية','أخرى']:['فودافون كاش','اتصالات كاش','أورانج كاش','إنستاباي','أخرى'];
+function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF_MAP,cur=GULF_MAP?UI==='en'?({SA:'ريال',QA:'ريال',OM:'ريال',KW:'دينار',BH:'دينار'})[countryCode()]||'درهم':'درهم':'جنيه';
+ const NETS=GULF_MAP?['اتصالات','دو']:['فودافون','أورانج','اتصالات','وي'];
+ const WALS=GULF_MAP?['محفظة إلكترونية','أخرى']:['فودافون كاش','اتصالات كاش','أورانج كاش','إنستاباي','أخرى'];
  const BILLS=['كهرباء','مياه','غاز','إنترنت','نوع آخر'];
  const T0={bill:'دفع فاتورة',topup:'شحن رصيد',cashout:'سحب من المحفظة',deposit:'إيداع في المحفظة'}[kind];
  const opts=kind==='bill'?BILLS:kind==='topup'?NETS:WALS,optLab=kind==='bill'?'نوع الفاتورة':kind==='topup'?'الشبكة':'المحفظة';
@@ -4232,10 +4242,10 @@ function payForm(kind){let d=$('payBox');if(d)d.remove();const EG=!GULF,cur=GULF
 function payFormSay(kind,opt,num,amt,cur){const p=profile(),uf=p.sex==='f',en=LANG==='en-US',sa=LANG==='ar-SA';
  if(opt==='أخرى')opt='محفظة إلكترونية';const optE=NET_EN[opt]||EN[opt]||opt; /* «أخرى» alone is not a wallet name; the English sentence takes the English name */
  const digits=num.split('').join(' ');let first='';try{if(!sessionStorage.getItem('wasl_payIntro')){sessionStorage.setItem('wasl_payIntro','1');
-  first=en?"Hello, I'm Badalak, an assistant speaking for a Deaf customer. ":sa?'السلام عليكم، أنا بدالك، مساعد ذكي وأتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. ':'السلام عليكم، أنا بدالك، مساعد ذكي وبتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. '}}catch(e){}
- const wants=en?'':sa?(uf?'تبي ':'يبي '):(uf?'عايزة ':'عايز '),v=(m,f)=>uf?f:m,money=amt?amt+' '+(en?(GULF?'dirhams':'pounds'):cur):'';
+  first=en?"Hello, I'm Badalak, a smart assistant speaking on behalf of a Deaf customer. ":sa?'السلام عليكم، أنا بدالك، مساعد ذكي وأتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. ':'السلام عليكم، أنا بدالك، مساعد ذكي وبتكلم بالنيابة عن '+(uf?'عميلة صمّاء':'عميل أصم')+'. '}}catch(e){}
+ const wants=en?'':sa?(uf?'تبي ':'يبي '):(uf?'عايزة ':'عايز '),v=(m,f)=>uf?f:m,money=amt?amt+' '+(en?({'درهم':'dirhams','ريال':'riyals','دينار':'dinars'})[cur]||'pounds':cur):'';
  let t;
- if(en)t={topup:`Please top up ${amt} on ${optE} number ${digits}.`,bill:`Please pay the ${optE} bill for number ${digits}${amt?', '+money:''}.`,cashout:`Please withdraw ${money} from ${optE}, number ${digits}.`,deposit:`Please deposit ${money} into ${optE}, number ${digits}.`}[kind];
+ if(en)t={topup:`Please top up ${money} on ${optE} number ${digits}.`,bill:`Please pay the ${optE} bill for number ${digits}${amt?', '+money:''}.`,cashout:`Please withdraw ${money} from ${optE}, number ${digits}.`,deposit:`Please deposit ${money} into ${optE}, number ${digits}.`}[kind];
  else t={topup:`لو سمحت، ${wants}${v('يشحن','تشحن')} رصيد ${opt} بـ ${money} على الرقم ${digits}.`,
   bill:`لو سمحت، ${wants}${v('يدفع','تدفع')} فاتورة ${opt} على الرقم ${digits}${amt?'، والمبلغ '+money:''}.`,
   cashout:`لو سمحت، ${wants}${v('يسحب','تسحب')} ${money} من ${opt} على الرقم ${digits}.`,
@@ -4272,7 +4282,7 @@ Object.assign(EN,{'هيوصلك طلب سحب على موبايلك من فود�
  'الرقم السري على موبايلك مش هنا. لو جالك اتصال صوتي، اطلب من الكاشير يخليها رسالة.':'Your PIN goes on your phone, not here. If you get a voice call, ask the cashier to make it a message.',
  '✅ أكّدت':'✅ Confirmed','وهتوصلك رسالة من اتصالات كاش إن المبلغ اتسحب من المحفظة.':'Etisalat Cash will send you a message that the amount left your wallet.',
  '🪪 خلي البطاقة والخط معاك':'🪪 Keep your ID card and your SIM with you'});
-function payWalletSteps(kind,opt){let c=$('paySteps');if(c)c.remove();const st=!GULF&&WSTEPS[opt+'|'+kind];if(!st)return;
+function payWalletSteps(kind,opt){let c=$('paySteps');if(c)c.remove();const st=!GULF_MAP&&WSTEPS[opt+'|'+kind];if(!st)return;
  c=document.createElement('div');c.id='paySteps';c.className='card';c.setAttribute('aria-live','polite');
  c.style.cssText='border:3px solid #E4602A;gap:10px';let k=0;
  const draw=()=>{const x=st[k];c.innerHTML=`<small class="note" style="font-weight:800">${esc(tr('الخطوة {n} من {m}',{n:k+1,m:st.length}))}</small><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="font-size:44px;line-height:1">${x.i}</span><b style="font-size:21px;line-height:1.45">${esc(tr(x.t))}</b></div><p style="margin:0;font-size:17px;line-height:1.6">${esc(tr(x.n))}</p><button class="btn or">${esc(tr(x.b))}</button>`;
@@ -4531,7 +4541,7 @@ const cenOn=t=>UI==='en'&&!!cenC()&&/[\u0621-\u064A]/.test(String(t||'')),cenGet
 let CENF=null;
 function cenFixed(k){if(UI!=='en')return'';if(!CENF){CENF=Object.assign({},CEN_READY);const two=(a,b)=>a.forEach((x,i)=>CENF[x]=b[i]);two(DEFAULT_REPLIES_AR,DEFAULT_REPLIES_EN);two(DEFAULT_REPLIES_GU,DEFAULT_REPLIES_EN);
   ['eg','gulf'].forEach(d=>Object.keys(PAY_SAY[d]).forEach(x=>CENF[PAY_SAY[d][x]]=PAY_SAY.en[x]));Object.values(QSAY).forEach(q=>{CENF[q['ar-EG']]=CENF[q['ar-SA']]=q['en-US']});
-  Object.keys(DL).forEach(x=>{CENF[DL[x]]=DL_EN[x].replace('Jessica','Mariam');CENF[DL_GU[x]]=DL_EN[x].replace('Jessica','Mona').replace('180 pounds','45 dirhams').replace('90 pounds','38 dirhams')})}
+  Object.keys(DL).forEach(x=>{const who=n=>DL_EN[x].replace("I'm Badalak, a smart assistant speaking on behalf of Mohamed, who is Deaf.","I'm "+n+", Mohamed's assistant. He is Deaf, and I'm speaking on his behalf.");CENF[DL[x]]=who('Mariam');CENF[DL_GU[x]]=who('Mona').replace('180 pounds','45 dirhams').replace('90 pounds','38 dirhams')})}
  return CENF[k]||''}
 const CEN_READY={'معايا فكة':'I have change','معي فكة':'I have change','مش معايا فكة':"I don't have change",'ما معي فكة':"I don't have change",'هدفع كاش':"I'll pay cash",'بدفع كاش':"I'll pay cash",'هدفع بالفيزا':"I'll pay by card",'بدفع بالبطاقة':"I'll pay by card",'لا، مش عايز كيس':'No bag, thanks','لا، ما أبي كيس':'No bag, thanks','أيوه، عايز كيس':'Yes, a bag please','إيه، أبي كيس':'Yes, a bag please',
 'تمام، كمّل':'OK, go ahead','الرسوم كام؟':'How much is the fee?','كم الرسوم؟':'How much is the fee?','أيوه، الرقم صح':'Yes, the number is right','إيه، الرقم صحيح':'Yes, the number is right','لا، الرقم غلط':'No, the number is wrong',
@@ -5490,11 +5500,28 @@ window.WaslSigns=(function(){
   OK:['تمام','ماشي','حاضر','اوكي'],SORRY:['اسف','معلش','اسفين'],PLEASE:['لوسمحت','فضلك'],ALTERNATIVE:['بديل','البديل'],PRESCRIPTION:['روشته','الروشته','وصفه'],
   APPOINTMENT:['ميعاد','حجز','موعد'],'ID-CARD':['البطاقه','بطاقه'],PAPERS:['ورق','الورق','اوراق'],FINISHED:['خلاص'],PAIN:['وجع','بيوجعك','بيوجعه','الم'],
   REPEAT:['تاني','كرر','اعيد'],SLOWLY:['بالراحه'],TAXI:['تاكسي'],RIGHT:['يمين'],LEFT:['شمال'],STRAIGHT:['طول','دغري'],'STOP-HERE':['هنا']};
+ /* the same for English: with no server (the demo, offline) what an English speaker says is matched here too. Words with two meanings
+    («right», «left», «change», «work») only inside a phrase that settles it. */
+ const EN_ALIAS={HELLO:['hello','hi'],'GOOD-MORNING':['good morning'],'THANK-YOU':['thank you','thanks'],PLEASE:['please'],SORRY:['sorry'],GOODBYE:['goodbye','bye'],OK:['ok','okay','sure','alright'],YES:['yes','yeah'],NO:['no'],
+  WAIT:['wait','one moment','a moment','one second','a second'],REPEAT:['again','repeat'],'NOT-UNDERSTAND':['don t understand','do not understand'],SLOWLY:['slowly'],'DONT-KNOW':['don t know','do not know'],
+  WHERE:['where'],WHEN:['when','what time'],WHAT:['what'],WHO:['who'],WHY:['why'],'HOW-MANY_HOW-MUCH':['how much','how many'],
+  PHARMACY:['pharmacy'],MEDICINE:['medicine','medication'],PRESCRIPTION:['prescription'],PILLS:['pills','pill','tablets','tablet','capsules'],SYRUP:['syrup'],INJECTION:['injection'],'TIMES-PER-DAY':['times a day','times per day','times daily'],
+  'BEFORE-FOOD':['before food','before meals','before eating'],'AFTER-FOOD':['after food','after meals','after eating'],ALTERNATIVE:['alternative','substitute','another brand'],'NOT-AVAILABLE':['not available','out of stock','sold out','don t have','do not have','not in stock'],
+  DOCTOR:['doctor'],HOSPITAL:['hospital'],CLINIC:['clinic'],APPOINTMENT:['appointment','booking'],CHECKUP:['check up','checkup'],'LAB-TEST':['lab test','blood test'],'X-RAY':['x ray'],FEVER:['fever'],'BLOOD-PRESSURE':['blood pressure'],DIABETES:['diabetes'],PREGNANT:['pregnant'],ALLERGY:['allergy','allergic'],
+  PAIN:['pain','hurts'],HEAD:['head'],STOMACH:['stomach'],TOOTH:['tooth','teeth'],BACK:['back pain','your back'],CHEST:['chest'],EYE:['eye','eyes'],EAR:['ear','ears'],LEG:['leg'],HAND_ARM:['hand','arm'],DIZZY:['dizzy'],SICK_TIRED:['sick','tired'],
+  TAXI:['taxi'],BUS:['bus'],METRO:['metro'],'STOP-HERE':['stop here'],RIGHT:['turn right','on the right','to the right','on your right'],LEFT:['turn left','on the left','to the left','on your left'],STRAIGHT:['straight','go straight'],NEAR:['near','nearby'],FAR:['far'],STATION:['station'],HOME:['home'],BANK:['bank'],TOILET:['toilet','bathroom'],
+  WANT_NEED:['want','need','would like'],EXPENSIVE:['expensive'],CHEAPER:['cheaper'],BAG:['bag'],SIZE:['size'],MONEY:['money'],POUND:['pound','pounds','egp'],'CHANGE-DUE':['your change','the change'],CARD:['card','visa'],CASH:['cash'],RECEIPT:['receipt'],PAY:['pay','payment'],'MOBILE-WALLET':['mobile wallet'],
+  'ID-CARD':['id card','national id','your id'],'BIRTH-CERTIFICATE':['birth certificate'],PAPERS:['papers','documents'],STAMP:['stamp'],FORM:['form'],'COUNTER-WINDOW':['window'],'QUEUE_YOUR-TURN':['your turn','queue'],SIGNATURE:['signature','sign here'],
+  TODAY:['today'],TOMORROW:['tomorrow'],YESTERDAY:['yesterday'],NOW:['now'],'HOUR_O-CLOCK':['o clock','hour'],MORNING:['morning'],NIGHT:['night'],SATURDAY:['saturday'],SUNDAY:['sunday'],MONDAY:['monday'],TUESDAY:['tuesday'],WEDNESDAY:['wednesday'],THURSDAY:['thursday'],FRIDAY:['friday'],
+  HELP:['help'],AMBULANCE:['ambulance'],POLICE:['police'],ACCIDENT:['accident'],DANGER:['danger'],ACCOUNT:['account'],BALANCE:['balance'],'CUSTOMER-SERVICE':['customer service'],BILL:['bill'],ELECTRICITY:['electricity'],WATER:['water'],GAS:['gas'],INSTALLMENT:['installment','instalment'],'NOT-WORKING':['not working'],
+  RESTAURANT:['restaurant'],MENU:['menu'],FOOD:['food'],WITHOUT:['without'],TEA:['tea'],COFFEE:['coffee'],DELIVERY:['delivery','deliver'],ADDRESS:['address'],EMPLOYEE:['employee'],BRANCH:['branch'],COMPLAINT:['complaint'],SUPERMARKET:['supermarket'],CASHIER:['cashier'],'PHONE-NUMBER':['phone number','mobile number'],
+  0:['zero'],1:['one'],2:['two'],3:['three'],4:['four'],5:['five'],6:['six'],7:['seven'],8:['eight'],9:['nine'],10:['ten'],11:['eleven'],12:['twelve'],13:['thirteen'],14:['fourteen'],15:['fifteen'],16:['sixteen'],17:['seventeen'],18:['eighteen'],19:['nineteen'],
+  20:['twenty'],30:['thirty'],40:['forty'],50:['fifty'],60:['sixty'],70:['seventy'],80:['eighty'],90:['ninety'],200:['two hundred'],500:['five hundred'],100:['one hundred','hundred'],1000:['one thousand','thousand']};
  const QW=['WHERE','WHEN','WHAT','WHO','WHY','HOW-MANY_HOW-MUCH'];
  function index(m){byId={};phr=[];for(const k in NUMW)delete NUMW[k];
   (m.signs||[]).forEach(s=>{byId[s.id]=s;if(s.dir==='sign2voice')return; // signs only the Deaf user makes are not used for the hearing side
    const forms=String(s.ar||'').split('/').map(x=>x.replace(/\.\.\.|…|؟|\?/g,'').trim()).filter(Boolean);
-   (ALIAS[s.id]||[]).forEach(a=>forms.push(a));
+   (ALIAS[s.id]||[]).concat(EN_ALIAS[s.id]||[]).forEach(a=>forms.push(a));
    forms.forEach(f=>{const w=nrm(f).split(/\s+/).filter(Boolean);if(!w.length)return;if(/^\d+$/.test(s.id)&&w.length===1)NUMW[w[0]]=s.id;phr.push({id:s.id,w})})});
   phr.sort((a,b)=>b.w.length-a.w.length)}
  function load(url){if(P&&!url)return P;
@@ -5514,7 +5541,7 @@ window.WaslSigns=(function(){
  /* Offline / fallback gloss: words that match the library, in the order said, question words moved to the end (ESL order).
     Words not in the library (articles, names, medicine names) are not signed. */
  function gloss(text){const out=[],numbers=[];if(!M)return{glosses:out,missing:[],numbers};
-  const toks=nrm(text).replace(/(\d)[,٬](\d{3})/g,'$1$2').replace(/[^ء-يa-z0-9.\s]/g,' ').split(/\s+/).filter(Boolean);
+  const toks=nrm(text).replace(/(\d)[,٬](\d{3})/g,'$1$2').replace(/\b(this|that|the|which|another|other|each|last|next|no) one\b/g,'$1').replace(/\b(no|not a) (problem|worries)\b/g,' ').replace(/([a-z])\./g,'$1 ').replace(/[^ء-يa-z0-9.\s]/g,' ').split(/\s+/).filter(Boolean);
   for(let i=0;i<toks.length;){const t=toks[i];
    if(/^\d+(\.\d+)?$/.test(t)){const v=Number(t);numbers.push(v);out.push('#'+t);i++;continue}
    let hit=null;for(const p of phr){if(i+p.w.length>toks.length)continue;let ok=true;for(let j=0;j<p.w.length;j++){const a=toks[i+j],b=p.w[j];if(a!==b&&strip(a)!==b&&strip(a)!==strip(b)){ok=false;break}}if(ok){hit=p;break}}

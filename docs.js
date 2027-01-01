@@ -24,14 +24,14 @@
       svg: landscape('#1E3A47', '#13262F', '<rect x="22" y="40" width="34" height="26" rx="5" fill="#E9C46A"/><path d="M22 53h34M39 40v26" stroke="#B8902F" stroke-width="2"/>' +
         '<text x="22" y="98" direction="ltr" text-anchor="start" font-size="17" fill="#fff" font-family="monospace" letter-spacing="1">•••• •••• ••••</text>' + stamp(150, 40)) },
     { id: 'national', ar: 'البطاقة (الرقم القومي)', en: 'National ID card',
-      re: /(بطاق(ه|تك|ته) ?(ال)?(شخصي(ه)?|قومي(ه)?)?|(ال)?رقم(ك|ه)? (ال)?قومي|\bid card\b|national id|identity card|\bthe id\b|your id\b)/,
+      re: /(بطاق(ه|تك|ته) ?(ال)?(شخصي(ه)?|قومي(ه)?)?|(ال)?رقم(ك|ه)? (ال)?قومي|\bid card\b|national id|identity card|\b(the|an|your|some|any|photo|emirates|civil|resident) id\b(?! number)|^id\b|\bid,? please|\bshow (me )?id\b|\bidentification\b|\bproof of identity)/,
       not: /(تموين|شحن)/, // the ration card and the top-up card are other papers
       svg: landscape('#E3F2E8', '#2E7D4F', person(16, 30, 1.6, '#2E7D4F') + lines(90, 34, 4, 90, '#9CC9AE') + stamp(140, 100)) },
     { id: 'passport', ar: 'الباسبور', en: 'Passport',
       re: /(باسبور|جواز (ال)?سفر|passport)/,
       svg: `<svg dir="ltr" viewBox="0 0 150 196" aria-hidden="true"><rect x="4" y="4" width="142" height="188" rx="10" fill="#7A1F2B" stroke="#4E121A" stroke-width="3"/><circle cx="75" cy="82" r="30" fill="none" stroke="#E9C46A" stroke-width="4"/><path d="M75 58v48M53 82h44" stroke="#E9C46A" stroke-width="3"/><rect x="35" y="130" width="80" height="8" rx="4" fill="#E9C46A"/>${stamp(75, 166)}</svg>` },
     { id: 'drive', ar: 'رخصة السواقة', en: 'Driving licence',
-      re: /(رخص(ه|ة|تك|ته)? (ال)?(قياد(ه)?|سواق(ه)?|سوقان)|driving licen[cs]e|driver'?s licen[cs]e)/,
+      re: /(رخص(ه|ة|تك|ته)? (ال)?(قياد(ه)?|سواق(ه)?|سوقان)|driving licen[cs]e|driver'?s? licen[cs]e)/,
       svg: landscape('#E3EEFA', '#2B67B5', person(16, 30, 1.6, '#2B67B5') + '<circle cx="128" cy="58" r="24" fill="none" stroke="#2B67B5" stroke-width="5"/><circle cx="128" cy="58" r="6" fill="#2B67B5"/><path d="M104 58h18M134 58h18M128 64v18" stroke="#2B67B5" stroke-width="5"/>' + stamp(150, 106, -8)) },
     { id: 'car', ar: 'رخصة العربية', en: 'Car licence',
       re: /(رخص(ه|ة|تك|ته)? (ال)?(عربي(ه)?|سيار(ه)?)|car (licen[cs]e|registration)|vehicle registration)/,
