@@ -689,6 +689,26 @@ async function pastWelcome(page) {
   }
   });
 
+  // English app: the stamp on the paper drawings, the meaning under the Arabic order-demo messages, and why receiving is refused in trial mode; Arabic stays as it was
+  for (const ui of ['en', 'ar']) await sect('English meanings in the demo (' + ui + ')', async () => {
+    const en = ui === 'en', w = 'three texts ' + ui, { ctx, page } = await newPage(browser, PHONES[0], base);
+    await page.addInitScript(u => { localStorage.setItem('wasl_ui', JSON.stringify(u)); localStorage.setItem('wasl_trial', '1'); }, ui);
+    await page.goto(base + 'index.html'); await page.waitForTimeout(600); await pastWelcome(page);
+    const why = await page.evaluate(() => rcvErrText({ why: 'code' }));
+    (en ? /judges' private link/ : /الرابط الخاص بلجنة التحكيم/).test(why) ? pass(w, 'receiving refused: needs the private link') : fail(w, 'refusal: ' + why);
+    const st = await page.evaluate(() => { docAsk('هات البطاقة لو سمحت'); return document.querySelector('#docPop svg').textContent.trim(); });
+    st === (en ? 'SAMPLE' : 'نموذج') ? pass(w, 'stamp: ' + st) : fail(w, 'stamp: ' + st);
+    await page.locator('#docPop .dok').click();
+    await page.evaluate(() => { oSetup(); show('order'); document.getElementById('oDemo').click(); });
+    await page.locator('#oOpenWa').click(); await page.locator('#oDecide:not(.hidden)').waitFor({ timeout: 9000 });
+    await page.locator('#oOpts button').first().click(); await page.locator('#oOpenWa').click(); await page.locator('#oSum:not(.hidden)').waitFor({ timeout: 9000 });
+    const r = await page.evaluate(() => ({ msgs: document.querySelectorAll('#oLog .msg.w,#oLog .msg.h').length, en: [...document.querySelectorAll('#oLog .oen')].filter(x => x.textContent.length > 20 && !/[\u0600-\u06FF]/.test(x.textContent)).length, hs: document.documentElement.scrollWidth - innerWidth }));
+    (en ? r.msgs === 4 && r.en === 4 : r.en === 0) ? pass(w, `order demo: ${r.en} English line(s) under ${r.msgs} message(s)`) : fail(w, 'order demo: ' + JSON.stringify(r));
+    r.hs > 0 ? fail(w, `scrolls sideways by ${r.hs}px`) : pass(w, 'no sideways scroll');
+    if (page.errs.length) fail(w, 'console errors: ' + page.errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  });
+
   // record.html (#74): a phone that gives a landscape 1920×1080 stream while standing upright → the take is saved upright (9:16)
   await sect('record: upright takes from a landscape camera', async () => {
   {
