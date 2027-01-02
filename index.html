@@ -4388,7 +4388,9 @@ function callBuild(){$('call').setAttribute('aria-label',tr('مكالمة'));
 /* An Egyptian number (25 Dec 2026): people there answer in Arabic, so English speech is not offered and Badalak starts on مصري by itself.
    Only for this call: the dialect that was picked before comes back with another number, or when the user leaves the call screen (show). */
 var DIAL_WAS;
-function dialFix(){const B=$('cDial');if(!B)return;const eg=callNumber($('cNum').value).startsWith('+20');
+/* 2 Jan 2027: real English calls have their own caller now, so English is offered for an Egyptian number too and the picked language stays. false = as before. */
+const EN_EG=true;
+function dialFix(){const B=$('cDial');if(!B)return;const eg=!EN_EG&&callNumber($('cNum').value).startsWith('+20');
  if(eg&&LANG==='en-US'){DIAL_WAS=LANG;LANG='ar-EG'}else if(!eg)dialBack();
  B.classList.toggle('two',eg);B.querySelectorAll('button').forEach(b=>{b.classList.toggle('hidden',eg&&b.dataset.l==='en-US');b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});
  $('cEgN').classList.toggle('hidden',!(eg&&DIAL_WAS))}
