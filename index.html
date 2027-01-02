@@ -4515,7 +4515,7 @@ function callState(dot,text){$('cDot').className='dot '+dot;$('cState').textCont
 const medM=()=>window.WaslMedNames,medN=x=>String(x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/[\s\-«»"]+/g,'').toLowerCase();
 function medTag(L){const C=CL,M=medM();if(!C||C.incoming||C.sos||!M||!M.data)return;C.medC=C.medC||{};let ms=[];try{ms=M.whole(M.data,L.map(l=>({r:l.r,t:l.t})),C.goal,C.medC)}catch(e){return}
  let n=0;L.forEach((l,i)=>{l.m=ms[i]||[];if(l.r==='callee'&&n++<2){const p=M.place(l.t,callName(),C.goal);if(p.length)l.m=p.concat(l.m)}})}
-const medBox=t=>t.p?(t.en?`<bdi dir="ltr">${esc(t.en)}</bdi>`:esc(t.ar)):`${esc(t.ar)} <bdi dir="ltr">(${esc(t.en)})</bdi>`;
+const medBox=t=>t.p||UI==='en'&&t.en?(t.en?`<bdi dir="ltr">${esc(t.en)}</bdi>`:esc(t.ar)):`${esc(t.ar)} <bdi dir="ltr">(${esc(t.en)})</bdi>`;
 function medWalk(t,m,f,g){t=String(t==null?'':t);let out='',at=0;(m||[]).forEach(x=>{const i=x.c==='old'?-1:t.indexOf(x.h,at);if(i<0)return;out+=f(t.slice(at,i))+g(x);at=i+x.h.length});return out+f(t.slice(at))}
 function medHtml(t,m){return medWalk(t,m,nums,x=>x.c==='ok'||x.c==='hit'?`<span class="mdn ${x.c}">${svgI(x.p?'places':'pill')}${medBox(x)}</span>`:`<span class="mdq">${esc(x.h)}</span>`)}
 /* the same line for a reader that is not the screen. en: to be put into English · sum: for the short summary · sign: for the sign step */
@@ -4644,7 +4644,7 @@ const DETS={name:['الاسم','الاسم','name'],address:['العنوان','�
 Object.assign(EN,{'المكان يطلب {x}':'The place asks for {x}','{a} و{b}':'{a} and {b}','{a} و{b} و{c}':'{a}, {b} and {c}','رقم الهاتف':'Phone number','عدّل':'Edit','عدّل {x}':'Edit {x}','التعديل هنا لهذه المكالمة فقط.':'Changes here are for this call only.','غير محفوظ. ستكتبه بعدها.':'Not saved. You will type it next.',
 'قلها':'Say it','لا':'No','موافقتك تشمل الاسم والعنوان ورقم الهاتف في هذه المكالمة فقط.':'Your approval covers your name, address and phone number, in this call only.','احفظه في «بياناتي» للمرة القادمة':'Save it in My info for next time','اكتب {x}':'Type {x}'});
 const detVal=(k,v)=>{let s=String(v||'').replace(/[{}<>\[\]\\"]/g,' ').replace(/\s+/g,' ').trim();if(k!=='phone')return s.replace(/[\s،,;؛.:\-]+$/,'').slice(0,k==='name'?40:160);s=s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^\d+]/g,'');return/^\+?\d{6,15}$/.test(s)?s:''};
-const telJoin=t=>String(t).replace(/((?:زائد|plus)[ ،,]{1,2})?\d(?:[ ،,.\n-]{1,4}\d){7,}(?!\d)/g,(m,p)=>(p?'+':'')+m.replace(/\D/g,'')); // the voice gets a phone number digit by digit; the screen shows it whole
+const telJoin=t=>String(t).replace(/((?:زائد|plus)[ ،,]{1,2})?(?<!\d)\d[ ،,-]{1,2}\d(?:[ ،,.\n-]{1,4}\d){6,}(?!\d)/g,(m,p)=>(p?'+':'')+m.replace(/\D/g,'')); // the voice gets a phone number digit by digit; the screen shows it whole
 function detOf(p){if(!p||!Array.isArray(p.det)||!CL||CL.incoming||(HU&&HU.run))return null;const all=p.det.filter(k=>DETS[k]),me=profile(),v={};Object.keys(DETS).forEach(k=>{const x=detVal(k,me[k]);if(x)v[k]=x});return all.length?{all,v,have:all.filter(k=>v[k])}:null}
 const detNames=a=>{const n=a.map(k=>tr(DETS[k][0]));if(UI==='en')n.forEach((x,i)=>n[i]=(i?'':'your ')+x.toLowerCase());return n.length<2?n[0]:tr(n.length===2?'{a} و{b}':'{a} و{b} و{c}',{a:n[0],b:n[1],c:n[2]})};
 function detCard(d,key){const my=CL;$('cDecide').classList.remove('cenw');const v={...d.v},box=$('cDet');$('cQ').textContent=tr('المكان يطلب {x}',{x:detNames(d.all)});
